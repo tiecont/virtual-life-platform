@@ -8,6 +8,7 @@ import {
   getStagesForRegion,
 } from '../combat/catalog'
 import { isStageUnlocked, type PlayerProfile } from '../progression/adapter'
+import { formatMatchupBadge } from './element-matchup'
 
 export interface PvePanelHandlers {
   onStartStage(stageId: string): void
@@ -98,6 +99,7 @@ export class PvePanel {
       wrap.append(desc)
     }
 
+    const activePet = getPet(activePetId)
     const grid = document.createElement('div')
     grid.className = 'pve-stage-grid'
     for (const stage of getStagesForRegion(this.activeRegionId)) {
@@ -105,9 +107,11 @@ export class PvePanel {
       const prog = profile.stage_progress[stage.id] ?? { wins: 0, milestone_claimed: false }
       const enemy = getPet(stage.enemy_pet_id)
       const milestonePet = getPet(stage.milestone_pet_id)
+      const matchup = formatMatchupBadge(activePet.element, enemy.element)
 
       const card = document.createElement('article')
       card.className = 'pve-stage-card'
+      card.dataset.element = enemy.element
       if (stage.stage_kind === 'boss') card.classList.add('is-boss')
       if (!unlocked) card.classList.add('is-locked')
       if (activeStageId === stage.id) card.classList.add('is-active')
@@ -130,6 +134,21 @@ export class PvePanel {
       const enemyLine = document.createElement('small')
       enemyLine.textContent = `Đối thủ: ${this.name(enemy.id)} (Lv ${stage.enemy_level})`
 
+      const matchupPill = document.createElement('span')
+      matchupPill.className = `matchup-pill is-${matchup.kind}`
+      matchupPill.textContent = matchup.label
+
+      const pct = Math.max(
+        0,
+        Math.min(100, Math.round((Math.min(prog.wins, stage.required_wins) / Math.max(1, stage.required_wins)) * 100)),
+      )
+      const progWrap = document.createElement('div')
+      progWrap.className = 'stage-progress-track'
+      const progFill = document.createElement('div')
+      progFill.className = 'stage-progress-fill'
+      progFill.style.width = `${pct}%`
+      progWrap.append(progFill)
+
       const milestoneLine = document.createElement('small')
       milestoneLine.textContent = prog.milestone_claimed
         ? `Mốc thắng: ${prog.wins}/${stage.required_wins} (Đã nhận ${this.name(milestonePet.id)})`
@@ -141,12 +160,13 @@ export class PvePanel {
 
       const btn = document.createElement('button')
       btn.type = 'button'
+      if (unlocked) btn.className = 'btn-primary'
       btn.dataset.startStage = stage.id
       btn.disabled = busy || !unlocked
       btn.textContent = !unlocked ? 'Chưa mở khóa' : activeStageId === stage.id ? 'Đang chiến đấu' : 'Đánh ải'
       btn.onclick = () => this.handlers.onStartStage(stage.id)
 
-      card.append(head, enemyLine, milestoneLine, rewardLine, btn)
+      card.append(head, enemyLine, matchupPill, progWrap, milestoneLine, rewardLine, btn)
       grid.append(card)
     }
 

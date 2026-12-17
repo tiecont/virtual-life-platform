@@ -15,6 +15,7 @@ import { Duel } from '../combat/duel'
 import type { Action, Card, PassiveView, RageSkillView, Resolution, ViewState } from '../combat/wire'
 import {
   formatStageWinSummary,
+  isStageUnlocked,
   type ProfileStore,
   type WasmProgressionAdapter,
 } from '../progression/adapter'
@@ -31,9 +32,11 @@ import { BOARD_X, BOARD_Y, H, TILE, W, gems } from '../scene/constants'
 import { Cues } from '../scene/cues'
 import { selectBoardCell } from '../ui/board-selection'
 import { CardCutIn } from '../ui/card-cutin'
+import { formatMatchupBadge } from '../ui/element-matchup'
 import { Hud, resources } from '../ui/hud'
 import { icon } from '../ui/icons'
 import { bindSeedControls } from '../ui/seed-controls'
+import type { PlayerSettingsState } from '../ui/settings-modal'
 import type { Tuner } from '../ui/tuner'
 import { copyReplayShareUrl, ReplayPlayer, type ReplayPlayerState } from './replay-player'
 import { readSeedInput, type AppState, type ScreenMode } from './state'
@@ -72,6 +75,8 @@ export class BattleRuntime {
   private cardButtons: HTMLButtonElement[] = []
   private selected: number | undefined
   private pressed: number | undefined
+  private reducedMotion = false
+  private nextUnlockedStageId: string | null = null
 
   constructor(private readonly deps: BattleRuntimeDeps) {
     const { refs, state, tuner, assetResolver, progression, profileStore, serverClient } = deps
@@ -109,6 +114,12 @@ export class BattleRuntime {
     this.director = new BattleDirector(
       (event, group, timing, wave) => {
         refs.root.dataset.cue = event.type
+        if (event.type === 'swap_rejected' && !this.reducedMotion) {
+          refs.board.classList.remove('is-swap-rejected')
+          void refs.board.offsetWidth
+          refs.board.classList.add('is-swap-rejected')
+          window.setTimeout(() => refs.board.classList.remove('is-swap-rejected'), 220)
+        }
         return this.cues.play(event, group, timing, wave)
       },
       () => this.syncControls(),
@@ -171,6 +182,7 @@ export class BattleRuntime {
                 } else {
                   resultDetail.textContent = `Server đã xác thực (${completed.reason === 'turn_limit' ? 'Hết lượt' : 'Thất bại'})`
                 }
+                this.syncResultReplayButtons()
               })
               .catch(deps.onShowError)
           } else if (view.phase.winner === 'player' && state.pveProfile) {
@@ -182,11 +194,14 @@ export class BattleRuntime {
                 const summary = formatStageWinSummary(outcome)
                 resultDetail.textContent = summary
                 deps.onSetHubNotice(`Vượt ải thành công: ${summary}`)
+                this.syncResultReplayButtons()
               })
               .catch(deps.onShowError)
           }
         } else if (state.battleKind === 'world_boss') {
           void this.finalizeWorldBossMatch(true)
+        } else {
+          this.syncResultReplayButtons()
         }
       },
       error: deps.onShowError,
@@ -242,6 +257,38 @@ export class BattleRuntime {
 
   unlockAudio(): void {
     void this.audio.unlock()
+  }
+
+  applyPlayerSettings(settings: PlayerSettingsState): void {
+    const { refs } = this.deps
+    this.reducedMotion = settings.reducedMotion
+    this.audio.setVolume('music', settings.musicVolume / 100)
+    this.audio.setMuted('music', settings.musicMuted)
+    this.audio.setVolume('effects', settings.sfxVolume / 100)
+    this.audio.setMuted('effects', settings.sfxMuted)
+    const shadersOn = settings.shaderVfx && !this.arena.isSoftwareRenderer
+    this.cues.shaders.setEnabled(shadersOn)
+    this.arena.setBattleEffects(!settings.reducedMotion)
+    refs.shaderToggle.checked = shadersOn
+    refs.battleSpeedCycleBtn.textContent = `Tốc độ: ${settings.speed.toFixed(1)}x`
+    const musicVol = refs.root.querySelector<HTMLInputElement>('[data-volume="music"]')
+    const effectsVol = refs.root.querySelector<HTMLInputElement>('[data-volume="effects"]')
+    const musicMute = refs.root.querySelector<HTMLButtonElement>('[data-mute="music"]')
+    const effectsMute = refs.root.querySelector<HTMLButtonElement>('[data-mute="effects"]')
+    if (musicVol) musicVol.value = String(settings.musicVolume)
+    if (effectsVol) effectsVol.value = String(settings.sfxVolume)
+    musicMute?.setAttribute('aria-pressed', String(settings.musicMuted))
+    effectsMute?.setAttribute('aria-pressed', String(settings.sfxMuted))
+  }
+
+  private syncElementMatchup(leftPetId: string, rightPetId: string): void {
+    const { refs } = this.deps
+    const left = getPet(leftPetId)
+    const right = getPet(rightPetId)
+    const badge = formatMatchupBadge(left.element, right.element)
+    refs.elementMatchupEl.className = `matchup-pill is-${badge.kind}`
+    refs.elementMatchupEl.textContent = badge.label
+    refs.elementMatchupEl.hidden = false
   }
 
   updateMusic(): void {
@@ -312,6 +359,7 @@ export class BattleRuntime {
         toPetVisualSpec(getPet(stage.enemy_pet_id)),
         stage.region_id,
       )
+      this.syncElementMatchup(started.player_pet_id, stage.enemy_pet_id)
       this.updateMusic()
       refs.seed.value = started.seed
       await this.duel.start(serverSeed)
@@ -339,6 +387,7 @@ export class BattleRuntime {
       toPetVisualSpec(getPet(stage.enemy_pet_id)),
       stage.region_id,
     )
+    this.syncElementMatchup(playerPetId, stage.enemy_pet_id)
     this.updateMusic()
     refs.seed.value = String(nextSeed + 1n)
     await this.duel.start(nextSeed)
@@ -387,6 +436,7 @@ export class BattleRuntime {
       toPetVisualSpec(getPet(state.sandboxOpponentPetId)),
       'default',
     )
+    this.syncElementMatchup(state.sandboxPlayerPetId, state.sandboxOpponentPetId)
     this.updateMusic()
     await this.duel.start(readSeedInput(refs.seed))
   }
@@ -422,6 +472,7 @@ export class BattleRuntime {
       toPetVisualSpec(getPet(rightId)),
       'default',
     )
+    this.syncElementMatchup(leftId, rightId)
     this.resetPetContainers()
     this.updateMusic()
     this.renderTeamRosterStrip(localBattle)
@@ -445,6 +496,7 @@ export class BattleRuntime {
         toPetVisualSpec(getPet(rightId)),
         'default',
       )
+      this.syncElementMatchup(leftId, rightId)
       this.resetPetContainers()
       refs.battleBanner.textContent = `Vòng ${localBattle.round_number}: Pet kế tiếp ra sân!`
       refs.battleBanner.hidden = false
@@ -536,6 +588,7 @@ export class BattleRuntime {
       toPetVisualSpec(boss),
       bossStage?.region_id ?? 'region_5',
     )
+    this.syncElementMatchup(started.player_pet_id, boss.id)
     this.updateMusic()
     refs.seed.value = started.seed
     await this.duel.start(serverSeed)
@@ -618,6 +671,22 @@ export class BattleRuntime {
     const show = Boolean(matchId) && state.backendMode === 'server'
     refs.resultWatchReplayBtn.hidden = !show || state.battleKind === 'replay'
     refs.resultCopyReplayBtn.hidden = !show
+
+    const canRetry =
+      (state.battleKind === 'pve' && Boolean(state.activePveMatch)) ||
+      state.battleKind === 'sandbox'
+    refs.resultRetryBtn.hidden = !canRetry
+
+    this.nextUnlockedStageId = null
+    if (state.battleKind === 'pve' && state.activePveMatch && state.pveProfile) {
+      const idx = CATALOG_STAGES.findIndex((s) => s.id === state.activePveMatch!.stageId)
+      const nextStage = idx >= 0 ? CATALOG_STAGES[idx + 1] : undefined
+      if (nextStage && isStageUnlocked(state.pveProfile, nextStage)) {
+        this.nextUnlockedStageId = nextStage.id
+        refs.resultNextStageBtn.textContent = `Ải Tiếp: ${nextStage.name} →`
+      }
+    }
+    refs.resultNextStageBtn.hidden = !this.nextUnlockedStageId
   }
 
   syncControls(): void {
@@ -925,6 +994,19 @@ export class BattleRuntime {
     refs.replayExitBtn.onclick = () => {
       this.stopReplay()
       this.deps.onShowScreen('hub')
+    }
+    refs.resultRetryBtn.onclick = () => {
+      const { state } = this.deps
+      if (state.battleKind === 'pve' && state.activePveMatch) {
+        void this.startPve(state.activePveMatch.stageId).catch(this.deps.onShowError)
+      } else if (state.battleKind === 'sandbox') {
+        void this.applySandboxPets().catch(this.deps.onShowError)
+      }
+    }
+    refs.resultNextStageBtn.onclick = () => {
+      if (this.nextUnlockedStageId) {
+        void this.startPve(this.nextUnlockedStageId).catch(this.deps.onShowError)
+      }
     }
     refs.resultWatchReplayBtn.onclick = () => {
       const id = this.deps.state.lastCompletedMatchId

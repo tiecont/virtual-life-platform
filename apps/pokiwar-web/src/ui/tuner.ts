@@ -75,6 +75,12 @@ export class Tuner {
 
   current = () => playback(this.settings, this.speed)
 
+  setSpeed(next: number): void {
+    if (!SPEEDS.includes(next as (typeof SPEEDS)[number])) return
+    this.speed = next as (typeof SPEEDS)[number]
+    this.paintSpeed()
+  }
+
   private paintSpeed() {
     this.speeds.forEach((button, i) => button.setAttribute('aria-pressed', String(SPEEDS[i] === this.speed)))
   }

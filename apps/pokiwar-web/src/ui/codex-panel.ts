@@ -19,6 +19,7 @@ export interface CodexPanelHandlers {
 }
 
 type ElementFilter = 'all' | Element
+type OwnershipFilter = 'all' | 'owned' | 'unowned'
 
 const ELEMENT_FILTERS: { id: ElementFilter; label: string }[] = [
   { id: 'all', label: 'Tất Cả' },
@@ -29,8 +30,16 @@ const ELEMENT_FILTERS: { id: ElementFilter; label: string }[] = [
   { id: 'earth', label: 'Thổ' },
 ]
 
+const OWNERSHIP_FILTERS: { id: OwnershipFilter; label: string }[] = [
+  { id: 'all', label: 'Mọi trạng thái' },
+  { id: 'owned', label: 'Đã sở hữu' },
+  { id: 'unowned', label: 'Chưa mở' },
+]
+
 export class CodexPanel {
   private filterElement: ElementFilter = 'all'
+  private ownershipFilter: OwnershipFilter = 'all'
+  private searchQuery = ''
 
   constructor(
     private readonly host: HTMLElement,
@@ -127,6 +136,9 @@ export class CodexPanel {
     summaryBar.append(title, sub)
     wrap.append(summaryBar)
 
+    const filterBar = document.createElement('div')
+    filterBar.className = 'codex-filter-bar'
+
     const filterRow = document.createElement('div')
     filterRow.className = 'pve-tabs'
     for (const item of ELEMENT_FILTERS) {
@@ -145,11 +157,56 @@ export class CodexPanel {
       }
       filterRow.append(btn)
     }
-    wrap.append(filterRow)
 
-    const visibleBosses = bosses.filter(
-      (b) => this.filterElement === 'all' || b.element === this.filterElement,
-    )
+    const ownRow = document.createElement('div')
+    ownRow.className = 'pve-tabs'
+    for (const ownOpt of OWNERSHIP_FILTERS) {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.dataset.codexOwn = ownOpt.id
+      btn.setAttribute('aria-pressed', String(this.ownershipFilter === ownOpt.id))
+      btn.textContent = ownOpt.label
+      btn.onclick = () => {
+        this.ownershipFilter = ownOpt.id
+        this.render(profile, busy)
+      }
+      ownRow.append(btn)
+    }
+
+    const searchInput = document.createElement('input')
+    searchInput.type = 'search'
+    searchInput.className = 'codex-search-input'
+    searchInput.dataset.codexSearch = 'true'
+    searchInput.value = this.searchQuery
+    searchInput.setAttribute('placeholder', 'Tìm theo tên Pet hoặc nhánh...')
+    searchInput.setAttribute('aria-label', 'Tìm Pet trong Sổ Tay')
+    searchInput.onchange = () => {
+      this.searchQuery = searchInput.value
+      this.render(profile, busy)
+    }
+    if ('oninput' in searchInput) {
+      searchInput.oninput = () => {
+        this.searchQuery = searchInput.value
+        this.render(profile, busy)
+      }
+    }
+
+    filterBar.append(filterRow, ownRow, searchInput)
+    wrap.append(filterBar)
+
+    const q = this.searchQuery.trim().toLowerCase()
+    const matchesPet = (pet: CatalogPet): boolean => {
+      if (this.filterElement !== 'all' && pet.element !== this.filterElement) return false
+      const isOwned = Boolean(ownedMap[pet.id])
+      if (this.ownershipFilter === 'owned' && !isOwned) return false
+      if (this.ownershipFilter === 'unowned' && isOwned) return false
+      if (q && !pet.name.toLowerCase().includes(q) && !pet.evolution_line.toLowerCase().includes(q)) {
+        return false
+      }
+      return true
+    }
+
+    const visibleBosses = bosses.filter(matchesPet)
     if (visibleBosses.length > 0) {
       const bossHeading = document.createElement('h3')
       bossHeading.className = 'codex-section-title'
@@ -164,9 +221,12 @@ export class CodexPanel {
       wrap.append(bossGrid)
     }
 
-    const visibleTrios = trios.filter(
-      (trio) => this.filterElement === 'all' || trio.element === this.filterElement,
-    )
+    const visibleTrios = trios
+      .map((trio) => ({
+        trio,
+        forms: [trio.basic, trio.s, trio.mega].filter(matchesPet),
+      }))
+      .filter((entry) => entry.forms.length > 0)
     const linesHeading = document.createElement('h3')
     linesHeading.className = 'codex-section-title'
     linesHeading.textContent = `Nhánh Tiến Hóa 3 Bậc (${visibleTrios.length} nhánh)`
@@ -174,7 +234,7 @@ export class CodexPanel {
 
     const triosWrap = document.createElement('div')
     triosWrap.className = 'codex-trios-list'
-    for (const trio of visibleTrios) {
+    for (const { trio, forms } of visibleTrios) {
       const group = document.createElement('section')
       group.className = 'codex-trio-group'
       group.dataset.codexLine = trio.lineId
@@ -190,7 +250,7 @@ export class CodexPanel {
 
       const row = document.createElement('div')
       row.className = 'codex-trio-grid'
-      for (const form of [trio.basic, trio.s, trio.mega]) {
+      for (const form of forms) {
         row.append(this.renderPetTile(form, Boolean(ownedMap[form.id]), busy))
       }
 

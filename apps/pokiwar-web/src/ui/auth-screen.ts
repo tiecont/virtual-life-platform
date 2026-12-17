@@ -4,6 +4,7 @@ import {
   CATALOG_STAGES,
   ELEMENT_LABELS,
   getDefaultStarterPetId,
+  getPetPassive,
   type CatalogPet,
 } from '../combat/catalog'
 
@@ -57,11 +58,41 @@ export class AuthScreen {
 
     const hero = document.createElement('div')
     hero.className = 'auth-hero'
-    hero.innerHTML = `
-      <span class="auth-pill">POKIWAR · PET ARENA NGŨ HÀNH</span>
-      <h1>Đấu Trường Giải Đố Đối Kháng Ngũ Hành</h1>
-      <p>Thu phục ${CATALOG_PETS.length} Pet qua ${CATALOG_STAGES.length} ải PvE, tiến hóa Cơ Bản → S → Mega, lắp Thẻ Bài Ultimate và tranh hạng PvP 1v1 / 3v3 / 5v5 thời gian thực.</p>
-    `
+    const pillRow = document.createElement('div')
+    pillRow.className = 'auth-hero-pills'
+    const brandPill = document.createElement('span')
+    brandPill.className = 'auth-pill'
+    brandPill.textContent = 'POKIWAR · PET ARENA NGŨ HÀNH'
+    const statusPill = document.createElement('span')
+    statusPill.className = 'backend-badge'
+    statusPill.dataset.authServerStatus = this.serverReachable ? 'server' : 'local'
+    statusPill.textContent = this.serverReachable ? 'Máy Chủ Trực Tuyến' : 'Chế Độ Ngoại Tuyến'
+    pillRow.append(brandPill, statusPill)
+
+    const h1 = document.createElement('h1')
+    h1.textContent = 'Đấu Trường Giải Đố Đối Kháng Ngũ Hành'
+    const lead = document.createElement('p')
+    lead.textContent = `Thu phục ${CATALOG_PETS.length} Linh Thú qua ${CATALOG_STAGES.length} ải PvE, tiến hóa 3 bậc Cơ Bản → S → Mega, lắp Thẻ Bài Ultimate và tranh hạng PvP 1v1 / 3v3 / 5v5 thời gian thực.`
+
+    const highlights = document.createElement('div')
+    highlights.className = 'auth-highlights'
+    const perks: [string, string][] = [
+      ['5 Hệ Khắc Chế', 'Kim → Mộc → Thổ → Thủy → Hỏa · +25% khắc hệ'],
+      ['Match-3 60fps', 'Liên hoàn thêm lượt · Đánh Nộ & Thẻ Ultimate'],
+      ['PvP & Boss Raid', 'Đấu xếp hạng 1v1/3v3/5v5 · Xem lại Replay'],
+    ]
+    for (const [k, v] of perks) {
+      const box = document.createElement('div')
+      box.className = 'auth-highlight-card'
+      const strong = document.createElement('strong')
+      strong.textContent = k
+      const small = document.createElement('small')
+      small.textContent = v
+      box.append(strong, small)
+      highlights.append(box)
+    }
+
+    hero.append(pillRow, h1, lead, highlights)
     if (!this.serverReachable) {
       const offlineWarn = document.createElement('div')
       offlineWarn.className = 'auth-offline-banner'
@@ -215,6 +246,7 @@ export class AuthScreen {
       btn.type = 'button'
       btn.className = 'starter-option'
       btn.dataset.starterPet = pet.id
+      btn.dataset.element = pet.element
       btn.setAttribute('aria-pressed', String(this.starterPetId === pet.id))
       const art = this.handlers.resolvePetAssets?.(pet.id)
       const imgUrl = art?.portraitUrl ?? art?.spriteUrl
@@ -229,7 +261,11 @@ export class AuthScreen {
       name.textContent = pet.name
       const el = document.createElement('small')
       el.textContent = `${ELEMENT_LABELS[pet.element]} · HP ${pet.max_hp}`
-      btn.append(name, el)
+      const passive = getPetPassive(pet.id)
+      const role = document.createElement('span')
+      role.className = 'starter-passive-tag'
+      role.textContent = passive.name
+      btn.append(name, el, role)
       btn.onclick = () => {
         this.starterPetId = pet.id
         this.render()

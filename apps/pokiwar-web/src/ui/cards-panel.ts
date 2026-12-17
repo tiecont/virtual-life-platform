@@ -1,4 +1,6 @@
+import type { ResolvedCardAssets } from '../assets/manifest-resolver'
 import { CATALOG_CARDS, ELEMENT_LABELS, TIER_LABELS, getPet } from '../combat/catalog'
+import type { Element } from '../combat/wire'
 import type { PlayerProfile } from '../progression/adapter'
 
 export interface CardsPanelHandlers {
@@ -6,12 +8,23 @@ export interface CardsPanelHandlers {
   onUnequipCard(petId: string): void
   onUpgradeCard(cardId: string): void
   onCraftCard(cardId: string): void
+  resolveCardAssets?(cardId: string, petId?: string): ResolvedCardAssets
 }
 
 const MAX_CARD_LEVEL = 5
 
+const CARD_ELEMENT_FILTERS: { id: 'all' | Element; label: string }[] = [
+  { id: 'all', label: 'Tất Cả' },
+  { id: 'metal', label: 'Kim' },
+  { id: 'wood', label: 'Mộc' },
+  { id: 'water', label: 'Thủy' },
+  { id: 'fire', label: 'Hỏa' },
+  { id: 'earth', label: 'Thổ' },
+]
+
 export class CardsPanel {
   private selectedPetId = ''
+  private elementFilter: 'all' | Element = 'all'
 
   constructor(
     private readonly host: HTMLElement,
@@ -31,7 +44,12 @@ export class CardsPanel {
 
     const header = document.createElement('div')
     header.className = 'section-head'
-    header.innerHTML = `<div><h3>Kho Thẻ Bài Ultimate</h3><p>Lắp Thẻ Bài cho Pet xuất trận, nâng cấp tới Lv ${MAX_CARD_LEVEL} (+10% sức mạnh mỗi cấp) hoặc chế tạo thẻ mới.</p></div>`
+    const titleBox = document.createElement('div')
+    const h3 = document.createElement('h3')
+    h3.textContent = 'Kho Thẻ Bài Ultimate'
+    const p = document.createElement('p')
+    p.textContent = `Lắp Thẻ Bài cho Pet xuất trận, nâng cấp tới Lv ${MAX_CARD_LEVEL} (+10% sức mạnh mỗi cấp) hoặc chế tạo thẻ mới.`
+    titleBox.append(h3, p)
 
     const targetBox = document.createElement('label')
     targetBox.className = 'inline-picker'
@@ -61,28 +79,61 @@ export class CardsPanel {
       unequipBtn.onclick = () => this.handlers.onUnequipCard(currentPet.pet_id)
       targetBox.append(unequipBtn)
     }
-    header.append(targetBox)
+    header.append(titleBox, targetBox)
     wrap.append(header)
+
+    const filterRow = document.createElement('div')
+    filterRow.className = 'pve-tabs'
+    for (const f of CARD_ELEMENT_FILTERS) {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.dataset.cardElement = f.id
+      btn.setAttribute('aria-pressed', String(this.elementFilter === f.id))
+      btn.textContent = f.label
+      btn.onclick = () => {
+        this.elementFilter = f.id
+        this.render(profile, busy)
+      }
+      filterRow.append(btn)
+    }
+    wrap.append(filterRow)
 
     const grid = document.createElement('div')
     grid.className = 'pve-pet-grid'
 
-    for (const card of CATALOG_CARDS) {
+    const visibleCards = CATALOG_CARDS.filter(
+      (c) => this.elementFilter === 'all' || (c.element ?? 'metal') === this.elementFilter,
+    )
+
+    for (const card of visibleCards) {
       const owned = ownedCards[card.id]
       const element = card.element ?? 'metal'
       const cardEl = document.createElement('article')
-      cardEl.className = 'pve-pet-card'
+      cardEl.className = 'pve-pet-card armory-card'
+      cardEl.dataset.element = element
       const equippedHere = currentPet?.equipped_card_id === card.id
       if (equippedHere) cardEl.classList.add('is-active')
 
       const head = document.createElement('div')
       head.className = 'pve-card-head'
+      const titleRow = document.createElement('div')
+      titleRow.className = 'pve-card-title-row'
+      const resolved = this.handlers.resolveCardAssets?.(card.id, this.selectedPetId || card.owner_pet_id)
+      if (resolved?.iconUrl) {
+        const img = document.createElement('img')
+        img.className = 'pve-thumb'
+        img.src = resolved.iconUrl
+        img.alt = card.name
+        img.onerror = () => img.remove()
+        titleRow.append(img)
+      }
       const title = document.createElement('strong')
       title.textContent = owned ? `${card.name} (Lv ${owned.level}/${MAX_CARD_LEVEL})` : card.name
+      titleRow.append(title)
       const badge = document.createElement('span')
       badge.className = 'pve-badge'
       badge.textContent = `${ELEMENT_LABELS[element]} · ${TIER_LABELS[card.pet_tier]}`
-      head.append(title, badge)
+      head.append(titleRow, badge)
 
       const desc = document.createElement('small')
       desc.textContent = card.description
@@ -97,6 +148,7 @@ export class CardsPanel {
       if (owned) {
         const equipBtn = document.createElement('button')
         equipBtn.type = 'button'
+        if (!equippedHere) equipBtn.className = 'btn-primary'
         equipBtn.disabled = busy || !currentPet || equippedHere
         equipBtn.textContent = equippedHere ? 'Đang lắp cho Pet này' : 'Lắp cho Pet đã chọn'
         equipBtn.onclick = () => {

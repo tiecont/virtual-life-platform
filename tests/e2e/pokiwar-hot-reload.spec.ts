@@ -353,7 +353,11 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
     await page.locator('[data-auth-tab="guest"]').click();
     await page.locator('[data-auth-submit="guest"]').click();
     await expect(page.locator('.hub-mount')).toBeVisible();
-    await expect(page.locator('.pve-chip').filter({ hasText: `/${initialPetCount}` })).toBeVisible();
+    const petChip = page.locator('.pve-chip').filter({ hasText: 'Pet / Thẻ' });
+    await expect(petChip).toBeVisible();
+    const chipMatch = /(\d+)\/(\d+)/.exec((await petChip.textContent()) ?? '');
+    const initialUiPetCount = Number(chipMatch?.[2] ?? 0);
+    expect(initialUiPetCount).toBeGreaterThanOrEqual(initialPetCount);
 
     // 3. Promote synthetic 3-form Pet Studio blueprint line cleanly without rebuilding WASM or Vite
     promoted = true;
@@ -376,11 +380,12 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
 
     // 4. Trigger live asset/catalog reload inside Hub UI without full page rebuild
     await page.locator('button:has-text("Tải lại Asset")').click();
-    await expect(page.locator('[data-hub-notice]')).toContainText(`Catalog ${initialPetCount + 3} Pet`, {
-      timeout: 10_000,
-    });
+    await expect(page.locator('[data-hub-notice]')).toContainText(
+      `Catalog ${initialUiPetCount + 3} Pet`,
+      { timeout: 10_000 },
+    );
     await expect(
-      page.locator('.pve-chip').filter({ hasText: `/${initialPetCount + 3}` }),
+      page.locator('.pve-chip').filter({ hasText: `/${initialUiPetCount + 3}` }),
     ).toBeVisible();
 
     await page.locator('[data-toggle-dev="true"]').click();

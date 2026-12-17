@@ -20,6 +20,7 @@ import {
 export interface PetsSquadPanelHandlers {
   onSelectActivePet(petId: string): void
   onLevelUpPet(petId: string): void
+  onLevelUpPetMax?(petId: string): void
   onEvolvePet(petId: string): void
   onSaveSquads(squads: PlayerSquads): void
   resolvePetAssets?(petId: string): ResolvedPetAssets
@@ -38,10 +39,23 @@ function scaleStat(base: number, bonusPm: number): number {
   return base + Math.floor((base * bonusPm) / 1000)
 }
 
+function petCombatPower(profile: PlayerProfile, petId: string): number {
+  const owned = profile.owned_pets[petId]
+  if (!owned) return 0
+  const pet = getPet(petId)
+  const lv = CATALOG_PROGRESSION.levels.find((l) => l.level === owned.level)
+  const hp = scaleStat(pet.max_hp, lv?.hp_bonus_pm ?? 0)
+  const atk = scaleStat(pet.atk, lv?.atk_bonus_pm ?? 0)
+  const def = scaleStat(pet.def, lv?.def_bonus_pm ?? 0)
+  const spd = scaleStat(pet.speed, lv?.speed_bonus_pm ?? 0)
+  return hp + atk * 12 + def * 10 + spd * 6
+}
+
 export class PetsSquadPanel {
   private activeSquadKey: SquadSlotKey = 'pvp_3v3'
   private draftSquads: PlayerSquads | null = null
   private dirty = false
+  private inspectedPetId: string | null = null
 
   constructor(
     private readonly host: HTMLElement,
@@ -52,6 +66,9 @@ export class PetsSquadPanel {
     if (!this.dirty || !this.draftSquads) {
       this.draftSquads = this.normalizeSquads(profile)
       this.dirty = false
+    }
+    if (this.inspectedPetId && !profile.owned_pets[this.inspectedPetId]) {
+      this.inspectedPetId = null
     }
   }
 
@@ -77,12 +94,35 @@ export class PetsSquadPanel {
     const wrap = document.createElement('div')
     wrap.className = 'pets-squad-wrap'
 
-    // Section 1: Squad Builder
+    // Section 1: Squad Builder with Visual Slots & 1-Tap Auto-Squad
     const squadSection = document.createElement('section')
     squadSection.className = 'squad-builder'
     const squadHead = document.createElement('div')
     squadHead.className = 'section-head'
-    squadHead.innerHTML = `<div><h3>Đội Hình Xuất Trận PvP</h3><p>Thiết lập đội hình cho 1v1, 3v3 và 5v5 Công/Thủ.</p></div>`
+    const squadTitleBox = document.createElement('div')
+    const h3 = document.createElement('h3')
+    h3.textContent = 'Đội Hình Xuất Trận PvP'
+    const sub = document.createElement('p')
+    sub.textContent = 'Thiết lập đội hình cho 1v1, 3v3 và 5v5 Công/Thủ hoặc tự xếp đội mạnh nhất.'
+    squadTitleBox.append(h3, sub)
+
+    const headBtns = document.createElement('div')
+    headBtns.className = 'pve-pet-actions'
+
+    const currentSpec = SQUAD_SPECS.find((s) => s.key === this.activeSquadKey)!
+    const autoBtn = document.createElement('button')
+    autoBtn.type = 'button'
+    autoBtn.dataset.autoSquad = 'true'
+    autoBtn.disabled = busy || Object.keys(profile.owned_pets).length === 0
+    autoBtn.textContent = 'Tự Xếp Đội Mạnh Nhất'
+    autoBtn.onclick = () => {
+      const ranked = Object.keys(profile.owned_pets).sort(
+        (a, b) => petCombatPower(profile, b) - petCombatPower(profile, a),
+      )
+      squads[currentSpec.key] = ranked.slice(0, currentSpec.max)
+      this.dirty = true
+      this.render(profile, busy)
+    }
 
     const saveBtn = document.createElement('button')
     saveBtn.type = 'button'
@@ -94,7 +134,8 @@ export class PetsSquadPanel {
       this.dirty = false
       this.handlers.onSaveSquads(squads)
     }
-    squadHead.append(saveBtn)
+    headBtns.append(autoBtn, saveBtn)
+    squadHead.append(squadTitleBox, headBtns)
     squadSection.append(squadHead)
 
     const squadTabs = document.createElement('div')
@@ -113,7 +154,6 @@ export class PetsSquadPanel {
     }
     squadSection.append(squadTabs)
 
-    const currentSpec = SQUAD_SPECS.find((s) => s.key === this.activeSquadKey)!
     const currentLineup = squads[currentSpec.key]
     const squadDesc = document.createElement('p')
     squadDesc.className = 'pve-region-desc'
@@ -130,8 +170,22 @@ export class PetsSquadPanel {
         const pet = getPet(petId)
         const owned = profile.owned_pets[petId]
         slot.classList.add('is-filled')
+        slot.dataset.element = pet.element
+        const headRow = document.createElement('div')
+        headRow.className = 'pve-card-title-row'
+        const art = this.handlers.resolvePetAssets?.(pet.id)
+        const imgUrl = art?.portraitUrl ?? art?.spriteUrl
+        if (imgUrl) {
+          const img = document.createElement('img')
+          img.className = 'pve-thumb'
+          img.src = imgUrl
+          img.alt = pet.name
+          img.onerror = () => img.remove()
+          headRow.append(img)
+        }
         const title = document.createElement('strong')
         title.textContent = `#${i + 1} ${pet.name}`
+        headRow.append(title)
         const meta = document.createElement('small')
         meta.textContent = `${ELEMENT_LABELS[pet.element]} · Lv ${owned.level}`
         const rm = document.createElement('button')
@@ -143,14 +197,23 @@ export class PetsSquadPanel {
           this.dirty = true
           this.render(profile, busy)
         }
-        slot.append(title, meta, rm)
+        slot.append(headRow, meta, rm)
       } else {
-        slot.innerHTML = `<span>Vị trí #${i + 1}</span><small>Chọn Pet bên dưới</small>`
+        const idx = document.createElement('span')
+        idx.textContent = `Vị trí #${i + 1}`
+        const hint = document.createElement('small')
+        hint.textContent = 'Chọn Pet bên dưới'
+        slot.append(idx, hint)
       }
       slotsRow.append(slot)
     }
     squadSection.append(slotsRow)
     wrap.append(squadSection)
+
+    // Optional Pet Detail & Evolution Altar Inspector
+    if (this.inspectedPetId && profile.owned_pets[this.inspectedPetId]) {
+      wrap.append(this.buildInspector(profile, this.inspectedPetId, busy))
+    }
 
     // Section 2: Owned Pets Roster
     const rosterTitle = document.createElement('h3')
@@ -180,6 +243,7 @@ export class PetsSquadPanel {
 
       const card = document.createElement('article')
       card.className = 'pve-pet-card'
+      card.dataset.element = pet.element
       if (owned.pet_id === activePetId) card.classList.add('is-active')
 
       const head = document.createElement('div')
@@ -233,7 +297,9 @@ export class PetsSquadPanel {
       const squadBtn = document.createElement('button')
       squadBtn.type = 'button'
       squadBtn.disabled = busy || (!inSquad && currentLineup.length >= currentSpec.max)
-      squadBtn.textContent = inSquad ? 'Bỏ khỏi đội hình' : `+ Vào đội ${currentSpec.key.replace('pvp_', '').replace('_', ' ')}`
+      squadBtn.textContent = inSquad
+        ? 'Bỏ khỏi đội hình'
+        : `+ Vào đội ${currentSpec.key.replace('pvp_', '').replace('_', ' ')}`
       squadBtn.onclick = () => {
         if (inSquad) {
           squads[currentSpec.key] = currentLineup.filter((id) => id !== owned.pet_id)
@@ -259,6 +325,28 @@ export class PetsSquadPanel {
       lvBtn.onclick = () => this.handlers.onLevelUpPet(owned.pet_id)
       actions.append(lvBtn)
 
+      if (canLevelUp && this.handlers.onLevelUpPetMax) {
+        const lvMaxBtn = document.createElement('button')
+        lvMaxBtn.type = 'button'
+        lvMaxBtn.dataset.levelUpMax = owned.pet_id
+        lvMaxBtn.disabled = busy
+        lvMaxBtn.textContent = 'Lên nhanh'
+        lvMaxBtn.onclick = () => this.handlers.onLevelUpPetMax?.(owned.pet_id)
+        actions.append(lvMaxBtn)
+      }
+
+      const inspectBtn = document.createElement('button')
+      inspectBtn.type = 'button'
+      inspectBtn.className = 'btn-ghost'
+      inspectBtn.dataset.inspectPet = owned.pet_id
+      inspectBtn.setAttribute('aria-pressed', String(this.inspectedPetId === owned.pet_id))
+      inspectBtn.textContent = this.inspectedPetId === owned.pet_id ? 'Đóng Đàn Tiến Hóa' : 'Chi tiết / Tiến Hóa'
+      inspectBtn.onclick = () => {
+        this.inspectedPetId = this.inspectedPetId === owned.pet_id ? null : owned.pet_id
+        this.render(profile, busy)
+      }
+      actions.append(inspectBtn)
+
       if (evo) {
         const { target, recipe } = evo
         const canEvolve =
@@ -271,6 +359,7 @@ export class PetsSquadPanel {
           profile.beri >= recipe.beri_cost
         const evoBtn = document.createElement('button')
         evoBtn.type = 'button'
+        if (canEvolve) evoBtn.className = 'btn-primary'
         evoBtn.disabled = busy || !canEvolve
         evoBtn.title = `Cần Lv${recipe.min_pet_level}, ${recipe.element_stones} Đá, ${recipe.spirit_essence} Linh Thể, ${recipe.guardian_soul} Hồn Hộ Vệ, ${recipe.pet_shards} Mảnh, ${recipe.beri_cost} Beri`
         evoBtn.textContent = `Tiến hóa → ${target.name} (Lv${recipe.min_pet_level}+)`
@@ -284,5 +373,89 @@ export class PetsSquadPanel {
 
     wrap.append(grid)
     this.host.append(wrap)
+  }
+
+  private buildInspector(profile: PlayerProfile, petId: string, busy: boolean): HTMLElement {
+    const owned = profile.owned_pets[petId]!
+    const pet = getPet(petId)
+    const passive = getPetPassive(petId)
+    const rage = getPetRageSkill(petId)
+    const evo = nextEvolutionTarget(petId)
+    const art = this.handlers.resolvePetAssets?.(petId)
+
+    const panel = document.createElement('section')
+    panel.className = 'pet-inspector-card'
+    panel.dataset.petInspector = petId
+    panel.dataset.element = pet.element
+
+    const head = document.createElement('div')
+    head.className = 'section-head'
+    const titleBox = document.createElement('div')
+    const h3 = document.createElement('h3')
+    h3.textContent = `Đàn Tiến Hóa & Hồ Sơ: ${art?.displayName ?? pet.name}`
+    const sub = document.createElement('p')
+    sub.textContent = `Hệ ${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]} · Lv ${owned.level}/${CATALOG_PROGRESSION.max_level}`
+    titleBox.append(h3, sub)
+    const closeBtn = document.createElement('button')
+    closeBtn.type = 'button'
+    closeBtn.textContent = 'Đóng'
+    closeBtn.onclick = () => {
+      this.inspectedPetId = null
+      this.render(profile, busy)
+    }
+    head.append(titleBox, closeBtn)
+    panel.append(head)
+
+    const body = document.createElement('div')
+    body.className = 'pet-inspector-grid'
+
+    const skillsCol = document.createElement('div')
+    skillsCol.className = 'inspector-col'
+    const pTitle = document.createElement('strong')
+    pTitle.textContent = `Nội tại: ${passive.name}`
+    const pDesc = document.createElement('small')
+    pDesc.textContent = passive.description
+    const rTitle = document.createElement('strong')
+    rTitle.textContent = `Tuyệt Kỹ Nộ (${rage.rage_cost} Nộ): ${rage.name}`
+    const rDesc = document.createElement('small')
+    rDesc.textContent = rage.description
+    skillsCol.append(pTitle, pDesc, rTitle, rDesc)
+
+    const evoCol = document.createElement('div')
+    evoCol.className = 'inspector-col'
+    if (evo) {
+      const { target, recipe } = evo
+      const stones = profile.element_stones[pet.element]
+      const shards = profile.pet_shards[pet.evolution_line] ?? 0
+      const eTitle = document.createElement('strong')
+      eTitle.textContent = `Lộ trình tiến hóa → ${target.name} (${TIER_LABELS[target.tier]})`
+      const checks: [string, boolean][] = [
+        [`Cấp độ: Lv ${owned.level}/${recipe.min_pet_level}`, owned.level >= recipe.min_pet_level],
+        [`Đá ${ELEMENT_LABELS[pet.element]}: ${stones}/${recipe.element_stones}`, stones >= recipe.element_stones],
+        [`Linh Thể: ${profile.spirit_essence}/${recipe.spirit_essence}`, profile.spirit_essence >= recipe.spirit_essence],
+        [`Hồn Hộ Vệ: ${profile.guardian_soul}/${recipe.guardian_soul}`, profile.guardian_soul >= recipe.guardian_soul],
+        [`Mảnh ${pet.evolution_line}: ${shards}/${recipe.pet_shards}`, shards >= recipe.pet_shards],
+        [`Beri: ${profile.beri}/${recipe.beri_cost}`, profile.beri >= recipe.beri_cost],
+      ]
+      const list = document.createElement('div')
+      list.className = 'evo-checklist'
+      for (const [text, ok] of checks) {
+        const pill = document.createElement('span')
+        pill.className = `evo-check-pill ${ok ? 'is-ok' : 'is-missing'}`
+        pill.textContent = `${ok ? '✓' : '•'} ${text}`
+        list.append(pill)
+      }
+      evoCol.append(eTitle, list)
+    } else {
+      const maxNote = document.createElement('strong')
+      maxNote.textContent = pet.fixed_legendary
+        ? 'Thủ Lĩnh Độc Bản — Không đổi dáng tiến hóa'
+        : 'Đã đạt bậc tiến hóa tối thượng (Mega)'
+      evoCol.append(maxNote)
+    }
+
+    body.append(skillsCol, evoCol)
+    panel.append(body)
+    return panel
   }
 }

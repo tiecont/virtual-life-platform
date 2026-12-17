@@ -218,6 +218,9 @@ export class Cues {
     if (event.wave > 1) await wait(p.ms(cascade.pause_between_waves_ms))
     const preview = beat.anticipate_pulse_ms
     void this.audio.playClipOrCue(this.assetResolver?.resolveEffect('match'), 'match', p.settings, event.combo_index)
+    if (event.combo_index >= 2) {
+      void this.banner(`LIÊN HOÀN ×${event.combo_index}!`, p.ms(beat.match4_banner_ms), 146)
+    }
     await Promise.all(event.clusters.map(async (cluster, index) => {
       if (index && beat.stagger_per_cluster_ms) await wait(p.ms(index * beat.stagger_per_cluster_ms))
       const pieces = cluster.cells.flatMap((cell) => this.arena.cells.get(cell) ?? [])
@@ -451,8 +454,31 @@ export class Cues {
     void this.audio.playClipOrCue(hitClip, 'hit', p.settings,1,rhythm.sound)
     this.hud.update(event)
     const lifetime = p.ms(impact.damage_number_pop_ms * 1.95)
-    if (event.shield_absorbed) this.floatNumber(event.target, `Khiên −${event.shield_absorbed}`, 0xffdf9e, lifetime, 25)
-    if (event.hp_damage) this.floatNumber(event.target, `−${event.hp_damage}`, 0xff7460, lifetime, charged ? 53 : 42)
+    if (event.shield_absorbed) {
+      const broken = event.target_shield_after === 0
+      this.floatNumber(
+        event.target,
+        broken ? `Phá khiên −${event.shield_absorbed}` : `Khiên −${event.shield_absorbed}`,
+        broken ? 0x9ef6ff : 0xffdf9e,
+        lifetime,
+        broken ? 26 : 25,
+      )
+    }
+    if (event.hp_damage) {
+      const dmgLabel =
+        event.element_relation === 'advantage'
+          ? `−${event.hp_damage} KHẮC HỆ!`
+          : event.element_relation === 'disadvantage'
+            ? `−${event.hp_damage} Kháng`
+            : `−${event.hp_damage}`
+      const dmgColor =
+        event.element_relation === 'advantage'
+          ? 0xffcf6b
+          : event.element_relation === 'disadvantage'
+            ? 0xd6a6a0
+            : 0xff7460
+      this.floatNumber(event.target, dmgLabel, dmgColor, lifetime, charged ? 53 : 42)
+    }
     const flash = new Graphics()
     const recoil = event.target === 'player' ? -1 : 1
     const rays = Array.from({ length: 24 }, (_, i) => {
@@ -688,7 +714,12 @@ export class Cues {
     })
     await animate(p.ms(beat.bounce_settle_ms), q => {
       const lift = 5 * Math.sin(q * Math.PI) * (1 - q)
-      for (const { tile, dest } of entries) tile.y = dest.y - lift
+      const squash = Math.sin(q * Math.PI) * (1 - q) * 0.065
+      for (const { tile, dest } of entries) {
+        tile.y = dest.y - lift
+        if (q === 1) tile.scale.set(1, 1)
+        else tile.scale.set(1 + squash, 1 - squash)
+      }
     })
   }
 

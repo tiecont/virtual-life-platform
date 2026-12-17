@@ -2,12 +2,15 @@ import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import {
   CATALOG_CARDS,
   CATALOG_PETS,
+  CATALOG_PROGRESSION,
   CATALOG_STAGES,
+  ELEMENT_LABELS,
   getEvolutionLineTrios,
   type EvolutionLineTrio,
 } from '../combat/catalog'
-import type { PlayerProfile } from '../progression/adapter'
+import { nextEvolutionTarget, type PlayerProfile } from '../progression/adapter'
 import type { PlayerAccount, PvpRatingRecord } from '../progression/server-client'
+import { buildHeroSanctuary } from './hero-sanctuary'
 
 export type HubTab =
   | 'campaign'
@@ -26,6 +29,7 @@ export interface HubShellHandlers {
   onLogout(): void
   onReloadAssets(): void
   onToggleDevTools(): void
+  onOpenSettings?(): void
   onQuickStudioDuel?(playerPetId: string, opponentPetId: string): void
   resolvePetAssets?(petId: string): ResolvedPetAssets
 }
@@ -47,14 +51,20 @@ function getNavItems(): { id: HubTab; label: string }[] {
 export class HubShell {
   private activeTab: HubTab = 'campaign'
   private showUpgradeModal = false
+  private showVaultDrawer = false
   private upgradeError = ''
   private upgrading = false
   private studioSwapped = false
+  private claimableQuestsCount = 0
 
   constructor(
     private readonly host: HTMLElement,
     private readonly handlers: HubShellHandlers,
   ) {}
+
+  setClaimableQuestsCount(count: number): void {
+    this.claimableQuestsCount = Math.max(0, count)
+  }
 
   getActiveTab(): HubTab {
     return this.activeTab
@@ -124,6 +134,12 @@ export class HubShell {
     reloadBtn.textContent = 'Tải lại Asset'
     reloadBtn.onclick = () => this.handlers.onReloadAssets()
 
+    const settingsBtn = document.createElement('button')
+    settingsBtn.type = 'button'
+    settingsBtn.dataset.openSettings = 'true'
+    settingsBtn.textContent = 'Cài Đặt & Ngũ Hành'
+    settingsBtn.onclick = () => this.handlers.onOpenSettings?.()
+
     const devBtn = document.createElement('button')
     devBtn.type = 'button'
     devBtn.dataset.toggleDev = 'true'
@@ -138,22 +154,23 @@ export class HubShell {
     logoutBtn.textContent = account ? 'Đăng xuất' : 'Đăng nhập Server'
     logoutBtn.onclick = () => this.handlers.onLogout()
 
-    actions.append(badge, reloadBtn, devBtn, logoutBtn)
+    actions.append(badge, settingsBtn, reloadBtn, devBtn, logoutBtn)
     topRow.append(identity, actions)
     wrap.append(topRow)
 
-    // Resources bar
+    // Resources bar: 3 Primary Currencies + Pet/Card counter + expandable Vault Drawer
     const resRow = document.createElement('div')
     resRow.className = 'pve-resources'
-    const metrics: [string, string][] = [
-      ['Beri', String(profile.beri)],
+    const primaryMetrics: [string, string][] = [
+      ['Beri', profile.beri.toLocaleString('vi-VN')],
       ['Linh Thể', String(profile.spirit_essence)],
       ['Hồn Hộ Vệ', String(profile.guardian_soul)],
-      ['Đá Kim/Mộc/Thủy/Hỏa/Thổ', `${stones.metal}/${stones.wood}/${stones.water}/${stones.fire}/${stones.earth}`],
-      ['Tinh cầu C1/C2/C3', `${orbs.tier1}/${orbs.tier2}/${orbs.tier3}`],
-      ['Pet / Thẻ', `${Object.keys(profile.owned_pets).length}/${CATALOG_PETS.length} · ${Object.keys(profile.owned_cards ?? {}).length}/${CATALOG_CARDS.length}`],
+      [
+        'Pet / Thẻ',
+        `${Object.keys(profile.owned_pets).length}/${CATALOG_PETS.length} · ${Object.keys(profile.owned_cards ?? {}).length}/${CATALOG_CARDS.length}`,
+      ],
     ]
-    for (const [label, value] of metrics) {
+    for (const [label, value] of primaryMetrics) {
       const chip = document.createElement('div')
       chip.className = 'pve-chip'
       const lbl = document.createElement('span')
@@ -163,7 +180,58 @@ export class HubShell {
       chip.append(lbl, val)
       resRow.append(chip)
     }
+
+    const totalOrbs = orbs.tier1 + orbs.tier2 + orbs.tier3
+    const totalStones =
+      stones.metal + stones.wood + stones.water + stones.fire + stones.earth
+    const vaultBtn = document.createElement('button')
+    vaultBtn.type = 'button'
+    vaultBtn.className = 'pve-chip vault-toggle-chip'
+    vaultBtn.dataset.toggleVault = 'true'
+    vaultBtn.setAttribute('aria-expanded', String(this.showVaultDrawer))
+    const vaultLbl = document.createElement('span')
+    vaultLbl.textContent = 'Kho Đá & Tinh Cầu'
+    const vaultVal = document.createElement('strong')
+    vaultVal.textContent = `${totalStones} Đá · ${totalOrbs} Cầu ${this.showVaultDrawer ? '▲' : '▼'}`
+    vaultBtn.append(vaultLbl, vaultVal)
+    vaultBtn.onclick = () => {
+      this.showVaultDrawer = !this.showVaultDrawer
+      this.render(options)
+    }
+    resRow.append(vaultBtn)
     wrap.append(resRow)
+
+    if (this.showVaultDrawer) {
+      const vault = document.createElement('div')
+      vault.className = 'vault-drawer'
+      vault.dataset.vaultDrawer = 'true'
+      const stoneKeys = ['metal', 'wood', 'water', 'fire', 'earth'] as const
+      for (const elKey of stoneKeys) {
+        const pill = document.createElement('span')
+        pill.className = 'vault-pill'
+        pill.dataset.element = elKey
+        pill.textContent = `Đá ${ELEMENT_LABELS[elKey]}: ${stones[elKey]}`
+        vault.append(pill)
+      }
+      const orbPill = document.createElement('span')
+      orbPill.className = 'vault-pill is-orb'
+      orbPill.textContent = `Tinh cầu C1/C2/C3: ${orbs.tier1} / ${orbs.tier2} / ${orbs.tier3}`
+      vault.append(orbPill)
+      wrap.append(vault)
+    }
+
+    // Living Sanctuary Companion Hero Showcase
+    wrap.append(
+      buildHeroSanctuary({
+        profile,
+        busy,
+        resolvePetAssets: this.handlers.resolvePetAssets,
+        onNavigateTab: (tab) => {
+          this.activeTab = tab
+          this.handlers.onSelectTab(tab)
+        },
+      }),
+    )
 
     // Guest Upgrade Inline Form
     if (this.showUpgradeModal && account?.is_guest) {
@@ -261,7 +329,22 @@ export class HubShell {
       wrap.append(studioBar)
     }
 
-    // Navigation Tabs
+    // Navigation Tabs with notification badges
+    const hasUpgradeablePet = Object.values(profile.owned_pets).some((owned) => {
+      const lv = CATALOG_PROGRESSION.levels.find((l) => l.level === owned.level)
+      const canLv =
+        owned.level < CATALOG_PROGRESSION.max_level &&
+        Boolean(lv) &&
+        owned.exp >= (lv?.exp_to_next ?? Number.MAX_SAFE_INTEGER) &&
+        profile.beri >= (lv?.beri_to_next ?? Number.MAX_SAFE_INTEGER)
+      const evo = nextEvolutionTarget(owned.pet_id)
+      const canEvo =
+        Boolean(evo) &&
+        !profile.owned_pets[evo!.target.id] &&
+        owned.level >= evo!.recipe.min_pet_level &&
+        profile.beri >= evo!.recipe.beri_cost
+      return canLv || canEvo
+    })
     const nav = document.createElement('nav')
     nav.className = 'hub-nav'
     nav.setAttribute('aria-label', 'Điều hướng Sảnh chính')
@@ -271,7 +354,25 @@ export class HubShell {
       btn.dataset.hubTab = item.id
       btn.setAttribute('aria-pressed', String(this.activeTab === item.id))
       btn.disabled = busy
-      btn.textContent = item.label
+      const txt = document.createElement('span')
+      txt.textContent = item.label
+      btn.append(txt)
+      if (item.id === 'orbs' && totalOrbs > 0) {
+        const dot = document.createElement('span')
+        dot.className = 'nav-badge'
+        dot.textContent = String(totalOrbs)
+        btn.append(dot)
+      } else if (item.id === 'quests' && this.claimableQuestsCount > 0) {
+        const dot = document.createElement('span')
+        dot.className = 'nav-badge is-alert'
+        dot.textContent = String(this.claimableQuestsCount)
+        btn.append(dot)
+      } else if (item.id === 'pets' && hasUpgradeablePet) {
+        const dot = document.createElement('span')
+        dot.className = 'nav-badge is-ready'
+        dot.textContent = '!'
+        btn.append(dot)
+      }
       btn.onclick = () => {
         this.activeTab = item.id
         this.handlers.onSelectTab(item.id)

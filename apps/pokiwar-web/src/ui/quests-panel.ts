@@ -3,6 +3,7 @@ import type { QuestScope, QuestStatus } from '../progression/server-client'
 export interface QuestsPanelHandlers {
   onRefresh(): void
   onClaim(questId: string): void
+  onClaimAll?(questIds: string[]): void
 }
 
 const SCOPE_LABELS: Record<QuestScope, string> = {
@@ -51,6 +52,10 @@ export class QuestsPanel {
     this.notice = notice
   }
 
+  getClaimableIds(): string[] {
+    return this.quests.filter((q) => q.completed && !q.claimed).map((q) => q.id)
+  }
+
   render(serverOnline: boolean, busy: boolean): void {
     this.host.innerHTML = ''
     const wrap = document.createElement('div')
@@ -80,12 +85,27 @@ export class QuestsPanel {
       tabs.append(btn)
     }
 
+    const rightActions = document.createElement('div')
+    rightActions.className = 'pve-pet-actions'
+    const claimableIds = this.getClaimableIds()
+    if (claimableIds.length > 0 && this.handlers.onClaimAll) {
+      const claimAllBtn = document.createElement('button')
+      claimAllBtn.type = 'button'
+      claimAllBtn.className = 'btn-primary'
+      claimAllBtn.dataset.claimAllQuests = 'true'
+      claimAllBtn.disabled = this.loading || busy || this.claimingId !== null
+      claimAllBtn.textContent = `Nhận Tất Cả (${claimableIds.length})`
+      claimAllBtn.onclick = () => this.handlers.onClaimAll?.(claimableIds)
+      rightActions.append(claimAllBtn)
+    }
+
     const refreshBtn = document.createElement('button')
     refreshBtn.type = 'button'
     refreshBtn.disabled = this.loading || busy
     refreshBtn.textContent = this.loading ? 'Đang tải...' : 'Làm mới'
     refreshBtn.onclick = () => this.handlers.onRefresh()
-    head.append(tabs, refreshBtn)
+    rightActions.append(refreshBtn)
+    head.append(tabs, rightActions)
     wrap.append(head)
 
     if (this.notice) {

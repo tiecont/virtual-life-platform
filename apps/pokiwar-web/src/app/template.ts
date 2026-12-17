@@ -9,6 +9,7 @@ import {
 } from '../combat/catalog'
 import { gems } from '../scene/constants'
 import { icon, type IconName } from '../ui/icons'
+import { escapeHtml } from '../ui/dom'
 import type { AppState } from './state'
 
 export interface AppDomRefs {
@@ -30,6 +31,12 @@ export interface AppDomRefs {
   resultHubBtn: HTMLButtonElement
   resultWatchReplayBtn: HTMLButtonElement
   resultCopyReplayBtn: HTMLButtonElement
+  resultRetryBtn: HTMLButtonElement
+  resultNextStageBtn: HTMLButtonElement
+  elementMatchupEl: HTMLElement
+  battleSpeedCycleBtn: HTMLButtonElement
+  battleSettingsBtn: HTMLButtonElement
+  settingsHost: HTMLElement
   sandboxBar: HTMLElement
   replayBar: HTMLElement
   replayProgressEl: HTMLElement
@@ -68,10 +75,10 @@ export function renderPetOptions(selectedId: string): string {
       const options = CATALOG_PETS.filter((pet) => pet.tier === tier)
         .map((pet) => {
           const selected = pet.id === selectedId ? ' selected' : ''
-          return `<option value="${pet.id}"${selected}>${pet.name} (${ELEMENT_LABELS[pet.element]})</option>`
+          return `<option value="${escapeHtml(pet.id)}"${selected}>${escapeHtml(pet.name)} (${escapeHtml(ELEMENT_LABELS[pet.element])})</option>`
         })
         .join('')
-      return `<optgroup label="${TIER_LABELS[tier]}">${options}</optgroup>`
+      return `<optgroup label="${escapeHtml(TIER_LABELS[tier])}">${options}</optgroup>`
     })
     .join('')
 }
@@ -107,9 +114,12 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
           <button type="button" data-back-hub="true">← Về Sảnh</button>
           <span class="pve-badge" data-battle-badge>PvE</span>
           <span class="pve-badge">Lượt <span data-round>1</span></span>
+          <span class="matchup-pill" data-element-matchup hidden></span>
         </div>
         <p data-turn aria-live="polite">Đang chuẩn bị trận đấu...</p>
         <div class="battle-topbar-right">
+          <button type="button" class="btn-ghost battle-speed-pill" data-battle-speed-cycle="true">Tốc độ: 1.0x</button>
+          <button type="button" class="btn-ghost" data-open-settings="true" data-battle-settings="true">Cài Đặt</button>
           <span class="pvp-timer" data-pvp-timer hidden>30s</span>
           <button type="button" class="btn-primary" data-world-boss-cashout="true" data-testid="world-boss-cashout-btn" hidden>Chốt Sát Thương Raid</button>
           <button type="button" class="btn-danger" data-pvp-forfeit hidden>Đầu hàng</button>
@@ -152,6 +162,8 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
           <strong></strong>
           <small></small>
           <div class="result-actions">
+            <button type="button" data-result-retry="true" hidden>Đấu Lại</button>
+            <button type="button" class="btn-primary" data-result-next-stage="true" hidden>Ải Tiếp Theo →</button>
             <button type="button" data-result-watch-replay="true" hidden>Xem Replay</button>
             <button type="button" data-result-copy-replay="true" hidden>Sao chép link</button>
             <button type="button" class="btn-primary" data-result-hub="true">Quay về Sảnh</button>
@@ -192,6 +204,7 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
         </div>
       </details>
     </aside>
+    <div class="settings-modal-host" data-settings-host hidden></div>
   </div>
 `
 
@@ -225,6 +238,12 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
     resultHubBtn: root.querySelector<HTMLButtonElement>('[data-result-hub]')!,
     resultWatchReplayBtn: root.querySelector<HTMLButtonElement>('[data-result-watch-replay]')!,
     resultCopyReplayBtn: root.querySelector<HTMLButtonElement>('[data-result-copy-replay]')!,
+    resultRetryBtn: root.querySelector<HTMLButtonElement>('[data-result-retry]')!,
+    resultNextStageBtn: root.querySelector<HTMLButtonElement>('[data-result-next-stage]')!,
+    elementMatchupEl: root.querySelector<HTMLElement>('[data-element-matchup]')!,
+    battleSpeedCycleBtn: root.querySelector<HTMLButtonElement>('[data-battle-speed-cycle]')!,
+    battleSettingsBtn: root.querySelector<HTMLButtonElement>('[data-battle-settings]')!,
+    settingsHost: root.querySelector<HTMLElement>('[data-settings-host]')!,
     sandboxBar: root.querySelector<HTMLElement>('[data-sandbox-bar]')!,
     replayBar: root.querySelector<HTMLElement>('[data-replay-bar]')!,
     replayProgressEl: root.querySelector<HTMLElement>('[data-replay-progress]')!,

@@ -8,6 +8,7 @@ import { AssetManifestResolver } from '../assets/manifest-resolver'
 import { applyLiveCatalogBundle, getCatalogVersion, subscribeCatalog } from '../combat/catalog'
 import { ProfileStore, WasmProgressionAdapter } from '../progression/adapter'
 import { ServerProgressionClient } from '../progression/server-client'
+import { SettingsModal, type PlayerSettingsState } from '../ui/settings-modal'
 import { Tuner } from '../ui/tuner'
 
 const root = document.querySelector<HTMLElement>('#app')!
@@ -23,6 +24,23 @@ const serverClient = new ServerProgressionClient()
 let battleRuntime: BattleRuntime | null = null
 let battleRuntimePromise: Promise<BattleRuntime> | null = null
 const pvpRef: { current: PvpController | null } = { current: null }
+
+function applyPlayerSettingsToShell(settings: PlayerSettingsState): void {
+  tuner.setSpeed(settings.speed)
+  refs.appShell.dataset.reducedMotion = String(settings.reducedMotion)
+  refs.battleSpeedCycleBtn.textContent = `Tốc độ: ${settings.speed.toFixed(1)}x`
+  refs.shaderToggle.checked = settings.shaderVfx
+  battleRuntime?.applyPlayerSettings(settings)
+}
+
+const settingsModal = new SettingsModal(refs.settingsHost, {
+  onChange: applyPlayerSettingsToShell,
+})
+applyPlayerSettingsToShell(settingsModal.getSettings())
+refs.battleSettingsBtn.onclick = () => settingsModal.open()
+refs.battleSpeedCycleBtn.onclick = () => {
+  settingsModal.cycleSpeed()
+}
 
 function setHubNotice(message: string): void {
   state.hubNotice = message
@@ -53,11 +71,17 @@ function showScreen(mode: ScreenMode): void {
   refs.battleMount.hidden = mode !== 'battle'
   refs.appShell.dataset.devOpen = String(state.devToolsOpen)
   refs.devDrawer.hidden = !state.devToolsOpen
-  battleRuntime?.arena.setActive(mode === 'battle')
+  battleRuntime?.arena.setActive(mode === 'battle' && !document.hidden)
   if (mode === 'hub') {
     hub.renderHub()
   }
   battleRuntime?.updateMusic()
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    battleRuntime?.arena.setActive(state.screenMode === 'battle' && !document.hidden)
+  })
 }
 
 async function syncLiveCatalog(): Promise<boolean> {
@@ -102,7 +126,8 @@ async function ensureBattleRuntime(): Promise<BattleRuntime> {
         onWorldBossCompleted: (status) => hub.setWorldBossStatus(status),
       })
       battleRuntime = runtime
-      runtime.arena.setActive(state.screenMode === 'battle')
+      runtime.applyPlayerSettings(settingsModal.getSettings())
+      runtime.arena.setActive(state.screenMode === 'battle' && !document.hidden)
       return runtime
     })
   }
@@ -123,6 +148,7 @@ const hub = createHubController({
   onShowScreen: showScreen,
   onShowError: showError,
   onSetHubNotice: setHubNotice,
+  onOpenSettings: () => settingsModal.open(),
 })
 
 pvpRef.current = createPvpController({

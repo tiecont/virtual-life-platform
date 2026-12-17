@@ -2,12 +2,14 @@ import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import {
   CATALOG_PETS,
   CATALOG_PETS_BY_ID,
+  CATALOG_PROGRESSION,
   getCardPresentation,
   getDefaultStarterPetId,
   getPet,
 } from '../combat/catalog'
 import {
   formatOrbOutcome,
+  type OrbOpenOutcome,
   type PlayerProfile,
   type ProfileStore,
   type WasmProgressionAdapter,
@@ -51,6 +53,7 @@ export interface HubControllerDeps {
   onShowScreen: (mode: ScreenMode) => void
   onShowError: (reason: unknown) => void
   onSetHubNotice: (message: string) => void
+  onOpenSettings?: () => void
 }
 
 export function createHubController(deps: HubControllerDeps) {
@@ -115,6 +118,7 @@ export function createHubController(deps: HubControllerDeps) {
       deps.getPvpWsClient().connectWithUrlProvider(() => serverClient.resolveWebSocketUrl())
     }
     void refreshSeason()
+    void refreshQuests(true)
     deps.onShowScreen('hub')
   }
 
@@ -138,30 +142,35 @@ export function createHubController(deps: HubControllerDeps) {
     }
   }
 
-  async function refreshQuests(): Promise<void> {
+  async function refreshQuests(silent = false): Promise<void> {
     const playerId = currentPlayerId()
     if (state.backendMode === 'server' && playerId) {
-      questsPanel.setLoading(true)
-      questsPanel.setNotice('')
-      if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'quests') renderHub()
+      if (!silent) {
+        questsPanel.setLoading(true)
+        questsPanel.setNotice('')
+        if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'quests') renderHub()
+      }
       try {
         const res = await serverClient.getQuests(playerId)
         questsPanel.setQuests(res.quests)
+        hubShell.setClaimableQuestsCount(questsPanel.getClaimableIds().length)
       } catch (err) {
         questsPanel.setLoading(false)
-        deps.onShowError(err)
+        if (!silent) deps.onShowError(err)
       }
     } else if (state.pveProfile) {
       const wasmQuests = await progression.listQuests(state.pveProfile)
       if (wasmQuests) {
         questsPanel.setQuests(wasmQuests as QuestStatus[])
+        hubShell.setClaimableQuestsCount(questsPanel.getClaimableIds().length)
         questsPanel.setNotice('')
       } else {
         questsPanel.setQuests([])
+        hubShell.setClaimableQuestsCount(0)
         questsPanel.setNotice('Cần kết nối Server hoặc cập nhật WASM để xem Nhiệm Vụ.')
       }
     }
-    if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'quests') renderHub()
+    if (state.screenMode === 'hub') renderHub()
   }
 
   async function launchReplayById(matchId: string): Promise<void> {
@@ -277,6 +286,7 @@ export function createHubController(deps: HubControllerDeps) {
 
   const hubShell = new HubShell(refs.hubHeaderMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    onOpenSettings: () => deps.onOpenSettings?.(),
     onQuickStudioDuel(playerPetId, opponentPetId) {
       void deps
         .ensureBattleRuntime()
@@ -375,6 +385,42 @@ export function createHubController(deps: HubControllerDeps) {
         ({ outcome }) => `${getPet(petId).name} đã lên Lv ${outcome.new_level}!`,
       )
     },
+    onLevelUpPetMax(petId) {
+      const playerId = currentPlayerId()
+      void (async () => {
+        if (!state.pveProfile) return
+        let current = state.pveProfile
+        let gained = 0
+        let finalLevel = current.owned_pets[petId]?.level ?? 1
+        try {
+          for (let step = 0; step < 10; step++) {
+            const owned = current.owned_pets[petId]
+            if (!owned || owned.level >= CATALOG_PROGRESSION.max_level) break
+            const lvEntry = CATALOG_PROGRESSION.levels.find((l) => l.level === owned.level)
+            if (!lvEntry || owned.exp < lvEntry.exp_to_next || current.beri < lvEntry.beri_to_next) {
+              break
+            }
+            const res =
+              state.backendMode === 'server' && playerId
+                ? await serverClient.levelUpPet(playerId, petId)
+                : await progression.levelUpPet(current, petId)
+            current = res.profile
+            finalLevel = res.outcome.new_level
+            gained += 1
+          }
+          if (gained > 0) {
+            state.pveProfile = current
+            profileStore.save(current)
+            deps.onSetHubNotice(
+              `${getPet(petId).name} đã tăng +${gained} cấp lên Lv ${finalLevel}!`,
+            )
+            renderHub()
+          }
+        } catch (err) {
+          deps.onShowError(err)
+        }
+      })()
+    },
     onEvolvePet(petId) {
       const playerId = currentPlayerId()
       void mutateProfile(
@@ -401,6 +447,7 @@ export function createHubController(deps: HubControllerDeps) {
   })
 
   const cardsPanel = new CardsPanel(refs.hubPanelMount, {
+    resolveCardAssets: (cardId, petId) => assetResolver.resolveCard(cardId, petId),
     onEquipCard(petId, cardId) {
       const playerId = currentPlayerId()
       void mutateProfile(
@@ -444,13 +491,38 @@ export function createHubController(deps: HubControllerDeps) {
   })
 
   const orbsPanel = new OrbsPanel(refs.hubPanelMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
     onOpenOrb(tier, count) {
       if (!state.pveProfile) return
       const playerId = currentPlayerId()
-      if (count > 1 && state.backendMode === 'server' && playerId) {
+      if (count > 1) {
+        if (state.backendMode === 'server' && playerId) {
+          void mutateProfile(
+            () => serverClient.openOrbsBatch(playerId, tier, count),
+            ({ outcome }) => {
+              orbsPanel.setLatestPulls(tier, outcome.results)
+              for (const item of outcome.results) {
+                orbsPanel.pushLog(`Tinh cầu C${tier}: ${formatOrbOutcome(item)}`)
+              }
+              return `Đã mở ${outcome.count} Tinh cầu C${tier}!`
+            },
+          )
+          return
+        }
         void mutateProfile(
-          () => serverClient.openOrbsBatch(playerId, tier, count),
+          async () => {
+            let current = state.pveProfile!
+            const baseSeed = readSeedInput(refs.seed)
+            const results: OrbOpenOutcome[] = []
+            for (let i = 0; i < count; i++) {
+              const step = await progression.openOrb(current, tier, baseSeed + BigInt(i))
+              current = step.profile
+              results.push(step.outcome)
+            }
+            return { profile: current, outcome: { count: results.length, results } }
+          },
           ({ outcome }) => {
+            orbsPanel.setLatestPulls(tier, outcome.results)
             for (const item of outcome.results) {
               orbsPanel.pushLog(`Tinh cầu C${tier}: ${formatOrbOutcome(item)}`)
             }
@@ -468,6 +540,7 @@ export function createHubController(deps: HubControllerDeps) {
         },
         ({ outcome }) => {
           const text = formatOrbOutcome(outcome)
+          orbsPanel.setLatestPulls(tier, [outcome])
           orbsPanel.pushLog(`Tinh cầu C${tier}: ${text}`)
           return `Mở Tinh cầu C${tier}: ${text}`
         },
@@ -515,6 +588,46 @@ export function createHubController(deps: HubControllerDeps) {
     onRefresh() {
       void refreshQuests()
     },
+    onClaimAll(questIds) {
+      const playerId = currentPlayerId()
+      if (!state.pveProfile || questIds.length === 0) return
+      questsPanel.setClaiming(questIds[0])
+      renderHub()
+      void (async () => {
+        let totalBeri = 0
+        let claimedCount = 0
+        try {
+          for (const qId of questIds) {
+            if (state.backendMode === 'server' && playerId) {
+              const res = await serverClient.claimQuest(playerId, qId)
+              state.pveProfile = res.profile
+              profileStore.save(res.profile)
+              totalBeri += res.outcome.reward_beri
+              claimedCount += 1
+              if (res.quests) questsPanel.setQuests(res.quests)
+            } else if (state.pveProfile) {
+              const res = await progression.claimQuest(state.pveProfile, qId)
+              if (res) {
+                state.pveProfile = res.profile
+                profileStore.save(res.profile)
+                claimedCount += 1
+              }
+            }
+          }
+          hubShell.setClaimableQuestsCount(questsPanel.getClaimableIds().length)
+          deps.onSetHubNotice(
+            totalBeri > 0
+              ? `Đã nhận ${claimedCount} nhiệm vụ (+${totalBeri.toLocaleString('vi-VN')} Beri)!`
+              : `Đã nhận thưởng ${claimedCount} nhiệm vụ!`,
+          )
+          await refreshQuests(true)
+        } catch (err) {
+          questsPanel.setClaiming(null)
+          deps.onShowError(err)
+          renderHub()
+        }
+      })()
+    },
     onClaim(questId) {
       const playerId = currentPlayerId()
       if (!state.pveProfile) return
@@ -529,6 +642,7 @@ export function createHubController(deps: HubControllerDeps) {
             deps.onSetHubNotice(`Đã nhận thưởng nhiệm vụ (+${res.outcome.reward_beri} Beri)!`)
             if (res.quests) {
               questsPanel.setQuests(res.quests)
+              hubShell.setClaimableQuestsCount(questsPanel.getClaimableIds().length)
               renderHub()
             } else {
               void refreshQuests()

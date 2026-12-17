@@ -6,6 +6,7 @@ import type {
   WorldBossMilestoneView,
   WorldBossStatusResponse,
 } from '../progression/server-client'
+import { getCounteringElement } from './element-matchup'
 
 export interface WorldBossPanelHandlers {
   onRefresh(): void
@@ -173,7 +174,22 @@ export class WorldBossPanel {
     bestDmgBold.textContent = (st.player_cycle?.best_single_damage ?? 0).toLocaleString('vi-VN')
     dmgSummary.append(totalPrefix, totalDmgBold, bestPrefix, bestDmgBold)
 
-    info.append(heroHead, metaBadges, dmgSummary)
+    const counterEl = getCounteringElement((st.boss_element as Element) ?? 'metal')
+    const tipLine = document.createElement('span')
+    tipLine.className = 'matchup-pill is-advantage'
+    tipLine.textContent = `Gợi ý khắc hệ: Dùng Pet hệ ${ELEMENT_LABELS[counterEl]} để gây +25% sát thương lên ${st.boss_name}`
+
+    const maxThreshold = st.milestones.reduce((acc, m) => Math.max(acc, m.threshold), 1)
+    const totalDmg = st.player_cycle?.total_damage ?? 0
+    const cyclePct = Math.max(0, Math.min(100, Math.round((totalDmg / maxThreshold) * 100)))
+    const cycleTrack = document.createElement('div')
+    cycleTrack.className = 'stage-progress-track'
+    const cycleFill = document.createElement('div')
+    cycleFill.className = 'stage-progress-fill'
+    cycleFill.style.width = `${cyclePct}%`
+    cycleTrack.append(cycleFill)
+
+    info.append(heroHead, metaBadges, tipLine, cycleTrack, dmgSummary)
 
     const controls = document.createElement('div')
     controls.className = 'wb-action-row'
