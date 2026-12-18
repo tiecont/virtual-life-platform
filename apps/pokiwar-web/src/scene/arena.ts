@@ -498,6 +498,11 @@ export class Arena {
     return this.assetResolver?.resolvePet(this.rigs[side].spec.id).displayName ?? fallback
   }
 
+  portraitUrl(side: Side): string | undefined {
+    const resolved = this.assetResolver?.resolvePet(this.rigs[side].spec.id)
+    return resolved?.portraitUrl ?? resolved?.spriteUrl
+  }
+
   private boardIcons?: Record<Gem, string>
 
   gemImage(kind: Gem) {

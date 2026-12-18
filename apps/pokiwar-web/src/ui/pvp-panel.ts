@@ -91,7 +91,7 @@ export class PvpPanel {
   render(profile: PlayerProfile, rating: PvpRatingRecord | null, busy: boolean, serverOnline: boolean): void {
     this.host.innerHTML = ''
     const wrap = document.createElement('div')
-    wrap.className = 'pvp-hub-wrap'
+    wrap.className = 'pvp-hub-wrap pk-chamber-scroll'
 
     const statusBar = document.createElement('div')
     statusBar.className = 'pvp-status-bar'
@@ -134,10 +134,17 @@ export class PvpPanel {
       card.className = 'pvp-mode-card'
       card.dataset.pvpMode = cardSpec.mode
       card.setAttribute('aria-pressed', String(this.selectedMode === cardSpec.mode))
-      card.innerHTML = `
-        <div class="pve-card-head"><strong>${cardSpec.title}</strong><span class="pve-badge">${cardSpec.sizeLabel}</span></div>
-        <small>${cardSpec.subtitle}</small>
-      `
+      const head = document.createElement('div')
+      head.className = 'pve-card-head'
+      const titleEl = document.createElement('strong')
+      titleEl.textContent = cardSpec.title
+      const sizeEl = document.createElement('span')
+      sizeEl.className = 'pve-badge'
+      sizeEl.textContent = cardSpec.sizeLabel
+      head.append(titleEl, sizeEl)
+      const subEl = document.createElement('small')
+      subEl.textContent = cardSpec.subtitle
+      card.append(head, subEl)
       card.onclick = () => {
         this.selectedMode = cardSpec.mode
         if (cardSpec.mode === '5v5') {

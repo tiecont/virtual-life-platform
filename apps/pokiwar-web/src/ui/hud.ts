@@ -312,6 +312,12 @@ export class Hud {
     if (!pet) return
     const panel = this.panel(side)
     panel.style.setProperty('--pet-color', `#${elementHue[pet.stats.element].toString(16).padStart(6, '0')}`)
+    const portraitImg = panel.querySelector<HTMLImageElement>('.portrait img')
+    const portraitSrc = this.arena.portraitUrl?.(side)
+    if (portraitImg && portraitSrc && portraitImg.getAttribute('src') !== portraitSrc) {
+      portraitImg.src = portraitSrc
+      portraitImg.alt = pet.stats.name
+    }
     panel.querySelector('[data-name]')!.textContent = this.arena.name(side, pet.stats.name)
     const element = { fire: 'Hỏa', water: 'Thủy', earth: 'Thổ', metal: 'Kim', wood: 'Mộc' }[pet.stats.element]
     const catPet = CATALOG_PETS_BY_ID.get(pet.stats.id)

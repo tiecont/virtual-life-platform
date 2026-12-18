@@ -449,8 +449,17 @@ export function createHubController(deps: HubControllerDeps) {
     if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'world_boss') renderHub()
   }
 
+  const safeResolveBoardIcons = () => {
+    try {
+      return assetResolver.resolveBoardIcons()
+    } catch {
+      return undefined
+    }
+  }
+
   const authScreen = new AuthScreen(refs.authMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    resolveArenaAssets: (regionId) => assetResolver.resolveArena(regionId),
     async onLogin(username, password) {
       authScreen.setBusy(true)
       try {
@@ -491,8 +500,11 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const hubShell = new HubShell(refs.hubHeaderMount, {
-    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+  const hubShell = new HubShell(
+    refs.hubHeaderMount,
+    {
+      resolvePetAssets: (id) => assetResolver.resolvePet(id),
+      resolveArenaAssets: (regionId) => assetResolver.resolveArena(regionId),
     onOpenSettings: () => deps.onOpenSettings?.(),
     onOpenResourceSource(resourceKey, deficit) {
       void openInlineAcquire(resourceKey, deficit)
@@ -631,10 +643,27 @@ export function createHubController(deps: HubControllerDeps) {
       }
       deps.onShowScreen(state.screenMode)
     },
-  })
+    },
+    refs.hubFooterMount,
+  )
 
   const pvePanel = new PvePanel(refs.hubPanelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    resolveArenaAssets: (regionId) => assetResolver.resolveArena(regionId),
+    resolveCardAssets: (cardId, petId) => assetResolver.resolveCard(cardId, petId),
+    onOpenPetsTab() {
+      hubShell.setActiveTab('pets')
+      renderHub()
+    },
+    onOpenCardsTab() {
+      hubShell.setActiveTab('cards')
+      renderHub()
+    },
+    onOpenCoopTab() {
+      hubShell.setActiveTab('coop')
+      void refreshCoop()
+      renderHub()
+    },
     onStartStage(stageId) {
       void deps
         .ensureBattleRuntime()
@@ -670,6 +699,7 @@ export function createHubController(deps: HubControllerDeps) {
 
   const petsSquadPanel = new PetsSquadPanel(refs.hubPanelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    resolveBoardIcons: safeResolveBoardIcons,
     onSelectActivePet(petId) {
       void selectActivePet(petId).catch(deps.onShowError)
     },
@@ -998,6 +1028,8 @@ export function createHubController(deps: HubControllerDeps) {
   })
 
   const coopFriendsPanel = new CoopFriendsPanel(refs.hubPanelMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    resolveArenaAssets: (regionId) => assetResolver.resolveArena(regionId),
     async onAddFriend(username) {
       const playerId = currentPlayerId()
       if (!playerId) return
@@ -1328,6 +1360,7 @@ export function createHubController(deps: HubControllerDeps) {
 
   const worldBossPanel = new WorldBossPanel(refs.hubPanelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    resolveArenaAssets: (regionId) => assetResolver.resolveArena(regionId),
     onRefresh() {
       void refreshWorldBoss()
     },

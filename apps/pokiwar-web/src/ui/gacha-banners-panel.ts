@@ -45,7 +45,7 @@ export class GachaBannersPanel {
   render(profile: PlayerProfile, busy: boolean): void {
     this.host.innerHTML = ''
     const wrap = document.createElement('div')
-    wrap.className = 'commercial-panel'
+    wrap.className = 'commercial-panel pk-chamber-scroll'
     wrap.dataset.bannersPanel = 'true'
 
     if (this.banners.length === 0) {
@@ -90,17 +90,22 @@ export class GachaBannersPanel {
     const art = this.handlers.resolvePetAssets?.(active.featured_pet_id)
     const imgUrl = art?.spriteUrl ?? art?.portraitUrl
     if (imgUrl) {
+      const circle = document.createElement('div')
+      circle.className = 'pk-summon-circle'
       const img = document.createElement('img')
       img.src = imgUrl
       img.alt = active.featured_pet_name
-      img.style.width = '112px'
-      img.style.height = '112px'
+      img.style.width = '132px'
+      img.style.height = '132px'
       img.style.objectFit = 'contain'
+      img.style.position = 'relative'
+      img.style.zIndex = '2'
       img.className = 'hero-sanctuary-art'
       img.onerror = () => {
         img.hidden = true
       }
-      artWrap.append(img)
+      circle.append(img)
+      artWrap.append(circle)
     }
 
     const info = document.createElement('div')

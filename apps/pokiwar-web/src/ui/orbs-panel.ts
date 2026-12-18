@@ -42,7 +42,7 @@ export class OrbsPanel {
   render(profile: PlayerProfile, busy: boolean): void {
     this.host.innerHTML = ''
     const wrap = document.createElement('div')
-    wrap.className = 'pve-tab-body summon-altar-wrap'
+    wrap.className = 'pve-tab-body summon-altar-wrap pk-chamber-scroll'
 
     const banner = document.createElement('div')
     banner.className = 'summon-altar-banner'

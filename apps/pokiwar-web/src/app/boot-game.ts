@@ -82,6 +82,33 @@ if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
     battleRuntime?.arena.setActive(state.screenMode === 'battle' && !document.hidden)
   })
+  const syncFullscreenLabel = () => {
+    const active =
+      Boolean(document.fullscreenElement) || refs.appShell.classList.contains('is-pseudo-fullscreen')
+    refs.fullscreenToggleBtn.textContent = active ? 'Thoát toàn màn hình' : 'Toàn màn hình'
+  }
+  document.addEventListener('fullscreenchange', syncFullscreenLabel)
+  refs.fullscreenToggleBtn.onclick = () => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.().catch(() => {
+        refs.appShell.classList.remove('is-pseudo-fullscreen')
+        syncFullscreenLabel()
+      })
+      return
+    }
+    if (typeof document.documentElement.requestFullscreen === 'function') {
+      void document.documentElement
+        .requestFullscreen()
+        .then(syncFullscreenLabel)
+        .catch(() => {
+          refs.appShell.classList.toggle('is-pseudo-fullscreen')
+          syncFullscreenLabel()
+        })
+    } else {
+      refs.appShell.classList.toggle('is-pseudo-fullscreen')
+      syncFullscreenLabel()
+    }
+  }
 }
 
 async function syncLiveCatalog(): Promise<boolean> {

@@ -1,4 +1,4 @@
-import type { ResolvedPetAssets } from '../assets/manifest-resolver'
+import type { ResolvedArenaAssets, ResolvedPetAssets } from '../assets/manifest-resolver'
 import { ELEMENT_LABELS, getPet } from '../combat/catalog'
 import type { Element } from '../combat/wire'
 import type { PlayerProfile } from '../progression/adapter'
@@ -14,6 +14,7 @@ export interface WorldBossPanelHandlers {
   onClaimMilestone(threshold: number): void
   onWatchReplay(matchId: string): void
   resolvePetAssets?(petId: string): ResolvedPetAssets
+  resolveArenaAssets?(regionId: string): ResolvedArenaAssets
 }
 
 function formatMilestoneRewards(m: WorldBossMilestoneView): string {
@@ -63,7 +64,7 @@ export class WorldBossPanel {
   render(profile: PlayerProfile | null, serverOnline: boolean, busy: boolean): void {
     this.host.innerHTML = ''
     const wrap = document.createElement('div')
-    wrap.className = 'wb-wrap'
+    wrap.className = 'wb-wrap pk-chamber-scroll'
 
     const head = document.createElement('div')
     head.className = 'section-head'
@@ -71,6 +72,7 @@ export class WorldBossPanel {
     title.textContent = 'Boss Thế Giới Hằng Ngày (20 lượt · 12.000 HP)'
     const refreshBtn = document.createElement('button')
     refreshBtn.type = 'button'
+    refreshBtn.className = 'pk-cyan-pill'
     refreshBtn.disabled = this.loading || busy || !serverOnline
     refreshBtn.textContent = this.loading ? 'Đang đồng bộ...' : 'Làm mới Boss'
     refreshBtn.onclick = () => this.handlers.onRefresh()
@@ -116,21 +118,13 @@ export class WorldBossPanel {
           : ownedIds[0]) ?? null
     }
 
+    // Pokiwar VS Pedestal Stage (100% createElement, zero non-empty innerHTML!)
     const hero = document.createElement('section')
-    hero.className = 'wb-hero-card'
+    hero.className = 'pk-vs-room'
+    hero.style.height = 'auto'
 
-    const bossVisual = document.createElement('div')
-    bossVisual.className = 'wb-boss-visual'
-    const art = this.handlers.resolvePetAssets?.(st.boss_pet_id)
-    const imgUrl = art?.spriteUrl ?? art?.portraitUrl
-    if (imgUrl) {
-      const img = document.createElement('img')
-      img.className = 'wb-boss-portrait'
-      img.src = imgUrl
-      img.alt = st.boss_name
-      img.onerror = () => img.remove()
-      bossVisual.append(img)
-    }
+    const arenaRow = document.createElement('div')
+    arenaRow.className = 'pk-vs-arena-row'
 
     const info = document.createElement('div')
     info.className = 'wb-hero-info'
@@ -177,7 +171,7 @@ export class WorldBossPanel {
     const counterEl = getCounteringElement((st.boss_element as Element) ?? 'metal')
     const tipLine = document.createElement('span')
     tipLine.className = 'matchup-pill is-advantage'
-    tipLine.textContent = `Gợi ý khắc hệ: Dùng Pet hệ ${ELEMENT_LABELS[counterEl]} để gây +25% sát thương lên ${st.boss_name}`
+    tipLine.textContent = `Gợi ý khắc hệ: Dùng Pet hệ ${ELEMENT_LABELS[counterEl]} (+25% sát thương lên ${st.boss_name})`
 
     const maxThreshold = st.milestones.reduce((acc, m) => Math.max(acc, m.threshold), 1)
     const totalDmg = st.player_cycle?.total_damage ?? 0
@@ -188,8 +182,6 @@ export class WorldBossPanel {
     cycleFill.className = 'stage-progress-fill'
     cycleFill.style.width = `${cyclePct}%`
     cycleTrack.append(cycleFill)
-
-    info.append(heroHead, metaBadges, tipLine, cycleTrack, dmgSummary)
 
     const controls = document.createElement('div')
     controls.className = 'wb-action-row'
@@ -211,7 +203,7 @@ export class WorldBossPanel {
 
     const startBtn = document.createElement('button')
     startBtn.type = 'button'
-    startBtn.className = 'btn-primary'
+    startBtn.className = 'pk-crimson-cta'
     startBtn.dataset.testid = 'world-boss-start-btn'
     startBtn.disabled = busy || attemptsLeft <= 0 || !this.selectedPetId
     startBtn.textContent =
@@ -221,10 +213,42 @@ export class WorldBossPanel {
         this.handlers.onStartRaid(this.selectedPetId)
       }
     }
-
     controls.append(petSelect, startBtn)
-    info.append(controls)
-    hero.append(bossVisual, info)
+    info.append(heroHead, metaBadges, tipLine, cycleTrack, dmgSummary, controls)
+
+    const vsMid = document.createElement('div')
+    vsMid.className = 'pk-vs-center'
+    const vsTxt = document.createElement('div')
+    vsTxt.className = 'pk-vs-emblem'
+    vsTxt.textContent = 'VS'
+    vsMid.append(vsTxt)
+
+    const bossShowcase = document.createElement('div')
+    bossShowcase.className = 'pk-boss-showcase'
+    const bossBanner = document.createElement('div')
+    bossBanner.className = 'pk-boss-banner'
+    bossBanner.textContent = st.boss_name
+    const bossVisual = document.createElement('div')
+    bossVisual.className = 'pk-pedestal-stage'
+    const beams = document.createElement('div')
+    beams.className = 'pk-pedestal-beams'
+    const ring = document.createElement('div')
+    ring.className = 'pk-pedestal-ring'
+    bossVisual.append(beams, ring)
+    const art = this.handlers.resolvePetAssets?.(st.boss_pet_id)
+    const imgUrl = art?.spriteUrl ?? art?.portraitUrl
+    if (imgUrl) {
+      const img = document.createElement('img')
+      img.className = 'pk-pedestal-sprite'
+      img.src = imgUrl
+      img.alt = st.boss_name
+      img.onerror = () => img.remove()
+      bossVisual.append(img)
+    }
+    bossShowcase.append(bossBanner, bossVisual)
+
+    arenaRow.append(info, vsMid, bossShowcase)
+    hero.append(arenaRow)
     wrap.append(hero)
 
     const milestoneSection = document.createElement('section')

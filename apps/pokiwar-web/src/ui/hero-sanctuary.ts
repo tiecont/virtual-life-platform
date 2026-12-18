@@ -1,8 +1,7 @@
-import type { ResolvedPetAssets } from '../assets/manifest-resolver'
+import type { ResolvedArenaAssets, ResolvedPetAssets } from '../assets/manifest-resolver'
 import {
   CATALOG_CARDS_BY_ID,
   CATALOG_PROGRESSION,
-  CATALOG_STAGES,
   ELEMENT_LABELS,
   getDefaultStarterPetId,
   getPet,
@@ -12,7 +11,7 @@ import {
   petLabel,
 } from '../combat/catalog'
 import { computePetFullSpecs } from '../combat/pet-specs'
-import { isStageUnlocked, type PlayerProfile } from '../progression/adapter'
+import type { PlayerProfile } from '../progression/adapter'
 import type { HubTab } from './hub-shell'
 
 export interface HeroSanctuaryOptions {
@@ -22,6 +21,7 @@ export interface HeroSanctuaryOptions {
   immersive?: boolean
   busy: boolean
   resolvePetAssets?: (petId: string) => ResolvedPetAssets
+  resolveArenaAssets?: (regionId: string) => ResolvedArenaAssets
   onNavigateTab: (tab: HubTab) => void
   onToggleImmersive?: () => void
   onClaimCheckin?: () => void
@@ -31,7 +31,7 @@ export interface HeroSanctuaryOptions {
 }
 
 export function buildHeroSanctuary(options: HeroSanctuaryOptions): HTMLElement {
-  const { profile, busy, resolvePetAssets, onNavigateTab, immersive } = options
+  const { profile, busy, resolvePetAssets, resolveArenaAssets, onNavigateTab, immersive } = options
   const ownedIds = Object.keys(profile.owned_pets)
   const activeId =
     (profile.active_pet_id && profile.owned_pets[profile.active_pet_id]
@@ -51,177 +51,199 @@ export function buildHeroSanctuary(options: HeroSanctuaryOptions): HTMLElement {
   const passive = getPetPassive(pet.id)
   const ultId = owned.equipped_card_id ?? getPetUltimateCard(pet.id)?.id ?? null
   const ultCard = ultId ? CATALOG_CARDS_BY_ID.get(ultId) ?? null : null
-
-  const unlockedStages = CATALOG_STAGES.filter((s) => isStageUnlocked(profile, s))
-  const nextStage =
-    unlockedStages.find((s) => !profile.stage_progress[s.id]?.milestone_claimed) ??
-    unlockedStages[unlockedStages.length - 1] ??
-    CATALOG_STAGES[0]
+  const totalMerit = options.accountMerit ?? specs.meritEstimate
 
   const unreadMail = (profile.sanctuary?.mail ?? []).filter((m) => !m.claimed).length
   const activeExp = (profile.sanctuary?.expeditions ?? [])[0] ?? null
   const checkinDay = profile.sanctuary?.checkin_day ?? 0
-
-  const banner = document.createElement('section')
-  banner.className = `hero-sanctuary rank-frame ${immersive ? 'is-immersive' : ''}`
-  banner.dataset.heroSanctuary = 'true'
-  banner.dataset.element = pet.element
-  banner.dataset.rank = pet.rank
-  banner.dataset.form = String(pet.form)
-
-  const visual = document.createElement('div')
-  visual.className = 'hero-sanctuary-stage'
   const art = resolvePetAssets?.(pet.id)
   const imgUrl = art?.spriteUrl ?? art?.portraitUrl
+
+  // Full-Stage Sky-Island Sanctuary Showcase when immersive is toggled ON
+  if (immersive) {
+    const stage = document.createElement('section')
+    stage.className = 'pk-sanctuary-fullstage'
+    stage.dataset.heroSanctuary = 'true'
+    stage.dataset.element = pet.element
+    stage.dataset.rank = pet.rank
+    stage.dataset.form = String(pet.form)
+    const bgUrl = resolveArenaAssets?.('region_1')?.backdropUrl
+    if (bgUrl) stage.style.backgroundImage = `url("${bgUrl}")`
+
+    const pedestal = document.createElement('div')
+    pedestal.className = 'pk-pedestal-stage is-emerald'
+    const beams = document.createElement('div')
+    beams.className = 'pk-pedestal-beams'
+    const ring = document.createElement('div')
+    ring.className = 'pk-pedestal-ring'
+    pedestal.append(beams, ring)
+    if (imgUrl) {
+      const img = document.createElement('img')
+      img.className = 'pk-pedestal-sprite'
+      img.src = imgUrl
+      img.alt = pet.name
+      img.onerror = () => img.remove()
+      pedestal.append(img)
+    }
+
+    const card = document.createElement('div')
+    card.className = 'pk-frame'
+    card.style.padding = '18px 20px'
+    card.style.display = 'grid'
+    card.style.gap = '12px'
+
+    const head = document.createElement('div')
+    head.style.display = 'flex'
+    head.style.justifyContent = 'space-between'
+    head.style.alignItems = 'center'
+    head.style.gap = '10px'
+    const titleWrap = document.createElement('div')
+    const title = document.createElement('h2')
+    title.style.margin = '0'
+    title.style.color = '#fff4d6'
+    title.textContent = `${art?.displayName ?? pet.name} ${'★'.repeat(starRank)}`
+    const sub = document.createElement('small')
+    sub.style.color = '#9edaff'
+    sub.textContent = `${petLabel(pet)} · ${ELEMENT_LABELS[pet.element]} · Lv ${owned.level}/${CATALOG_PROGRESSION.max_level}`
+    titleWrap.append(title, sub)
+    const merit = document.createElement('span')
+    merit.className = 'sanctuary-merit-pill'
+    merit.dataset.accountMerit = 'true'
+    merit.textContent = `Chiến Tích: ${totalMerit.toLocaleString('vi-VN')}`
+    head.append(titleWrap, merit)
+
+    const statGrid = document.createElement('div')
+    statGrid.className = 'pk-holo-stat-grid'
+    for (const row of specs.rows.slice(0, 6)) {
+      const s = document.createElement('div')
+      s.className = 'pk-holo-stat'
+      const lbl = document.createElement('span')
+      lbl.textContent = row.label.split(' ')[0]
+      const val = document.createElement('strong')
+      val.textContent = row.value.split(' ')[0]
+      s.append(lbl, val)
+      statGrid.append(s)
+    }
+
+    const skillP = document.createElement('p')
+    skillP.style.margin = '0'
+    skillP.style.fontSize = '12px'
+    skillP.style.color = '#d2edff'
+    skillP.textContent = `Nội tại: ${passive.name} · Tuyệt kỹ: ${
+      ultCard ? ultCard.name : !petHasUltimate(pet.rank) ? 'Mở khóa từ Bậc S' : 'Chưa lắp thẻ'
+    }`
+
+    const actions = document.createElement('div')
+    actions.style.display = 'flex'
+    actions.style.flexWrap = 'wrap'
+    actions.style.gap = '8px'
+    const upBtn = document.createElement('button')
+    upBtn.type = 'button'
+    upBtn.className = 'pk-cyan-pill'
+    upBtn.dataset.sanctuaryCta = 'pets'
+    upBtn.textContent = 'Vào Đài Nâng Cấp'
+    upBtn.onclick = () => {
+      options.onToggleImmersive?.()
+      onNavigateTab('pets')
+    }
+    const closeBtn = document.createElement('button')
+    closeBtn.type = 'button'
+    closeBtn.dataset.toggleImmersive = 'true'
+    closeBtn.textContent = '← Đóng Thánh Địa'
+    closeBtn.onclick = () => options.onToggleImmersive?.()
+    actions.append(upBtn, closeBtn)
+
+    card.append(head, statGrid, skillP, actions)
+    stage.append(pedestal, card)
+    return stage
+  }
+
+  // Compact Floating Sky-Island Companion Strip (integrated cleanly above World Map Stage)
+  const strip = document.createElement('section')
+  strip.className = 'pk-sanctuary-strip'
+  strip.dataset.heroSanctuary = 'true'
+  strip.dataset.element = pet.element
+  strip.dataset.rank = pet.rank
+  strip.dataset.form = String(pet.form)
+
+  const left = document.createElement('div')
+  left.className = 'pk-sanctuary-strip-left'
+
+  const miniPad = document.createElement('div')
+  miniPad.className = 'pk-sanctuary-mini-pad'
   if (imgUrl) {
     const img = document.createElement('img')
-    img.className = 'hero-sanctuary-art'
     img.src = imgUrl
     img.alt = pet.name
     img.onerror = () => img.remove()
-    visual.append(img)
+    miniPad.append(img)
   }
-  const crest = document.createElement('span')
-  crest.className = 'hero-element-crest rank-badge'
-  crest.dataset.element = pet.element
-  crest.dataset.rank = pet.rank
-  crest.textContent = `${petLabel(pet)} · ${ELEMENT_LABELS[pet.element]} · ${specs.role.badge}`
-  visual.append(crest)
 
-  const info = document.createElement('div')
-  info.className = 'hero-sanctuary-info'
-
-  const eyebrow = document.createElement('div')
-  eyebrow.className = 'material-slot-row'
-  eyebrow.style.margin = '0'
-  const eyText = document.createElement('span')
-  eyText.className = 'sanctuary-eyebrow'
-  eyText.textContent = 'THÁNH ĐỊA LINH THÚ · ĐỒNG HÀNH CHỦ LỰC'
+  const titleRow = document.createElement('div')
+  titleRow.className = 'pk-sanctuary-strip-title'
+  const nameEl = document.createElement('strong')
+  nameEl.textContent = `${art?.displayName ?? pet.name} ${'★'.repeat(starRank)}`
+  const badge = document.createElement('span')
+  badge.className = 'rank-badge'
+  badge.dataset.rank = pet.rank
+  badge.textContent = `${petLabel(pet)} · Lv ${owned.level}`
   const meritPill = document.createElement('span')
   meritPill.className = 'sanctuary-merit-pill'
   meritPill.dataset.accountMerit = 'true'
-  const totalMerit = options.accountMerit ?? specs.meritEstimate
-  meritPill.textContent = `Chiến Tích: ${totalMerit.toLocaleString('vi-VN')}${options.accountRankTitle ? ` · ${options.accountRankTitle}` : ''}`
-  eyebrow.append(eyText, meritPill)
+  meritPill.textContent = `⚔ ${totalMerit.toLocaleString('vi-VN')}${options.accountRankTitle ? ` · ${options.accountRankTitle}` : ''}`
+  titleRow.append(nameEl, badge, meritPill)
+  left.append(miniPad, titleRow)
 
-  const headRow = document.createElement('div')
-  headRow.className = 'hero-sanctuary-head'
-  const nameEl = document.createElement('h2')
-  nameEl.textContent = `${art?.displayName ?? pet.name} ${'★'.repeat(starRank)}`
-  const lvPill = document.createElement('span')
-  lvPill.className = 'pve-badge'
-  lvPill.textContent = `Lv ${owned.level}/${CATALOG_PROGRESSION.max_level}`
-  headRow.append(nameEl, lvPill)
-
-  const statsRow = document.createElement('div')
-  statsRow.className = 'hero-stat-pills'
-  for (const row of specs.rows.slice(0, 4)) {
-    const pill = document.createElement('span')
-    pill.className = 'hero-stat-pill'
-    const lbl = document.createElement('small')
-    lbl.textContent = row.label.split(' ')[0]
-    const num = document.createElement('strong')
-    num.textContent = row.value.split(' ')[0]
-    pill.append(lbl, num)
-    statsRow.append(pill)
-  }
-
-  const skillSummary = document.createElement('p')
-  skillSummary.className = 'hero-skill-line'
-  skillSummary.textContent = `Vai trò: ${specs.role.title} · Nội tại: ${passive.name} · Ultimate: ${
-    ultCard
-      ? ultCard.name
-      : !petHasUltimate(pet.rank)
-        ? 'Mở khóa từ Bậc S trở lên'
-        : 'Chưa lắp thẻ'
-  }`
-
-  const progressNote = document.createElement('small')
-  progressNote.className = 'hero-next-objective'
-  progressNote.textContent = nextStage
-    ? `Mục tiêu chiến dịch: ${nextStage.name} (${profile.stage_progress[nextStage.id]?.wins ?? 0}/${nextStage.required_wins} thắng) · Tháp Chiến Thuật: Tầng ${profile.tower_progress?.highest_spire_floor ?? 0}/30`
-    : 'Sẵn sàng chinh phục Đấu trường Ngũ Hành!'
-
-  const ctaRow = document.createElement('div')
-  ctaRow.className = 'hero-cta-row'
-  const ctas: { label: string; tab: HubTab; primary?: boolean; attr: string }[] = [
-    { label: 'Tiếp Tục Chiến Dịch', tab: 'campaign', primary: true, attr: 'campaign' },
-    { label: 'Nâng Cấp Pet (5 Tab)', tab: 'pets', attr: 'pets' },
-    { label: 'Triệu Hồi Banner Pity', tab: 'banners', attr: 'banners' },
-    { label: 'Leo Tháp Chiến Thuật', tab: 'tower', attr: 'tower' },
-    { label: 'Boss Co-op & Bạn Bè', tab: 'coop', attr: 'coop' },
-  ]
-  for (const cta of ctas) {
-    const btn = document.createElement('button')
-    btn.type = 'button'
-    if (cta.primary) btn.className = 'btn-primary'
-    btn.dataset.sanctuaryCta = cta.attr
-    btn.disabled = busy
-    btn.textContent = cta.label
-    btn.onclick = () => onNavigateTab(cta.tab)
-    ctaRow.append(btn)
-  }
-
-  // Sanctuary LiveOps Dock: Check-In, Mail Inbox, Idle Expedition, Immersive View
-  const dock = document.createElement('div')
-  dock.className = 'sanctuary-quick-dock sanctuary-immersive-bar'
+  const right = document.createElement('div')
+  right.className = 'pk-sanctuary-strip-actions'
 
   if (options.onClaimCheckin) {
     const ciBtn = document.createElement('button')
     ciBtn.type = 'button'
-    ciBtn.className = 'sanctuary-dock-btn'
     ciBtn.dataset.sanctuaryCheckin = 'true'
     ciBtn.disabled = busy
-    ciBtn.textContent = `Điểm Danh 7 Ngày (Ngày ${(checkinDay % 7) + 1})`
+    ciBtn.textContent = `Điểm Danh (N${(checkinDay % 7) + 1})`
     ciBtn.onclick = () => options.onClaimCheckin?.()
-    dock.append(ciBtn)
+    right.append(ciBtn)
   }
 
   if (options.onClaimAllMail) {
     const mailBtn = document.createElement('button')
     mailBtn.type = 'button'
-    mailBtn.className = 'sanctuary-dock-btn'
     mailBtn.dataset.sanctuaryMail = 'true'
     mailBtn.disabled = busy || unreadMail === 0
-    mailBtn.innerHTML =
-      unreadMail > 0
-        ? `Hộp Thư Quà <span class="sanctuary-badge-dot">${unreadMail}</span>`
-        : 'Hộp Thư (Đã nhận hết)'
+    mailBtn.textContent = unreadMail > 0 ? `Hộp Thư (${unreadMail})` : 'Hộp Thư'
     mailBtn.onclick = () => options.onClaimAllMail?.()
-    dock.append(mailBtn)
+    right.append(mailBtn)
   }
 
   if (activeExp && options.onClaimExpedition) {
     const claimExp = document.createElement('button')
     claimExp.type = 'button'
-    claimExp.className = 'sanctuary-dock-btn'
     claimExp.dataset.sanctuaryClaimExpedition = activeExp.slot_id
     claimExp.disabled = busy
-    claimExp.textContent = `Thu Hoạch Thám Hiểm (+${activeExp.reward_beri} Beri · +${activeExp.reward_exp_books} Sách EXP)`
+    claimExp.textContent = `Thu Hoạch (+${activeExp.reward_beri})`
     claimExp.onclick = () => options.onClaimExpedition?.(activeExp.slot_id)
-    dock.append(claimExp)
+    right.append(claimExp)
   } else if (options.onStartExpedition) {
     const startExp = document.createElement('button')
     startExp.type = 'button'
-    startExp.className = 'sanctuary-dock-btn'
     startExp.dataset.sanctuaryStartExpedition = 'true'
     startExp.disabled = busy
-    startExp.textContent = 'Cử Pet Thám Hiểm Nhàn Rỗi (Idle)'
+    startExp.textContent = 'Thám Hiểm'
     startExp.onclick = () => options.onStartExpedition?.()
-    dock.append(startExp)
+    right.append(startExp)
   }
 
   if (options.onToggleImmersive) {
     const immBtn = document.createElement('button')
     immBtn.type = 'button'
-    immBtn.className = 'sanctuary-dock-btn'
     immBtn.dataset.toggleImmersive = 'true'
-    immBtn.textContent = immersive ? 'Hiện Đầy Đủ HUD' : 'Ngắm Pet Toàn Cảnh'
+    immBtn.textContent = 'Thánh Địa'
     immBtn.onclick = () => options.onToggleImmersive?.()
-    dock.append(immBtn)
+    right.append(immBtn)
   }
 
-  info.append(eyebrow, headRow, statsRow, skillSummary, progressNote, ctaRow, dock)
-  banner.append(visual, info)
-  return banner
+  strip.append(left, right)
+  return strip
 }

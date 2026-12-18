@@ -18,8 +18,10 @@ export interface AppDomRefs {
   authMount: HTMLElement
   hubMount: HTMLElement
   hubHeaderMount: HTMLElement
+  hubFooterMount: HTMLElement
   hubNoticeEl: HTMLElement
   hubPanelMount: HTMLElement
+  fullscreenToggleBtn: HTMLButtonElement
   battleMount: HTMLElement
   battleBadge: HTMLElement
   battleBanner: HTMLElement
@@ -113,6 +115,7 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
       <div class="hub-content-grid">
         <div class="hub-panel-body"></div>
       </div>
+      <div class="hub-shell-footer"></div>
     </section>
 
     <section class="battle-mount" data-screen="battle" hidden>
@@ -120,10 +123,8 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
         <div class="battle-topbar-left">
           <button type="button" data-back-hub="true">← Về Sảnh</button>
           <span class="pve-badge" data-battle-badge>PvE</span>
-          <span class="pve-badge">Lượt <span data-round>1</span></span>
           <span class="matchup-pill" data-element-matchup hidden></span>
         </div>
-        <p data-turn aria-live="polite">Đang chuẩn bị trận đấu...</p>
         <div class="battle-topbar-right">
           <button type="button" class="btn-ghost" data-battle-auto="true" aria-pressed="false">Tự Đánh: Tắt</button>
           <button type="button" class="btn-ghost" data-battle-formula-btn="true">18 Hệ Số</button>
@@ -153,38 +154,42 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
           <button type="button" data-replay-exit="true">Về Sảnh</button>
         </div>
       </section>
-      <div class="stage">
-        <h1>Đấu trường Ngũ Hành</h1>
-        <div class="canvas" aria-hidden="true"></div>
-        <div class="pet player" data-pet="player"></div>
-        <div class="pet opponent" data-pet="opponent"></div>
-        <div class="gem-guide" aria-label="Loại ngọc">${Object.entries(gems)
-          .map(
-            ([kind, gem]) =>
-              `<span style="color:#${gem.tone.toString(16)}">${icon(kind as IconName)} ${gem.label}</span>`,
-          )
-          .join('')}</div>
-        <aside class="wave-tally" aria-label="Ngọc chờ xử lý" hidden>
-          <strong>Ngọc chờ xử lý</strong><div data-tally-rows></div>
-        </aside>
-        <div class="board-hit" role="group" aria-label="Bàn cờ 8 x 8"></div>
-        <div class="result" hidden>
-          <strong></strong>
-          <small></small>
-          <div class="result-actions">
-            <button type="button" data-result-retry="true" hidden>Đấu Lại</button>
-            <button type="button" class="btn-primary" data-result-next-stage="true" hidden>Ải Tiếp Theo →</button>
-            <button type="button" data-result-watch-replay="true" hidden>Xem Replay</button>
-            <button type="button" data-result-copy-replay="true" hidden>Sao chép link</button>
-            <button type="button" class="btn-primary" data-result-hub="true">Quay về Sảnh</button>
+      <div class="battle-stage-wrap">
+        <div class="stage">
+          <h1>Đấu trường Ngũ Hành</h1>
+          <div class="canvas" aria-hidden="true"></div>
+          <div class="pet player" data-pet="player"></div>
+          <div class="pet opponent" data-pet="opponent"></div>
+          <div class="battle-round-crest"><small>HIỆP</small><strong data-round>1</strong></div>
+          <p class="battle-turn-ribbon" data-turn aria-live="polite">Đang chuẩn bị trận đấu...</p>
+          <div class="gem-guide" aria-label="Loại ngọc">${Object.entries(gems)
+            .map(
+              ([kind, gem]) =>
+                `<span style="color:#${gem.tone.toString(16)}">${icon(kind as IconName)} ${gem.label}</span>`,
+            )
+            .join('')}</div>
+          <aside class="wave-tally" aria-label="Ngọc chờ xử lý" hidden>
+            <strong>Ngọc chờ xử lý</strong><div data-tally-rows></div>
+          </aside>
+          <div class="board-hit" role="group" aria-label="Bàn cờ 8 x 8"></div>
+          <div class="cards" aria-label="Kỹ năng Nộ và Thẻ bài Ultimate"></div>
+          <div class="result" hidden>
+            <strong></strong>
+            <small></small>
+            <div class="result-actions">
+              <button type="button" data-result-retry="true" hidden>Đấu Lại</button>
+              <button type="button" class="btn-primary" data-result-next-stage="true" hidden>Ải Tiếp Theo →</button>
+              <button type="button" data-result-watch-replay="true" hidden>Xem Replay</button>
+              <button type="button" data-result-copy-replay="true" hidden>Sao chép link</button>
+              <button type="button" class="btn-primary" data-result-hub="true">Quay về Sảnh</button>
+            </div>
+          </div>
+          <div class="card-cutin" hidden>
+            <div class="cutin-backdrop"></div>
+            <div class="cutin-panel" role="status"></div>
           </div>
         </div>
-        <div class="card-cutin" hidden>
-          <div class="cutin-backdrop"></div>
-          <div class="cutin-panel" role="status"></div>
-        </div>
       </div>
-      <div class="cards" aria-label="Kỹ năng Nộ và Thẻ bài Ultimate"></div>
       <aside class="battle-log-drawer" data-battle-log-drawer hidden></aside>
       <div class="battle-formula-modal" data-battle-formula-modal hidden></div>
       <p class="error" role="alert" hidden></p>
@@ -218,6 +223,7 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
     </aside>
     <div class="settings-modal-host" data-settings-host hidden></div>
     <div class="commercial-modal-host" data-commercial-modal-host hidden></div>
+    <button type="button" class="pk-fullscreen-btn" data-toggle-fullscreen="true">Toàn màn hình</button>
   </div>
 `
 
@@ -238,8 +244,10 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
     authMount: root.querySelector<HTMLElement>('.auth-mount')!,
     hubMount: root.querySelector<HTMLElement>('.hub-mount')!,
     hubHeaderMount: root.querySelector<HTMLElement>('.hub-shell-header')!,
+    hubFooterMount: root.querySelector<HTMLElement>('.hub-shell-footer')!,
     hubNoticeEl: root.querySelector<HTMLElement>('[data-hub-notice]')!,
     hubPanelMount: root.querySelector<HTMLElement>('.hub-panel-body')!,
+    fullscreenToggleBtn: root.querySelector<HTMLButtonElement>('[data-toggle-fullscreen="true"]')!,
     battleMount: root.querySelector<HTMLElement>('.battle-mount')!,
     battleBadge: root.querySelector<HTMLElement>('[data-battle-badge]')!,
     battleBanner: root.querySelector<HTMLElement>('[data-battle-banner]')!,

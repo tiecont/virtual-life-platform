@@ -1,3 +1,4 @@
+import type { ResolvedArenaAssets, ResolvedPetAssets } from '../assets/manifest-resolver'
 import { ELEMENT_LABELS } from '../combat/catalog'
 import type { PlayerProfile } from '../progression/adapter'
 import type { CoopBossDef, CoopRaidRoom, FriendEntry } from '../progression/commercial-types'
@@ -11,6 +12,8 @@ export interface CoopFriendsPanelHandlers {
   onPing(roomId: string, message: string, cell?: number): Promise<void>
   onStartCoopBattle(roomId: string): Promise<void>
   onRefresh(): Promise<void>
+  resolvePetAssets?(petId: string): ResolvedPetAssets
+  resolveArenaAssets?(regionId: string): ResolvedArenaAssets
 }
 
 export class CoopFriendsPanel {
@@ -43,18 +46,19 @@ export class CoopFriendsPanel {
   render(profile: PlayerProfile, backendMode: 'server' | 'local', busy: boolean): void {
     this.host.innerHTML = ''
     const wrap = document.createElement('div')
-    wrap.className = 'commercial-panel'
+    wrap.className = 'commercial-panel pk-chamber-scroll'
     wrap.dataset.coopPanel = 'true'
 
     const head = document.createElement('section')
     head.className = 'commercial-hero-card'
     head.innerHTML = `<div>
-      <h2>Liên Minh Bạn Bè & Boss Co-op Chiến Tích Cao</h2>
-      <small>Mời bạn bè hoặc chiêu mộ Đồng Hành Hỗ Trợ lập tổ đội 2-3 vai trò khác nhau để kích hoạt <strong>Hào Quang Liên Kích (+25% Công · +20% Thủ · +30% Sát Thương Dồn Boss)</strong>!</small>
+      <h2>Phòng Boss Tổ Đội & Liên Minh Bạn Bè</h2>
+      <small>Mời bạn bè hoặc chiêu mộ Đồng Hành lập tổ đội 3 thành viên kích hoạt <strong>Hào Quang Liên Kích (+25% Công · +20% Thủ · +30% Dồn Sát Thương)</strong>.</small>
     </div>`
     const refreshBtn = document.createElement('button')
     refreshBtn.type = 'button'
-    refreshBtn.textContent = 'Làm mới phòng Co-op'
+    refreshBtn.className = 'pk-cyan-pill'
+    refreshBtn.textContent = 'Làm mới phòng'
     refreshBtn.onclick = () => void this.handlers.onRefresh()
     head.append(refreshBtn)
     wrap.append(head)
@@ -68,70 +72,109 @@ export class CoopFriendsPanel {
       return
     }
 
-    // Active Co-op Raid Room Lobby
+    // Active Co-op Raid Room Lobby in authentic Pokiwar VS Room style!
     const activeRoom = this.rooms.find((r) => r.room_id === this.activeRoomId) ?? null
     if (activeRoom) {
       const roomCard = document.createElement('section')
-      roomCard.className = 'commercial-card is-featured'
+      roomCard.className = 'pk-vs-room'
+      roomCard.style.height = 'auto'
       roomCard.dataset.activeCoopRoom = activeRoom.room_id
 
       const hpPct = Math.round((activeRoom.current_hp / Math.max(1, activeRoom.max_hp)) * 100)
-      roomCard.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <h3>Phòng Co-op [${activeRoom.invite_code}] · ${activeRoom.boss.title}</h3>
-        <span class="sanctuary-merit-pill">Chiến Tích Tổ Đội: ${activeRoom.party_merit.toLocaleString('vi-VN')} / ${activeRoom.boss.required_merit.toLocaleString('vi-VN')}</span>
+      const topBar = document.createElement('div')
+      topBar.className = 'pk-vs-room-topbar'
+      topBar.innerHTML = `<div class="pk-vs-room-topbar-left">
+        <strong>Phòng Co-op [${activeRoom.invite_code}] · ${activeRoom.boss.title}</strong>
+        <span class="pve-badge">${activeRoom.members.length}/3 thành viên</span>
       </div>
-      <div class="pity-bar-track"><div class="pity-bar-fill" style="width:${hpPct}%"></div></div>
-      <small>HP Boss Chung: ${activeRoom.current_hp.toLocaleString('vi-VN')} / ${activeRoom.max_hp.toLocaleString('vi-VN')} (${hpPct}%) · ${activeRoom.boss.mechanic_badge}</small>
-      <div class="synergy-banner ${activeRoom.synergy_aura_active ? '' : 'is-warn'}">${activeRoom.synergy_label}</div>`
+      <div class="pk-vs-room-topbar-right">
+        <span class="sanctuary-merit-pill">Chiến Tích: ${activeRoom.party_merit.toLocaleString('vi-VN')} / ${activeRoom.boss.required_merit.toLocaleString('vi-VN')}</span>
+      </div>`
 
-      const membersGrid = document.createElement('div')
-      membersGrid.className = 'commercial-grid'
-      for (const m of activeRoom.members) {
-        const mc = document.createElement('div')
-        mc.className = 'commercial-card'
-        mc.innerHTML = `<strong>${m.display_name}</strong>
-          <small>${m.pet_name} · Vai trò: ${m.combat_role.toUpperCase()} · Chiến Tích: ${m.merit.toLocaleString('vi-VN')}</small>
-          <small>Sát thương đóng góp: ${m.damage_dealt.toLocaleString('vi-VN')}</small>`
-        membersGrid.append(mc)
+      const arenaRow = document.createElement('div')
+      arenaRow.className = 'pk-vs-arena-row'
+
+      const pods = document.createElement('div')
+      pods.className = 'pk-party-pods'
+      for (let i = 0; i < 3; i++) {
+        const m = activeRoom.members[i]
+        const pod = document.createElement('div')
+        pod.className = `pk-party-pod ${i === 0 ? 'is-host' : ''}`
+        if (m) {
+          const mHead = document.createElement('div')
+          mHead.className = 'pk-pod-head'
+          mHead.textContent = `${i === 0 ? 'Chủ phòng · ' : ''}${m.display_name}`
+          const mPow = document.createElement('div')
+          mPow.className = 'pk-pod-power'
+          mPow.textContent = m.merit.toLocaleString('vi-VN')
+          const mFoot = document.createElement('span')
+          mFoot.className = 'pk-pod-foot'
+          mFoot.textContent = `${m.pet_name} · ${m.combat_role.toUpperCase()}`
+          pod.append(mHead, mPow, mFoot)
+        } else {
+          const mHead = document.createElement('div')
+          mHead.className = 'pk-pod-head'
+          mHead.textContent = 'Ô trống'
+          const plus = document.createElement('button')
+          plus.type = 'button'
+          plus.className = 'pk-pod-plus'
+          plus.dataset.coopRecruitAlly = activeRoom.room_id
+          plus.disabled = busy
+          plus.textContent = '+'
+          plus.onclick = () => void this.handlers.onRecruitAlly(activeRoom.room_id)
+          const mFoot = document.createElement('span')
+          mFoot.className = 'pk-pod-foot'
+          mFoot.textContent = 'Mời Đồng Hành'
+          pod.append(mHead, plus, mFoot)
+        }
+        pods.append(pod)
       }
-      roomCard.append(membersGrid)
 
-      const actions = document.createElement('div')
-      actions.className = 'material-slot-row'
-      if (activeRoom.members.length < 3) {
-        const allyBtn = document.createElement('button')
-        allyBtn.type = 'button'
-        allyBtn.dataset.coopRecruitAlly = activeRoom.room_id
-        allyBtn.disabled = busy
-        allyBtn.textContent = '+ Chiêu Mộ Đồng Hành Hỗ Trợ (Kích Hào Quang Liên Kích)'
-        allyBtn.onclick = () => void this.handlers.onRecruitAlly(activeRoom.room_id)
-        actions.append(allyBtn)
+      const vsCenter = document.createElement('div')
+      vsCenter.className = 'pk-vs-center'
+      const vsEl = document.createElement('div')
+      vsEl.className = 'pk-vs-emblem'
+      vsEl.textContent = 'VS'
+      const syn = document.createElement('span')
+      syn.className = `pve-badge`
+      syn.textContent = activeRoom.synergy_label
+      vsCenter.append(vsEl, syn)
+
+      const bossBox = document.createElement('div')
+      bossBox.className = 'pk-boss-showcase'
+      const banner = document.createElement('div')
+      banner.className = 'pk-boss-banner'
+      banner.textContent = activeRoom.boss.title
+      const ped = document.createElement('div')
+      ped.className = 'pk-pedestal-stage'
+      ped.innerHTML = `<div class="pk-pedestal-beams"></div><div class="pk-pedestal-ring"></div>`
+      const bossArt = this.handlers.resolvePetAssets?.(activeRoom.boss.boss_pet_id ?? '')
+      const bossImg = bossArt?.spriteUrl ?? bossArt?.portraitUrl
+      if (bossImg) {
+        const img = document.createElement('img')
+        img.className = 'pk-pedestal-sprite'
+        img.src = bossImg
+        img.alt = activeRoom.boss.title
+        img.onerror = () => img.remove()
+        ped.append(img)
       }
-      const startBtn = document.createElement('button')
-      startBtn.type = 'button'
-      startBtn.className = 'btn-primary'
-      startBtn.dataset.coopStartBattle = activeRoom.room_id
-      startBtn.disabled = busy || activeRoom.defeated
-      startBtn.textContent = activeRoom.defeated ? 'Boss Đã Bị Hạ Gục ✓' : 'Xuất Trận Đánh Boss Co-op →'
-      startBtn.onclick = () => void this.handlers.onStartCoopBattle(activeRoom.room_id)
+      const hpLine = document.createElement('div')
+      hpLine.className = 'pk-boss-capture-line'
+      hpLine.textContent = `HP Chung: ${activeRoom.current_hp.toLocaleString('vi-VN')} / ${activeRoom.max_hp.toLocaleString('vi-VN')} (${hpPct}%)`
+      bossBox.append(banner, ped, hpLine)
 
-      const leaveBtn = document.createElement('button')
-      leaveBtn.type = 'button'
-      leaveBtn.textContent = 'Quay lại danh sách Boss'
-      leaveBtn.onclick = () => {
-        this.activeRoomId = null
-        this.render(profile, backendMode, busy)
-      }
-      actions.append(startBtn, leaveBtn)
-      roomCard.append(actions)
+      arenaRow.append(pods, vsCenter, bossBox)
 
-      // 8x8 Tactical Ping Quick-Comms
+      const dock = document.createElement('div')
+      dock.className = 'pk-loadout-dock'
+      dock.style.gridTemplateColumns = '1fr auto'
+
       const pingRow = document.createElement('div')
       pingRow.className = 'material-slot-row'
       for (const [label, cell] of [
-        ['Ping Ô Băng (H3C3)', 18],
-        ['Ping Dồn Ultimate!', 27],
-        ['Ping Bật Khiên Chống 1-Hit!', 36],
+        ['Ping Ô Băng', 18],
+        ['Ping Dồn Ult', 27],
+        ['Ping Bật Khiên', 36],
       ] as [string, number][]) {
         const pb = document.createElement('button')
         pb.type = 'button'
@@ -139,20 +182,38 @@ export class CoopFriendsPanel {
         pb.onclick = () => void this.handlers.onPing(activeRoom.room_id, label, cell)
         pingRow.append(pb)
       }
-      roomCard.append(pingRow)
       if (activeRoom.pings.length > 0) {
-        const feed = document.createElement('div')
-        feed.innerHTML = activeRoom.pings
-          .slice(-4)
-          .map((p) => `<small style="display:block">📍 <strong>${p.sender}</strong>: ${p.message}${p.cell != null ? ` (Ô #${p.cell})` : ''}</small>`)
-          .join('')
-        roomCard.append(feed)
+        const latest = activeRoom.pings[activeRoom.pings.length - 1]
+        const feed = document.createElement('small')
+        feed.style.color = '#aee6ff'
+        feed.textContent = `📍 ${latest.sender}: ${latest.message}`
+        pingRow.append(feed)
       }
 
+      const actions = document.createElement('div')
+      actions.className = 'pk-dock-cta-buttons'
+      const leaveBtn = document.createElement('button')
+      leaveBtn.type = 'button'
+      leaveBtn.textContent = 'Đóng phòng'
+      leaveBtn.onclick = () => {
+        this.activeRoomId = null
+        this.render(profile, backendMode, busy)
+      }
+      const startBtn = document.createElement('button')
+      startBtn.type = 'button'
+      startBtn.className = 'pk-crimson-cta'
+      startBtn.dataset.coopStartBattle = activeRoom.room_id
+      startBtn.disabled = busy || activeRoom.defeated
+      startBtn.textContent = activeRoom.defeated ? 'Boss Đã Hạ ✓' : 'Vào trận Co-op'
+      startBtn.onclick = () => void this.handlers.onStartCoopBattle(activeRoom.room_id)
+      actions.append(leaveBtn, startBtn)
+
+      dock.append(pingRow, actions)
+      roomCard.append(topBar, arenaRow, dock)
       wrap.append(roomCard)
     }
 
-    // Co-op Boss Selection + Join by Invite Code
+    // Join by Invite Code
     const joinRow = document.createElement('div')
     joinRow.className = 'material-slot-row'
     const codeInput = document.createElement('input')
@@ -160,6 +221,7 @@ export class CoopFriendsPanel {
     codeInput.placeholder = 'Nhập Mã Phòng Co-op của bạn bè...'
     const joinBtn = document.createElement('button')
     joinBtn.type = 'button'
+    joinBtn.className = 'pk-cyan-pill'
     joinBtn.textContent = 'Vào Phòng Theo Mã'
     joinBtn.onclick = () => {
       if (codeInput.value.trim()) void this.handlers.onJoinRoom(codeInput.value.trim())
@@ -178,13 +240,13 @@ export class CoopFriendsPanel {
       </div>
       <span class="archetype-badge ${boss.archetype === 'one_hit_glass_executioner' ? 'is-onehit' : ''}">${boss.mechanic_badge}</span>
       <small>${boss.solo_warning}</small>
-      <small>HP Boss: ${boss.max_hp.toLocaleString('vi-VN')} · Thưởng: +${boss.reward_beri} Beri · +${boss.reward_tower_emblems} Ấn Ký · +${boss.reward_friendship_points} Tình Bạn · +${boss.reward_guardian_soul} Hồn Hộ Vệ</small>`
+      <small>HP Boss: ${boss.max_hp.toLocaleString('vi-VN')} · Thưởng: +${boss.reward_beri} Beri · +${boss.reward_tower_emblems} Ấn Ký · +${boss.reward_friendship_points} Tình Bạn</small>`
       const createBtn = document.createElement('button')
       createBtn.type = 'button'
-      createBtn.className = 'btn-primary'
+      createBtn.className = 'pk-crimson-cta'
       createBtn.dataset.coopCreateBoss = boss.id
       createBtn.disabled = busy
-      createBtn.textContent = 'Tạo Phòng Co-op Boss →'
+      createBtn.textContent = 'Tạo Phòng Boss →'
       createBtn.onclick = () => void this.handlers.onCreateRoom(boss.id)
       card.append(createBtn)
       bossGrid.append(card)
@@ -224,7 +286,7 @@ export class CoopFriendsPanel {
       giftBtn.type = 'button'
       giftBtn.dataset.giftFriend = f.friend_player_id
       giftBtn.disabled = busy || f.gifted_today
-      giftBtn.textContent = f.gifted_today ? 'Đã tặng hôm nay ✓' : 'Tặng Quà (+100 Điểm Tình Bạn)'
+      giftBtn.textContent = f.gifted_today ? 'Đã tặng hôm nay ✓' : 'Tặng Quà (+100 Tình Bạn)'
       giftBtn.onclick = () => void this.handlers.onGiftFriend(f.friend_player_id)
       fc.append(giftBtn)
       fGrid.append(fc)
