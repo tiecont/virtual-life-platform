@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_pelagios_01",
     "name": "Wavelet",
     "element": "water",
-    "tier": "common_1",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_1",
+      "tier": "C",
       "material": "pure_energy",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Cho Pet này ở Dạng 1 chibi chiến đấu Pokiwar, nhỏ đáng yêu, đầu lớn thân gọn, lơ lửng lao tới, vây tai xòe thủ thế, mắt tập trung, một giọt nước phép bay sát bên. Giữ tinh linh nước đầu lớn xanh ngọc, mắt lam, hai vây ta"
+      "seed": "Cho Pet này ở Dạng 1 chibi chiến đấu Pokiwar, nhỏ đáng yêu, đầu lớn thân gọn, lơ lửng lao tới, vây tai xòe thủ thế, mắt tập trung, một giọt nước phép bay sát bên. Giữ tinh linh nước đầu lớn xanh ngọc, mắt lam, hai vây ta",
+      "rank": "C",
+      "form": 1
     },
     "attack_style": "ranged",
     "scale_ratio": 0.78,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1195,
-      "atk": 59,
-      "def": 37,
-      "speed": 103,
-      "max_shield": 415,
+      "hp": 1040,
+      "atk": 51,
+      "def": 33,
+      "speed": 94,
+      "max_shield": 364,
       "crit_rate": 0.12
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,9 +139,9 @@
   "skill_cards": [
     {
       "id": "pelagios_rage_01",
-      "name": "Thanh Ba Hải Lụa · Sơ Kích",
+      "name": "Thanh Ba Thủy Cầu · Sơ Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_pelagios_01/card_art_raw.png",
         "sha256": "5d3df4b0005a5324e69140a9a75ba0992e61c1bd394e780e41f44cfc33ba0350",
@@ -148,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "description": "Wavelet đẩy quả cầu nước phép nổ tung thành sóng vòng ngang bàn cờ, thu gom ngọc Mana và gia tăng sức mạnh phép Thủy.",
       "execution_sequence": [
         {
           "step": 1,

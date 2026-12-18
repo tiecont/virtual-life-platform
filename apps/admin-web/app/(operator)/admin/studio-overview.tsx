@@ -2,6 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import {
+  PET_RANKS,
+  RANK_VISUAL_TIERS,
+  isSPlusRank,
+  normalizePetRank,
+  type PetRank,
+} from '@aetheria/asset-manifest-core';
 import { useAdminSession } from '../../../features/operations/modules/shell/presentation/admin-session-context';
 import {
   getAdminCache,
@@ -17,12 +24,18 @@ const versionActions: Record<string, string> = {
   seed: 'Khởi tạo',
 };
 
-const tierLabels: Record<string, string> = {
-  basic: 'Basic',
-  s: 'S',
-  mega: 'Mega',
+const RANK_SHORT: Record<PetRank, string> = {
+  D: 'D',
+  C: 'C',
+  B: 'B',
+  A: 'A',
+  S: 'S',
   legendary: 'Legendary',
-  fixed_legendary: 'Boss',
+  mega: 'Mega',
+  mega_s: 'Mega S',
+  galaxy: 'Galaxy',
+  titan: 'Titan',
+  ancient: 'Ancient',
 };
 
 const elementLabels: Record<string, string> = {
@@ -44,12 +57,16 @@ const roleLabels: Record<string, string> = {
   juggernaut: 'Hủy Diệt',
 };
 
-function petTier(pet: { tier?: string; rank?: string }) {
-  return (pet.tier || pet.rank || 'basic').toLowerCase();
+function resolveRank(pet: { tier?: string; rank?: string }): PetRank {
+  return normalizePetRank(pet.rank) ?? normalizePetRank(pet.tier) ?? 'B';
 }
 
-function formatTier(tier: string) {
-  return tierLabels[tier] ?? tier.toUpperCase();
+function formatRank(rank: PetRank) {
+  return RANK_SHORT[rank];
+}
+
+function formatRankVi(rank: PetRank) {
+  return RANK_VISUAL_TIERS[rank].labelVi;
 }
 
 function formatElement(element: string) {
@@ -64,6 +81,7 @@ export default function StudioOverview({ game }: { game: string }) {
   const [failed, setFailed] = useState(false);
   const [attempt, reload] = useState(0);
   const [filter, setFilter] = useState('');
+  const [rankFilter, setRankFilter] = useState('');
   const [term, search] = useState('');
   useEffect(() => {
     const abort = new AbortController();
@@ -107,14 +125,18 @@ export default function StudioOverview({ game }: { game: string }) {
   });
   const scale = Math.max(1, ...groups.map((g) => g.count));
   const roster = catalog
-    .filter(
-      (p) =>
+    .filter((p) => {
+      const r = resolveRank(p);
+      return (
         (!filter || p.element === filter) &&
-        (p.name + ' ' + petTier(p) + ' ' + formatTier(petTier(p)) + ' ' + p.element + ' ' + formatElement(p.element))
+        (!rankFilter || r === rankFilter) &&
+        (p.name + ' ' + r + ' ' + formatRank(r) + ' ' + formatRankVi(r) + ' dang ' + (p.form ?? 1) + ' ' + p.element + ' ' + formatElement(p.element))
           .toLowerCase()
-          .includes(term.toLowerCase().trim()),
-    )
+          .includes(term.toLowerCase().trim())
+      );
+    })
     .sort((a, b) => Number(bundles.has(b.id)) - Number(bundles.has(a.id)));
+  const sPlusCount = catalog.filter((p) => isSPlusRank(resolveRank(p))).length;
   const audioCount = data?.assets?.filter((a) => a.type === 'audio').length ?? 0;
   const arenaCount = data?.assets?.filter((a) => a.type === 'arena').length ?? 0;
   const vfxCount = data?.assets?.filter((a) => a.type === 'vfx').length ?? 0;
@@ -199,7 +221,7 @@ export default function StudioOverview({ game }: { game: string }) {
             </div>
             <strong>{catalog.length} Pet</strong>
             <p>
-              {elements.length} hệ · {new Set(catalog.map((p) => petTier(p))).size} bậc · {audioCount} SFX ·{' '}
+              {elements.length} hệ · {Math.round(catalog.length / 3)} dòng 3 dạng · {new Set(catalog.map((p) => resolveRank(p))).size}/11 bậc · {sPlusCount} S+ · {audioCount} SFX ·{' '}
               {arenaCount} đấu trường
             </p>
             <nav aria-label="Workspaces">
@@ -212,7 +234,7 @@ export default function StudioOverview({ game }: { game: string }) {
               <div>
                 {matched.slice(0, 3).map((p) => {
                   const key = bundles.get(p.id)?.portrait;
-                  const tier = petTier(p);
+                  const rank = resolveRank(p);
                   return (
                     <Link prefetch={false} key={p.id} href={link(p.id)}>
                       <span className="pet-bust">
@@ -233,7 +255,7 @@ export default function StudioOverview({ game }: { game: string }) {
                       </span>
                       <b>{p.name}</b>
                       <small>
-                        {formatTier(tier)} · {formatElement(p.element)}
+                        {formatRank(rank)} · D{p.form ?? 1} · {formatElement(p.element)}
                       </small>
                     </Link>
                   );
@@ -399,6 +421,14 @@ export default function StudioOverview({ game }: { game: string }) {
                   onChange={(e) => search(e.target.value)}
                 />
               </label>
+              <select aria-label="Lọc Pet theo bậc" value={rankFilter} onChange={(e) => setRankFilter(e.target.value)}>
+                <option value="">Tất cả 11 bậc</option>
+                {PET_RANKS.map((r) => (
+                  <option key={r} value={r}>
+                    {formatRank(r)} · {formatRankVi(r)}
+                  </option>
+                ))}
+              </select>
               <select aria-label="Lọc Pet theo hệ" value={filter} onChange={(e) => setFilter(e.target.value)}>
                 <option value="">Tất cả hệ</option>
                 {elements.map((el) => (
@@ -423,7 +453,7 @@ export default function StudioOverview({ game }: { game: string }) {
                 <tbody>
                   {roster.map((p) => {
                     const asset = bundles.get(p.id);
-                    const tier = petTier(p);
+                    const rank = resolveRank(p);
                     return (
                       <tr key={p.id}>
                         <td>
@@ -458,8 +488,8 @@ export default function StudioOverview({ game }: { game: string }) {
                           </span>
                         </td>
                         <td>
-                          <span className="tier-badge" data-tier={tier}>
-                            {formatTier(tier)}
+                          <span className="tier-badge" data-rank={rank}>
+                            {formatRank(rank)} · D{p.form ?? 1}
                           </span>
                         </td>
                         <td>

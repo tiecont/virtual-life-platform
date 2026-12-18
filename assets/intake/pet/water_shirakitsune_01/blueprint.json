@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_shirakitsune_01",
     "name": "Kitfrost",
     "element": "water",
-    "tier": "common_1",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_1",
+      "tier": "C",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Cho Pet này ở Dạng 1 chibi chiến đấu Pokiwar, nhỏ đáng yêu, đầu lớn thân gọn, đứng bằng bốn chân ngắn chồm nhẹ, mắt lam mở tập trung, ba đuôi nhỏ xòe, ngọc trán sáng tụ mảnh băng. Giữ cáo tuyết con trắng mắt lam, tai hồn"
+      "seed": "Cho Pet này ở Dạng 1 chibi chiến đấu Pokiwar, nhỏ đáng yêu, đầu lớn thân gọn, đứng bằng bốn chân ngắn chồm nhẹ, mắt lam mở tập trung, ba đuôi nhỏ xòe, ngọc trán sáng tụ mảnh băng. Giữ cáo tuyết con trắng mắt lam, tai hồn",
+      "rank": "C",
+      "form": 1
     },
     "attack_style": "ranged",
     "scale_ratio": 0.78,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1205,
-      "atk": 62,
-      "def": 36,
-      "speed": 109,
-      "max_shield": 420,
+      "hp": 1038,
+      "atk": 53,
+      "def": 33,
+      "speed": 96,
+      "max_shield": 361,
       "crit_rate": 0.12
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,9 +139,9 @@
   "skill_cards": [
     {
       "id": "shirakitsune_rage_01",
-      "name": "Hàn Hồ Vĩ Kích · Sơ Kích",
+      "name": "Hàn Hồ Tam Vĩ · Sơ Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_shirakitsune_01/card_art_raw.png",
         "sha256": "6d7409ccabd84f578c3f0ed7425f83dd022993f4ff3d2b4dc0fa1b11e008f371",
@@ -148,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ nhận +78 Khiên và tăng 15% Công trong 2 lượt, giữ lượt.",
+      "description": "Kitfrost xòe ba đuôi băng tinh phóng chùm mảnh băng theo đường chéo nghịch trên bàn cờ, gom ngọc Hệ Thủy và tăng Khiên.",
       "execution_sequence": [
         {
           "step": 1,

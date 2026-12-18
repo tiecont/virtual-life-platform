@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_ignisera_03",
     "name": "Ignisera",
     "element": "fire",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_3",
+      "tier": "A",
       "material": "pure_energy",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Tạo hình tiến hóa cuối của tinh linh lửa thân trắng mắt tím. Mẫu mới là Dạng 2. Phải thay bố cục và hành động để nhận rõ cấp cao nhất. Tư thế bay lao sang phải, hai tay dang rộng thi triển hai ngọn lửa xoắn ốc vàng đỏ ha"
+      "seed": "Tạo hình tiến hóa cuối của tinh linh lửa thân trắng mắt tím. Mẫu mới là Dạng 2. Phải thay bố cục và hành động để nhận rõ cấp cao nhất. Tư thế bay lao sang phải, hai tay dang rộng thi triển hai ngọn lửa xoắn ốc vàng đỏ ha",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1710,
-      "atk": 85,
-      "def": 52,
-      "speed": 116,
-      "max_shield": 561,
+      "hp": 1734,
+      "atk": 91,
+      "def": 57,
+      "speed": 120,
+      "max_shield": 606,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "fire_ignisera_03_seraph_pyre",
-      "name": "Thánh Hỏa Phần Không",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "ignisera_rage_03",
+      "name": "Song Hỏa Xoắn Ốc",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/fire_ignisera_03/card_art_raw.png",
         "sha256": "56ad5a6f28672ef0e21fec4c4f1682ec76373413e65dd8abc9f92525eafd853f",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Ignisera: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Tung hai luồng lửa xoắn ốc quét rực khung bàn cờ, chuyển hóa ngọc thành Ngũ Hành và kích bạo hỏa khí.",
       "execution_sequence": [
         {
           "step": 1,

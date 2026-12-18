@@ -159,7 +159,8 @@ describe('seamless continuous 2D SkinnedPetMesh', () => {
     const spec: PetVisualSpec = {
       id: 'metal_aegis_knight_01',
       element: 'metal',
-      tier: 'basic',
+      rank: 'C',
+      form: 1,
       rig_archetype: 'walker',
     }
     const pet = new PetRig('player', spec, {

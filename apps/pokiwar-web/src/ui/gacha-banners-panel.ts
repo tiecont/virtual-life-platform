@@ -1,5 +1,12 @@
 import type { ResolvedPetAssets } from '../assets/manifest-resolver'
-import { CATALOG_PETS, ELEMENT_LABELS, TIER_LABELS, getPet } from '../combat/catalog'
+import {
+  CATALOG_PETS,
+  ELEMENT_LABELS,
+  RANK_PROFILES,
+  formatRankBadge,
+  formatRankShort,
+  getPet,
+} from '../combat/catalog'
 import type { PlayerProfile } from '../progression/adapter'
 import type { BannerInfo, BannerPullOutcome, PullHistoryEntry } from '../progression/commercial-types'
 
@@ -73,7 +80,8 @@ export class GachaBannersPanel {
 
     // Hero Altar Card
     const hero = document.createElement('section')
-    hero.className = 'commercial-hero-card'
+    hero.className = 'commercial-hero-card rank-frame'
+    hero.dataset.rank = active.featured_pet_rank
 
     const artWrap = document.createElement('div')
     artWrap.style.display = 'flex'
@@ -102,10 +110,11 @@ export class GachaBannersPanel {
     const badges = document.createElement('div')
     badges.className = 'material-slot-row'
     const b1 = document.createElement('span')
-    b1.className = 'sanctuary-merit-pill'
+    b1.className = 'rank-badge'
+    b1.dataset.rank = active.featured_pet_rank
     b1.textContent = active.exclusive_featured
-      ? '★ PET ĐỘC QUYỀN GIỚI HẠN'
-      : `★ Chủ Lực ${TIER_LABELS[active.featured_pet_tier]} · ${ELEMENT_LABELS[active.featured_pet_element]}`
+      ? `★ ĐỘC QUYỀN ${formatRankBadge(active.featured_pet_rank)} · Dạng ${active.featured_pet_form}`
+      : `★ Chủ Lực ${formatRankShort(active.featured_pet_rank)} · Dạng ${active.featured_pet_form} · ${ELEMENT_LABELS[active.featured_pet_element]}`
     badges.append(b1)
     if (active.has_50_50_guarantee) {
       const gPill = document.createElement('span')
@@ -205,15 +214,19 @@ export class GachaBannersPanel {
       const wishCard = document.createElement('section')
       wishCard.className = 'commercial-card'
       const curWish = new Set(pity.wishlist_pet_ids)
-      wishCard.innerHTML = `<strong>Danh Sách Tâm Nguyện (Đã chọn ${curWish.size}/3 Pet Mega/S · Tăng 75% tỷ lệ nổ khi ra SSR)</strong>`
+      wishCard.innerHTML = `<strong>Danh Sách Tâm Nguyện (Đã chọn ${curWish.size}/3 Pet Bậc Cao Dạng 1 · Tăng 75% tỷ lệ nổ khi ra SSR)</strong>`
       const wishGrid = document.createElement('div')
       wishGrid.className = 'material-slot-row'
-      const megaCandidates = CATALOG_PETS.filter((p) => p.tier === 'mega' && !p.fixed_legendary).slice(0, 12)
-      for (const p of megaCandidates) {
+      const wishlistCandidates = [...CATALOG_PETS]
+        .filter((p) => p.form === 1)
+        .sort((a, b) => RANK_PROFILES[b.rank].order - RANK_PROFILES[a.rank].order || a.id.localeCompare(b.id))
+        .slice(0, 12)
+      for (const p of wishlistCandidates) {
         const chip = document.createElement('button')
         chip.type = 'button'
+        chip.dataset.rank = p.rank
         chip.className = `pet-subtab-btn ${curWish.has(p.id) ? 'is-active' : ''}`
-        chip.textContent = `${curWish.has(p.id) ? '★ ' : ''}${p.name}`
+        chip.textContent = `${curWish.has(p.id) ? '★ ' : ''}[${formatRankShort(p.rank)}] ${p.name}`
         chip.onclick = () => {
           const next = new Set(curWish)
           if (next.has(p.id)) next.delete(p.id)
@@ -236,13 +249,16 @@ export class GachaBannersPanel {
       grid.className = 'pull-reveal-grid'
       for (const item of this.lastPull.items) {
         const card = document.createElement('div')
-        card.className = `pull-reveal-card tier-${item.tier}`
+        card.className = `pull-reveal-card rank-frame rank-${item.rank}`
+        card.dataset.rank = item.rank
+        card.dataset.form = String(item.form)
         const pet = getPet(item.pet_id)
         const pArt = this.handlers.resolvePetAssets?.(pet.id)
         const src = pArt?.spriteUrl ?? pArt?.portraitUrl
         card.innerHTML = `${src ? `<img src="${src}" alt="" style="width:68px;height:68px;object-fit:contain">` : ''}
           <div><strong>${item.pet_name}</strong></div>
-          <small>${TIER_LABELS[item.tier]} · ${ELEMENT_LABELS[item.element]}${item.was_featured ? ' · ★ ĐỘC QUYỀN' : ''}${item.was_pity ? ' · PITY' : ''}</small>
+          <span class="rank-badge" data-rank="${item.rank}">${formatRankShort(item.rank)} · Dạng ${item.form}</span>
+          <small>${ELEMENT_LABELS[item.element]}${item.was_featured ? ' · ★ ĐỘC QUYỀN' : ''}${item.was_pity ? ' · PITY' : ''}</small>
           <div><small>${item.grant.kind === 'unlocked_new' ? 'MỞ KHÓA MỚI!' : `Trùng → +${item.grant.shards_awarded} Mảnh`}</small></div>`
         grid.append(card)
       }
@@ -266,7 +282,7 @@ export class GachaBannersPanel {
         for (const row of this.history.slice(0, 20)) {
           const li = document.createElement('li')
           li.style.fontSize = '0.8rem'
-          li.textContent = `#${row.pull_index} [${row.banner_id}] ${row.pet_name} (${TIER_LABELS[row.tier]})${row.was_featured ? ' ★ Featured' : ''}${row.was_pity ? ' · Pity' : ''}${row.converted_shards ? ` → +${row.converted_shards} Mảnh` : ''}`
+          li.textContent = `#${row.pull_index} [${row.banner_id}] ${row.pet_name} (${formatRankShort(row.rank)} · Dạng ${row.form})${row.was_featured ? ' ★ Featured' : ''}${row.was_pity ? ' · Pity' : ''}${row.converted_shards ? ` → +${row.converted_shards} Mảnh` : ''}`
           ul.append(li)
         }
         hist.append(ul)

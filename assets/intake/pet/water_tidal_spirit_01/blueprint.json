@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_tidal_spirit_01",
     "name": "Mizuha",
     "element": "water",
-    "tier": "common_1",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_1",
+      "tier": "A",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "low_predator_coil",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Tiểu linh thú nước bốn chân màu xanh da trời, mắt tím tập trung, mào đầu ba chóp xanh ngọc có hoa văn gợn sóng, tai vây kem viền lam, cổ bèo trắng xếp nếp, đuôi xanh đậm cong ngang và vài giọt nước nổi."
+      "seed": "Tiểu linh thú nước bốn chân màu xanh da trời, mắt tím tập trung, mào đầu ba chóp xanh ngọc có hoa văn gợn sóng, tai vây kem viền lam, cổ bèo trắng xếp nếp, đuôi xanh đậm cong ngang và vài giọt nước nổi.",
+      "rank": "A",
+      "form": 1
     },
     "attack_style": "ranged",
     "scale_ratio": 0.78,
@@ -32,18 +34,21 @@
     },
     "evolution": {
       "next_pet_id": "water_tidal_spirit_02",
-      "min_level": 15,
+      "min_level": 10,
       "stone_cost": 25
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1260,
-      "atk": 60,
-      "def": 38,
-      "speed": 101,
-      "max_shield": 435,
+      "hp": 1328,
+      "atk": 66,
+      "def": 45,
+      "speed": 104,
+      "max_shield": 475,
       "crit_rate": 0.12
-    }
+    },
+    "rank": "A",
+    "form": 1,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,8 +140,8 @@
     {
       "id": "mizuha_rage_01",
       "name": "Thủy Bào Xung Kích",
-      "type": "active_card",
-      "rarity": "common_1",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/water_tidal_spirit_01/cards/mizuha_rage_01_art.png",
         "sha256": "a09f513625ab881802bf208ba862c1c3e7872754265b46a1473153aae03ec968",
@@ -147,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ phóng luồng thủy bào công kích và hồi phục 80‰ Khiên mỗi lượt trong 2 lượt.",
+      "description": "Tiêu 100 Nộ phóng vòng xoáy thủy bào rỗng tâm trên bàn cờ, gom ngọc Khiên và hồi phục hộ giáp.",
       "execution_sequence": [
         {
           "step": 1,

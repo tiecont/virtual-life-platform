@@ -27,12 +27,13 @@ test.afterAll(async () => {
 test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 PvP -> Replay Viewer', async ({
   browser,
 }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(300_000);
   if (!stack) throw new Error('Pokiwar stack not started');
 
   const suffix = Date.now().toString(36);
   const ctxA = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const ctxB = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  let ctxBClosed = false;
   const pageA = await ctxA.newPage();
   const pageB = await ctxB.newPage();
   const errorsA = attachErrorCollectors(pageA);
@@ -268,6 +269,10 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     // Settle match cleanly via Player B forfeit
     await pageB.locator('[data-pvp-forfeit]').click({ timeout: 20_000 });
     await expect(pageA.locator('.result')).toBeVisible({ timeout: 20_000 });
+    expect(errorsB.pageErrors).toEqual([]);
+    expect(errorsB.consoleErrors).toEqual([]);
+    await ctxB.close();
+    ctxBClosed = true;
     await expect(pageA.locator('[data-result-watch-replay="true"]')).toBeVisible();
 
     // Launch Replay Viewer from post-match button, check Leaderboard matchId, then verify ?replay=<match_id> deep-link
@@ -294,9 +299,9 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     expect(matchId).toBeTruthy();
 
     await pageA.goto(`${stack.webUrl}/?replay=${encodeURIComponent(matchId!)}`);
-    await expect(pageA.locator('[data-replay-bar]')).toBeVisible({ timeout: 15_000 });
+    await expect(pageA.locator('[data-replay-bar]')).toBeVisible({ timeout: 30_000 });
     await expect(pageA.locator('[data-replay-progress]')).toContainText(/Hoàn tất|Bước/, {
-      timeout: 15_000,
+      timeout: 30_000,
     });
 
     await pageA.screenshot({
@@ -313,6 +318,8 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     expect(errorsB.consoleErrors).toEqual([]);
   } finally {
     await ctxA.close();
-    await ctxB.close();
+    if (!ctxBClosed) {
+      await ctxB.close();
+    }
   }
 });

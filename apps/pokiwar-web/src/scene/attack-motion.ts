@@ -8,8 +8,9 @@ import { H, PET_X, PET_Y, W } from './paint'
 import { breath, wingCascade, leafVortex } from './signature-fx'
 import { pressure, ribbon } from './performance-fx'
 import { drawElementActionChannel } from './vfx'
-import { hasCustomDeliveryAttack, paintDeliveryAttack } from './delivery-fx'
+import { hasCustomDeliveryAttack, paintDeliveryAttack, resolveRankGameFeel } from './delivery-fx'
 import { getBespokePetEntry, parseBespokeHex } from '../combat/bespoke-registry'
+import type { PetRank } from '../combat/catalog'
 import { isCompiledPerformance } from './skinned-pet-mesh'
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t))
@@ -69,6 +70,7 @@ export async function playAttack(
   arena: Arena, event: EventOf<'pet_action_started'>, playback: Playback,
   element: Element, art: ResolvedPetAssets | undefined, onset?:()=>void,
   cinemaStyle?: string,
+  rankFeelOptions?: { effectiveRank?: PetRank; allowRankPreviewUltimate?: boolean },
 ) {
   const beat = playback.settings.pet_action
   const pet = arena.pets[event.actor], rig = arena.rigs[event.actor]
@@ -150,9 +152,17 @@ export async function playAttack(
   const back = arena.lighting.addChild(new Container())
   const front = arena.effects.addChild(new Container())
   front.alpha=back.alpha=rhythm.opacity
+  const effectiveRank = rankFeelOptions?.effectiveRank ?? rig.spec.effectiveRank ?? rig.spec.rank
+  const petForm = rig.spec.form
+  const allowRankPreviewUltimate = Boolean(rankFeelOptions?.allowRankPreviewUltimate)
+  const rankFeel = resolveRankGameFeel(effectiveRank, petForm)
+  const ultVisualSpec =
+    event.action_kind === 'card_cast'
+      ? (bespokeEntry?.vfx.ultimate ?? (allowRankPreviewUltimate ? bespokeEntry?.rankPreviewUltimate : null))
+      : null
   const backdropTint =
-    event.action_kind === 'card_cast' && bespokeEntry?.vfx.ultimate?.skyBackdropTint
-      ? parseBespokeHex(bespokeEntry.vfx.ultimate.skyBackdropTint, art?.backdropTint ?? 0x131935)
+    ultVisualSpec?.skyBackdropTint
+      ? parseBespokeHex(ultVisualSpec.skyBackdropTint, art?.backdropTint ?? 0x131935)
       : (art?.backdropTint ?? 0x131935)
   const tint = back.addChild(new Graphics().rect(0, 0, W, H).fill(backdropTint))
   const rune = (charged || customDelivery) && arena.effectSprite(art?.runeUrl, back)
@@ -203,6 +213,9 @@ export async function playAttack(
       paintDeliveryAttack({
         delivery: art?.delivery,
         bespokeEntry,
+        effectiveRank,
+        petForm,
+        allowRankPreviewUltimate,
         vfxOverrides: art?.vfxOverrides,
         boardStyle: art?.boardStyle,
         cinemaStyle,
@@ -237,7 +250,7 @@ export async function playAttack(
       })
       return
     }
-    tint.alpha = energy * (charged ? .46 : .16) * (1 - smooth(q) * .17)
+    tint.alpha = energy * rankFeel.actionDimAlpha(event.action_kind) * (1 - smooth(q) * .17)
     if (rune) {
       rune.position.set(home, PET_Y - 35)
       rune.angle = dir * (wind * 26 + time * 42)

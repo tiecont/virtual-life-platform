@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_seraphine_03",
     "name": "Seraphine",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "B",
       "material": "pure_energy",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "winged_majesty",
       "vibe": "ethereal_dreamy",
       "has_wings": true,
-      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Tinh linh trắng bay dẫn đầu với thân chắc hơn, mắt ngọc lục sáng, mũ sao vàng nhiều mặt với hai chóp ngọc lam dài. Hai cánh trắng sẵn có mở rộng thành nhiều lớp "
+      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Tinh linh trắng bay dẫn đầu với thân chắc hơn, mắt ngọc lục sáng, mũ sao vàng nhiều mặt với hai chóp ngọc lam dài. Hai cánh trắng sẵn có mở rộng thành nhiều lớp ",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1758,
-      "atk": 88,
-      "def": 53,
-      "speed": 115,
-      "max_shield": 582,
+      "hp": 1542,
+      "atk": 80,
+      "def": 51,
+      "speed": 114,
+      "max_shield": 547,
       "crit_rate": 0.18
     },
-    "rig_archetype": "flyer"
+    "rig_archetype": "flyer",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +142,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_seraphine_03_celestial_choir",
-      "name": "Thiên Sứ Thánh Phán",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "seraphine_rage_03",
+      "name": "Thánh Huy Kim Cương",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_seraphine_03/card_art_raw.png",
         "sha256": "b309a9b0f7dc06236a5ae880f3496b3137772f3a565e108ffb35a7929380ce11",
@@ -152,7 +156,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Seraphine: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Seraphine mở bốn cánh phát quang hình thoi rực rỡ trên bàn cờ, gom ngọc Khiên bảo hộ toàn diện.",
       "execution_sequence": [
         {
           "step": 1,

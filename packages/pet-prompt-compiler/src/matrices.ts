@@ -4,6 +4,8 @@ import type {
   EntityArchetype,
   MotionRig,
   PetElement,
+  PetForm,
+  PetRank,
   PetTier,
 } from '@aetheria/asset-manifest-core';
 import type {
@@ -715,17 +717,71 @@ export const VIBE_SPECS: Record<VibeTone, { label: string; prompt: string }> = {
   playful_bright: { label: 'Thân thiện – Tươi sáng', prompt: 'spirited, bright, energetic starter companion charm' },
 };
 
+/**
+ * SOP v3.4 11-Rank Visual Budget Pyramid (`D` -> `ancient`):
+ * Humble, grounded, restrained silhouette budgets for Sub-S (`D/C/B/A`, NO Ultimate, NO cosmic sky-domes),
+ * escalating monotonically through `S -> legendary -> mega -> mega_s -> galaxy -> titan -> ancient`.
+ */
+export const RANK_BUDGET_SPECS: Record<PetRank, string> = {
+  D: 'humble grounded starter-grade fantasy creature with 3 clean flat colors, simple compact silhouette, zero armor clutter, zero giant rings or cosmic sky-domes',
+  C: 'grounded novice-warrior spirit with crisp elemental crests or tufts, light natural markings, clean modest silhouette, strictly no heavy relic halos or cosmic aura',
+  B: 'agile elite-grade combat spirit with distinct elemental blades or crests, sharpened vector lines, disciplined silhouette with no grand halo rings or cosmic clutter',
+  A: 'high-command champion spirit with refined layered elemental plates and one bold signature weapon or crest, sharp focus, zero cosmic sky-domes or back halo rings',
+  S: 'crisp S-rank champion silhouette with 1 unmistakable gilded focal crest motif and sleek dynamic trims; forbid giant cosmic galaxy halos',
+  legendary: 'mythic sacred beast/champion with ancient amber rune markings and orbiting elemental motifs',
+  mega: 'high-contrast combat-refined platinum blade armor and sharp biological blades, fierce edge',
+  mega_s: 'wide zoomed-out grand stage composition: small core figure (~45-50% canvas height, tiny <1/12 head for humanoids) dwarfed by colossal towering astral silk crests, wings, scrollwork, or constructs arching far above and expanding 3.5-4x wider left and right (no circular back rings or busy gold trim)',
+  galaxy: 'wide zoomed-out grand stage composition: small core figure (~45-50% canvas height, tiny <1/12 head for humanoids) dwarfed by colossal towering cosmic nebula crests, wings, scrollwork, or constructs arching far above and expanding 3.5-4x wider left and right (no circular back rings or busy gold trim)',
+  titan: 'heavy broad-shouldered colossus silhouette with exposed reactor core and massive geometric seismic plates',
+  ancient: 'surreal divine symmetrical/sacred geometry construct with concentric ancient mandala rings or celestial eyes',
+};
+
+/**
+ * SOP v3.4 3-Form Evolutionary Visual Progression (applies to ALL 11 Ranks `D..ancient`,
+ * sharing ONE unified Rank and ONE shared Level `Lv 1..30`).
+ */
+export const FORM_PROGRESSION_SPECS: Record<
+  PetForm,
+  { label: string; minLevel: number; prompt: string; scaleOffset: number }
+> = {
+  1: {
+    label: 'Dạng 1 (Sơ Khởi · Lv 1–9)',
+    minLevel: 1,
+    prompt:
+      'Form 1 initial evolutionary stage: compact charismatic base proportions preserving the unmistakable lineage motif and face/eye identity of its Rank, restrained ornament budget so Form 2 and Form 3 escalate cleanly',
+    scaleOffset: -0.1,
+  },
+  2: {
+    label: 'Dạng 2 (Trưởng Thành · Lv 10–19)',
+    minLevel: 10,
+    prompt:
+      'Form 2 evolved intermediate stage (unlocked at Lv 10): sharper anatomical crests, expanded weapon or elemental silhouette, matured dynamic battle poise preserving exact Form 1 facial identity and core palette',
+    scaleOffset: 0,
+  },
+  3: {
+    label: 'Dạng 3 (Tối Thượng · Lv 20–30)',
+    minLevel: 20,
+    prompt:
+      'Form 3 apex final evolutionary stage (unlocked at Lv 20): full commanding master silhouette expressing the complete visual budget of its Rank with matured armor, crests, and unmistakable focal silhouette',
+    scaleOffset: 0.08,
+  },
+};
+
 export const TIER_BUDGET_SPECS: Record<PetTier, string> = {
+  D: RANK_BUDGET_SPECS.D,
+  C: RANK_BUDGET_SPECS.C,
+  B: RANK_BUDGET_SPECS.B,
+  A: RANK_BUDGET_SPECS.A,
   common_1: 'minimalist three-color fantasy starter with one hallmark elemental shape in the silhouette, simple dark outlines, zero giant rings or heavy armor',
   common_2: 'evolved intermediate creature, sharper biological crests/fangs, clean vector gradients, still compact',
   common_3: 'final common evolution stage, sleek battle-ready plates and clear elemental accents',
-  S: 'crisp S-rank fixed champion silhouette with 1 unmistakable focal motif and sleek dynamic trims; forbid giant galaxy halos',
-  legendary: 'mythic sacred beast/champion with ancient rune markings and orbiting elemental motifs',
-  mega: 'high-contrast combat-refined armor and sharp biological blades, fierce edge',
-  mega_s: 'wide zoomed-out grand stage composition: small core figure (~45-50% canvas height, tiny <1/12 head for humanoids) dwarfed by colossal towering fantasy crests, wings, scrollwork, or constructs arching far above and expanding 3.5-4x wider left and right (no circular back rings or busy gold trim)',
-  galaxy: 'wide zoomed-out grand stage composition: small core figure (~45-50% canvas height, tiny <1/12 head for humanoids) dwarfed by colossal towering fantasy crests, wings, scrollwork, or constructs arching far above and expanding 3.5-4x wider left and right (no circular back rings or busy gold trim)',
+  S: RANK_BUDGET_SPECS.S,
+  legendary: RANK_BUDGET_SPECS.legendary,
+  mega: RANK_BUDGET_SPECS.mega,
+  mega_s: RANK_BUDGET_SPECS.mega_s,
+  galaxy: RANK_BUDGET_SPECS.galaxy,
   galaxy_awakened: 'awakened transcendent fantasy silhouette with radiant crystalline energy fractures, expanded sweeping filigree crests, and intensified celestial star-aura',
-  titan: 'heavy broad-shouldered colossus silhouette with exposed reactor core and massive geometric plates',
-  ancient: 'surreal divine symmetrical/sacred geometry construct with concentric rings or celestial eyes',
+  titan: RANK_BUDGET_SPECS.titan,
+  ancient: RANK_BUDGET_SPECS.ancient,
   special_fantasy: 'thematic festival/Xianxia/cyberpunk costume flourish while preserving crisp Flash vector clarity',
 };

@@ -29,9 +29,9 @@ export const STUDIO_STEPS: ReadonlyArray<{
   title: string;
   sub: string;
 }> = [
-  { id: 'concept', num: 1, title: 'Ý tưởng & Prompt', sub: 'Trục SOP v3.3 + Live Prompt' },
+  { id: 'concept', num: 1, title: 'Ý tưởng & Prompt', sub: '11 Bậc × 3 Dạng SOP v3.4' },
   { id: 'intake', num: 2, title: 'Ảnh & Âm thanh Raw', sub: 'Upload R2 + Soi 128/200px' },
-  { id: 'blueprint', num: 3, title: 'Blueprint v3.3', sub: 'Rig Registry + Chỉ số' },
+  { id: 'blueprint', num: 3, title: 'Blueprint v3.4', sub: 'Rig Registry + Chỉ số' },
   { id: 'publish', num: 4, title: 'Build & Publish', sub: 'Sim 20 trận + Sandbox + R2' },
 ];
 
@@ -72,6 +72,8 @@ export const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
     axes: {
       element: 'dark',
       tier: 'mega_s',
+      rank: 'mega_s',
+      form: 3,
       material: 'shadow_cloth',
       entity_archetype: 'humanoid_avatar',
       motion_rig: 'floating_hover',
@@ -96,6 +98,8 @@ export const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
     axes: {
       element: 'light',
       tier: 'galaxy',
+      rank: 'galaxy',
+      form: 3,
       material: 'mecha',
       entity_archetype: 'humanoid_avatar',
       motion_rig: 'floating_hover',
@@ -122,6 +126,8 @@ export const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
     axes: {
       element: 'light',
       tier: 'ancient',
+      rank: 'ancient',
+      form: 3,
       material: 'armored_metal',
       entity_archetype: 'living_relic',
       motion_rig: 'radiant_emblem',
@@ -146,6 +152,8 @@ export const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
     axes: {
       element: 'wood',
       tier: 'S',
+      rank: 'S',
+      form: 3,
       material: 'crystal',
       entity_archetype: 'beast_mythic',
       motion_rig: 'grounded_agile',
@@ -170,6 +178,8 @@ export const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
     axes: {
       element: 'fire',
       tier: 'mega_s',
+      rank: 'mega_s',
+      form: 3,
       material: 'mecha',
       entity_archetype: 'humanoid_avatar',
       motion_rig: 'floating_hover',
@@ -205,6 +215,8 @@ export const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
     axes: {
       element: 'wood',
       tier: 'galaxy',
+      rank: 'galaxy',
+      form: 3,
       material: 'crystal',
       entity_archetype: 'beast_mythic',
       motion_rig: 'serpentine_coil',
@@ -240,6 +252,8 @@ export const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
     axes: {
       element: 'water',
       tier: 'galaxy',
+      rank: 'galaxy',
+      form: 3,
       material: 'armored_metal',
       entity_archetype: 'duo_swarm',
       motion_rig: 'floating_hover',

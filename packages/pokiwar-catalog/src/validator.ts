@@ -10,14 +10,20 @@ import {
   ELEMENTS,
   GEM_KINDS,
   ORB_REWARD_KINDS,
-  PET_TIERS,
+  PET_RANKS,
+  RANK_PROFILES,
   RIG_ARCHETYPES,
+  S_PLUS_RANKS,
   STAGE_KINDS,
   STATUS_KINDS,
   TRAJECTORY_PATTERNS,
   ULTIMATE_CINEMA_STYLES,
   ULTIMATE_RULE_KINDS,
   WEAPON_PROP_MOTIFS,
+  isPetForm,
+  isPetRank,
+  isSPlusRank,
+  isSubSRank,
   type CardCatalogEntry,
   type CardEffectSpec,
   type CardsFile,
@@ -27,9 +33,10 @@ import {
   type OrbRewardKind,
   type PassiveCatalogEntry,
   type PetCatalogEntry,
-  type PetTier,
+  type PetForm,
   type PetsFile,
   type RageSkillCatalogEntry,
+  type SPlusPetRank,
   type StageKind,
   type StatusInstance,
   type ValidationResult,
@@ -56,6 +63,16 @@ function isNonEmptyString(value: unknown): value is string {
 
 function isIntInRange(value: unknown, min: number, max: number): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
+}
+
+function validateSafeText(value: unknown, label: string, errors: string[]): void {
+  if (!isNonEmptyString(value)) {
+    errors.push(`${label} must be a non-empty string`);
+    return;
+  }
+  if (value.includes('<')) {
+    errors.push(`${label} must not contain "<"`);
+  }
 }
 
 function validateStatusInstance(
@@ -264,6 +281,7 @@ function validateSkillModifiers(
 
 function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCatalogEntry> {
   const cardsById = new Map<string, CardCatalogEntry>();
+  const seenOwners = new Set<string>();
   if (!isRecord(cardsFile) || cardsFile.schema_version !== 1 || !Array.isArray(cardsFile.cards)) {
     errors.push('cards.json must have schema_version === 1 and a cards array');
     return cardsById;
@@ -275,23 +293,37 @@ function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCa
       errors.push(`${label} must be an object`);
       continue;
     }
+    if ('pet_tier' in raw) {
+      errors.push(`${label}.pet_tier is deprecated; use pet_rank and pet_form`);
+    }
     if (!isNonEmptyString(raw.id)) {
       errors.push(`${label}.id must be a non-empty string`);
     } else if (cardsById.has(raw.id)) {
       errors.push(`Duplicate card id: ${raw.id}`);
     }
-    if (!isNonEmptyString(raw.name)) {
-      errors.push(`${label}.name must be a non-empty string`);
-    }
+    validateSafeText(raw.name, `${label}.name`, errors);
     if (raw.element !== null && !ELEMENTS.includes(raw.element as Element)) {
       errors.push(`${label}.element must be null or a valid element: ${String(raw.element)}`);
     }
-    if (raw.pet_tier !== 's' && raw.pet_tier !== 'mega') {
-      errors.push(`${label}.pet_tier must be "s" or "mega" for ultimate cards, got ${String(raw.pet_tier)}`);
+    if (!isNonEmptyString(raw.owner_pet_id)) {
+      errors.push(`${label}.owner_pet_id must be a non-empty string`);
+    } else if (seenOwners.has(raw.owner_pet_id)) {
+      errors.push(`Duplicate ultimate card owner_pet_id: ${raw.owner_pet_id}`);
+    } else {
+      seenOwners.add(raw.owner_pet_id);
     }
-    if (!isNonEmptyString(raw.description)) {
-      errors.push(`${label}.description must be a non-empty string`);
+    if (
+      typeof raw.pet_rank !== 'string' ||
+      !(S_PLUS_RANKS as readonly string[]).includes(raw.pet_rank)
+    ) {
+      errors.push(
+        `${label}.pet_rank must be an S+ rank (${S_PLUS_RANKS.join('|')}), got ${String(raw.pet_rank)}`,
+      );
     }
+    if (!isPetForm(raw.pet_form)) {
+      errors.push(`${label}.pet_form must be 1, 2, or 3, got ${String(raw.pet_form)}`);
+    }
+    validateSafeText(raw.description, `${label}.description`, errors);
     if (!isRecord(raw.cost)) {
       errors.push(`${label}.cost must be an object`);
     } else {
@@ -355,15 +387,11 @@ function validateSkills(
     } else if (passivesById.has(raw.id)) {
       errors.push(`Duplicate passive id: ${raw.id}`);
     }
-    if (!isNonEmptyString(raw.name)) {
-      errors.push(`${label}.name must be a non-empty string`);
-    }
+    validateSafeText(raw.name, `${label}.name`, errors);
     if (!ELEMENTS.includes(raw.element as Element)) {
       errors.push(`${label}.element is invalid: ${String(raw.element)}`);
     }
-    if (!isNonEmptyString(raw.description)) {
-      errors.push(`${label}.description must be a non-empty string`);
-    }
+    validateSafeText(raw.description, `${label}.description`, errors);
     if (!isRecord(raw.effect) || typeof raw.effect.type !== 'string') {
       errors.push(`${label}.effect must be an object with a string type`);
     } else {
@@ -455,15 +483,11 @@ function validateSkills(
     } else if (rageSkillsById.has(raw.id)) {
       errors.push(`Duplicate rage_skill id: ${raw.id}`);
     }
-    if (!isNonEmptyString(raw.name)) {
-      errors.push(`${label}.name must be a non-empty string`);
-    }
+    validateSafeText(raw.name, `${label}.name`, errors);
     if (!ELEMENTS.includes(raw.element as Element)) {
       errors.push(`${label}.element is invalid: ${String(raw.element)}`);
     }
-    if (!isNonEmptyString(raw.description)) {
-      errors.push(`${label}.description must be a non-empty string`);
-    }
+    validateSafeText(raw.description, `${label}.description`, errors);
     if (!isIntInRange(raw.rage_cost, 1, U16_MAX)) {
       errors.push(`${label}.rage_cost must be an integer in 1..=${U16_MAX}`);
     }
@@ -498,6 +522,11 @@ function validatePets(
       `pets.json must contain at least ${MIN_PET_COUNT} pets, got ${petsFile.pets.length}`,
     );
   }
+  if (petsFile.pets.length % PETS_PER_LINE !== 0) {
+    errors.push(
+      `pets.json pet count must be a multiple of ${PETS_PER_LINE} (0 single-form lines allowed), got ${petsFile.pets.length}`,
+    );
+  }
 
   for (const [index, raw] of petsFile.pets.entries()) {
     const label = `pets[${index}]`;
@@ -505,19 +534,29 @@ function validatePets(
       errors.push(`${label} must be an object`);
       continue;
     }
+    if ('tier' in raw) {
+      errors.push(`${label}.tier is deprecated; use rank and form`);
+    }
+    if ('fixed_legendary' in raw) {
+      errors.push(`${label}.fixed_legendary is deprecated; all 11 ranks use 3-form evolvable progression`);
+    }
     if (!isNonEmptyString(raw.id)) {
       errors.push(`${label}.id must be a non-empty string`);
     } else if (petsById.has(raw.id)) {
       errors.push(`Duplicate pet id: ${raw.id}`);
     }
-    if (!isNonEmptyString(raw.name)) {
-      errors.push(`${label}.name must be a non-empty string`);
-    }
+    validateSafeText(raw.name, `${label}.name`, errors);
     if (!ELEMENTS.includes(raw.element as Element)) {
       errors.push(`${label}.element is invalid: ${String(raw.element)}`);
     }
-    if (!PET_TIERS.includes(raw.tier as PetTier)) {
-      errors.push(`${label}.tier is invalid: ${String(raw.tier)}`);
+    if (!isPetRank(raw.rank)) {
+      errors.push(`${label}.rank is invalid: ${String(raw.rank)} (expected one of ${PET_RANKS.join('|')})`);
+    }
+    if (!isPetForm(raw.form)) {
+      errors.push(`${label}.form must be 1, 2, or 3, got ${String(raw.form)}`);
+    }
+    if (raw.progression_type !== 'evolvable') {
+      errors.push(`${label}.progression_type must be "evolvable", got ${String(raw.progression_type)}`);
     }
     if (!isNonEmptyString(raw.evolution_line)) {
       errors.push(`${label}.evolution_line must be a non-empty string`);
@@ -538,9 +577,6 @@ function validatePets(
     ) {
       errors.push(`${label}.native_facing must be "left" or "right"`);
     }
-    if (raw.fixed_legendary !== undefined && typeof raw.fixed_legendary !== 'boolean') {
-      errors.push(`${label}.fixed_legendary must be a boolean`);
-    }
 
     for (const stat of ['max_hp', 'atk', 'def', 'speed'] as const) {
       if (!isIntInRange(raw[stat], 1, I32_MAX)) {
@@ -555,6 +591,26 @@ function validatePets(
         errors.push(`${label}.${pool} must be an integer in 1..=${U16_MAX}`);
       }
     }
+
+    // Validate stats against canonical (rank, form) band
+    if (isPetRank(raw.rank) && isPetForm(raw.form)) {
+      const band = RANK_PROFILES[raw.rank].statBands[raw.form];
+      const checks: readonly [string, unknown, readonly [number, number]][] = [
+        ['max_hp', raw.max_hp, band.hp],
+        ['atk', raw.atk, band.atk],
+        ['def', raw.def, band.def],
+        ['speed', raw.speed, band.speed],
+        ['max_shield', raw.max_shield, band.shield],
+      ];
+      for (const [statName, val, [min, max]] of checks) {
+        if (typeof val === 'number' && Number.isInteger(val) && (val < min || val > max)) {
+          errors.push(
+            `${label}.${statName} (${val}) outside canonical (${raw.rank}, form ${raw.form}) band [${min}, ${max}]`,
+          );
+        }
+      }
+    }
+
     if (
       raw.combat_role !== undefined &&
       (typeof raw.combat_role !== 'string' || !COMBAT_ROLES.includes(raw.combat_role as never))
@@ -599,7 +655,7 @@ function validatePets(
     }
   }
 
-  // Detect any cycles in evolves_from regardless of tier/element
+  // Detect any cycles in evolves_from
   for (const pet of petsById.values()) {
     const visited = new Set<string>([pet.id]);
     let cursor = pet.evolves_from;
@@ -614,22 +670,11 @@ function validatePets(
         errors.push(`Pet "${pet.id}" references missing evolves_from "${cursor}"`);
         break;
       }
-      if (parent.fixed_legendary) {
-        errors.push(`Pet "${pet.id}" cannot evolve from fixed_legendary pet "${parent.id}"`);
-        break;
-      }
       cursor = parent.evolves_from;
     }
   }
 
-  const evolvablePets = [...petsById.values()].filter((pet) => !pet.fixed_legendary);
-  if (evolvablePets.length < MIN_PET_COUNT || evolvablePets.length % PETS_PER_LINE !== 0) {
-    errors.push(
-      `pets.json evolvable pets count must be at least ${MIN_PET_COUNT} and a multiple of ${PETS_PER_LINE}, got ${evolvablePets.length}`,
-    );
-  }
-
-  // Verify each evolution line: either 1 standalone fixed_legendary (s/mega) or 3 evolvable (basic -> s -> mega)
+  // Verify every evolution line has EXACTLY 3 forms (1 -> 2 -> 3), identical rank & element, strictly increasing stats
   const petsByLine = new Map<string, PetCatalogEntry[]>();
   for (const pet of petsById.values()) {
     const group = petsByLine.get(pet.evolution_line) ?? [];
@@ -645,68 +690,57 @@ function validatePets(
     }
     lineToElement.set(line, linePets[0].element);
 
-    if (linePets.some((pet) => pet.fixed_legendary)) {
-      if (linePets.length !== 1) {
-        errors.push(
-          `Fixed-legendary line "${line}" must contain exactly 1 pet, got ${linePets.length}`,
-        );
-        continue;
-      }
-      const fixed = linePets[0];
-      if (fixed.tier === 'basic') {
-        errors.push(
-          `Fixed-legendary pet "${fixed.id}" must have tier "s" or "mega", got "basic"`,
-        );
-      }
-      if (fixed.evolves_from !== null) {
-        errors.push(`Fixed-legendary pet "${fixed.id}" must have evolves_from === null`);
-      }
+    const lineRanks = new Set(linePets.map((pet) => pet.rank));
+    if (lineRanks.size !== 1) {
+      errors.push(
+        `Evolution line "${line}" must share ONE unified rank across all 3 forms, got: ${[...lineRanks].join(', ')}`,
+      );
       continue;
     }
 
     if (linePets.length !== PETS_PER_LINE) {
       errors.push(
-        `Evolution line "${line}" must have exactly ${PETS_PER_LINE} pets, got ${linePets.length}`,
+        `Evolution line "${line}" must have exactly ${PETS_PER_LINE} forms (0 single-form lines), got ${linePets.length}`,
       );
       continue;
     }
 
-    const byTier = new Map<PetTier, PetCatalogEntry>();
-    let hasDupTier = false;
+    const byForm = new Map<PetForm, PetCatalogEntry>();
+    let hasDupForm = false;
     for (const pet of linePets) {
-      if (byTier.has(pet.tier)) {
-        errors.push(`Evolution line "${line}" has duplicate tier "${pet.tier}"`);
-        hasDupTier = true;
+      if (byForm.has(pet.form)) {
+        errors.push(`Evolution line "${line}" has duplicate form ${pet.form}`);
+        hasDupForm = true;
       } else {
-        byTier.set(pet.tier, pet);
+        byForm.set(pet.form, pet);
       }
     }
-    if (hasDupTier) {
+    if (hasDupForm) {
       continue;
     }
 
-    const basic = byTier.get('basic');
-    const stageS = byTier.get('s');
-    const mega = byTier.get('mega');
-    if (!basic || !stageS || !mega) {
-      errors.push(`Evolution line "${line}" must contain tiers basic, s, and mega`);
+    const form1 = byForm.get(1);
+    const form2 = byForm.get(2);
+    const form3 = byForm.get(3);
+    if (!form1 || !form2 || !form3) {
+      errors.push(`Evolution line "${line}" must contain forms 1, 2, and 3`);
       continue;
     }
 
-    if (basic.evolves_from !== null) {
-      errors.push(`Basic pet "${basic.id}" must have evolves_from === null`);
+    if (form1.evolves_from !== null) {
+      errors.push(`Form 1 pet "${form1.id}" must have evolves_from === null`);
     }
-    if (stageS.evolves_from !== basic.id) {
-      errors.push(`Tier-s pet "${stageS.id}" must evolve from "${basic.id}", got "${stageS.evolves_from}"`);
+    if (form2.evolves_from !== form1.id) {
+      errors.push(`Form 2 pet "${form2.id}" must evolve from "${form1.id}", got "${String(form2.evolves_from)}"`);
     }
-    if (mega.evolves_from !== stageS.id) {
-      errors.push(`Mega pet "${mega.id}" must evolve from "${stageS.id}", got "${mega.evolves_from}"`);
+    if (form3.evolves_from !== form2.id) {
+      errors.push(`Form 3 pet "${form3.id}" must evolve from "${form2.id}", got "${String(form3.evolves_from)}"`);
     }
 
     for (const stat of ['max_hp', 'atk', 'def', 'speed', 'max_shield'] as const) {
-      if (!(basic[stat] < stageS[stat] && stageS[stat] < mega[stat])) {
+      if (!(form1[stat] < form2[stat] && form2[stat] < form3[stat])) {
         errors.push(
-          `Stat "${stat}" must strictly increase across evolution line "${line}" (${basic.id}=${basic[stat]}, ${stageS.id}=${stageS[stat]}, ${mega.id}=${mega[stat]})`,
+          `Stat "${stat}" must strictly increase across evolution line "${line}" (${form1.id}=${form1[stat]}, ${form2.id}=${form2[stat]}, ${form3.id}=${form3[stat]})`,
         );
       }
     }
@@ -789,45 +823,80 @@ function validateLoadouts(
       }
     }
 
-    if (pet?.tier === 'basic') {
-      if (raw.ultimate_card_id !== null) {
-        errors.push(
-          `${label}.ultimate_card_id must be null for basic pet "${pet.id}", got "${String(raw.ultimate_card_id)}"`,
-        );
-      }
-    } else if (raw.ultimate_card_id !== null) {
-      if (!isNonEmptyString(raw.ultimate_card_id)) {
-        errors.push(`${label}.ultimate_card_id must be a non-empty string for S/Mega pets`);
-      } else {
-        if (seenUltimates.has(raw.ultimate_card_id)) {
-          errors.push(`Duplicate ultimate_card_id assignment: "${raw.ultimate_card_id}"`);
+    if (pet && isPetRank(pet.rank)) {
+      if (isSubSRank(pet.rank)) {
+        if (raw.ultimate_card_id !== null) {
+          errors.push(
+            `${label}.ultimate_card_id must be null for Sub-S pet "${pet.id}" (rank "${pet.rank}"), got "${String(raw.ultimate_card_id)}"`,
+          );
+        }
+      } else if (isSPlusRank(pet.rank)) {
+        if (!isNonEmptyString(raw.ultimate_card_id)) {
+          errors.push(
+            `${label}.ultimate_card_id is required for S+ pet "${pet.id}" (rank "${pet.rank}", form ${pet.form})`,
+          );
         } else {
-          seenUltimates.add(raw.ultimate_card_id);
-        }
-        const card = cardsById.get(raw.ultimate_card_id);
-        if (!card) {
-          errors.push(`${label}.ultimate_card_id references unknown card "${raw.ultimate_card_id}"`);
-        } else if (pet) {
-          if (card.element !== null && card.element !== pet.element) {
-            errors.push(
-              `${label}.ultimate_card_id ("${card.id}") element "${card.element}" does not match pet "${pet.id}" ("${pet.element}")`,
-            );
+          if (seenUltimates.has(raw.ultimate_card_id)) {
+            errors.push(`Duplicate ultimate_card_id assignment: "${raw.ultimate_card_id}"`);
+          } else {
+            seenUltimates.add(raw.ultimate_card_id);
           }
-          if (card.pet_tier !== pet.tier) {
-            errors.push(
-              `${label}.ultimate_card_id ("${card.id}") pet_tier "${card.pet_tier}" does not match pet "${pet.id}" ("${pet.tier}")`,
-            );
+          const card = cardsById.get(raw.ultimate_card_id);
+          if (!card) {
+            errors.push(`${label}.ultimate_card_id references unknown card "${raw.ultimate_card_id}"`);
+          } else {
+            if (card.owner_pet_id !== pet.id) {
+              errors.push(
+                `${label}.ultimate_card_id ("${card.id}") owner_pet_id "${card.owner_pet_id}" does not match pet "${pet.id}"`,
+              );
+            }
+            if (card.element !== null && card.element !== pet.element) {
+              errors.push(
+                `${label}.ultimate_card_id ("${card.id}") element "${card.element}" does not match pet "${pet.id}" ("${pet.element}")`,
+              );
+            }
+            if (card.pet_rank !== pet.rank) {
+              errors.push(
+                `${label}.ultimate_card_id ("${card.id}") pet_rank "${card.pet_rank}" does not match pet "${pet.id}" ("${pet.rank}")`,
+              );
+            }
+            if (card.pet_form !== pet.form) {
+              errors.push(
+                `${label}.ultimate_card_id ("${card.id}") pet_form ${card.pet_form} does not match pet "${pet.id}" (form ${pet.form})`,
+              );
+            }
           }
         }
       }
-    } else if (pet) {
-      errors.push(`${label}.ultimate_card_id is required for non-basic pet "${pet.id}" (tier "${pet.tier}")`);
     }
   }
 
   for (const pet of petsById.values()) {
     if (!seenPets.has(pet.id)) {
       errors.push(`Missing loadout for pet "${pet.id}"`);
+    }
+  }
+
+  // Ensure every card's owner_pet_id is a valid S+ pet matching (rank, form)
+  for (const card of cardsById.values()) {
+    const owner = petsById.get(card.owner_pet_id);
+    if (!owner) {
+      errors.push(`Card "${card.id}" owner_pet_id references unknown pet "${card.owner_pet_id}"`);
+    } else if (isPetRank(owner.rank) && !isSPlusRank(owner.rank)) {
+      errors.push(
+        `Card "${card.id}" owner_pet_id "${owner.id}" has Sub-S rank "${owner.rank}" (only S+ pets may own Ultimate cards)`,
+      );
+    } else {
+      if (card.pet_rank !== (owner.rank as SPlusPetRank)) {
+        errors.push(
+          `Card "${card.id}" pet_rank "${card.pet_rank}" does not match owner "${owner.id}" rank "${owner.rank}"`,
+        );
+      }
+      if (card.pet_form !== owner.form) {
+        errors.push(
+          `Card "${card.id}" pet_form ${card.pet_form} does not match owner "${owner.id}" form ${owner.form}`,
+        );
+      }
     }
   }
 }
@@ -871,6 +940,9 @@ function validateCampaigns(
       errors.push(`${label} must be an object`);
       continue;
     }
+    if ('recommended_tier' in raw) {
+      errors.push(`${label}.recommended_tier is deprecated; use recommended_rank and recommended_form`);
+    }
     if (!isNonEmptyString(raw.id)) {
       errors.push(`${label}.id must be a non-empty string`);
     } else if (regionIds.has(raw.id)) {
@@ -887,14 +959,13 @@ function validateCampaigns(
       regionOrders.add(raw.order);
     }
 
-    if (!isNonEmptyString(raw.name)) {
-      errors.push(`${label}.name must be a non-empty string`);
+    validateSafeText(raw.name, `${label}.name`, errors);
+    validateSafeText(raw.description, `${label}.description`, errors);
+    if (!isPetRank(raw.recommended_rank)) {
+      errors.push(`${label}.recommended_rank is invalid: ${String(raw.recommended_rank)}`);
     }
-    if (!isNonEmptyString(raw.description)) {
-      errors.push(`${label}.description must be a non-empty string`);
-    }
-    if (!PET_TIERS.includes(raw.recommended_tier as PetTier)) {
-      errors.push(`${label}.recommended_tier is invalid: ${String(raw.recommended_tier)}`);
+    if (!isPetForm(raw.recommended_form)) {
+      errors.push(`${label}.recommended_form must be 1, 2, or 3, got ${String(raw.recommended_form)}`);
     }
   }
 
@@ -938,9 +1009,7 @@ function validateCampaigns(
       regionKindsCount.set(raw.region_id, kinds);
     }
 
-    if (!isNonEmptyString(raw.name)) {
-      errors.push(`${label}.name must be a non-empty string`);
-    }
+    validateSafeText(raw.name, `${label}.name`, errors);
 
     if (!STAGE_KINDS.includes(raw.stage_kind as StageKind)) {
       errors.push(`${label}.stage_kind is invalid: ${String(raw.stage_kind)}`);
@@ -948,13 +1017,28 @@ function validateCampaigns(
       totalBossCount += 1;
     }
 
-    if (!isNonEmptyString(raw.enemy_pet_id) || !petsById.has(raw.enemy_pet_id)) {
+    const enemyPet = isNonEmptyString(raw.enemy_pet_id) ? petsById.get(raw.enemy_pet_id) : undefined;
+    if (!enemyPet) {
       errors.push(`${label}.enemy_pet_id references unknown pet "${String(raw.enemy_pet_id)}"`);
     }
-    if (!isNonEmptyString(raw.milestone_pet_id) || !petsById.has(raw.milestone_pet_id)) {
+    const milestonePet = isNonEmptyString(raw.milestone_pet_id)
+      ? petsById.get(raw.milestone_pet_id)
+      : undefined;
+    if (!milestonePet) {
       errors.push(
         `${label}.milestone_pet_id references unknown pet "${String(raw.milestone_pet_id)}"`,
       );
+    } else {
+      if (milestonePet.form !== 1) {
+        errors.push(
+          `${label}.milestone_pet_id ("${milestonePet.id}") must grant Form 1 (got form ${milestonePet.form})`,
+        );
+      }
+      if (enemyPet && milestonePet.evolution_line !== enemyPet.evolution_line) {
+        errors.push(
+          `${label}.milestone_pet_id ("${milestonePet.id}", line "${milestonePet.evolution_line}") must belong to enemy_pet_id line "${enemyPet.evolution_line}"`,
+        );
+      }
     }
 
     if (!isIntInRange(raw.enemy_level, 1, maxLevel)) {
@@ -1143,9 +1227,12 @@ function validateProgression(progressionFile: unknown, errors: string[]): number
         errors.push(`${label} must be an object`);
         continue;
       }
-      const pair = `${String(raw.from_tier)}->${String(raw.to_tier)}`;
-      if (pair !== 'basic->s' && pair !== 's->mega') {
-        errors.push(`${label} must evolve basic->s or s->mega, got "${pair}"`);
+      if ('from_tier' in raw || 'to_tier' in raw) {
+        errors.push(`${label} uses deprecated from_tier/to_tier; use from_form/to_form`);
+      }
+      const pair = `${String(raw.from_form)}->${String(raw.to_form)}`;
+      if (pair !== '1->2' && pair !== '2->3') {
+        errors.push(`${label} must evolve 1->2 or 2->3, got "${pair}"`);
       } else if (seenPairs.has(pair)) {
         errors.push(`Duplicate evolution recipe "${pair}"`);
       } else {
@@ -1167,19 +1254,47 @@ function validateProgression(progressionFile: unknown, errors: string[]): number
         }
       }
     }
-    if (!seenPairs.has('basic->s') || !seenPairs.has('s->mega')) {
-      errors.push('progression.json evolutions must cover both basic->s and s->mega');
+    if (!seenPairs.has('1->2') || !seenPairs.has('2->3')) {
+      errors.push('progression.json evolutions must cover both 1->2 and 2->3');
+    }
+  }
+
+  if (!isRecord(progressionFile.rank_evolution_cost_pm)) {
+    errors.push('progression.json rank_evolution_cost_pm must be an object covering all 11 ranks');
+  } else {
+    let prevCost = 0;
+    for (const rank of PET_RANKS) {
+      const val = progressionFile.rank_evolution_cost_pm[rank];
+      if (!isIntInRange(val, 100, U16_MAX)) {
+        errors.push(
+          `progression.json rank_evolution_cost_pm.${rank} must be an integer in 100..=${U16_MAX}`,
+        );
+      } else if (val < prevCost) {
+        errors.push(
+          `progression.json rank_evolution_cost_pm.${rank} (${val}) must not decrease across ranks`,
+        );
+      } else {
+        prevCost = val;
+      }
     }
   }
 
   if (!isRecord(progressionFile.duplicate_shard_conversion)) {
-    errors.push('progression.json duplicate_shard_conversion must be an object');
+    errors.push('progression.json duplicate_shard_conversion must be an object covering all 11 ranks');
   } else {
-    for (const tier of PET_TIERS) {
-      if (!isIntInRange(progressionFile.duplicate_shard_conversion[tier], 1, U16_MAX)) {
+    let prevShards = 0;
+    for (const rank of PET_RANKS) {
+      const val = progressionFile.duplicate_shard_conversion[rank];
+      if (!isIntInRange(val, 1, U16_MAX)) {
         errors.push(
-          `progression.json duplicate_shard_conversion.${tier} must be a positive integer`,
+          `progression.json duplicate_shard_conversion.${rank} must be a positive integer`,
         );
+      } else if (val < prevShards) {
+        errors.push(
+          `progression.json duplicate_shard_conversion.${rank} (${val}) must not decrease across ranks`,
+        );
+      } else {
+        prevShards = val;
       }
     }
   }
@@ -1211,9 +1326,7 @@ function validateProgression(progressionFile: unknown, errors: string[]): number
         seenOrbIds.add(raw.id);
       }
 
-      if (!isNonEmptyString(raw.name)) {
-        errors.push(`${label}.name must be a non-empty string`);
-      }
+      validateSafeText(raw.name, `${label}.name`, errors);
       if (!isIntInRange(raw.beri_open_cost, 0, I32_MAX)) {
         errors.push(`${label}.beri_open_cost must be an integer in 0..=${I32_MAX}`);
       }
@@ -1230,16 +1343,21 @@ function validateProgression(progressionFile: unknown, errors: string[]): number
           errors.push(`${dropLabel} must be an object`);
           continue;
         }
+        if ('pet_tier' in drop) {
+          errors.push(`${dropLabel}.pet_tier is deprecated; use pet_rank`);
+        }
         if (!ORB_REWARD_KINDS.includes(drop.reward_kind as OrbRewardKind)) {
           errors.push(`${dropLabel}.reward_kind is invalid: ${String(drop.reward_kind)}`);
         }
-        const needsPetTier = drop.reward_kind === 'pet' || drop.reward_kind === 'pet_shard';
-        if (needsPetTier) {
-          if (!PET_TIERS.includes(drop.pet_tier as PetTier)) {
-            errors.push(`${dropLabel}.pet_tier must be basic|s|mega for "${String(drop.reward_kind)}"`);
+        const needsPetRank = drop.reward_kind === 'pet' || drop.reward_kind === 'pet_shard';
+        if (needsPetRank) {
+          if (!isPetRank(drop.pet_rank)) {
+            errors.push(
+              `${dropLabel}.pet_rank must be a valid PetRank for "${String(drop.reward_kind)}", got ${String(drop.pet_rank)}`,
+            );
           }
-        } else if (drop.pet_tier !== null) {
-          errors.push(`${dropLabel}.pet_tier must be null for "${String(drop.reward_kind)}"`);
+        } else if (drop.pet_rank !== null) {
+          errors.push(`${dropLabel}.pet_rank must be null for "${String(drop.reward_kind)}"`);
         }
 
         if (!isIntInRange(drop.amount, 1, I32_MAX)) {
@@ -1250,9 +1368,7 @@ function validateProgression(progressionFile: unknown, errors: string[]): number
         } else {
           totalWeight += drop.weight_pm;
         }
-        if (!isNonEmptyString(drop.label)) {
-          errors.push(`${dropLabel}.label must be a non-empty string`);
-        }
+        validateSafeText(drop.label, `${dropLabel}.label`, errors);
       }
 
       if (totalWeight !== PERMILLE_TOTAL) {
@@ -1275,13 +1391,18 @@ export function validateCatalog(bundle: CatalogBundle | unknown): ValidationResu
   const cardsById = validateCards(bundle.cardsFile, errors);
   const { passivesById, rageSkillsById } = validateSkills(bundle.skillsFile, errors);
   const { petsById } = validatePets(bundle.petsFile, errors);
-  if (isRecord(bundle.cardsFile) && Array.isArray(bundle.cardsFile.cards) && isRecord(bundle.petsFile) && Array.isArray(bundle.petsFile.pets)) {
+  if (
+    isRecord(bundle.cardsFile) &&
+    Array.isArray(bundle.cardsFile.cards) &&
+    isRecord(bundle.petsFile) &&
+    Array.isArray(bundle.petsFile.pets)
+  ) {
     const expectedCards = bundle.petsFile.pets.filter(
-      (pet) => isRecord(pet) && (pet.tier === 's' || pet.tier === 'mega'),
+      (pet) => isRecord(pet) && isPetRank(pet.rank) && isSPlusRank(pet.rank),
     ).length;
     if (bundle.cardsFile.cards.length !== expectedCards) {
       errors.push(
-        `cards.json must contain exactly ${expectedCards} ultimate cards (for S and Mega pets), got ${bundle.cardsFile.cards.length}`,
+        `cards.json must contain exactly ${expectedCards} ultimate cards (one per S+ pet form), got ${bundle.cardsFile.cards.length}`,
       );
     }
   }
@@ -1299,16 +1420,6 @@ const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 
 function isFiniteInRange(value: unknown, min: number, max: number): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
-}
-
-function validateSafeText(value: unknown, label: string, errors: string[]): void {
-  if (!isNonEmptyString(value)) {
-    errors.push(`${label} must be a non-empty string`);
-    return;
-  }
-  if (value.includes('<')) {
-    errors.push(`${label} must not contain "<"`);
-  }
 }
 
 function validateHexColor(value: unknown, label: string, errors: string[]): void {
@@ -1353,6 +1464,27 @@ function validateTierActionSpec(value: unknown, label: string, errors: string[])
   }
   if (!isFiniteInRange(value.spinSpeed, -30, 30)) {
     errors.push(`${label}.spinSpeed must be in -30..30`);
+  }
+}
+
+function validateUltimateGrandFinaleSpec(value: unknown, label: string, errors: string[]): void {
+  validateTierActionSpec(value, label, errors);
+  if (!isRecord(value)) return;
+  validateHexColor(value.skyBackdropTint, `${label}.skyBackdropTint`, errors);
+  if (
+    typeof value.atmosphereKind !== 'string' ||
+    !ATMOSPHERE_KINDS.includes(value.atmosphereKind as never)
+  ) {
+    errors.push(`${label}.atmosphereKind is invalid: ${String(value.atmosphereKind)}`);
+  }
+  if (
+    typeof value.climaxMotif !== 'string' ||
+    !WEAPON_PROP_MOTIFS.includes(value.climaxMotif as never)
+  ) {
+    errors.push(`${label}.climaxMotif is invalid: ${String(value.climaxMotif)}`);
+  }
+  if (!isFiniteInRange(value.quakeMul, 0.5, 4.0)) {
+    errors.push(`${label}.quakeMul must be in 0.5..4.0`);
   }
 }
 
@@ -1442,9 +1574,14 @@ export function validateBespokeChoreography(
     }
 
     const entryTag = isNonEmptyString(petId) ? `${label}(${petId})` : label;
+    const catalogPet = isNonEmptyString(petId) ? petsById.get(petId) : undefined;
     validateSafeText(raw.evolutionLine, `${entryTag}.evolutionLine`, errors);
-    if (!isIntInRange(raw.formIndex, 1, 5)) {
-      errors.push(`${entryTag}.formIndex must be an integer in 1..=5`);
+    if (!isPetForm(raw.formIndex)) {
+      errors.push(`${entryTag}.formIndex must be 1, 2, or 3, got ${String(raw.formIndex)}`);
+    } else if (catalogPet && raw.formIndex !== catalogPet.form) {
+      errors.push(
+        `${entryTag}.formIndex (${raw.formIndex}) does not match pets.json form (${catalogPet.form})`,
+      );
     }
     validateSafeText(raw.visualAudit, `${entryTag}.visualAudit`, errors);
 
@@ -1540,7 +1677,6 @@ export function validateBespokeChoreography(
     }
 
     // 2. VFX validation
-    const catalogPet = isNonEmptyString(petId) ? petsById.get(petId) : undefined;
     if (!isRecord(raw.vfx)) {
       errors.push(`${entryTag}.vfx must be an object`);
     } else {
@@ -1548,43 +1684,25 @@ export function validateBespokeChoreography(
       validateTierActionSpec(raw.vfx.elemental, `${entryTag}.vfx.elemental`, errors);
       validateTierActionSpec(raw.vfx.rage, `${entryTag}.vfx.rage`, errors);
       if (raw.vfx.ultimate !== null) {
-        if (catalogPet?.tier === 'basic') {
-          errors.push(`${entryTag}.vfx.ultimate must be null for basic-tier pet`);
-        }
-        validateTierActionSpec(raw.vfx.ultimate, `${entryTag}.vfx.ultimate`, errors);
-        if (isRecord(raw.vfx.ultimate)) {
-          validateHexColor(
-            raw.vfx.ultimate.skyBackdropTint,
-            `${entryTag}.vfx.ultimate.skyBackdropTint`,
-            errors,
+        if (catalogPet && isPetRank(catalogPet.rank) && isSubSRank(catalogPet.rank)) {
+          errors.push(
+            `${entryTag}.vfx.ultimate must be null for Sub-S pet (rank "${catalogPet.rank}")`,
           );
-          if (
-            typeof raw.vfx.ultimate.atmosphereKind !== 'string' ||
-            !ATMOSPHERE_KINDS.includes(raw.vfx.ultimate.atmosphereKind as never)
-          ) {
-            errors.push(
-              `${entryTag}.vfx.ultimate.atmosphereKind is invalid: ${String(raw.vfx.ultimate.atmosphereKind)}`,
-            );
-          }
-          if (
-            typeof raw.vfx.ultimate.climaxMotif !== 'string' ||
-            !WEAPON_PROP_MOTIFS.includes(raw.vfx.ultimate.climaxMotif as never)
-          ) {
-            errors.push(
-              `${entryTag}.vfx.ultimate.climaxMotif is invalid: ${String(raw.vfx.ultimate.climaxMotif)}`,
-            );
-          }
-          if (!isFiniteInRange(raw.vfx.ultimate.quakeMul, 0.5, 4.0)) {
-            errors.push(`${entryTag}.vfx.ultimate.quakeMul must be in 0.5..4.0`);
-          }
         }
-      } else if (
-        catalogPet &&
-        (catalogPet.tier === 's' || catalogPet.tier === 'mega') &&
-        !isDefensiveGuardUltimate(catalogPet)
-      ) {
-        errors.push(`${entryTag}.vfx.ultimate must not be null for ${catalogPet.tier}-tier pet`);
+        validateUltimateGrandFinaleSpec(raw.vfx.ultimate, `${entryTag}.vfx.ultimate`, errors);
+      } else if (catalogPet && isPetRank(catalogPet.rank) && isSPlusRank(catalogPet.rank)) {
+        errors.push(
+          `${entryTag}.vfx.ultimate must not be null for S+ pet (rank "${catalogPet.rank}")`,
+        );
       }
+    }
+
+    if (raw.rankPreviewUltimate !== undefined && raw.rankPreviewUltimate !== null) {
+      validateUltimateGrandFinaleSpec(
+        raw.rankPreviewUltimate,
+        `${entryTag}.rankPreviewUltimate`,
+        errors,
+      );
     }
 
     // 3. Gameplay validation
@@ -1607,8 +1725,10 @@ export function validateBespokeChoreography(
       }
 
       if (g.ultimateCard !== null) {
-        if (catalogPet?.tier === 'basic') {
-          errors.push(`${entryTag}.gameplay.ultimateCard must be null for basic-tier pet`);
+        if (catalogPet && isPetRank(catalogPet.rank) && isSubSRank(catalogPet.rank)) {
+          errors.push(
+            `${entryTag}.gameplay.ultimateCard must be null for Sub-S pet (rank "${catalogPet.rank}")`,
+          );
         }
         if (!isRecord(g.ultimateCard)) {
           errors.push(`${entryTag}.gameplay.ultimateCard must be an object or null`);
@@ -1659,10 +1779,13 @@ export function validateBespokeChoreography(
         }
       } else if (
         catalogPet &&
-        (catalogPet.tier === 's' || catalogPet.tier === 'mega') &&
+        isPetRank(catalogPet.rank) &&
+        isSPlusRank(catalogPet.rank) &&
         !isDefensiveGuardUltimate(catalogPet)
       ) {
-        errors.push(`${entryTag}.gameplay.ultimateCard must not be null for ${catalogPet.tier}-tier pet`);
+        errors.push(
+          `${entryTag}.gameplay.ultimateCard must not be null for S+ pet (rank "${catalogPet.rank}")`,
+        );
       }
     }
   }

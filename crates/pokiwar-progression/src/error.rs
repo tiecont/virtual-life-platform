@@ -109,7 +109,7 @@ impl fmt::Display for ProgressionError {
             Self::PetNotOwned(pet_id) => write!(f, "pet is not owned: {pet_id}"),
             Self::PetAlreadyOwned(pet_id) => write!(f, "target pet is already owned: {pet_id}"),
             Self::StarterMustBeBasic { pet_id } => {
-                write!(f, "starter pet '{pet_id}' must be basic tier")
+                write!(f, "starter pet '{pet_id}' must be form 1")
             }
             Self::InvalidLevel {
                 pet_id,

@@ -2,10 +2,11 @@ import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import {
   CATALOG_REGIONS,
   ELEMENT_LABELS,
-  TIER_LABELS,
+  formatRankShort,
   getDefaultStarterPetId,
   getPet,
   getStagesForRegion,
+  petLabel,
 } from '../combat/catalog'
 import { isStageUnlocked, type PlayerProfile } from '../progression/adapter'
 import { formatMatchupBadge } from './element-matchup'
@@ -64,8 +65,9 @@ export class PvePanel {
       const btn = document.createElement('button')
       btn.type = 'button'
       btn.dataset.regionId = region.id
+      btn.dataset.rank = region.recommended_rank
       btn.setAttribute('aria-pressed', String(this.activeRegionId === region.id))
-      btn.textContent = `${region.order}. ${region.name} (${TIER_LABELS[region.recommended_tier]})`
+      btn.textContent = `${region.order}. ${region.name} (${formatRankShort(region.recommended_rank)} · Dạng ${region.recommended_form})`
       btn.onclick = () => {
         this.activeRegionId = region.id
         if (this.profile) this.render(this.profile, this.busy, this.activeStageId)
@@ -82,7 +84,7 @@ export class PvePanel {
       const pet = getPet(owned.pet_id)
       const opt = document.createElement('option')
       opt.value = pet.id
-      opt.textContent = `${pet.name} (${ELEMENT_LABELS[pet.element]} · Lv${owned.level})`
+      opt.textContent = `${pet.name} (${petLabel(pet)} · ${ELEMENT_LABELS[pet.element]} · Lv${owned.level})`
       if (pet.id === activePetId) opt.selected = true
       select.append(opt)
     }
@@ -111,8 +113,9 @@ export class PvePanel {
       const matchup = formatMatchupBadge(activePet.element, enemy.element)
 
       const card = document.createElement('article')
-      card.className = 'pve-stage-card'
+      card.className = 'pve-stage-card rank-frame'
       card.dataset.element = enemy.element
+      card.dataset.rank = enemy.rank
       if (stage.stage_kind === 'boss') card.classList.add('is-boss')
       if (!unlocked) card.classList.add('is-locked')
       if (activeStageId === stage.id) card.classList.add('is-active')
@@ -133,7 +136,7 @@ export class PvePanel {
       head.append(titleWrap, badge)
 
       const enemyLine = document.createElement('small')
-      enemyLine.textContent = `Đối thủ: ${this.name(enemy.id)} (Lv ${stage.enemy_level})`
+      enemyLine.textContent = `Đối thủ: ${this.name(enemy.id)} (${petLabel(enemy)} · Lv ${stage.enemy_level})`
 
       const matchupPill = document.createElement('span')
       matchupPill.className = `matchup-pill is-${matchup.kind}`

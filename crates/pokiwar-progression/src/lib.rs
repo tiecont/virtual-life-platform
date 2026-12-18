@@ -23,7 +23,7 @@ pub use catalog::{
     CampaignRegion, CampaignStage, CampaignsFile, CaptureOrbConfig, CaptureOrbDropEntry,
     CaptureOrbRewards, CardCatalogEntry, CardsFile, DuplicateShardConversion, ElementStoneReward,
     EvolutionRecipe, LiveCatalogBundle, LoadoutCatalogEntry, LoadoutsFile, OrbRewardKind,
-    PassiveCatalogEntry, PetCatalogEntry, PetLevelEntry, PetTier, PetsFile, ProgressionCatalog,
+    PassiveCatalogEntry, PetCatalogEntry, PetLevelEntry, PetRank, PetsFile, ProgressionCatalog,
     ProgressionFile, RageSkillCatalogEntry, RigArchetype, SkillsFile, StageKind, StageRewards,
     default_catalog_dir, element_name,
 };

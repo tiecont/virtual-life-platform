@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_sylvamane_02",
     "name": "Fernpaw",
     "element": "wood",
-    "tier": "common_2",
+    "tier": "D",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_2",
+      "tier": "D",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Vẽ sprite chiến đấu anime 2D thời game Flash Pokiwar. Ưu tiên hình bóng và nét bút. Viền ngoài đậm theo màu địa phương, nét trong thanh gọn vuốt nhọn. Mỗi vùng màu lớn dùng màu nền và một mảng bóng cel cắt cạnh dứt khoát"
+      "seed": "Vẽ sprite chiến đấu anime 2D thời game Flash Pokiwar. Ưu tiên hình bóng và nét bút. Viền ngoài đậm theo màu địa phương, nét trong thanh gọn vuốt nhọn. Mỗi vùng màu lớn dùng màu nền và một mảng bóng cel cắt cạnh dứt khoát",
+      "rank": "D",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1505,
-      "atk": 74,
-      "def": 47,
-      "speed": 106,
-      "max_shield": 512,
+      "hp": 1085,
+      "atk": 53,
+      "def": 34,
+      "speed": 98,
+      "max_shield": 378,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "D",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "wood_sylvamane_02_fern_strike",
-      "name": "Bờm Lá Cuồng Phong",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "sylvamane_rage_02",
+      "name": "Bờm Lá Cuồng Phong Đột",
+      "type": "rage_skill",
+      "rarity": "D",
       "card_art": {
         "r2_key": "intake/pet/wood_sylvamane_02/card_art_raw.png",
         "sha256": "051a8b983ec6efbe8a093120c798872065c537e480595b7d4fc77b07dd0c1dbd",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Fernpaw: giáng đòn mạnh gây 108 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Fernpaw dựng khiên lá lao vút về trước, mở vòng bảo hộ hình nhẫn rỗng trên bàn cờ thu gom ngọc Khiên và đẩy lùi địch.",
       "execution_sequence": [
         {
           "step": 1,

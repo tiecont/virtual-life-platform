@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_pelagios_03",
     "name": "Pelagios",
     "element": "water",
-    "tier": "common_3",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "C",
       "material": "pure_energy",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "serpentine_coil",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, dang hai vây điều khiển sóng, mào nước ba tầng trong veo, dải khăn tung bay. Giữ tinh linh nước đứng hai chân, mào sóng lớn vuốt ra sau, hai tay vây nước dài, khăn cổ hồng tí"
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, dang hai vây điều khiển sóng, mào nước ba tầng trong veo, dải khăn tung bay. Giữ tinh linh nước đứng hai chân, mào sóng lớn vuốt ra sau, hai tay vây nước dài, khăn cổ hồng tí",
+      "rank": "C",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1735,
-      "atk": 86,
-      "def": 53,
-      "speed": 114,
-      "max_shield": 570,
+      "hp": 1386,
+      "atk": 68,
+      "def": 45,
+      "speed": 108,
+      "max_shield": 486,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_pelagios_03_pelagic_roar",
-      "name": "Hải Vương Nộ Triều",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "pelagios_rage_03",
+      "name": "Hải Vương Song Lãng Quét",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_pelagios_03/card_art_raw.png",
         "sha256": "ef02ca1cecb892fdbc4ec1d581fdfc325a53926e47f4b0e79f0c28dab908c17d",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Pelagios: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Pelagios dang rộng đôi tay vây nước cuốn xoáy vòng biên bàn cờ, hút cạn năng lượng ngọc Hệ để giáng nộ triều.",
       "execution_sequence": [
         {
           "step": 1,

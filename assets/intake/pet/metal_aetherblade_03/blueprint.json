@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_aetherblade_03",
     "name": "Aetherion",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "A",
       "material": "mecha",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Nữ vương cơ giáp trưởng thành tọa ngai cơ khí và vòng lõi lam điều khiển phi kiếm."
+      "seed": "Nữ vương cơ giáp trưởng thành tọa ngai cơ khí và vòng lõi lam điều khiển phi kiếm.",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,12 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1720,
-      "atk": 215,
-      "def": 118,
-      "crit_rate": 0.2
+      "hp": 1756,
+      "atk": 93,
+      "def": 59,
+      "crit_rate": 0.2,
+      "speed": 122,
+      "max_shield": 625
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "flyer",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -132,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_aetherblade_03_sovereign_core",
-      "name": "Aetherion Sovereign Core",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "aetherblade_rage_03",
+      "name": "Vạn Kiếm Quy Tông",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_aetherblade_03/card_art_raw.png",
         "sha256": "ce04ba460f53871229162d53838e54ca1c9cc0ab5e9e28dd73f1a23e9eb4d6d6",
@@ -146,7 +152,7 @@
         "rage": 80
       },
       "cooldown_turns": 2,
-      "description": "Chuyển 4 viên ngọc Mộc thành ngọc Kiếm và giáng trận phi kiếm từ lõi ngai cơ khí theo tổng ngọc Kiếm.",
+      "description": "Kích hoạt màn hình chỉ huy phóng trận phi kiếm tám hướng trên bàn cờ, gom ngọc Kiếm và oanh tạc mục tiêu.",
       "execution_sequence": [
         {
           "step": 1,

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_corvobsidian_03",
     "name": "Corvobsidian",
     "element": "earth",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_3",
+      "tier": "A",
       "material": "shadow_cloth",
       "entity_archetype": "beast_mythic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "winged_majesty",
       "vibe": "mischievous_dark",
       "has_wings": true,
-      "seed": "cho pet này lên dạng 3 đi nhé"
+      "seed": "cho pet này lên dạng 3 đi nhé",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1707,
-      "atk": 85,
-      "def": 52,
-      "speed": 118,
-      "max_shield": 559,
+      "hp": 1758,
+      "atk": 89,
+      "def": 58,
+      "speed": 120,
+      "max_shield": 610,
       "crit_rate": 0.18
     },
-    "rig_archetype": "flyer"
+    "rig_archetype": "flyer",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +142,10 @@
   },
   "skill_cards": [
     {
-      "id": "earth_corvobsidian_03_eclipse_raven",
-      "name": "Bóng Tối Hắc Diện",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "corvobsidian_rage_03",
+      "name": "Vòng Xoáy Lông Hư Không",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/earth_corvobsidian_03/card_art_raw.png",
         "sha256": "d61f3b236c5a174d22ccb1e2558a4d199383d9d4c0b2a60e699411085e2a3dfb",
@@ -152,7 +156,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Corvobsidian: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Giải phóng bão lông quạ tím cuộn vòng rỗng trên bàn cờ, chuyển hóa ngọc thành Ngũ Hành và kích hoạt ấn hút hồn.",
       "execution_sequence": [
         {
           "step": 1,

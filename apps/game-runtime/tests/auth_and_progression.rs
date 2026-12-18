@@ -172,7 +172,7 @@ async fn auth_register_login_guest_upgrade_and_ownership_guards() {
 
 #[tokio::test]
 async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
-    let (app, _) = test_app();
+    let (app, state) = test_app();
 
     let (status, reg) = send_json(
         &app,
@@ -190,13 +190,42 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
     let token = reg["token"].as_str().unwrap().to_string();
     let player_id = reg["account"]["player_id"].as_str().unwrap().to_string();
 
-    // Equip starter card obsidian_crescent_rend onto fire_hac_viem_dao_01 and upgrade it to Lv 2.
+    // SOP v3.4 Ultimate Unlock Gate: Sub-S Pet (Rank B) rejects equipping Ultimate cards.
     let (status, _) = send_json(
         &app,
         Method::POST,
         &format!("/api/pokiwar/v1/profiles/{player_id}/cards/equip"),
         Some(&token),
-        Some(json!({ "pet_id": "fire_hac_viem_dao_01", "card_id": "obsidian_crescent_rend" })),
+        Some(json!({ "pet_id": "fire_hac_viem_dao_01", "card_id": "tide_ripple_guard" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    // Grant Rank S Form 1 Pet (water_tidecrest_01) + water stones to verify S+ equip & card upgrade.
+    {
+        let mut prof = state.store.get_profile(&player_id).await.unwrap();
+        prof.owned_pets.insert(
+            "water_tidecrest_01".into(),
+            pokiwar_progression::OwnedPet {
+                pet_id: "water_tidecrest_01".into(),
+                level: 1,
+                exp: 0,
+                equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: std::collections::BTreeMap::new(),
+            },
+        );
+        prof.element_stones
+            .add(pokiwar_combat_core::Element::Water, 6);
+        state.store.save_profile(&player_id, prof).await.unwrap();
+    }
+
+    let (status, _) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/cards/equip"),
+        Some(&token),
+        Some(json!({ "pet_id": "water_tidecrest_01", "card_id": "tide_ripple_guard" })),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -206,7 +235,7 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
         Method::POST,
         &format!("/api/pokiwar/v1/profiles/{player_id}/cards/upgrade"),
         Some(&token),
-        Some(json!({ "card_id": "obsidian_crescent_rend" })),
+        Some(json!({ "card_id": "tide_ripple_guard" })),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -428,22 +457,25 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
 
     let make_bp = |id: &str,
                    name: &str,
+                   rank: &str,
+                   form: u8,
                    next: Option<&str>,
                    stats: (u64, u64, u64),
                    card: (&str, u64, u64)| {
         let (hp, atk, def) = stats;
         let (card_id, mana, rage) = card;
         json!({
-            "schema_version": "3.3.0",
+            "schema_version": "3.4.0",
             "pet": {
                 "id": id,
                 "name": name,
                 "element": "metal",
-                "tier": "common_1",
+                "rank": rank,
+                "form": form,
                 "progression_type": "evolvable",
-                "design_axes": { "motion_rig": "grounded_agile" },
-                "evolution": next.map(|n| json!({ "next_pet_id": n, "min_level": 10 })),
-                "base_stats": { "hp": hp, "atk": atk, "def": def, "speed": 100, "max_shield": 430 }
+                "design_axes": { "motion_rig": "grounded_agile", "rank": rank, "form": form },
+                "evolution": next.map(|n| json!({ "next_pet_id": n, "min_level": if form == 1 { 10 } else { 20 } })),
+                "base_stats": { "hp": hp, "atk": atk, "def": def, "speed": 100 + u64::from(form) * 8, "max_shield": 460 + u64::from(form) * 85 }
             },
             "choreography": {
                 "motion_rig": "grounded_agile",
@@ -469,9 +501,11 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             make_bp(
                 "metal_aegis_01",
                 "Ferron",
+                "S",
+                1,
                 Some("metal_aegis_02"),
-                (1210, 60, 36),
-                ("ferron_rage_01", 0, 90),
+                (1480, 76, 50),
+                ("ferron_ult_01", 36, 0),
             ),
             "released",
         )
@@ -486,9 +520,11 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             make_bp(
                 "metal_aegis_02",
                 "Aegiron",
+                "S",
+                2,
                 Some("metal_aegis_03"),
-                (1580, 75, 46),
-                ("aegis_steel_flash", 34, 0),
+                (1730, 88, 58),
+                ("aegis_steel_flash", 38, 0),
             ),
             "released",
         )
@@ -503,9 +539,11 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             make_bp(
                 "metal_aegis_03",
                 "Chronometal",
+                "S",
+                3,
                 None,
-                (1990, 94, 58),
-                ("chrono_blade_storm", 38, 0),
+                (2010, 102, 67),
+                ("chrono_blade_storm", 40, 0),
             ),
             "released",
         )
@@ -521,8 +559,10 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             make_bp(
                 "water_draft_01",
                 "Drafty",
+                "C",
+                1,
                 None,
-                (1200, 55, 35),
+                (1020, 52, 33),
                 ("draft_rage", 0, 90),
             ),
             "released",
@@ -547,7 +587,7 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             .as_array()
             .unwrap()
             .len(),
-        base_cards_len + 2
+        base_cards_len + 3
     );
 
     let (status_same, same_res) = send_json(
@@ -646,7 +686,7 @@ async fn world_boss_full_loop_and_runtime_asset_manifest() {
         .current_catalog()
         .pets
         .iter()
-        .find(|p| p.tier == pokiwar_progression::PetTier::Basic)
+        .find(|p| p.form == 1)
         .unwrap()
         .id
         .clone();

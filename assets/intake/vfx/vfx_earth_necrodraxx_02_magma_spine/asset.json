@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Cinderbone — Nham Cốt Chấn Động VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "ancient_stone",
+    "delivery": "crystal_quake",
+    "board_style": "magma_bone",
+    "primary_color": "#FF7E14",
+    "secondary_color": "#DFD1B4",
+    "backdrop_tint": "#1C100A",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 258,
+    "impact_spin": 0.8,
+    "dramatic_dim": 0.08
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_necrodraxx_02_magma_spine/primary.png",
+      "sha256": "64879058433ddb158a99d4c888ba5df9e4b6d0fafac9d0868b6b401ba45576b6",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_necrodraxx_02_magma_spine/impact.png",
+      "sha256": "b07095361dfc8eab981551962052ecc5d039928b366e8ed756eb2bb420540100",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_necrodraxx_02_magma_spine/board_rune.png",
+      "sha256": "54d775d966ff5e3cd6e6038233ee438a4af84c4cb6789fcbd37cc37a5fc26216",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-8b3d09c9",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_necrodraxx_02_magma_spine/v1.0.0-8b3d09c9/",
+    "last_published_at": "2026-12-18T05:11:02.566Z"
+  }
+}

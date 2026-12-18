@@ -2,19 +2,32 @@ import { EventEmitter } from 'node:events';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import {
+  ALL_PET_TIERS,
+  PET_FORMS,
+  PET_RANKS,
+  RANK_VISUAL_TIERS,
+  S_PLUS_RANKS,
+  SUB_S_RANKS,
   evaluateBatchCompatibilityGate,
   evaluateCompatibilityGate,
   formatAssetVersion,
+  getRankIndex,
+  isSPlusRank,
+  normalizePetRank,
   parseAssetVersion,
   satisfiesMinVersion,
   validateAssetManifest,
   validatePetBlueprintV32,
   validatePetBlueprintV33,
+  validatePetBlueprintV34,
   type ActiveAssetRecord,
   type AssetManifestV32,
   type EngineCapabilities,
   type PetBlueprintV32,
   type PetBlueprintV33,
+  type PetBlueprintV34,
+  type PetForm,
+  type PetRank,
 } from '../src/index';
 
 const SHA_A = '9c4f21a87e2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d';
@@ -411,5 +424,156 @@ describe('asset-manifest-core', () => {
       '?list-type=2&prefix=bundles%2F',
       '?continuation-token=page2%26token%3D1&list-type=2&prefix=bundles%2F',
     ]);
+  });
+
+  it('exports the canonical 11-Rank ladder, helpers, and monotonic RANK_VISUAL_TIERS pyramid (SOP v3.4)', () => {
+    expect(PET_RANKS).toEqual([
+      'D',
+      'C',
+      'B',
+      'A',
+      'S',
+      'legendary',
+      'mega',
+      'mega_s',
+      'galaxy',
+      'titan',
+      'ancient',
+    ]);
+    expect(SUB_S_RANKS).toEqual(['D', 'C', 'B', 'A']);
+    expect(S_PLUS_RANKS).toEqual([
+      'S',
+      'legendary',
+      'mega',
+      'mega_s',
+      'galaxy',
+      'titan',
+      'ancient',
+    ]);
+    expect(PET_FORMS).toEqual([1, 2, 3]);
+    for (const rank of PET_RANKS) {
+      expect(ALL_PET_TIERS).toContain(rank);
+    }
+    expect(ALL_PET_TIERS).toContain('common_1');
+    expect(ALL_PET_TIERS).toContain('galaxy_awakened');
+    expect(ALL_PET_TIERS).toContain('special_fantasy');
+
+    PET_RANKS.forEach((rank, idx) => {
+      expect(getRankIndex(rank)).toBe(idx);
+      expect(isSPlusRank(rank)).toBe(idx >= 4);
+      const spec = RANK_VISUAL_TIERS[rank];
+      expect(spec.index).toBe(idx);
+      expect(spec.hasUltimate).toBe(idx >= 4);
+      if (idx < 4) {
+        expect(spec.atmosphereAllowance).toBe('none');
+        expect(spec.shakeMul).toBeGreaterThanOrEqual(0.25);
+        expect(spec.shakeMul).toBeLessThanOrEqual(0.65);
+      } else {
+        expect(spec.atmosphereAllowance).not.toBe('none');
+      }
+      if (idx > 0) {
+        const prev = RANK_VISUAL_TIERS[PET_RANKS[idx - 1]];
+        expect(spec.vfxScale).toBeGreaterThan(prev.vfxScale);
+        expect(spec.shakeMul).toBeGreaterThan(prev.shakeMul);
+        expect(spec.hitstopMs).toBeGreaterThan(prev.hitstopMs);
+      }
+    });
+
+    expect(getRankIndex('unknown')).toBe(-1);
+    expect(normalizePetRank('d')).toBe('D');
+    expect(normalizePetRank('Mega-S')).toBe('mega_s');
+    expect(normalizePetRank('GALAXY_AWAKENED')).toBe('galaxy');
+    expect(normalizePetRank('common_1')).toBe('D');
+    expect(normalizePetRank('special_fantasy')).toBe('legendary');
+    expect(normalizePetRank('not_a_rank')).toBeNull();
+  });
+
+  it('validates SOP v3.4 blueprints & manifests across all 11 ranks × 3 forms and rejects fixed_legendary or invalid evolution/ultimate gates', () => {
+    const manifestV34 = makePetManifest({ manifest_version: '3.4.0' });
+    expect(validateAssetManifest(manifestV34)).toEqual({ valid: true, errors: [] });
+
+    const makeV34Blueprint = (rank: PetRank, form: PetForm): PetBlueprintV34 => ({
+      schema_version: '3.4.0',
+      pet: {
+        id: `test_${rank.toLowerCase()}_0${form}`,
+        name: `Test ${rank} Form ${form}`,
+        element: 'water',
+        tier: rank,
+        rank,
+        form,
+        progression_type: 'evolvable',
+        design_axes: {
+          element: 'water',
+          tier: rank,
+          rank,
+          form,
+          material: 'crystal',
+          entity_archetype: 'beast_mythic',
+          motion_rig: 'floating_hover',
+          cultural_motif: ['xuanhuan'],
+          composition_geometry: 'asymmetric_dynamic',
+          silhouette_anchor: 'flowing_ribbons_tails',
+          vibe: 'regal_mystic',
+          has_wings: false,
+          seed: `Original ${rank} form ${form} water spirit`,
+        },
+        attack_style: 'ranged',
+        scale_ratio: 0.9,
+        acquisition: { methods: ['capture_orb'], album_hint: 'Capture Orb' },
+        evolution:
+          form === 3
+            ? null
+            : { next_pet_id: `test_${rank.toLowerCase()}_0${form + 1}`, min_level: form * 10 },
+        fixed_upgrade: null,
+        base_stats: { hp: 1000 + form * 200, atk: 80 + form * 20, def: 50 + form * 10 },
+      },
+      rendering: {},
+      choreography: {
+        battle_entry: 'simultaneous_idle',
+        motion_rig: 'floating_hover',
+        motion_preset: 'floating_hover',
+      },
+      audio: {},
+      skill_cards: isSPlusRank(rank)
+        ? [{ id: `ult_${rank.toLowerCase()}_0${form}`, type: 'ultimate', rarity: rank }]
+        : [],
+    });
+
+    for (const rank of PET_RANKS) {
+      for (const form of PET_FORMS) {
+        const bp = makeV34Blueprint(rank, form);
+        expect(validatePetBlueprintV34(bp)).toEqual({ valid: true, errors: [] });
+        expect(validatePetBlueprintV33(bp)).toEqual({ valid: true, errors: [] });
+      }
+    }
+
+    // Reject fixed_legendary in v3.4.0 even for ancient rank
+    const legacyFixed = makeV34Blueprint('ancient', 3) as unknown as Record<string, unknown>;
+    (legacyFixed.pet as Record<string, unknown>).progression_type = 'fixed_legendary';
+    const fixedRes = validatePetBlueprintV34(legacyFixed);
+    expect(fixedRes.valid).toBe(false);
+    expect(fixedRes.errors.some((e) => e.includes('SOP v3.4 Law 3'))).toBe(true);
+
+    // Reject null evolution on Form 1 / Form 2 and non-null evolution on Form 3
+    const brokenForm1 = makeV34Blueprint('S', 1);
+    brokenForm1.pet.evolution = null;
+    expect(validatePetBlueprintV34(brokenForm1).valid).toBe(false);
+
+    const brokenForm3 = makeV34Blueprint('S', 3);
+    brokenForm3.pet.evolution = { next_pet_id: 'nope' };
+    expect(validatePetBlueprintV34(brokenForm3).valid).toBe(false);
+
+    // Reject ultimate skill card on Sub-S rank A and empty skill_cards on S+ rank S
+    const subSUlt = makeV34Blueprint('A', 3);
+    subSUlt.skill_cards = [{ id: 'illegal_ult', type: 'ultimate' }];
+    const subSRes = validatePetBlueprintV34(subSUlt);
+    expect(subSRes.valid).toBe(false);
+    expect(subSRes.errors.some((e) => e.includes('Ultimate Gate'))).toBe(true);
+
+    const sPlusNoCard = makeV34Blueprint('S', 1);
+    sPlusNoCard.skill_cards = [];
+    const sPlusRes = validatePetBlueprintV34(sPlusNoCard);
+    expect(sPlusRes.valid).toBe(false);
+    expect(sPlusRes.errors.some((e) => e.includes('Ultimate Gate'))).toBe(true);
   });
 });

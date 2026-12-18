@@ -13,9 +13,7 @@ use axum::{
     http::{HeaderMap, StatusCode, header},
 };
 use pokiwar_combat_core::Element;
-use pokiwar_progression::{
-    OwnedCard, OwnedPet, PetTier, PlayerProfile, PlayerSquads, ProgressionCatalog,
-};
+use pokiwar_progression::{OwnedCard, OwnedPet, PlayerProfile, PlayerSquads, ProgressionCatalog};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -466,13 +464,9 @@ pub async fn seed_dev_accounts(
 
     let mut ranked_pets: Vec<_> = catalog.pets.iter().collect();
     ranked_pets.sort_by(|a, b| {
-        let tier_rank = |t: PetTier| match t {
-            PetTier::Mega => 0u8,
-            PetTier::S => 1,
-            PetTier::Basic => 2,
-        };
-        tier_rank(a.tier)
-            .cmp(&tier_rank(b.tier))
+        b.rank
+            .cmp(&a.rank)
+            .then_with(|| b.form.cmp(&a.form))
             .then_with(|| a.id.cmp(&b.id))
     });
 
@@ -480,14 +474,7 @@ pub async fn seed_dev_accounts(
         let mut ordered = ranked_pets.clone();
         if reverse_lines {
             ordered.reverse();
-            ordered.sort_by(|a, b| {
-                let tier_rank = |t: PetTier| match t {
-                    PetTier::Mega => 0u8,
-                    PetTier::S => 1,
-                    PetTier::Basic => 2,
-                };
-                tier_rank(a.tier).cmp(&tier_rank(b.tier))
-            });
+            ordered.sort_by(|a, b| b.rank.cmp(&a.rank).then_with(|| b.form.cmp(&a.form)));
         }
         ordered
             .into_iter()
@@ -495,17 +482,14 @@ pub async fn seed_dev_accounts(
             .enumerate()
             .map(|(idx, pet)| {
                 let level = if idx == 0 { 12 } else { 10 + ((idx as u8) % 2) };
-                let card = catalog
-                    .loadout_for_pet(&pet.id)
-                    .ok()
-                    .and_then(|l| l.ultimate_card_id.clone())
-                    .or_else(|| {
-                        catalog
-                            .cards
-                            .iter()
-                            .find(|c| c.element == Some(pet.element))
-                            .map(|c| c.id.clone())
-                    });
+                let card = if pet.rank.has_ultimate() {
+                    catalog
+                        .loadout_for_pet(&pet.id)
+                        .ok()
+                        .and_then(|l| l.ultimate_card_id.clone())
+                } else {
+                    None
+                };
                 (pet.id.clone(), level, card)
             })
             .collect()

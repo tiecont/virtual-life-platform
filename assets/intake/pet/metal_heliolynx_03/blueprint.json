@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_heliolynx_03",
     "name": "Heliolynx",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "B",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Thú trưởng thành bốn chân với bờm trắng, đuôi vàng xòe lớn, vây lông vàng cong về sau, vệt xoáy vàng trên ngực, chân lam có móng trắng. Giữ nguyên dáng trụ vững. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ nguyên d"
+      "seed": "Thú trưởng thành bốn chân với bờm trắng, đuôi vàng xòe lớn, vây lông vàng cong về sau, vệt xoáy vàng trên ngực, chân lam có móng trắng. Giữ nguyên dáng trụ vững. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ nguyên d",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1733,
-      "atk": 86,
-      "def": 52,
-      "speed": 118,
-      "max_shield": 572,
+      "hp": 1547,
+      "atk": 78,
+      "def": 51,
+      "speed": 115,
+      "max_shield": 547,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_heliolynx_03_helio_tempest",
-      "name": "Thái Dương Lôi Sư",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "heliolynx_rage_03",
+      "name": "Hoàng Kim Lôi Sư Hống",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_heliolynx_03/card_art_raw.png",
         "sha256": "e9cfbaf0ce5f5b844d88572b6ab0be9015eaef59532d6f8ff1820d3d937cd4a7",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Heliolynx: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Bờm trăng lưỡi liềm khổng lồ bùng sáng, quét xoáy năng lượng mặt trời khắp bàn ngọc và tích tụ Nộ khí.",
       "execution_sequence": [
         {
           "step": 1,

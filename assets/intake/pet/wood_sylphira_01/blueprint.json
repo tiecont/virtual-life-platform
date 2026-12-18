@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_sylphira_01",
     "name": "Sylphira",
     "element": "wood",
-    "tier": "common_1",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_1",
+      "tier": "B",
       "material": "living_flora",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "elemental_crown",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Tinh linh mầm xanh mắt ngọc bích lơ lửng dịu dàng với mũ cánh hoa bích ngọc và dải lụa lá xuân."
+      "seed": "Tinh linh mầm xanh mắt ngọc bích lơ lửng dịu dàng với mũ cánh hoa bích ngọc và dải lụa lá xuân.",
+      "rank": "B",
+      "form": 1
     },
     "attack_style": "ranged",
     "scale_ratio": 0.78,
@@ -33,17 +35,20 @@
     "evolution": {
       "next_pet_id": "wood_midoriel_02",
       "min_level": 10,
-      "stone_cost": 15
+      "stone_cost": 25
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1220,
+      "hp": 1161,
       "atk": 60,
-      "def": 37,
-      "speed": 105,
-      "max_shield": 430,
+      "def": 38,
+      "speed": 100,
+      "max_shield": 415,
       "crit_rate": 0.14
-    }
+    },
+    "rank": "B",
+    "form": 1,
+    "rig_archetype": "flyer"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -136,7 +141,7 @@
       "id": "sylphira_rage_01",
       "name": "Hoa Linh Điệp Vũ",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/wood_sylphira_01/cards/sylphira_rage_01_art.png",
         "sha256": "3f728f481f00cd27124865a5d36d4c8e5b55bcfbd7663261345d582ef35003b6",
@@ -147,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Kỹ năng đặc trưng của Sylphira: Hoa Linh Điệp Vũ.",
+      "description": "Tiêu 100 Nộ phóng hoa trận hình thoi rực rỡ trên bàn cờ, gom ngọc Mana và lan tỏa hương rừng chữa lành.",
       "execution_sequence": [
         {
           "step": 1,

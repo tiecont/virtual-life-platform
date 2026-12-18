@@ -15,11 +15,19 @@ import { actionScale, drawDualRibbon, drawDualWaveRibbon, paintSocketTrails, sca
 import {
   clamp,
   easeOut,
+  resolveRankGameFeel,
   smooth,
   type DeliveryAttackContext,
   type DeliveryImpactContext,
+  type RankGameFeelMetrics,
   type StrikeKind,
 } from './types'
+import {
+  CATALOG_PETS_BY_ID,
+  type AtmosphereAllowance,
+  type PetForm,
+  type PetRank,
+} from '../../combat/catalog'
 
 export interface Vec2 {
   readonly x: number
@@ -96,7 +104,49 @@ function drawLineRot(
     .lineTo(cx + x1 * c - y1 * s, cy + x1 * s + y1 * c)
 }
 
-function resolveTierActionSpec(entry: BespokePetEntry, actionKind: StrikeKind): TierActionSpec {
+function resolveEntryRankAndForm(
+  entry: BespokePetEntry,
+  ctxRank?: PetRank,
+  ctxForm?: PetForm,
+): { rank: PetRank; form: PetForm } {
+  const catalogPet = CATALOG_PETS_BY_ID.get(entry.petId)
+  const rank: PetRank = ctxRank ?? catalogPet?.rank ?? (entry.vfx.ultimate ? 'S' : 'B')
+  const form: PetForm = ctxForm ?? catalogPet?.form ?? entry.formIndex ?? 2
+  return { rank, form }
+}
+
+/**
+ * Resolves the Ultimate finale VFX spec for an entry:
+ * - Authentic gameplay (`allowPreview = false`): strictly returns `entry.vfx.ultimate` (null on Sub-S D..A).
+ * - Combat Studio Rank Feel Preview (`allowPreview = true` with S+ preview rank): falls back to
+ *   `entry.rankPreviewUltimate` or a deterministic preview synthesized from `entry.vfx.rage`.
+ */
+export function resolveBespokeUltimateSpec(
+  entry: BespokePetEntry,
+  rankFeel: RankGameFeelMetrics,
+  allowPreview = false,
+): UltimateGrandFinaleSpec | null {
+  if (!rankFeel.hasUltimate) return null
+  if (entry.vfx.ultimate) return entry.vfx.ultimate
+  if (!allowPreview) return null
+  if (entry.rankPreviewUltimate) return entry.rankPreviewUltimate
+  const base = entry.vfx.rage
+  return {
+    ...base,
+    salvoCount: Math.max(4, base.salvoCount + 2),
+    scaleMul: Math.max(1.2, base.scaleMul * 1.15),
+    skyBackdropTint: '#111633',
+    atmosphereKind: 'aurora_prism_firmament',
+    climaxMotif: base.motif,
+    quakeMul: 1.25,
+  }
+}
+
+function resolveTierActionSpec(
+  entry: BespokePetEntry,
+  actionKind: StrikeKind,
+  ultSpec: UltimateGrandFinaleSpec | null,
+): TierActionSpec {
   switch (actionKind) {
     case 'sword_strike':
       return entry.vfx.basic
@@ -105,7 +155,7 @@ function resolveTierActionSpec(entry: BespokePetEntry, actionKind: StrikeKind): 
     case 'rage_skill':
       return entry.vfx.rage
     case 'card_cast':
-      return entry.vfx.ultimate ?? entry.vfx.rage
+      return ultSpec ?? entry.vfx.rage
     default:
       return entry.vfx.basic
   }
@@ -903,6 +953,141 @@ export function paintBespokeAtmosphere(
 }
 
 /**
+ * Renders rank-gated Ultimate atmosphere escalation across the 8 canonical `AtmosphereAllowance` tiers:
+ * - `none` (D/C/B/A): ZERO sky-dome or cosmic atmosphere.
+ * - `focal` (S): Crisp focal champion crest/ring around caster & target without full-screen takeover.
+ * - `horizon` (legendary): Warm mythic horizon band + rune arc.
+ * - `field` (mega): Grounded kinetic energy field + radiant pillar rails.
+ * - `dome` (mega_s): Layered astral silk dome + bespoke atmosphere (0.72x).
+ * - `cosmic` (galaxy): Full 1088x720 nebula starfield vortex + bespoke atmosphere (1.0x).
+ * - `seismic` (titan): Full 1088x720 reactor core + seismic tectonic floor fissures + bespoke atmosphere (1.1x).
+ * - `sacred` (ancient): Full 1088x720 multi-ring divine Mandala eclipse + sun-crown + bespoke atmosphere (1.18x).
+ */
+export function paintRankAtmosphereTier(
+  backGfx: Graphics,
+  backStage: DeliveryStage,
+  allowance: AtmosphereAllowance,
+  atmosphereKind: AtmosphereKind,
+  primary: number,
+  secondary: number,
+  core: number,
+  progress: number,
+  energy: number,
+  time: number,
+  dir: 1 | -1,
+  homeX: number,
+  targetX: number,
+): void {
+  if (allowance === 'none' || energy <= 0.01) return
+  const env = clamp(energy) * smooth(clamp(progress * 1.45))
+  if (env <= 0.01) return
+  const cx = W * 0.5
+  const cy = H * 0.34
+  const floorY = PET_Y + 76
+
+  if (allowance === 'focal') {
+    // Rank S: Crisp focal crest & emblem without full-screen cosmic sky-dome takeover!
+    backStage.placeRing(homeX, PET_Y - 26, 78 + 54 * easeOut(progress), secondary, env * 0.72, 1, time * 1.4 * dir)
+    backStage.placeRing(targetX, PET_Y - 28, 62 + 68 * easeOut(progress), primary, env * 0.65, 1, -time * 1.6 * dir)
+    backStage.placeGlow(targetX, PET_Y - 30, 128, primary, env * 0.36)
+    drawStarPoly(backGfx, homeX, PET_Y - 28, 8, 52 + 22 * progress, 24 + 10 * progress, time * 0.9 * dir)
+      .stroke({ color: secondary, width: 2.2, alpha: env * 0.62 })
+    return
+  }
+
+  if (allowance === 'horizon') {
+    // Legendary: Warm mythic horizon band + sweeping ancient rune arc
+    backGfx.rect(0, PET_Y - 120, W, 195).fill({ color: primary, alpha: env * 0.14 })
+    backGfx.moveTo(0, PET_Y - 18).lineTo(W, PET_Y - 18).stroke({ color: secondary, width: 3.5, alpha: env * 0.65 })
+    backStage.placeGlow(cx, PET_Y - 30, 260, primary, env * 0.42, 0.48)
+    backStage.placeRing(cx, PET_Y - 24, 210 + 95 * easeOut(progress), secondary, env * 0.62, 0.34, time * 0.9 * dir)
+    for (let i = 0; i < 8; i++) {
+      const rx = (i + 0.5) * (W / 8)
+      drawStarPoly(backGfx, rx, PET_Y - 82 + Math.sin(time * 2 + i) * 14, 4, 14, 5, time + i)
+        .fill({ color: i % 2 === 0 ? secondary : core, alpha: env * 0.52 })
+    }
+    return
+  }
+
+  if (allowance === 'field') {
+    // Mega: Full battleground kinetic weapon-field + energy rail pillars
+    backGfx.rect(0, PET_Y - 170, W, 270).fill({ color: primary, alpha: env * 0.16 })
+    for (let k = -3; k <= 3; k++) {
+      const lx = cx + k * 145
+      backGfx.moveTo(lx, PET_Y - 190).lineTo(lx + dir * 24, floorY + 24)
+        .stroke({ color: k % 2 === 0 ? secondary : primary, width: 2.4, alpha: env * 0.42 })
+    }
+    backStage.placeRing(cx, floorY, 340 + 80 * easeOut(progress), secondary, env * 0.72, 0.24, time * 1.4 * dir)
+    backStage.placeRing(targetX, floorY, 150 + 70 * easeOut(progress), core, env * 0.68, 0.26, -time * 2.1 * dir)
+    backStage.placeGlow(cx, PET_Y - 20, 310, primary, env * 0.46)
+    return
+  }
+
+  if (allowance === 'dome') {
+    // Mega S: Layered arcane astral silk dome + 0.72x bespoke atmosphere
+    paintBespokeAtmosphere(backGfx, backStage, atmosphereKind, primary, secondary, core, progress, energy * 0.72, time, dir)
+    backGfx.ellipse(cx, PET_Y + 40, 480, 340).stroke({ color: secondary, width: 3.5, alpha: env * 0.62 })
+    backGfx.ellipse(cx, PET_Y + 40, 390, 270).stroke({ color: core, width: 2.2, alpha: env * 0.48 })
+    backStage.placeGlow(cx, cy, 320, secondary, env * 0.44)
+    return
+  }
+
+  if (allowance === 'cosmic') {
+    // Galaxy: Full 1088x720 cosmic nebula starfield domain + 1.0x bespoke atmosphere
+    paintBespokeAtmosphere(backGfx, backStage, atmosphereKind, primary, secondary, core, progress, energy, time, dir)
+    backStage.placeGlow(cx, cy, 420, primary, env * 0.52)
+    backStage.placeRing(cx, cy, 240 + 130 * easeOut(progress), secondary, env * 0.78, 0.42, time * 1.5 * dir)
+    backStage.placeRing(cx, cy, 360 + 90 * easeOut(progress), primary, env * 0.56, 0.34, -time * 1.1 * dir)
+    for (let s = 0; s < 22; s++) {
+      const a = s * 2.39996 + time * 0.45 * dir
+      const r = 80 + ((s * 43) % 360)
+      const sx = cx + Math.cos(a) * r
+      const sy = cy + Math.sin(a) * r * 0.58
+      backGfx.circle(sx, sy, 2 + (s % 3) * 1.4).fill({ color: s % 3 === 0 ? core : secondary, alpha: env * 0.85 })
+    }
+    return
+  }
+
+  if (allowance === 'seismic') {
+    // Titan: Full 1088x720 seismic reactor core + tectonic floor-shatter cracks + 1.1x bespoke atmosphere
+    paintBespokeAtmosphere(backGfx, backStage, atmosphereKind, primary, secondary, core, progress, clamp(energy * 1.1), time, dir)
+    backStage.placeGlow(cx, cy + 20, 440, 0xf97316, env * 0.42)
+    backStage.placeRing(cx, cy + 16, 175 + 95 * easeOut(progress), 0x22d3ee, env * 0.85, 1, time * 1.8 * dir)
+    backStage.placeRing(cx, floorY, 390 + 120 * easeOut(progress), 0xf97316, env * 0.82, 0.25, -time * 1.2 * dir)
+    // Seismic floor fracture fissures across arena
+    for (let f = 0; f < 7; f++) {
+      const fx = 110 + f * 145
+      backGfx
+        .moveTo(fx, floorY + 35)
+        .lineTo(fx + (f % 2 === 0 ? 32 : -28), floorY - 8)
+        .lineTo(fx + (f % 2 === 0 ? -18 : 26), floorY - 54)
+        .stroke({ color: f % 2 === 0 ? 0xf97316 : 0x22d3ee, width: 4.5, alpha: env * 0.85 })
+    }
+    return
+  }
+
+  // Ancient (`sacred`): Full 1088x720 multi-ring divine Mandala eclipse + radiant crown + 1.18x bespoke atmosphere
+  paintBespokeAtmosphere(backGfx, backStage, atmosphereKind, primary, secondary, core, progress, clamp(energy * 1.18), time, dir)
+  backStage.placeGlow(cx, cy, 480, 0xfef08a, env * 0.58)
+  backGfx.circle(cx, cy, 86).fill({ color: 0x0b0a18, alpha: env * 0.72 })
+    .stroke({ color: 0xfef08a, width: 6, alpha: env * 0.96 })
+  for (let ring = 0; ring < 3; ring++) {
+    const rr = 138 + ring * 82 + 34 * easeOut(progress)
+    const rot = time * (ring % 2 === 0 ? 1.1 : -0.85) * dir
+    backStage.placeRing(cx, cy, rr, ring === 0 ? 0xfef08a : ring === 1 ? secondary : primary, env * (0.92 - ring * 0.14), 1, rot)
+    drawStarPoly(backGfx, cx, cy, 12, rr * 0.95, rr * 0.74, rot)
+      .stroke({ color: ring === 0 ? 0xfef08a : 0xf59e0b, width: 2.6 - ring * 0.5, alpha: env * (0.78 - ring * 0.16) })
+  }
+  for (let ray = 0; ray < 12; ray++) {
+    const a = (ray / 12) * TAU + time * 0.32 * dir
+    backGfx
+      .moveTo(cx + Math.cos(a) * 115, cy + Math.sin(a) * 115)
+      .lineTo(cx + Math.cos(a) * 520, cy + Math.sin(a) * 520)
+      .stroke({ color: ray % 2 === 0 ? 0xfef08a : secondary, width: 3.2, alpha: env * 0.34 })
+  }
+}
+
+/**
  * Executes any of the 12 TrajectoryPatterns using the Pet's bespoke WeaponPropMotif & emitters.
  */
 export function paintBespokeTrajectory(
@@ -913,6 +1098,7 @@ export function paintBespokeTrajectory(
   emitters: BespokeEmitterSet,
   actionKind: StrikeKind,
   climaxMotif?: WeaponPropMotif,
+  rankFeel?: RankGameFeelMetrics,
 ): void {
   const { backGfx, frontGfx, groundGfx, homeX, targetX, dir, wind, q, decay, time } = ctx
   const energy = wind * (1 - smooth(decay))
@@ -922,6 +1108,8 @@ export function paintBespokeTrajectory(
   const isRage = actionKind === 'rage_skill'
   const isUltimate = actionKind === 'card_cast'
   const act = actionScale(actionKind)
+  const feel = rankFeel ?? resolveRankGameFeel(ctx.effectiveRank, ctx.petForm)
+  const rScale = feel.vfxScale
 
   const primary = hex(spec.primaryColor, ctx.primary)
   const secondary = hex(spec.secondaryColor, ctx.secondary)
@@ -929,10 +1117,10 @@ export function paintBespokeTrajectory(
 
   const targetY = PET_Y - 32
   const floorY = PET_Y + 76
-  const baseScale = clamp(spec.scaleMul * act.scale * (isBasic ? 0.78 : isUltimate ? 1.18 : 1.0)) * 2.2
-  const scale = Math.max(0.55, Math.min(2.6, spec.scaleMul * act.scale * (isBasic ? 0.74 : 1.0)))
-  const rawCount = Math.max(1, Math.round(spec.salvoCount))
-  const count = isBasic ? Math.min(3, rawCount) : isUltimate ? Math.min(14, rawCount + 2) : Math.min(10, rawCount)
+  const baseScale = clamp(spec.scaleMul * act.scale * rScale * (isBasic ? 0.78 : isUltimate ? 1.18 : 1.0)) * 2.2
+  const scale = Math.max(0.45, Math.min(2.9, spec.scaleMul * act.scale * rScale * (isBasic ? 0.74 : 1.0)))
+  const rawCount = Math.max(1, Math.round(spec.salvoCount * (0.85 + (feel.order / 10) * 0.3)))
+  const count = isBasic ? Math.min(3, rawCount) : isUltimate ? Math.min(16, rawCount + 2) : Math.min(10, rawCount)
   const spin = spec.spinSpeed * time * dir
   const sweep = smooth(q)
 
@@ -1313,21 +1501,22 @@ export function paintBespokeTrajectory(
     )
   }
 
-  // Ambient motes for Elemental / Rage / Ultimate (never noisy on Basic)
+  // Ambient motes for Elemental / Rage / Ultimate (never noisy on Basic, scaled by 11-Rank budget)
   if (!isBasic) {
+    const baseMotes = isUltimate ? 24 : isRage ? 16 : 10
     scatterMotes(
       frontStage,
-      isUltimate ? 24 : isRage ? 16 : 10,
+      Math.max(4, Math.round(baseMotes * feel.moteScale)),
       targetX,
       targetY,
-      isUltimate ? 220 : 140,
-      isUltimate ? 165 : 105,
+      (isUltimate ? 220 : 140) * rScale,
+      (isUltimate ? 165 : 105) * rScale,
       dir,
       time,
       q,
       primary,
       secondary,
-      energy * 0.82,
+      energy * Math.min(0.95, 0.62 + (feel.order / 10) * 0.34),
     )
   }
 }
@@ -1360,9 +1549,13 @@ export function paintBespokeAttack(ctx: DeliveryAttackContext): boolean {
     tintOverlay,
   } = ctx
 
-  const spec = resolveTierActionSpec(entry, actionKind)
-  const ultSpec: UltimateGrandFinaleSpec | null =
-    actionKind === 'card_cast' ? entry.vfx.ultimate : null
+  const { rank, form } = resolveEntryRankAndForm(entry, ctx.effectiveRank, ctx.petForm)
+  const rankFeel = resolveRankGameFeel(rank, form)
+  const ultSpec =
+    actionKind === 'card_cast'
+      ? resolveBespokeUltimateSpec(entry, rankFeel, Boolean(ctx.allowRankPreviewUltimate))
+      : null
+  const spec = resolveTierActionSpec(entry, actionKind, ultSpec)
 
   const primary = hex(spec.primaryColor, ctx.primary)
   const secondary = hex(spec.secondaryColor, ctx.secondary)
@@ -1386,22 +1579,23 @@ export function paintBespokeAttack(ctx: DeliveryAttackContext): boolean {
   const isRage = actionKind === 'rage_skill'
   const isUltimate = actionKind === 'card_cast'
 
-  // 4-Tier Visual Separation: Basic Attack ALWAYS leaves tintOverlay.alpha === 0!
-  if (isBasic) {
+  // 11-Rank × 4-Tier Visual Separation:
+  // Basic ALWAYS has tintOverlay.alpha === 0; Sub-S stays crisp & grounded (dim 0..0.08);
+  // S+ Ultimate escalates monotonically from S (0.28) to Ancient (0.82).
+  const targetDim = rankFeel.actionDimAlpha(actionKind)
+  if (isBasic || targetDim <= 0) {
     tintOverlay.alpha = 0
-  } else if (isUltimate) {
-    const skyTint = hex(ultSpec?.skyBackdropTint, ctx.backdropTint)
+  } else if (isUltimate && ultSpec) {
+    const skyTint = hex(ultSpec.skyBackdropTint, ctx.backdropTint)
     tintOverlay.clear().rect(0, 0, W, H).fill(skyTint)
-    tintOverlay.alpha = clamp(energy * 0.62)
-  } else if (isRage) {
-    tintOverlay.alpha = clamp(energy * 0.34)
+    tintOverlay.alpha = clamp(energy * targetDim)
   } else {
-    tintOverlay.alpha = clamp(energy * 0.14)
+    tintOverlay.alpha = clamp(energy * targetDim)
   }
 
-  // Afterimage echoes for Rage & Ultimate
-  if (motion && (isRage || isUltimate)) {
-    const maxEchoes = isUltimate ? 4 : 2
+  // Afterimage echoes for Rage & Ultimate (strictly capped by rank budget!)
+  if (motion && (isRage || isUltimate) && rankFeel.maxEchoes > 0) {
+    const maxEchoes = isUltimate ? rankFeel.maxEchoes : Math.min(2, rankFeel.maxEchoes)
     if (q > 0.2 + echoes.length * 0.16 && echoes.length < maxEchoes && decay <= 0.02) {
       echoes.push({ image: motion.echo(back), birth: time })
     }
@@ -1412,11 +1606,12 @@ export function paintBespokeAttack(ctx: DeliveryAttackContext): boolean {
 
   const emitters = resolveBespokeEmitters(ctx)
 
-  // Phase 1 Atmosphere Backdrop (Ultimate ONLY)
-  if (isUltimate && ultSpec) {
-    paintBespokeAtmosphere(
+  // Phase 1 Rank-Gated Atmosphere Backdrop (Ultimate ONLY, strictly respecting atmosphereAllowance!)
+  if (isUltimate && ultSpec && rankFeel.atmosphereAllowance !== 'none') {
+    paintRankAtmosphereTier(
       backGfx,
       backStage,
+      rankFeel.atmosphereAllowance,
       ultSpec.atmosphereKind,
       primary,
       secondary,
@@ -1425,6 +1620,8 @@ export function paintBespokeAttack(ctx: DeliveryAttackContext): boolean {
       energy,
       time,
       dir,
+      homeX,
+      targetX,
     )
   }
 
@@ -1437,13 +1634,13 @@ export function paintBespokeAttack(ctx: DeliveryAttackContext): boolean {
     const chargePoints =
       emitters.satellites.length > 0 ? emitters.satellites : [emitters.castEmitter]
     for (const pt of chargePoints) {
-      backStage.placeGlow(pt.x, pt.y, (52 + 34 * wind) * act.scale, primary, chargeFade * 0.55)
-      frontStage.placeFlare(pt.x, pt.y, (28 + 20 * wind) * act.scale, core, chargeFade * 0.78, time * 2.2)
+      backStage.placeGlow(pt.x, pt.y, (52 + 34 * wind) * act.scale * rankFeel.vfxScale, primary, chargeFade * 0.55)
+      frontStage.placeFlare(pt.x, pt.y, (28 + 20 * wind) * act.scale * rankFeel.vfxScale, core, chargeFade * 0.78, time * 2.2)
     }
   }
 
   if (q > 0.15 && !isBasic) {
-    pressure(groundGfx, homeX + dir * 40, clamp(q * 1.1), primary, 96 * act.scale)
+    pressure(groundGfx, homeX + dir * 40, clamp(q * 1.1), primary, 96 * act.scale * rankFeel.vfxScale)
   }
 
   // Phase 2 & Phase 3 Trajectory + Motif + Climax choreography
@@ -1455,31 +1652,38 @@ export function paintBespokeAttack(ctx: DeliveryAttackContext): boolean {
     emitters,
     actionKind,
     ultSpec?.climaxMotif,
+    rankFeel,
   )
 
   if (energy > 0.02 && !isBasic) {
     const floorY = PET_Y + 76
-    const coreR = (10 + 18 * smooth(q)) * act.scale
+    const coreR = (10 + 18 * smooth(q)) * act.scale * rankFeel.vfxScale
     frontGfx.circle(targetX, PET_Y - 32, coreR).fill({ color: secondary, alpha: 0.12 * energy * smooth(q) })
-    backGfx.ellipse(homeX, floorY, 64 * act.scale, 12 * act.scale).stroke({ color: primary, width: 1.5, alpha: 0.22 * energy })
+    backGfx.ellipse(homeX, floorY, 64 * act.scale * rankFeel.vfxScale, 12 * act.scale * rankFeel.vfxScale).stroke({ color: primary, width: 1.5, alpha: 0.22 * energy })
   }
 
   return true
 }
 
 /**
- * Renders Bespoke Impact Detonation matching the Pet's motif, colors, and Ultimate `quakeMul`.
+ * Renders Bespoke Impact Detonation matching the Pet's motif, colors, and 11-Rank × 3-Form game-feel budget.
  */
 export function paintBespokeImpact(ctx: DeliveryImpactContext): boolean {
   const entry = ctx.bespokeEntry
   if (!entry || ctx.actionKind === 'guard_buff') return false
 
-  const spec = resolveTierActionSpec(entry, ctx.actionKind)
-  const ultSpec = ctx.actionKind === 'card_cast' ? entry.vfx.ultimate : null
+  const { rank, form } = resolveEntryRankAndForm(entry, ctx.effectiveRank, ctx.petForm)
+  const rankFeel = resolveRankGameFeel(rank, form)
+  const ultSpec =
+    ctx.actionKind === 'card_cast'
+      ? resolveBespokeUltimateSpec(entry, rankFeel, Boolean(ctx.allowRankPreviewUltimate))
+      : null
+  const spec = resolveTierActionSpec(entry, ctx.actionKind, ultSpec)
   const primary = hex(spec.primaryColor, ctx.primary)
   const secondary = hex(spec.secondaryColor, ctx.secondary)
   const core = hex(spec.coreColor, 0xffffff)
-  const quakeMul = ultSpec ? clamp(ultSpec.quakeMul / 3) * 2.2 + 0.8 : 1
+  const rScale = rankFeel.vfxScale
+  const quakeMul = ultSpec ? (clamp(ultSpec.quakeMul / 3) * 1.45 + 0.7) * Math.max(0.95, rScale) : rScale
 
   const {
     actionKind,
@@ -1502,7 +1706,7 @@ export function paintBespokeImpact(ctx: DeliveryImpactContext): boolean {
   const decay = 1 - smooth(q)
   const blast = easeOut(q)
   const advBoost = elementRelation === 'advantage' ? 1.22 : 1.0
-  const burstSize = (charged ? 235 : 160) * act.scale * advBoost * (actionKind === 'card_cast' ? quakeMul : 1)
+  const burstSize = (charged ? 235 : 160) * act.scale * rScale * advBoost * (actionKind === 'card_cast' && ultSpec ? Math.max(1, quakeMul * 0.85) : 1)
 
   flash.clear()
   backFlash.clear()
@@ -1527,14 +1731,14 @@ export function paintBespokeImpact(ctx: DeliveryImpactContext): boolean {
 
   if (frontStage) {
     frontStage.beginFrame()
-    frontStage.placeRing(pointX, pointY, (42 + 168 * blast) * act.scale * advBoost, secondary, decay * 0.94)
+    frontStage.placeRing(pointX, pointY, (42 + 168 * blast) * act.scale * rScale * advBoost, secondary, decay * 0.94)
     if (q > 0.14) {
       const q2 = clamp((q - 0.14) / 0.86)
       frontStage.placeRing(pointX, pointY, (32 + 205 * easeOut(q2)) * act.scale * advBoost * quakeMul, primary, (1 - smooth(q2)) * 0.8)
     }
     if (flare > 0.01) {
       frontStage.placeGlow(pointX, pointY, 96 * act.scale * flare * quakeMul, core, flare * 0.92)
-      frontStage.placeFlare(pointX, pointY, 134 * act.scale * (0.6 + 0.6 * flare), secondary, flare * 0.98, recoil * q * 0.8)
+      frontStage.placeFlare(pointX, pointY, 134 * act.scale * rScale * (0.6 + 0.6 * flare), secondary, flare * 0.98, recoil * q * 0.8)
     }
 
     // Bespoke motif impact shard echo right in the impact flash (local 0,0 = pointX,pointY)
@@ -1546,7 +1750,7 @@ export function paintBespokeImpact(ctx: DeliveryImpactContext): boolean {
       0,
       0,
       recoil * (0.35 + blast * 0.65),
-      Math.max(0.65, spec.scaleMul * act.scale * (0.55 + 0.5 * blast)),
+      Math.max(0.55, spec.scaleMul * act.scale * rScale * (0.55 + 0.5 * blast)),
       recoil,
       primary,
       secondary,
@@ -1556,8 +1760,8 @@ export function paintBespokeImpact(ctx: DeliveryImpactContext): boolean {
       0,
     )
 
-    // Radiating sparks
-    const sparkCount = Math.round((charged ? 24 : 14) * act.countMul)
+    // Radiating sparks (scaled by rank mote budget)
+    const sparkCount = Math.max(6, Math.round((charged ? 24 : 14) * act.countMul * rankFeel.moteScale))
     for (let i = 0; i < sparkCount; i++) {
       const theta = i * 2.39996 + recoil * 0.4
       const speed = (68 + (i % 5) * 44) * act.scale * advBoost * quakeMul
@@ -1572,12 +1776,12 @@ export function paintBespokeImpact(ctx: DeliveryImpactContext): boolean {
       }
     }
 
-    // Ultimate Climax Quake Shockwave
-    if (actionKind === 'card_cast') {
+    // Ultimate Climax Quake Shockwave (S+ only)
+    if (actionKind === 'card_cast' && ultSpec) {
       const dome = (95 + 225 * blast) * quakeMul
       frontStage.placeRing(pointX, pointY, dome, core, decay * 0.96, 1)
       frontStage.placeGlow(pointX, pointY, dome * 1.15, secondary, decay * 0.72)
-      flash.circle(0, 0, Math.min(260, dome * 0.52)).stroke({ color: secondary, width: 6 * decay, alpha: 0.9 * decay })
+      flash.circle(0, 0, Math.min(280, dome * 0.52)).stroke({ color: secondary, width: 6 * decay, alpha: 0.9 * decay })
     }
   }
 

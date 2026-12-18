@@ -363,24 +363,24 @@ export class HubShell {
       const title = document.createElement('strong')
       title.textContent = 'Đấu Thử Pet Studio (3 Dạng)'
       const subtitle = document.createElement('small')
-      subtitle.textContent = `${left.basic.name} (${left.lineId}) vs ${right.basic.name} (${right.lineId})`
+      subtitle.textContent = `${left.form1.name} (${left.lineId}) vs ${right.form1.name} (${right.lineId})`
       titleBox.append(title, subtitle)
 
       const btns = document.createElement('div')
       btns.className = 'studio-duel-actions'
-      const tiers: { key: 'basic' | 's' | 'mega'; label: string }[] = [
-        { key: 'basic', label: `Dạng 1: ${left.basic.name} vs ${right.basic.name}` },
-        { key: 's', label: `Dạng 2: ${left.s.name} vs ${right.s.name}` },
-        { key: 'mega', label: `Dạng 3: ${left.mega.name} vs ${right.mega.name}` },
+      const forms: { key: 'form1' | 'form2' | 'form3'; label: string }[] = [
+        { key: 'form1', label: `Dạng 1: ${left.form1.name} vs ${right.form1.name}` },
+        { key: 'form2', label: `Dạng 2: ${left.form2.name} vs ${right.form2.name}` },
+        { key: 'form3', label: `Dạng 3: ${left.form3.name} vs ${right.form3.name}` },
       ]
-      for (const tierSpec of tiers) {
+      for (const formSpec of forms) {
         const btn = document.createElement('button')
         btn.type = 'button'
         btn.className = 'btn-primary'
-        btn.dataset.studioTier = tierSpec.key
+        btn.dataset.studioForm = formSpec.key
         btn.disabled = busy
-        btn.textContent = tierSpec.label
-        btn.onclick = () => this.handlers.onQuickStudioDuel!(left[tierSpec.key].id, right[tierSpec.key].id)
+        btn.textContent = formSpec.label
+        btn.onclick = () => this.handlers.onQuickStudioDuel!(left[formSpec.key].id, right[formSpec.key].id)
         btns.append(btn)
       }
 
@@ -458,7 +458,7 @@ export class HubShell {
     const trios = getEvolutionLineTrios()
     if (trios.length < 2) return null
     const manifestTrios = this.handlers.resolvePetAssets
-      ? trios.filter((trio) => this.handlers.resolvePetAssets!(trio.basic.id).source === 'manifest')
+      ? trios.filter((trio) => this.handlers.resolvePetAssets!(trio.form1.id).source === 'manifest')
       : []
     const pool = manifestTrios.length >= 2 ? manifestTrios : trios
     return [pool[pool.length - 2], pool[pool.length - 1]]

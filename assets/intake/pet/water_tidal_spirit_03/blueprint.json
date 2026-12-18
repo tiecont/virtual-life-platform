@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_tidal_spirit_03",
     "name": "Watatsumi",
     "element": "water",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "A",
       "material": "organic",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Hải vương tinh linh nước tối thượng lơ lửng, bờm nước trắng xanh ngọc nhiều ngọn phát sáng rực rỡ, giáp ngực ngọc bích trắng thanh mảnh có bảo ngọc lam giữa ngực, hai tay vây dài như tay áo thủy triều, đuôi hải long lam chia thùy uy nghi."
+      "seed": "Hải vương tinh linh nước tối thượng lơ lửng, bờm nước trắng xanh ngọc nhiều ngọn phát sáng rực rỡ, giáp ngực ngọc bích trắng thanh mảnh có bảo ngọc lam giữa ngực, hai tay vây dài như tay áo thủy triều, đuôi hải long lam chia thùy uy nghi.",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1.04,
@@ -34,13 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1740,
-      "atk": 85,
-      "def": 51,
-      "speed": 113,
-      "max_shield": 585,
+      "hp": 1755,
+      "atk": 88,
+      "def": 58,
+      "speed": 120,
+      "max_shield": 619,
       "crit_rate": 0.16
-    }
+    },
+    "rank": "A",
+    "form": 3,
+    "rig_archetype": "flyer"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "watatsumi_abyssal_deluge",
-      "name": "Thâm Uyên Hồng Thủy",
-      "type": "active_card",
-      "rarity": "mega",
+      "id": "tidal_spirit_rage_03",
+      "name": "Hải Triều Khải Hoàn",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/water_tidal_spirit_03/cards/watatsumi_abyssal_deluge_art.png",
         "sha256": "1117396774a833f2f297a1c9a8c0ada2bbd192fb75e0c21ae9eeb03e250702c7",
@@ -149,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Watatsumi: kích nổ ngọc Ngũ Hành triệu hồi cột đại hồng thủy thâm uyên.",
+      "description": "Dựng vòng xoáy biển sâu dọc viền bàn cờ, cuốn trôi ngọc Ngũ Hành và ban lớp giáp thủy triều dày đặc.",
       "execution_sequence": [
         {
           "step": 1,

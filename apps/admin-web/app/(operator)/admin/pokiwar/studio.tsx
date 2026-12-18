@@ -1,6 +1,14 @@
 'use client';
 import { useCallback, useDeferredValue, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react';
 import Link from 'next/link';
+import {
+  PET_RANKS,
+  RANK_VISUAL_TIERS,
+  isPetRank,
+  isSPlusRank,
+  normalizePetRank,
+  type PetRank,
+} from '@aetheria/asset-manifest-core';
 import { useAdminSession } from '../../../../features/operations/modules/shell/presentation/admin-session-context';
 import {
   getAdminCache,
@@ -59,20 +67,30 @@ function PreviewStatus({ reporter }: { reporter: Ref<(text: string) => void> }) 
   return <span role="status" className={styles.badge}>{text}</span>;
 }
 
-const tierLabels: Record<string, string> = {
-  basic: 'Basic',
-  s: 'S',
-  mega: 'Mega',
+const RANK_SHORT_LABEL: Record<PetRank, string> = {
+  D: 'D',
+  C: 'C',
+  B: 'B',
+  A: 'A',
+  S: 'S',
   legendary: 'Legendary',
-  fixed_legendary: 'Boss',
+  mega: 'Mega',
+  mega_s: 'Mega S',
+  galaxy: 'Galaxy',
+  titan: 'Titan',
+  ancient: 'Ancient',
 };
 
-function petTier(pet: { tier?: string; rank?: string }) {
-  return (pet.tier || pet.rank || 'basic').toLowerCase();
+function resolvePetRank(pet: { rank?: string; tier?: string }): PetRank {
+  return normalizePetRank(pet.rank) ?? normalizePetRank(pet.tier) ?? 'B';
 }
 
-function formatTier(tier: string) {
-  return tierLabels[tier] ?? tier.toUpperCase();
+function formatRank(rank: PetRank): string {
+  return RANK_VISUAL_TIERS[rank].labelVi;
+}
+
+function formatRankShort(rank: PetRank): string {
+  return RANK_SHORT_LABEL[rank];
 }
 
 export default function Studio({
@@ -121,6 +139,7 @@ export default function Studio({
     [result, show] = useState<Result>();
   const [compare, compareToLive] = useState(false),
     [auto, autoSave] = useState(true);
+  const [rankFeelPreview, setRankFeelPreview] = useState<PetRank | ''>('');
   const [busyId, setBusyId] = useState('');
   const playhead = useRef<((frame: number) => void) | null>(null);
   const move = (frame: number) => playhead.current?.(frame);
@@ -220,11 +239,12 @@ export default function Studio({
           catalog: model.catalog,
           frames: model.frames,
           seed,
+          rankFeelPreview: rankFeelPreview || null,
         },
         game,
       );
     },
-    [game, ready, profile, id, opponentId, model, board, rate, muted, controls, seed],
+    [game, ready, profile, id, opponentId, model, board, rate, muted, controls, seed, rankFeelPreview],
   );
   const latest = useRef(send);
   useLayoutEffect(() => {
@@ -276,7 +296,7 @@ export default function Studio({
   }, [game, id, loop]);
   useLayoutEffect(() => {
     if (ready) latest.current('idle');
-  }, [ready, id, opponentId, board, compare]);
+  }, [ready, id, opponentId, board, compare, rankFeelPreview]);
   useEffect(() => {
     if (!ready || !profile) return;
     controls({ id, idle: profile.idle });
@@ -387,28 +407,49 @@ export default function Studio({
   const list = useMemo(
     () =>
       pets
-        ?.filter(
-          (p) =>
-            (p.name + ' ' + p.id + ' ' + p.element + ' ' + petTier(p) + ' ' + formatTier(petTier(p)))
+        ?.filter((p) => {
+          const petRank = resolvePetRank(p);
+          return (
+            (
+              p.name +
+              ' ' +
+              p.id +
+              ' ' +
+              p.element +
+              ' ' +
+              petRank +
+              ' ' +
+              formatRank(petRank) +
+              ' ' +
+              formatRankShort(petRank) +
+              ' dang ' +
+              (p.form ?? 1)
+            )
               .toLowerCase()
               .includes(query) &&
             (!element || p.element === element) &&
-            (!rank || petTier(p) === rank) &&
-            (!view || (view === 'live') === art.has(p.id)),
-        )
+            (!rank || petRank === rank) &&
+            (!view || (view === 'live') === art.has(p.id))
+          );
+        })
         .sort((a, b) => Number(art.has(b.id)) - Number(art.has(a.id))) ?? [],
     [pets, query, element, rank, view, art],
   );
-  const tiers = useMemo(
-    () => Array.from(new Set(pets?.map((p) => petTier(p)) ?? [])),
-    [pets],
-  );
+  const rankCounts = useMemo(() => {
+    const counts = new Map<PetRank, number>();
+    for (const r of PET_RANKS) counts.set(r, 0);
+    for (const p of pets ?? []) {
+      const r = resolvePetRank(p);
+      counts.set(r, (counts.get(r) ?? 0) + 1);
+    }
+    return counts;
+  }, [pets]);
   const badge = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
   const petButtons = useMemo(
     () =>
       list.map((p) => {
         const image = art.get(p.id)?.portrait;
-        const tier = petTier(p);
+        const petRank = resolvePetRank(p);
         return (
           <button
             key={p.id}
@@ -441,9 +482,13 @@ export default function Studio({
             )}
             <span>
               <strong>{p.name}</strong>
-              <small>
-                {badge(p.element)} · {formatTier(tier)}
-                {p.form ? ' · Dạng ' + p.form : ''}
+              <small className={styles.listMetaRow}>
+                <span className={styles.listRankPill} data-rank={petRank}>
+                  {formatRankShort(petRank)}
+                </span>
+                <span>
+                  Dạng {p.form ?? 1} · {badge(p.element)}
+                </span>
               </small>
             </span>
             {art.has(p.id) && <i title="Có gói R2" />}
@@ -497,11 +542,16 @@ export default function Studio({
       </section>
     );
   const pet = pets.find((p) => p.id === id)!;
+  const petRank = resolvePetRank(pet);
   const loadout = model.catalog.loadouts_file.loadouts.find((l) => l.pet_id === id);
   const card = model.catalog.cards_file.cards.find(
     (c) => (loadout?.ultimate_card_id && c.id === loadout.ultimate_card_id) || c.owner_pet_id === id,
   );
   const rage = model.catalog.skills_file.rage_skills.find((r) => r.id === loadout?.rage_skill_id);
+  const authenticHasUltimate = Boolean(card && isSPlusRank(petRank));
+  const previewHasUltimate = Boolean(rankFeelPreview && isSPlusRank(rankFeelPreview));
+  const canTriggerUltimate = authenticHasUltimate || previewHasUltimate;
+  const effectivePreviewRank: PetRank = rankFeelPreview || petRank;
   const clip =
     (kind === 'card_cast' ? card : kind === 'rage_skill' ? rage : undefined)?.effect.type === 'guard_buff'
       ? 'guard_buff'
@@ -542,6 +592,32 @@ export default function Studio({
         <span role="status" className={styles.notice}>
           {saving ? 'Đang lưu…' : message || (dirty ? 'Chưa lưu' : 'Bản làm việc v' + ws.revision)}
         </span>
+        <label className={styles.rankFeelPick} title="Xem thử UI/VFX/camera theo từng bậc D→Ancient (không ghi vào catalog)">
+          <span>Rank Feel</span>
+          <select
+            aria-label="Thử Cảm Giác Bậc"
+            data-testid="studio-rank-feel-select"
+            disabled={playing}
+            value={rankFeelPreview}
+            onChange={(e) => {
+              const raw = e.target.value;
+              const next: PetRank | '' = isPetRank(raw) ? raw : '';
+              setRankFeelPreview(next);
+              repeat(false);
+              if (kind === 'card_cast' && !authenticHasUltimate && (!next || !isSPlusRank(next))) {
+                action('sword_strike');
+              }
+            }}
+          >
+            <option value="">Theo Pet ({formatRankShort(petRank)})</option>
+            {PET_RANKS.map((r) => (
+              <option key={r} value={r}>
+                {formatRankShort(r)} · {formatRank(r)}
+                {isSPlusRank(r) ? ' ★ Ultimate' : ''}
+              </option>
+            ))}
+          </select>
+        </label>
         <label className={styles.autosave}>
           <input
             type="checkbox"
@@ -604,11 +680,11 @@ export default function Studio({
                 </option>
               ))}
             </select>
-            <select aria-label="Hạng" value={rank} onChange={(e) => byRank(e.target.value)}>
-              <option value="">Bậc</option>
-              {tiers.map((v) => (
-                <option key={v} value={v}>
-                  {formatTier(v)}
+            <select aria-label="Bậc" value={rank} onChange={(e) => byRank(e.target.value)}>
+              <option value="">Tất cả 11 Bậc</option>
+              {PET_RANKS.map((r) => (
+                <option key={r} value={r}>
+                  {formatRankShort(r)} · {formatRank(r)} ({rankCounts.get(r) ?? 0})
                 </option>
               ))}
             </select>
@@ -627,9 +703,16 @@ export default function Studio({
           <div className={styles.line}>
             <div className={styles.stageTitle}>
               <h3>{pet.name}</h3>
-              <span className={styles.tierPill} data-tier={petTier(pet)}>
-                {formatTier(petTier(pet))} · {badge(pet.element)}
+              <span className={styles.tierPill} data-rank={petRank}>
+                {formatRank(petRank)}
               </span>
+              <span className={styles.formPill}>Dạng {pet.form ?? 1}</span>
+              <span className={styles.elemPill}>{badge(pet.element)}</span>
+              {rankFeelPreview && (
+                <span className={styles.tierPill} data-rank={rankFeelPreview} data-testid="studio-rank-feel-pill">
+                  Thử {formatRankShort(rankFeelPreview)}
+                </span>
+              )}
             </div>
             <label className={styles.targetPick}>
               <span>Mục tiêu</span>
@@ -642,11 +725,14 @@ export default function Studio({
                   repeat(false);
                 }}
               >
-                {pets.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} ({formatTier(petTier(p))})
-                  </option>
-                ))}
+                {pets.map((p) => {
+                  const oppRank = resolvePetRank(p);
+                  return (
+                    <option key={p.id} value={p.id}>
+                      {p.name} ({formatRankShort(oppRank)} · D{p.form ?? 1})
+                    </option>
+                  );
+                })}
               </select>
             </label>
             <button aria-label="Tập trung" aria-pressed={focus} onClick={() => expand(!focus)}>
@@ -674,23 +760,31 @@ export default function Studio({
           </div>
           <div className={styles.actions}>
             {(Object.keys(labels) as Strike[])
-              .filter((k) => k !== 'guard_buff' && (k !== 'card_cast' || card))
+              .filter((k) => k !== 'guard_buff' && (k !== 'card_cast' || canTriggerUltimate))
               .map((k) => (
                 <button
                   key={k}
                   disabled={blocked}
                   aria-pressed={kind === k}
+                  data-rank={k === 'card_cast' ? effectivePreviewRank : undefined}
                   onClick={() => {
                     action(k);
                     send(k);
                   }}
                 >
-                  {labels[k]}
+                  {k === 'card_cast' && !authenticHasUltimate
+                    ? `Ultimate (Thử ${formatRankShort(effectivePreviewRank)})`
+                    : labels[k]}
                 </button>
               ))}
             <button disabled={blocked} onClick={() => send('board')}>
               Thử lượt ngọc
             </button>
+            {!canTriggerUltimate && (
+              <span className={styles.ultimateGateNote} data-testid="studio-ultimate-gate-note">
+                Bậc D–A không có Ultimate · Mở khóa từ Bậc S
+              </span>
+            )}
           </div>
           <div className={styles.line}>
             <button disabled={blocked} className={styles.primary} onClick={() => send(kind)}>
@@ -792,7 +886,12 @@ export default function Studio({
                   <h3>{labels[kind]}</h3>
                   <Link href={'/admin/pet-studio?key=' + encodeURIComponent(id)}>Pet Studio ↗</Link>
                 </div>
-                {kind === 'card_cast' && <p>{card?.description}</p>}
+                {kind === 'card_cast' && (
+                  <p>
+                    {card?.description ??
+                      `Chế độ thử cảm giác Bậc ${formatRank(effectivePreviewRank)} (không sửa dữ liệu catalog Pet Sub-S).`}
+                  </p>
+                )}
                 {(kind === 'card_cast' || kind === 'rage_skill') && (
                   <PetCombatSpecCard pet={pet} card={card} rage={rage} bespoke={bespokeBadges?.[pet.id]} compact />
                 )}
@@ -933,10 +1032,10 @@ export default function Studio({
                     }
                   >
                     {pets
-                      .filter((p) => p.tier === 'basic' && !p.evolves_from)
+                      .filter((p) => p.form === 1 && !p.evolves_from)
                       .map((p) => (
                         <option key={p.id} value={p.id}>
-                          {p.name}
+                          {p.name} ({formatRankShort(resolvePetRank(p))} · D1)
                         </option>
                       ))}
                   </select>

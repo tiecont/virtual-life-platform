@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_ignisdaemon_03",
     "name": "Ignisdaemon",
     "element": "fire",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_3",
+      "tier": "B",
       "material": "shadow_cloth",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "low_predator_coil",
       "vibe": "mischievous_dark",
       "has_wings": false,
-      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Quỷ nhỏ trưởng thành, vẫn giữ mặt trắng mắt đỏ, sừng đỏ vuốt ngược, dấu vàng giữa trán và thân xanh đêm. N"
+      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Quỷ nhỏ trưởng thành, vẫn giữ mặt trắng mắt đỏ, sừng đỏ vuốt ngược, dấu vàng giữa trán và thân xanh đêm. N",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1665,
-      "atk": 86,
+      "hp": 1527,
+      "atk": 80,
       "def": 50,
-      "speed": 116,
-      "max_shield": 536,
+      "speed": 115,
+      "max_shield": 530,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "fire_ignisdaemon_03_abyss_inferno",
-      "name": "Địa Ngục Ma Viêm",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "ignisdaemon_rage_03",
+      "name": "Lôi Viêm Trảm Hàng",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/fire_ignisdaemon_03/card_art_raw.png",
         "sha256": "5f1bba35efd089bd359f3326d2c790d7b1fbc8ae00cf6198eb11f5314899c7c3",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Ignisdaemon: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Ignisdaemon phóng mũi đuôi thương xích hỏa quét ngang toàn hàng ngọc giữa tiếng sấm địa ngục.",
       "execution_sequence": [
         {
           "step": 1,

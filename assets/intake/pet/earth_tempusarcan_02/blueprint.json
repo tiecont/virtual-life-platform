@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_tempusarcan_02",
     "name": "Chronojest",
     "element": "earth",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_2",
+      "tier": "A",
       "material": "crystal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "mischievous_dark",
       "has_wings": false,
-      "seed": "Vẽ mới thật chi tiết Pet này Dạng 2 đang trưởng thành theo chuẩn Pokiwar. Giữ tiểu hề ma mắt đỏ lơ lửng, mũ rủ sọc tím vàng xanh, găng tay chuông, thân dưới xoáy khói tím không chân, chỉ một nhân vật, một khuôn mặt trắng"
+      "seed": "Vẽ mới thật chi tiết Pet này Dạng 2 đang trưởng thành theo chuẩn Pokiwar. Giữ tiểu hề ma mắt đỏ lơ lửng, mũ rủ sọc tím vàng xanh, găng tay chuông, thân dưới xoáy khói tím không chân, chỉ một nhân vật, một khuôn mặt trắng",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -38,14 +40,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1434,
-      "atk": 72,
-      "def": 45,
-      "speed": 109,
-      "max_shield": 479,
+      "hp": 1517,
+      "atk": 77,
+      "def": 51,
+      "speed": 112,
+      "max_shield": 538,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "earth_tempusarcan_02_arcana_deal",
-      "name": "Đồng Hồ Định Mệnh",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "tempusarcan_rage_02",
+      "name": "Ma Hề Loạn Trận",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/earth_tempusarcan_02/card_art_raw.png",
         "sha256": "4e9a36097757949d38b716cc6650a972c38f72bca1160d82da21e1bf41b574c6",
@@ -149,7 +153,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Chronojest: giáng đòn mạnh gây 108 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Chronojest vẩy tay phóng loạt đoản đao bích xuyên qua lưới bàn cờ dạng bàn cờ ô vuông, đánh dấu và phá ngọc Mana đối phương.",
       "execution_sequence": [
         {
           "step": 1,

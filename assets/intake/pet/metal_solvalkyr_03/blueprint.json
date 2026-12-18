@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_solvalkyr_03",
     "name": "Solvalkyr",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "B",
       "material": "crystal",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Linh thể ánh sáng có chỏm pha lê xanh lam vàng vút cao, thân vàng thon, khăn đỏ dài uốn chữ S. Hai vòng ta"
+      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Linh thể ánh sáng có chỏm pha lê xanh lam vàng vút cao, thân vàng thon, khăn đỏ dài uốn chữ S. Hai vòng ta",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -34,14 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1768,
-      "atk": 89,
-      "def": 53,
+      "hp": 1533,
+      "atk": 81,
+      "def": 50,
       "speed": 116,
-      "max_shield": 587,
+      "max_shield": 541,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -131,10 +135,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_solvalkyr_03_valkyr_halo",
-      "name": "Thánh Quang Lăng Kính",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "solvalkyr_rage_03",
+      "name": "Quang Kính Chéo Trời",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_solvalkyr_03/card_art_raw.png",
         "sha256": "304b75fe01b5c811b8cb01545d7733afa755761344a03f95aac7a81cc19c66b9",
@@ -145,7 +149,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Solvalkyr: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Solvalkyr chém xéo hai vòng luân thiên bàn rực lửa dọc đường chéo chính, gom Khiên và áp sát nhịp đánh.",
       "execution_sequence": [
         {
           "step": 1,

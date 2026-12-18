@@ -1,8 +1,371 @@
 export const ELEMENTS = ['metal', 'wood', 'water', 'fire', 'earth'] as const;
 export type Element = (typeof ELEMENTS)[number];
 
-export const PET_TIERS = ['basic', 's', 'mega'] as const;
-export type PetTier = (typeof PET_TIERS)[number];
+export const PET_RANKS = [
+  'D',
+  'C',
+  'B',
+  'A',
+  'S',
+  'legendary',
+  'mega',
+  'mega_s',
+  'galaxy',
+  'titan',
+  'ancient',
+] as const;
+export type PetRank = (typeof PET_RANKS)[number];
+
+export const SUB_S_RANKS = ['D', 'C', 'B', 'A'] as const;
+export type SubSPetRank = (typeof SUB_S_RANKS)[number];
+
+export const S_PLUS_RANKS = [
+  'S',
+  'legendary',
+  'mega',
+  'mega_s',
+  'galaxy',
+  'titan',
+  'ancient',
+] as const;
+export type SPlusPetRank = (typeof S_PLUS_RANKS)[number];
+
+export const PET_FORMS = [1, 2, 3] as const;
+export type PetForm = (typeof PET_FORMS)[number];
+
+export const ATMOSPHERE_ALLOWANCES = [
+  'none',
+  'focal',
+  'horizon',
+  'field',
+  'dome',
+  'cosmic',
+  'seismic',
+  'sacred',
+] as const;
+export type AtmosphereAllowance = (typeof ATMOSPHERE_ALLOWANCES)[number];
+
+export interface RankFormStatBand {
+  hp: readonly [number, number];
+  atk: readonly [number, number];
+  def: readonly [number, number];
+  speed: readonly [number, number];
+  shield: readonly [number, number];
+}
+
+export interface RankUltimateBudget {
+  mana: readonly [number, number];
+  cooldown: readonly [number, number];
+  boardGems: readonly [number, number];
+}
+
+export interface RankProfile {
+  rank: PetRank;
+  order: number;
+  labelVi: string;
+  shortLabel: string;
+  frameKey: string;
+  frameStyleVi: string;
+  accentHex: string;
+  borderHex: string;
+  hasUltimate: boolean;
+  ultimateBudget: RankUltimateBudget | null;
+  evolutionCostPm: number;
+  duplicateShards: number;
+  statBands: Record<PetForm, RankFormStatBand>;
+  vfxScale: number;
+  shakeMul: number;
+  dimAlpha: number;
+  hitstopMs: number;
+  atmosphereAllowance: AtmosphereAllowance;
+}
+
+export const RANK_PROFILES: Record<PetRank, RankProfile> = {
+  D: {
+    rank: 'D',
+    order: 0,
+    labelVi: 'Hạng D — Sơ Sinh',
+    shortLabel: 'D',
+    frameKey: 'frame_rank_d_slate',
+    frameStyleVi: 'Khung Đá Mộc Thô',
+    accentHex: '#94A3B8',
+    borderHex: '#64748B',
+    hasUltimate: false,
+    ultimateBudget: null,
+    evolutionCostPm: 600,
+    duplicateShards: 8,
+    statBands: {
+      1: { hp: [880, 960], atk: [44, 49], def: [26, 30], speed: [88, 94], shield: [290, 330] },
+      2: { hp: [1020, 1110], atk: [51, 56], def: [31, 35], speed: [95, 101], shield: [340, 385] },
+      3: { hp: [1180, 1280], atk: [59, 65], def: [36, 41], speed: [102, 108], shield: [395, 445] },
+    },
+    vfxScale: 0.72,
+    shakeMul: 0.25,
+    dimAlpha: 0,
+    hitstopMs: 40,
+    atmosphereAllowance: 'none',
+  },
+  C: {
+    rank: 'C',
+    order: 1,
+    labelVi: 'Hạng C — Tinh Nhuệ',
+    shortLabel: 'C',
+    frameKey: 'frame_rank_c_bronze',
+    frameStyleVi: 'Khung Đồng Chạm',
+    accentHex: '#34D399',
+    borderHex: '#059669',
+    hasUltimate: false,
+    ultimateBudget: null,
+    evolutionCostPm: 800,
+    duplicateShards: 10,
+    statBands: {
+      1: { hp: [990, 1080], atk: [50, 55], def: [31, 35], speed: [92, 98], shield: [335, 380] },
+      2: { hp: [1150, 1250], atk: [58, 64], def: [36, 41], speed: [99, 105], shield: [390, 440] },
+      3: { hp: [1330, 1440], atk: [67, 73], def: [42, 47], speed: [106, 112], shield: [450, 505] },
+    },
+    vfxScale: 0.8,
+    shakeMul: 0.35,
+    dimAlpha: 0,
+    hitstopMs: 48,
+    atmosphereAllowance: 'none',
+  },
+  B: {
+    rank: 'B',
+    order: 2,
+    labelVi: 'Hạng B — Dũng Sĩ',
+    shortLabel: 'B',
+    frameKey: 'frame_rank_b_cobalt',
+    frameStyleVi: 'Khung Thép Lam',
+    accentHex: '#38BDF8',
+    borderHex: '#0284C7',
+    hasUltimate: false,
+    ultimateBudget: null,
+    evolutionCostPm: 1000,
+    duplicateShards: 12,
+    statBands: {
+      1: { hp: [1110, 1210], atk: [56, 62], def: [36, 41], speed: [96, 103], shield: [385, 435] },
+      2: { hp: [1290, 1400], atk: [65, 72], def: [42, 47], speed: [104, 110], shield: [445, 500] },
+      3: { hp: [1490, 1620], atk: [75, 83], def: [48, 54], speed: [111, 117], shield: [515, 575] },
+    },
+    vfxScale: 0.88,
+    shakeMul: 0.5,
+    dimAlpha: 0,
+    hitstopMs: 56,
+    atmosphereAllowance: 'none',
+  },
+  A: {
+    rank: 'A',
+    order: 3,
+    labelVi: 'Hạng A — Hào Kiệt',
+    shortLabel: 'A',
+    frameKey: 'frame_rank_a_amethyst',
+    frameStyleVi: 'Khung Bạch Ngân Khảm Ngọc',
+    accentHex: '#C084FC',
+    borderHex: '#9333EA',
+    hasUltimate: false,
+    ultimateBudget: null,
+    evolutionCostPm: 1250,
+    duplicateShards: 15,
+    statBands: {
+      1: { hp: [1250, 1370], atk: [63, 70], def: [42, 47], speed: [100, 107], shield: [440, 495] },
+      2: { hp: [1460, 1590], atk: [74, 82], def: [48, 54], speed: [108, 115], shield: [510, 570] },
+      3: { hp: [1690, 1840], atk: [85, 94], def: [55, 62], speed: [116, 123], shield: [585, 655] },
+    },
+    vfxScale: 0.96,
+    shakeMul: 0.65,
+    dimAlpha: 0.08,
+    hitstopMs: 66,
+    atmosphereAllowance: 'none',
+  },
+  S: {
+    rank: 'S',
+    order: 4,
+    labelVi: 'Hạng S — Thánh Thú',
+    shortLabel: 'S',
+    frameKey: 'frame_rank_s_gold',
+    frameStyleVi: 'Khung Hoàng Kim Huy Hiệu',
+    accentHex: '#FACC15',
+    borderHex: '#CA8A04',
+    hasUltimate: true,
+    ultimateBudget: { mana: [35, 42], cooldown: [3, 4], boardGems: [4, 6] },
+    evolutionCostPm: 1600,
+    duplicateShards: 25,
+    statBands: {
+      1: { hp: [1420, 1550], atk: [72, 80], def: [48, 54], speed: [105, 112], shield: [505, 565] },
+      2: { hp: [1660, 1810], atk: [84, 93], def: [55, 62], speed: [113, 120], shield: [585, 655] },
+      3: { hp: [1920, 2090], atk: [97, 107], def: [63, 71], speed: [121, 128], shield: [675, 755] },
+    },
+    vfxScale: 1.05,
+    shakeMul: 0.82,
+    dimAlpha: 0.28,
+    hitstopMs: 80,
+    atmosphereAllowance: 'focal',
+  },
+  legendary: {
+    rank: 'legendary',
+    order: 5,
+    labelVi: 'Huyền Thoại — Truyền Thuyết',
+    shortLabel: 'Huyền Thoại',
+    frameKey: 'frame_rank_legendary_amber',
+    frameStyleVi: 'Khung Hổ Phách Thần Thoại',
+    accentHex: '#FB923C',
+    borderHex: '#EA580C',
+    hasUltimate: true,
+    ultimateBudget: { mana: [42, 46], cooldown: [3, 3], boardGems: [6, 8] },
+    evolutionCostPm: 2000,
+    duplicateShards: 35,
+    statBands: {
+      1: { hp: [1610, 1760], atk: [82, 91], def: [55, 62], speed: [110, 117], shield: [580, 650] },
+      2: { hp: [1880, 2050], atk: [95, 106], def: [63, 71], speed: [118, 125], shield: [670, 750] },
+      3: { hp: [2180, 2370], atk: [110, 122], def: [72, 81], speed: [126, 133], shield: [775, 865] },
+    },
+    vfxScale: 1.12,
+    shakeMul: 0.94,
+    dimAlpha: 0.4,
+    hitstopMs: 92,
+    atmosphereAllowance: 'horizon',
+  },
+  mega: {
+    rank: 'mega',
+    order: 6,
+    labelVi: 'Mega — Siêu Tiến Hóa',
+    shortLabel: 'Mega',
+    frameKey: 'frame_rank_mega_platinum',
+    frameStyleVi: 'Khung Bạch Kim Kiếm Giáp',
+    accentHex: '#F43F5E',
+    borderHex: '#E11D48',
+    hasUltimate: true,
+    ultimateBudget: { mana: [45, 50], cooldown: [3, 3], boardGems: [8, 10] },
+    evolutionCostPm: 2500,
+    duplicateShards: 45,
+    statBands: {
+      1: { hp: [1830, 2000], atk: [93, 103], def: [63, 71], speed: [115, 122], shield: [665, 745] },
+      2: { hp: [2140, 2330], atk: [108, 120], def: [72, 81], speed: [123, 130], shield: [770, 860] },
+      3: { hp: [2480, 2700], atk: [125, 139], def: [82, 92], speed: [131, 138], shield: [890, 995] },
+    },
+    vfxScale: 1.18,
+    shakeMul: 1.05,
+    dimAlpha: 0.5,
+    hitstopMs: 102,
+    atmosphereAllowance: 'field',
+  },
+  mega_s: {
+    rank: 'mega_s',
+    order: 7,
+    labelVi: 'Mega S — Siêu Thánh',
+    shortLabel: 'Mega S',
+    frameKey: 'frame_rank_mega_s_astral',
+    frameStyleVi: 'Khung Lụa Tinh Tú Bạch Kim',
+    accentHex: '#E879F9',
+    borderHex: '#C026D3',
+    hasUltimate: true,
+    ultimateBudget: { mana: [48, 54], cooldown: [3, 4], boardGems: [10, 12] },
+    evolutionCostPm: 3000,
+    duplicateShards: 55,
+    statBands: {
+      1: { hp: [2080, 2270], atk: [106, 118], def: [72, 81], speed: [120, 127], shield: [765, 855] },
+      2: { hp: [2430, 2650], atk: [123, 137], def: [82, 92], speed: [128, 135], shield: [885, 990] },
+      3: { hp: [2820, 3070], atk: [142, 158], def: [93, 105], speed: [136, 143], shield: [1020, 1140] },
+    },
+    vfxScale: 1.24,
+    shakeMul: 1.15,
+    dimAlpha: 0.58,
+    hitstopMs: 112,
+    atmosphereAllowance: 'dome',
+  },
+  galaxy: {
+    rank: 'galaxy',
+    order: 8,
+    labelVi: 'Thiên Hà — Galaxy',
+    shortLabel: 'Galaxy',
+    frameKey: 'frame_rank_galaxy_nebula',
+    frameStyleVi: 'Khung Tinh Vân Vũ Trụ',
+    accentHex: '#60A5FA',
+    borderHex: '#2563EB',
+    hasUltimate: true,
+    ultimateBudget: { mana: [52, 58], cooldown: [3, 4], boardGems: [12, 14] },
+    evolutionCostPm: 3800,
+    duplicateShards: 70,
+    statBands: {
+      1: { hp: [2370, 2590], atk: [121, 134], def: [82, 92], speed: [125, 132], shield: [880, 985] },
+      2: { hp: [2770, 3020], atk: [140, 156], def: [93, 105], speed: [133, 140], shield: [1015, 1135] },
+      3: { hp: [3210, 3500], atk: [162, 180], def: [106, 119], speed: [141, 148], shield: [1170, 1310] },
+    },
+    vfxScale: 1.32,
+    shakeMul: 1.26,
+    dimAlpha: 0.68,
+    hitstopMs: 122,
+    atmosphereAllowance: 'cosmic',
+  },
+  titan: {
+    rank: 'titan',
+    order: 9,
+    labelVi: 'Khổng Lồ — Titan',
+    shortLabel: 'Titan',
+    frameKey: 'frame_rank_titan_reactor',
+    frameStyleVi: 'Khung Lò Phản Ứng Titan',
+    accentHex: '#22D3EE',
+    borderHex: '#0891B2',
+    hasUltimate: true,
+    ultimateBudget: { mana: [56, 62], cooldown: [4, 4], boardGems: [14, 15] },
+    evolutionCostPm: 4600,
+    duplicateShards: 85,
+    statBands: {
+      1: { hp: [2700, 2950], atk: [138, 153], def: [93, 105], speed: [130, 137], shield: [1010, 1130] },
+      2: { hp: [3150, 3440], atk: [160, 178], def: [106, 119], speed: [138, 145], shield: [1165, 1305] },
+      3: { hp: [3650, 3980], atk: [185, 206], def: [120, 135], speed: [146, 153], shield: [1345, 1505] },
+    },
+    vfxScale: 1.38,
+    shakeMul: 1.38,
+    dimAlpha: 0.74,
+    hitstopMs: 132,
+    atmosphereAllowance: 'seismic',
+  },
+  ancient: {
+    rank: 'ancient',
+    order: 10,
+    labelVi: 'Cổ Đại — Ancient',
+    shortLabel: 'Ancient',
+    frameKey: 'frame_rank_ancient_mandala',
+    frameStyleVi: 'Khung Thánh Ấn Cổ Đại Mandala',
+    accentHex: '#FEF08A',
+    borderHex: '#D97706',
+    hasUltimate: true,
+    ultimateBudget: { mana: [60, 65], cooldown: [4, 4], boardGems: [15, 16] },
+    evolutionCostPm: 5500,
+    duplicateShards: 100,
+    statBands: {
+      1: { hp: [3080, 3360], atk: [158, 175], def: [106, 119], speed: [135, 142], shield: [1160, 1300] },
+      2: { hp: [3600, 3930], atk: [183, 203], def: [120, 135], speed: [143, 150], shield: [1340, 1500] },
+      3: { hp: [4180, 4560], atk: [212, 236], def: [136, 153], speed: [151, 158], shield: [1545, 1730] },
+    },
+    vfxScale: 1.46,
+    shakeMul: 1.5,
+    dimAlpha: 0.82,
+    hitstopMs: 145,
+    atmosphereAllowance: 'sacred',
+  },
+};
+
+export function isPetRank(value: unknown): value is PetRank {
+  return typeof value === 'string' && (PET_RANKS as readonly string[]).includes(value);
+}
+
+export function isSubSRank(rank: PetRank): rank is SubSPetRank {
+  return (SUB_S_RANKS as readonly string[]).includes(rank);
+}
+
+export function isSPlusRank(rank: PetRank): rank is SPlusPetRank {
+  return (S_PLUS_RANKS as readonly string[]).includes(rank);
+}
+
+export function isPetForm(value: unknown): value is PetForm {
+  return value === 1 || value === 2 || value === 3;
+}
+
+export function getRankIndex(rank: PetRank): number {
+  return RANK_PROFILES[rank].order;
+}
 
 export const RIG_ARCHETYPES = ['walker', 'flyer'] as const;
 export type RigArchetype = (typeof RIG_ARCHETYPES)[number];
@@ -164,17 +527,15 @@ export interface PetCatalogEntry {
   id: string;
   name: string;
   element: Element;
-  tier: PetTier;
-  rank: string;
-  form: number | null;
-  progression_type: 'evolvable' | 'fixed_legendary';
+  rank: PetRank;
+  form: PetForm;
+  progression_type: 'evolvable';
   studio_key?: string;
   evolution_line: string;
   evolves_from: string | null;
   rig_archetype: RigArchetype;
   vfx_profile: string;
   native_facing?: 'left' | 'right';
-  fixed_legendary?: boolean;
   max_hp: number;
   atk: number;
   def: number;
@@ -252,7 +613,8 @@ export interface CardCatalogEntry {
   name: string;
   element: Element | null;
   owner_pet_id: string;
-  pet_tier: PetTier;
+  pet_rank: SPlusPetRank;
+  pet_form: PetForm;
   description: string;
   cost: CardCost;
   cooldown: number;
@@ -370,7 +732,8 @@ export interface CampaignRegion {
   id: string;
   order: number;
   name: string;
-  recommended_tier: PetTier;
+  recommended_rank: PetRank;
+  recommended_form: PetForm;
   description: string;
 }
 
@@ -425,8 +788,8 @@ export interface PetLevelEntry {
 }
 
 export interface EvolutionRecipe {
-  from_form: number;
-  to_form: number;
+  from_form: 1 | 2;
+  to_form: 2 | 3;
   min_pet_level: number;
   element_stones: number;
   spirit_essence: number;
@@ -435,7 +798,8 @@ export interface EvolutionRecipe {
   beri_cost: number;
 }
 
-export type DuplicateShardConversion = Record<PetTier, number>;
+export type RankEvolutionCostPm = Record<PetRank, number>;
+export type DuplicateShardConversion = Record<PetRank, number>;
 
 export const ORB_REWARD_KINDS = [
   'pet',
@@ -449,7 +813,7 @@ export type OrbRewardKind = (typeof ORB_REWARD_KINDS)[number];
 
 export interface CaptureOrbDropEntry {
   reward_kind: OrbRewardKind;
-  pet_tier: PetTier | null;
+  pet_rank: PetRank | null;
   amount: number;
   weight_pm: number;
   label: string;
@@ -468,6 +832,7 @@ export interface ProgressionFile {
   max_level: number;
   levels: PetLevelEntry[];
   evolutions: EvolutionRecipe[];
+  rank_evolution_cost_pm: RankEvolutionCostPm;
   duplicate_shard_conversion: DuplicateShardConversion;
   capture_orbs: CaptureOrbConfig[];
 }
@@ -653,7 +1018,7 @@ export interface BespokeGameplaySpec {
 export interface BespokePetEntry {
   petId: string;
   evolutionLine: string;
-  formIndex: number;
+  formIndex: PetForm;
   visualAudit: string;
   rig: BespokeRigSpec;
   vfx: {
@@ -662,6 +1027,8 @@ export interface BespokePetEntry {
     rage: TierActionSpec;
     ultimate: UltimateGrandFinaleSpec | null;
   };
+  /** Optional non-destructive Combat Studio Rank Feel preview (never used for Sub-S gameplay). */
+  rankPreviewUltimate?: UltimateGrandFinaleSpec | null;
   gameplay: BespokeGameplaySpec;
 }
 

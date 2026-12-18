@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_thach_long_02",
     "name": "Krystagon",
     "element": "earth",
-    "tier": "common_2",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_2",
+      "tier": "B",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Địa long giáp đá nâu hạt dẻ thân nặng chắc, hai tay trước gọn, chân sau trụ vững, đuôi gấp khúc bọc tinh thể và cụm gai pha lê amethyst tím lam khổng lồ khúc xạ ánh sáng trên lưng."
+      "seed": "Địa long giáp đá nâu hạt dẻ thân nặng chắc, hai tay trước gọn, chân sau trụ vững, đuôi gấp khúc bọc tinh thể và cụm gai pha lê amethyst tím lam khổng lồ khúc xạ ánh sáng trên lưng.",
+      "rank": "B",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.92,
@@ -33,18 +35,21 @@
     },
     "evolution": {
       "next_pet_id": "earth_thach_long_03",
-      "min_level": 35,
-      "stone_cost": 50
+      "min_level": 20,
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1460,
-      "atk": 67,
-      "def": 47,
-      "speed": 100,
-      "max_shield": 495,
+      "hp": 1381,
+      "atk": 69,
+      "def": 46,
+      "speed": 105,
+      "max_shield": 484,
       "crit_rate": 0.14
-    }
+    },
+    "rank": "B",
+    "form": 2,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +143,10 @@
   },
   "skill_cards": [
     {
-      "id": "prism_geode_quake",
-      "name": "Khúc Xạ Địa Chấn",
-      "type": "active_card",
-      "rarity": "S",
+      "id": "thach_long_rage_02",
+      "name": "Tinh Mạch Kết Tinh",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/earth_thach_long_02/cards/prism_geode_quake_art.png",
         "sha256": "70d37a127e70f96a60d6dfd9569278dfc62261f0ee93dfb9bfbf9f452561192b",
@@ -153,7 +158,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Krystagon: giáng chấn động tinh thể và tăng 18% Thủ trong 2 lượt.",
+      "description": "Dậm chân kích hoạt mạch đá dọc hàng ngang, làm nứt bàn cờ theo trục ngọc Ngũ Hành và gia cố giáp thạch anh.",
       "execution_sequence": [
         {
           "step": 1,

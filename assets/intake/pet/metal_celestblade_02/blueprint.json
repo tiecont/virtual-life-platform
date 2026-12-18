@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_celestblade_02",
     "name": "Argentia",
     "element": "metal",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_2",
+      "tier": "A",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Tạo mốc giữa của nữ hộ vệ máy trong ảnh. Giữ đúng dáng lơ lửng nghiêng người, một tay duỗi thẳng ngang sang phải, hai chân co lệch về sau, tóc bạc bay thành vòng cung sang phải và hai đầu rồng máy một trắng một đen ở đún"
+      "seed": "Tạo mốc giữa của nữ hộ vệ máy trong ảnh. Giữ đúng dáng lơ lửng nghiêng người, một tay duỗi thẳng ngang sang phải, hai chân co lệch về sau, tóc bạc bay thành vòng cung sang phải và hai đầu rồng máy một trắng một đen ở đún",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1427,
-      "atk": 75,
-      "def": 43,
-      "speed": 110,
-      "max_shield": 476,
+      "hp": 1541,
+      "atk": 78,
+      "def": 52,
+      "speed": 111,
+      "max_shield": 548,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_celestblade_02_argent_aegis",
-      "name": "Thánh Nữ Ngân Thương",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "celestblade_rage_02",
+      "name": "Hắc Bạch Tứ Góc Pháo",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_celestblade_02/card_art_raw.png",
         "sha256": "5b3e78a8c3aa117148f6ea0141f72bd85f97844fee7e52029f3d1fbb2e2c53ba",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Argentia: giáng đòn mạnh gây 108 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Argentia chỉ huy hai đầu rồng máy khóa bắn đồng loạt bốn góc bàn ngọc, gom Khiên phòng tuyến vững vàng.",
       "execution_sequence": [
         {
           "step": 1,

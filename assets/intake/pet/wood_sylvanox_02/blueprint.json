@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_sylvanox_02",
     "name": "Verdantus",
     "element": "wood",
-    "tier": "common_2",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_2",
+      "tier": "B",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "low_predator_coil",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Tạo Dạng 2 trung gian của Pet trong ảnh, lớn hơn dạng non một chút, đã biết chiến đấu. Vẫn đáng yêu, thân và phụ kiện gọn, chưa trưởng thành hoàn toàn. Thú bốn chân thân trắng, vây lá má xanh, sừng vàng hình nón hơi dài,"
+      "seed": "Tạo Dạng 2 trung gian của Pet trong ảnh, lớn hơn dạng non một chút, đã biết chiến đấu. Vẫn đáng yêu, thân và phụ kiện gọn, chưa trưởng thành hoàn toàn. Thú bốn chân thân trắng, vây lá má xanh, sừng vàng hình nón hơi dài,",
+      "rank": "B",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1515,
-      "atk": 75,
-      "def": 47,
+      "hp": 1352,
+      "atk": 68,
+      "def": 45,
       "speed": 107,
-      "max_shield": 517,
+      "max_shield": 479,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "wood_sylvanox_02_jade_charge",
-      "name": "Thanh Mộc Sừng Rừng",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "sylvanox_rage_02",
+      "name": "Tứ Giác Diệp Ấn",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/wood_sylvanox_02/card_art_raw.png",
         "sha256": "179deedf7c51418d9ade5dbe6a06c27bf04803bc3cfa7e9fa5c0cf01b6919788",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Verdantus: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Verdantus phóng linh châu kích hoạt bốn ấn góc trên bàn cờ, gom ngọc Hệ Mộc để ép thế trận.",
       "execution_sequence": [
         {
           "step": 1,

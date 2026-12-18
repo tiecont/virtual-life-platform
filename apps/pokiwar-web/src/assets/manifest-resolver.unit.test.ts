@@ -623,3 +623,37 @@ it('requires the approved atlas digest for every animated region of a local spri
   atlasMotion.pieces[1].uv[0] = -1
   expect(resolve).toThrow(/Invalid motion piece/)
 })
+
+it('preserves local_urls when live_assets override local_runtime_assets without VITE_R2_PUBLIC_URL and falls back to /api/catalog/media', async () => {
+  const localRec = makeValidRecord('pet', 'earth_thach_long_01', ['sprite.webp', 'portrait_128.webp'], {
+    payload: {
+      local_urls: {
+        'sprite.webp': '/__pokiwar_assets/runtime/pet/earth_thach_long_01/sprite.webp',
+        'portrait_128.webp': '/__pokiwar_assets/runtime/pet/earth_thach_long_01/portrait_128.webp',
+      },
+    },
+  })
+  const liveRec = makeValidRecord('pet', 'earth_thach_long_01', ['sprite.webp', 'portrait_128.webp'])
+  const liveOnlyRec = makeValidRecord('pet', 'water_tidecrest_01', ['sprite.webp', 'portrait_128.webp'])
+
+  const resolver = new AssetManifestResolver({
+    catalogManifestUrl: null,
+    devManifestUrl: '/__pokiwar_assets/manifest.json',
+    r2PublicBaseUrl: '',
+    fetchImpl: async () =>
+      jsonResponse({
+        catalog_version: 12,
+        local_runtime_assets: [localRec],
+        live_assets: [liveRec, liveOnlyRec],
+      }),
+  })
+  await resolver.load()
+
+  const ameton = resolver.resolvePet('earth_thach_long_01')
+  expect(ameton.spriteUrl).toBe('/__pokiwar_assets/runtime/pet/earth_thach_long_01/sprite.webp?v=1')
+  expect(ameton.portraitUrl).toBe('/__pokiwar_assets/runtime/pet/earth_thach_long_01/portrait_128.webp?v=1')
+
+  const tidelet = resolver.resolvePet('water_tidecrest_01')
+  expect(tidelet.spriteUrl).toBe(`/api/catalog/media/${liveOnlyRec.active_r2_prefix}sprite.webp?v=1`)
+  expect(tidelet.portraitUrl).toBe(`/api/catalog/media/${liveOnlyRec.active_r2_prefix}portrait_128.webp?v=1`)
+})

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_dreadspire_03",
     "name": "Dreadspire",
     "element": "earth",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_3",
+      "tier": "A",
       "material": "armored_metal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Long thú xanh đêm bốn chân gầm lao về phải, giáp mặt nhiều lớp lam bạc, hai chùm gai giáp vươn ngược sau vai, ngọc lam, chân to có móng và đuôi phân nhánh sáng xanh. Bỏ khung góc và cảnh sàn. Hãy minh họa mới từ đầu một "
+      "seed": "Long thú xanh đêm bốn chân gầm lao về phải, giáp mặt nhiều lớp lam bạc, hai chùm gai giáp vươn ngược sau vai, ngọc lam, chân to có móng và đuôi phân nhánh sáng xanh. Bỏ khung góc và cảnh sàn. Hãy minh họa mới từ đầu một ",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1797,
-      "atk": 83,
-      "def": 56,
-      "speed": 110,
-      "max_shield": 594,
+      "hp": 1791,
+      "atk": 88,
+      "def": 60,
+      "speed": 117,
+      "max_shield": 631,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "earth_dreadspire_03_dread_cataclysm",
-      "name": "Thâm Uyên Địa Liệt",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "dreadspire_rage_03",
+      "name": "Cự Gai Xé Đất",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/earth_dreadspire_03/card_art_raw.png",
         "sha256": "c1c107f8b4b67c00fd1071592e1d50e04612ddbabcf2868b8dd9ae8e38811e49",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Dreadspire: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Gầm vang giải phóng chùm gai xanh đêm bùng nổ hình thoi trên bàn cờ, chuyển hóa ngọc thành Kiếm và tăng áp lực công.",
       "execution_sequence": [
         {
           "step": 1,

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_tempusarcan_01",
     "name": "Ticklet",
     "element": "earth",
-    "tier": "common_1",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_1",
+      "tier": "A",
       "material": "crystal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_small",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "mischievous_dark",
       "has_wings": false,
-      "seed": "Cho Pet này về Dạng 1 em bé chibi, đầu to tròn, mắt to long lanh, thân và chi ngắn xíu, đáng yêu, trang bị thu nhỏ. Giữ tiểu hề ma mắt đỏ lơ lửng, mũ rủ sọc tím vàng xanh, găng tay chuông, thân dưới xoáy khói tím không c"
+      "seed": "Cho Pet này về Dạng 1 em bé chibi, đầu to tròn, mắt to long lanh, thân và chi ngắn xíu, đáng yêu, trang bị thu nhỏ. Giữ tiểu hề ma mắt đỏ lơ lửng, mũ rủ sọc tím vàng xanh, găng tay chuông, thân dưới xoáy khói tím không c",
+      "rank": "A",
+      "form": 1
     },
     "attack_style": "ranged",
     "scale_ratio": 0.78,
@@ -38,14 +40,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1185,
-      "atk": 59,
-      "def": 37,
+      "hp": 1313,
+      "atk": 65,
+      "def": 45,
       "speed": 103,
-      "max_shield": 410,
+      "max_shield": 475,
       "crit_rate": 0.12
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -136,9 +140,9 @@
   "skill_cards": [
     {
       "id": "tempusarcan_rage_01",
-      "name": "Pha Lê Ma Bài · Sơ Kích",
+      "name": "Pha Lê Đoản Đao · Sơ Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/earth_tempusarcan_01/card_art_raw.png",
         "sha256": "c691c6db5d68560ae85dd071ae3435b37607cfd40ccf1f8a632097739e7eecbf",
@@ -149,7 +153,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "description": "Ticklet cười vang phóng quạt đoản đao pha lê khắc hình bích cắt chéo chữ X trên bàn cờ, gom ngọc Mana và tăng Công.",
       "execution_sequence": [
         {
           "step": 1,

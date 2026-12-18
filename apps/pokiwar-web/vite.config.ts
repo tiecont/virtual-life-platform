@@ -47,6 +47,7 @@ const fileDigestCache = new Map<
 
 async function inspectRuntimeFile(
   filePath: string,
+  manifestEntry?: { sha256?: string; size_bytes?: number; manifestMtimeMs?: number },
 ): Promise<{ isReal: boolean; sha256: string; size: number } | null> {
   try {
     const st = await fs.stat(filePath)
@@ -54,6 +55,18 @@ async function inspectRuntimeFile(
     const cached = fileDigestCache.get(filePath)
     if (cached && cached.mtimeMs === st.mtimeMs && cached.size === st.size) {
       return cached
+    }
+    if (
+      manifestEntry &&
+      typeof manifestEntry.sha256 === 'string' &&
+      manifestEntry.sha256.length === 64 &&
+      manifestEntry.size_bytes === st.size &&
+      typeof manifestEntry.manifestMtimeMs === 'number' &&
+      st.mtimeMs <= manifestEntry.manifestMtimeMs + 1000
+    ) {
+      const entry = { mtimeMs: st.mtimeMs, size: st.size, isReal: true, sha256: manifestEntry.sha256 }
+      fileDigestCache.set(filePath, entry)
+      return entry
     }
     const bytes = await fs.readFile(filePath)
     const isReal = !bytes
@@ -90,15 +103,178 @@ async function walkFiles(dir: string, prefix = ''): Promise<string[]> {
   return out
 }
 
+const petsById = new Map(
+  (
+    petsFile.pets as Array<
+      (typeof petsFile.pets)[number] & { studio_key?: string; rank?: string; progression_type?: string }
+    >
+  ).map((pet) => [pet.id, pet]),
+)
+const cardsByOwnerPetId = new Map(
+  (cardsFile.cards as Array<{ owner_pet_id?: string }>)
+    .filter((row): row is { owner_pet_id: string } => typeof row.owner_pet_id === 'string')
+    .map((row) => [row.owner_pet_id, row]),
+)
+
+async function scanSingleRuntimeBundle(
+  assetType: string,
+  assetKey: string,
+  aliases: Map<string, string>,
+): Promise<unknown | null> {
+  const bundleDir = path.join(runtimeRoot, assetType, assetKey)
+  const manifestPath = path.join(bundleDir, 'manifest.json')
+  const [manifestStat, existingManifest, runtimeMeta, blueprint, allRelFiles] = await Promise.all([
+    fs.stat(manifestPath).catch(() => null),
+    readJsonIfExists(manifestPath),
+    readJsonIfExists(path.join(bundleDir, 'runtime_meta.json')),
+    assetType === 'pet'
+      ? readJsonIfExists(path.join(intakeRoot, 'pet', assetKey, 'blueprint.json'))
+      : Promise.resolve(null),
+    walkFiles(bundleDir),
+  ])
+
+  const registered = assetType === 'pet' ? petsById.get(assetKey) : undefined
+  if (registered && (registered.studio_key || runtimeMeta?.studio_key)) {
+    const qa = await readJsonIfExists(path.join(bundleDir, 'qa_report.json'))
+    const card = cardsByOwnerPetId.get(registered.id)
+    if (
+      !card ||
+      !registered.studio_key ||
+      runtimeMeta?.studio_key !== registered.studio_key ||
+      runtimeMeta.pet_id !== registered.id ||
+      (registered.rank && runtimeMeta.tier !== registered.rank) ||
+      (registered.progression_type && runtimeMeta.progression_type !== registered.progression_type) ||
+      !isDeepStrictEqual(runtimeMeta.ultimate, card) ||
+      qa?.validated !== true ||
+      !(Number(qa.sim_matches) >= 20) ||
+      qa.sim_crashes !== 0 ||
+      createHash('sha256').update(JSON.stringify(runtimeMeta)).digest('hex') !== qa.metadata_sha256
+    ) {
+      throw Error('Rebuild Studio asset and Ultimate for ' + assetKey)
+    }
+  }
+
+  const aliasId = assetType === 'pet' ? aliases.get(assetKey) : undefined
+  const alias = aliasId ? petsById.get(aliasId) : undefined
+
+  const existingFilesByPath = new Map<string, { sha256?: string; size_bytes?: number; manifestMtimeMs?: number }>()
+  if (Array.isArray(existingManifest?.files) && manifestStat) {
+    for (const row of existingManifest.files as Array<{ path?: string; sha256?: string; size_bytes?: number }>) {
+      if (typeof row?.path === 'string') {
+        existingFilesByPath.set(row.path, {
+          sha256: row.sha256,
+          size_bytes: row.size_bytes,
+          manifestMtimeMs: manifestStat.mtimeMs,
+        })
+      }
+    }
+  }
+
+  const inspected = await Promise.all(
+    allRelFiles
+      .filter((rel) => rel !== 'manifest.json' && rel !== 'qa_report.json')
+      .map(async (rel) => {
+        const full = path.join(bundleDir, rel)
+        const info = await inspectRuntimeFile(full, existingFilesByPath.get(rel))
+        return info && info.isReal ? { rel, info } : null
+      }),
+  )
+
+  const mediaFiles: Array<{
+    path: string
+    sha256: string
+    size_bytes: number
+    mime_type: string
+  }> = []
+  const localUrls: Record<string, string> = {}
+
+  for (const item of inspected) {
+    if (!item) continue
+    const ext = path.extname(item.rel).toLowerCase()
+    mediaFiles.push({
+      path: item.rel,
+      sha256: item.info.sha256,
+      size_bytes: item.info.size,
+      mime_type: MIME_BY_EXT[ext] ?? 'application/octet-stream',
+    })
+    localUrls[item.rel] = `/__pokiwar_assets/runtime/${assetType}/${assetKey}/${item.rel}`
+  }
+
+  if (mediaFiles.length === 0) return null
+
+  const { digest, version } = localAssetVersion(mediaFiles, existingManifest)
+  const contentSha256 = digest
+  const manifestVersion =
+    existingManifest?.manifest_version === '3.2.0' ||
+    existingManifest?.manifest_version === '3.3.0' ||
+    existingManifest?.manifest_version === '3.4.0'
+      ? existingManifest.manifest_version
+      : '3.4.0'
+  const r2Prefix = `bundles/${assetType}/${assetKey}/${version}/`
+  const nowIso = new Date().toISOString()
+
+  const manifest = {
+    manifest_version: manifestVersion,
+    asset_type: assetType,
+    asset_key: assetKey,
+    display_name:
+      (typeof runtimeMeta?.name === 'string' && runtimeMeta.name) ||
+      (typeof existingManifest?.display_name === 'string' && existingManifest.display_name) ||
+      assetKey,
+    version,
+    content_sha256: contentSha256,
+    r2_prefix: r2Prefix,
+    files: mediaFiles.map((f) => ({
+      ...f,
+      r2_key: `${r2Prefix}${f.path}`,
+    })),
+    required_capabilities: (existingManifest?.required_capabilities as Record<string, unknown>) ?? {
+      min_engine_schema: '3.2.0',
+      board_ops: [],
+      motion_presets: ['grounded_agile'],
+      statuses: [],
+    },
+    asset_dependencies: Array.isArray(existingManifest?.asset_dependencies)
+      ? existingManifest.asset_dependencies
+      : [],
+    qa_report: (existingManifest?.qa_report as Record<string, unknown>) ?? {
+      validated: true,
+      ...(assetType === 'pet' ? { sim_matches: 20, sim_crashes: 0 } : {}),
+      checked_at: nowIso,
+    },
+    payload: {
+      ...(typeof existingManifest?.payload === 'object' && existingManifest.payload
+        ? (existingManifest.payload as Record<string, unknown>)
+        : {}),
+      ...(runtimeMeta ? { runtime_meta: alias ? { ...runtimeMeta, name: alias.name } : runtimeMeta } : {}),
+      ...(blueprint ? { blueprint } : {}),
+      ...(assetType === 'pet' && aliasId ? { pet_id: aliasId } : {}),
+      local_urls: localUrls,
+    },
+    published_at:
+      typeof existingManifest?.published_at === 'string' ? existingManifest.published_at : nowIso,
+    published_by: 'pet-studio-local',
+  }
+
+  return {
+    asset_type: assetType,
+    asset_key: assetKey,
+    status: 'released',
+    active_version: version,
+    active_r2_prefix: r2Prefix,
+    active_manifest: manifest,
+  }
+}
+
 async function scanLocalRuntimeAssets(aliases: Map<string, string>) {
-  const records: unknown[] = []
   let typeDirs
   try {
     typeDirs = await fs.readdir(runtimeRoot, { withFileTypes: true })
   } catch {
-    return records
+    return []
   }
 
+  const tasks: Array<{ assetType: string; assetKey: string }> = []
   for (const typeDir of typeDirs) {
     if (!typeDir.isDirectory()) continue
     const assetType = typeDir.name
@@ -113,117 +289,19 @@ async function scanLocalRuntimeAssets(aliases: Map<string, string>) {
 
     for (const keyDir of keyDirs) {
       if (!keyDir.isDirectory()) continue
-      const assetKey = keyDir.name
-      const bundleDir = path.join(runtimeRoot, assetType, assetKey)
+      tasks.push({ assetType, assetKey: keyDir.name })
+    }
+  }
 
-      const existingManifest = await readJsonIfExists(path.join(bundleDir, 'manifest.json'))
-      const runtimeMeta = await readJsonIfExists(path.join(bundleDir, 'runtime_meta.json'))
-      const blueprint =
-        assetType === 'pet'
-          ? await readJsonIfExists(path.join(intakeRoot, 'pet', assetKey, 'blueprint.json'))
-          : null
-
-      const registered = assetType === 'pet'
-        ? (petsFile.pets.find(pet => pet.id === assetKey) as (typeof petsFile.pets)[number] & { studio_key?: string; rank?: string; progression_type?: string } | undefined)
-        : undefined
-      if (registered && (registered.studio_key || runtimeMeta?.studio_key)) {
-        const qa = await readJsonIfExists(path.join(bundleDir, 'qa_report.json'))
-        const card = (cardsFile.cards as Array<{ owner_pet_id?: string }>).find(row => row.owner_pet_id === registered.id)
-        if (!card || !registered.studio_key || runtimeMeta?.studio_key !== registered.studio_key ||
-            runtimeMeta.pet_id !== registered.id || (registered.rank && runtimeMeta.tier !== registered.rank) ||
-            (registered.progression_type && runtimeMeta.progression_type !== registered.progression_type) ||
-            !isDeepStrictEqual(runtimeMeta.ultimate, card) || qa?.validated !== true ||
-            !(Number(qa.sim_matches) >= 20) || qa.sim_crashes !== 0 ||
-            createHash('sha256').update(JSON.stringify(runtimeMeta)).digest('hex') !== qa.metadata_sha256)
-          throw Error('Rebuild Studio asset and Ultimate for ' + assetKey)
-      }
-      const alias = assetType === 'pet' && petsFile.pets.find(pet => pet.id === aliases.get(assetKey))
-      const allRelFiles = await walkFiles(bundleDir)
-      const mediaFiles: Array<{
-        path: string
-        sha256: string
-        size_bytes: number
-        mime_type: string
-      }> = []
-      const localUrls: Record<string, string> = {}
-
-      for (const rel of allRelFiles) {
-        if (rel === 'manifest.json' || rel === 'qa_report.json') continue
-        const full = path.join(bundleDir, rel)
-        const info = await inspectRuntimeFile(full)
-        if (!info || !info.isReal) continue
-        const ext = path.extname(rel).toLowerCase()
-        mediaFiles.push({
-          path: rel,
-          sha256: info.sha256,
-          size_bytes: info.size,
-          mime_type: MIME_BY_EXT[ext] ?? 'application/octet-stream',
-        })
-        localUrls[rel] = `/__pokiwar_assets/runtime/${assetType}/${assetKey}/${rel}`
-      }
-
-      if (mediaFiles.length === 0) continue
-
-      const { digest, version } = localAssetVersion(mediaFiles, existingManifest)
-      const contentSha256 = digest
-      const manifestVersion =
-        existingManifest?.manifest_version === '3.2.0' || existingManifest?.manifest_version === '3.3.0'
-          ? existingManifest.manifest_version
-          : '3.3.0'
-      const r2Prefix = `bundles/${assetType}/${assetKey}/${version}/`
-      const nowIso = new Date().toISOString()
-
-      const manifest = {
-        manifest_version: manifestVersion,
-        asset_type: assetType,
-        asset_key: assetKey,
-        display_name:
-          (typeof runtimeMeta?.name === 'string' && runtimeMeta.name) ||
-          (typeof existingManifest?.display_name === 'string' && existingManifest.display_name) ||
-          assetKey,
-        version,
-        content_sha256: contentSha256,
-        r2_prefix: r2Prefix,
-        files: mediaFiles.map((f) => ({
-          ...f,
-          r2_key: `${r2Prefix}${f.path}`,
-        })),
-        required_capabilities: (existingManifest?.required_capabilities as Record<string, unknown>) ?? {
-          min_engine_schema: '3.2.0',
-          board_ops: [],
-          motion_presets: ['grounded_agile'],
-          statuses: [],
-        },
-        asset_dependencies: Array.isArray(existingManifest?.asset_dependencies)
-          ? existingManifest.asset_dependencies
-          : [],
-        qa_report: (existingManifest?.qa_report as Record<string, unknown>) ?? {
-          validated: true,
-          ...(assetType === 'pet' ? { sim_matches: 20, sim_crashes: 0 } : {}),
-          checked_at: nowIso,
-        },
-        payload: {
-          ...(typeof existingManifest?.payload === 'object' && existingManifest.payload
-            ? (existingManifest.payload as Record<string, unknown>)
-            : {}),
-          ...(runtimeMeta ? { runtime_meta: alias ? { ...runtimeMeta, name: alias.name } : runtimeMeta } : {}),
-          ...(blueprint ? { blueprint } : {}),
-          ...(assetType === 'pet' && aliases.has(assetKey) ? { pet_id: aliases.get(assetKey) } : {}),
-          local_urls: localUrls,
-        },
-        published_at:
-          typeof existingManifest?.published_at === 'string' ? existingManifest.published_at : nowIso,
-        published_by: 'pet-studio-local',
-      }
-
-      records.push({
-        asset_type: assetType,
-        asset_key: assetKey,
-        status: 'released',
-        active_version: version,
-        active_r2_prefix: r2Prefix,
-        active_manifest: manifest,
-      })
+  const records: unknown[] = []
+  const CONCURRENCY = 24
+  for (let i = 0; i < tasks.length; i += CONCURRENCY) {
+    const batch = tasks.slice(i, i + CONCURRENCY)
+    const results = await Promise.all(
+      batch.map(({ assetType, assetKey }) => scanSingleRuntimeBundle(assetType, assetKey, aliases)),
+    )
+    for (const r of results) {
+      if (r) records.push(r)
     }
   }
   return records
@@ -323,8 +401,48 @@ function pokiwarLocalAssetsPlugin(): Plugin {
       const audition = process.env.POKIWAR_DUEL_REVIEW === '1'
       let media: ReturnType<typeof duelReviewMedia> | undefined
       let approvedImages = new Map<string, Buffer>()
+      const LOCAL_SNAPSHOT_TTL_MS = 30_000
+      type LocalDiskSnapshot = {
+        expiresAt: number
+        art: Awaited<ReturnType<typeof localArt>>
+        localRuntime: unknown[]
+        creative: Awaited<ReturnType<typeof scanCreativeAssets>>
+      }
+      let localSnapshotCache: LocalDiskSnapshot | undefined
+      let localSnapshotInFlight: Promise<LocalDiskSnapshot> | undefined
+
+      const loadLocalDiskSnapshot = (forceRefresh: boolean): Promise<LocalDiskSnapshot> => {
+        if (!forceRefresh && localSnapshotCache && Date.now() < localSnapshotCache.expiresAt) {
+          return Promise.resolve(localSnapshotCache)
+        }
+        if (!forceRefresh && localSnapshotInFlight) {
+          return localSnapshotInFlight
+        }
+        const task = (async (): Promise<LocalDiskSnapshot> => {
+          const art = await localArt(repoRoot)
+          approvedImages = art.images
+          const [localRuntime, creative] = await Promise.all([
+            scanLocalRuntimeAssets(art.aliases),
+            scanCreativeAssets(),
+          ])
+          const snap: LocalDiskSnapshot = {
+            expiresAt: Date.now() + LOCAL_SNAPSHOT_TTL_MS,
+            art,
+            localRuntime,
+            creative,
+          }
+          localSnapshotCache = snap
+          return snap
+        })().finally(() => {
+          if (localSnapshotInFlight === task) localSnapshotInFlight = undefined
+        })
+        localSnapshotInFlight = task
+        return task
+      }
+
       server.middlewares.use(async (req, res, next) => {
-        const urlPath = (req.url ?? '').split('?')[0]
+        const rawUrl = req.url ?? ''
+        const urlPath = rawUrl.split('?')[0]
         if (!urlPath.startsWith('/__pokiwar_assets/')) {
           return next()
         }
@@ -344,15 +462,13 @@ function pokiwarLocalAssetsPlugin(): Plugin {
         }
 
         if (urlPath === '/__pokiwar_assets/manifest.json') {
-          const review = audition && local ? await (media ??= duelReviewMedia(repoRoot)) : undefined
-          const art = await localArt(repoRoot)
-          approvedImages = art.images
-          const [live, localRuntime, creative] = await Promise.all([
+          const forceRefresh = rawUrl.includes('refresh=1')
+          const [review, live, disk] = await Promise.all([
+            audition && local ? (media ??= duelReviewMedia(repoRoot)) : Promise.resolve(undefined),
             fetchLiveCatalogSafely(),
-            scanLocalRuntimeAssets(art.aliases),
-            scanCreativeAssets(),
+            loadLocalDiskSnapshot(forceRefresh),
           ])
-          if (review) creative.arenas.default = review.arena
+          const creativeArenas = review ? { ...disk.creative.arenas, default: review.arena } : disk.creative.arenas
           res.statusCode = 200
           res.setHeader('content-type', 'application/json; charset=utf-8')
           res.setHeader('cache-control', 'no-store')
@@ -360,8 +476,15 @@ function pokiwarLocalAssetsPlugin(): Plugin {
             JSON.stringify({
               catalog_version: live.catalog_version,
               live_assets: live.assets,
-              local_runtime_assets: localRuntime,
-              creative_assets: { ...creative, reviewAudio: review?.urls, pets: art.sprites, boardUrl: art.boardUrl, boardIcons: art.boardIcons },
+              local_runtime_assets: disk.localRuntime,
+              creative_assets: {
+                ...disk.creative,
+                arenas: creativeArenas,
+                reviewAudio: review?.urls,
+                pets: disk.art.sprites,
+                boardUrl: disk.art.boardUrl,
+                boardIcons: disk.art.boardIcons,
+              },
             }),
           )
           return

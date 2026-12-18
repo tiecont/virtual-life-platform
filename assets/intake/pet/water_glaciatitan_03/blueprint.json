@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_glaciatitan_03",
     "name": "Glaciatitan",
     "element": "water",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "A",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Vẽ lại đúng Pet Dạng 3 này, giữ nguyên tư thế và ngoại hình. Giữ quái thú lông xanh băng, hai tay lớn, sừng vàng, vòng đầu lâu, đứng hai chân. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp chất liệu, đổ b"
+      "seed": "Vẽ lại đúng Pet Dạng 3 này, giữ nguyên tư thế và ngoại hình. Giữ quái thú lông xanh băng, hai tay lớn, sừng vàng, vòng đầu lâu, đứng hai chân. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp chất liệu, đổ b",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1810,
-      "atk": 83,
-      "def": 56,
-      "speed": 110,
-      "max_shield": 600,
+      "hp": 1790,
+      "atk": 87,
+      "def": 60,
+      "speed": 119,
+      "max_shield": 644,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_glaciatitan_03_glacier_avalanche",
-      "name": "Băng Hà Lở Tuyết",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "glaciatitan_rage_03",
+      "name": "Lôi Búa Phá Băng",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/water_glaciatitan_03/card_art_raw.png",
         "sha256": "f055237d00d2953cc2ec1abe6126ab8ea468e38d34b18ccd5c92b698e6e1c780",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Glaciatitan: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Giáng song quyền tuyết sơn kết hợp tia sét búa lùn đánh nứt viền bàn cờ, chuyển hóa ngọc thành Khiên hộ thể.",
       "execution_sequence": [
         {
           "step": 1,

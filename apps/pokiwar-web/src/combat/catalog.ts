@@ -1,9 +1,54 @@
+import {
+  RANK_VISUAL_TIERS,
+  normalizePetRank,
+  type RankVisualTierSpec,
+} from '@aetheria/asset-manifest-core'
+import {
+  ATMOSPHERE_ALLOWANCES,
+  PET_FORMS,
+  PET_RANKS,
+  RANK_PROFILES,
+  S_PLUS_RANKS,
+  SUB_S_RANKS,
+  getRankIndex,
+  isPetForm,
+  isPetRank,
+  isSPlusRank,
+  isSubSRank,
+  type AtmosphereAllowance,
+  type PetForm,
+  type PetRank,
+  type RankProfile,
+  type SPlusPetRank,
+  type SubSPetRank,
+} from '../../../../packages/pokiwar-catalog/src/types'
 import {studio} from '../studio-config'
 const {pets_file:petsFile,cards_file:cardsFile,skills_file:skillsFile,loadouts_file:loadoutsFile,campaigns_file:campaignsFile,progression_file:progressionFile}=studio.catalog
 import type { IconName } from '../ui/icons'
 import type { Element, Gem, Status } from './wire'
 
-export type PetTier = 'basic' | 's' | 'mega'
+export {
+  ATMOSPHERE_ALLOWANCES,
+  PET_FORMS,
+  PET_RANKS,
+  RANK_PROFILES,
+  RANK_VISUAL_TIERS,
+  S_PLUS_RANKS,
+  SUB_S_RANKS,
+  getRankIndex,
+  isPetForm,
+  isPetRank,
+  isSPlusRank,
+  isSubSRank,
+  normalizePetRank,
+  type AtmosphereAllowance,
+  type PetForm,
+  type PetRank,
+  type RankProfile,
+  type RankVisualTierSpec,
+  type SPlusPetRank,
+  type SubSPetRank,
+}
 export type RigArchetype = 'walker' | 'flyer'
 export type CombatRole =
   | 'vanguard'
@@ -65,14 +110,12 @@ export interface CatalogPet {
   id: string
   name: string
   element: Element
-  tier: PetTier
-  rank?: string
-  form?: number | null
-  progression_type?: 'evolvable' | 'fixed_legendary'
+  rank: PetRank
+  form: PetForm
+  progression_type: 'evolvable'
   studio_key?: string
   evolution_line: string
   evolves_from: string | null
-  fixed_legendary?: boolean
   rig_archetype: RigArchetype
   native_facing?: 'left' | 'right'
   vfx_profile: string
@@ -173,8 +216,9 @@ export interface CatalogCard {
   id: string
   name: string
   element: Element | null
-  owner_pet_id?: string
-  pet_tier: 's' | 'mega'
+  owner_pet_id: string
+  pet_rank: SPlusPetRank
+  pet_form: PetForm
   description: string
   cost: { mana: number; rage: number; elemental_charge: number }
   cooldown: number
@@ -238,7 +282,8 @@ export interface CatalogRegion {
   id: string
   order: number
   name: string
-  recommended_tier: PetTier
+  recommended_rank: PetRank
+  recommended_form: PetForm
   description: string
 }
 
@@ -274,10 +319,8 @@ export interface CatalogLevelEntry {
 }
 
 export interface CatalogEvolutionRecipe {
-  from_tier?: PetTier
-  to_tier?: PetTier
-  from_form?: number
-  to_form?: number
+  from_form: 1 | 2
+  to_form: 2 | 3
   min_pet_level: number
   element_stones: number
   spirit_essence: number
@@ -296,7 +339,7 @@ export type OrbRewardKind =
 
 export interface CatalogOrbDropEntry {
   reward_kind: OrbRewardKind
-  pet_tier: PetTier | null
+  pet_rank: PetRank | null
   amount: number
   weight_pm: number
   label: string
@@ -315,7 +358,8 @@ export interface CatalogProgression {
   max_level: number
   levels: readonly CatalogLevelEntry[]
   evolutions: readonly CatalogEvolutionRecipe[]
-  duplicate_shard_conversion: Record<PetTier, number>
+  rank_evolution_cost_pm: Record<PetRank, number>
+  duplicate_shard_conversion: Record<PetRank, number>
   capture_orbs: readonly CatalogOrbConfig[]
 }
 
@@ -332,10 +376,45 @@ export const ELEMENT_LABELS: Record<Element, string> = {
   earth: 'Thổ',
 }
 
-export const TIER_LABELS: Record<PetTier, string> = {
-  basic: 'Cơ bản',
-  s: 'Bậc S',
-  mega: 'Mega',
+export const RANK_LABELS: Record<PetRank, string> = Object.fromEntries(
+  PET_RANKS.map((rank) => [rank, RANK_PROFILES[rank].shortLabel]),
+) as Record<PetRank, string>
+
+export const RANK_FULL_LABELS: Record<PetRank, string> = Object.fromEntries(
+  PET_RANKS.map((rank) => [rank, RANK_PROFILES[rank].labelVi]),
+) as Record<PetRank, string>
+
+export function formatRankBadge(rank: PetRank): string {
+  return RANK_VISUAL_TIERS[rank]?.labelVi ?? RANK_PROFILES[rank].shortLabel
+}
+
+export function formatRankShort(rank: PetRank): string {
+  return RANK_PROFILES[rank].shortLabel
+}
+
+export function petHasUltimate(petOrRank: Pick<CatalogPet, 'rank'> | PetRank): boolean {
+  const rank = typeof petOrRank === 'string' ? petOrRank : petOrRank.rank
+  return RANK_PROFILES[rank].hasUltimate
+}
+
+export function getRankProfile(rank: PetRank): RankProfile {
+  return RANK_PROFILES[rank]
+}
+
+export function scaleEvolutionRecipeForRank(
+  recipe: CatalogEvolutionRecipe,
+  rank: PetRank,
+): CatalogEvolutionRecipe {
+  const mulPm = CATALOG_PROGRESSION.rank_evolution_cost_pm?.[rank] ?? RANK_PROFILES[rank].evolutionCostPm
+  const scaleCost = (base: number) => Math.floor((base * mulPm + 500) / 1000)
+  return {
+    ...recipe,
+    element_stones: scaleCost(recipe.element_stones),
+    spirit_essence: scaleCost(recipe.spirit_essence),
+    guardian_soul: scaleCost(recipe.guardian_soul),
+    pet_shards: scaleCost(recipe.pet_shards),
+    beri_cost: scaleCost(recipe.beri_cost),
+  }
 }
 
 export const RIG_LABELS: Record<RigArchetype, string> = {
@@ -343,8 +422,8 @@ export const RIG_LABELS: Record<RigArchetype, string> = {
   flyer: 'Bay',
 }
 
-export function petLabel(pet: CatalogPet) {
-  return pet.form != null && pet.rank ? pet.rank + ' · Dạng ' + pet.form : TIER_LABELS[pet.tier]
+export function petLabel(pet: Pick<CatalogPet, 'rank' | 'form'>): string {
+  return `${formatRankShort(pet.rank)} · Dạng ${pet.form}`
 }
 
 function inferCardIcon(effect?: CatalogCardEffect, element?: Element | null): IconName {
@@ -397,43 +476,53 @@ export function isKnownCatalogCard(cardId: string): boolean {
 export interface EvolutionLineTrio {
   lineId: string
   element: Element
-  basic: CatalogPet
-  s: CatalogPet
-  mega: CatalogPet
+  rank: PetRank
+  form1: CatalogPet
+  form2: CatalogPet
+  form3: CatalogPet
+  forms: readonly [CatalogPet, CatalogPet, CatalogPet]
 }
 
 export function getEvolutionLineTrios(): EvolutionLineTrio[] {
-  const grouped = new Map<string, Partial<Record<PetTier, CatalogPet>>>()
+  const grouped = new Map<string, Partial<Record<PetForm, CatalogPet>>>()
   for (const pet of CATALOG_PETS) {
     const entry = grouped.get(pet.evolution_line) ?? {}
-    entry[pet.tier] = pet
+    entry[pet.form] = pet
     grouped.set(pet.evolution_line, entry)
   }
   const trios: EvolutionLineTrio[] = []
   for (const [lineId, entry] of grouped) {
-    if (entry.basic && entry.s && entry.mega) {
+    if (entry[1] && entry[2] && entry[3]) {
       trios.push({
         lineId,
-        element: entry.basic.element,
-        basic: entry.basic,
-        s: entry.s,
-        mega: entry.mega,
+        element: entry[1].element,
+        rank: entry[1].rank,
+        form1: entry[1],
+        form2: entry[2],
+        form3: entry[3],
+        forms: [entry[1], entry[2], entry[3]],
       })
     }
   }
   return trios
 }
 
+export function getEvolutionChainForPet(petId: string): CatalogPet[] {
+  const pet = CATALOG_PETS_BY_ID.get(petId)
+  if (!pet) return []
+  return CATALOG_PETS.filter((p) => p.evolution_line === pet.evolution_line).sort((a, b) => a.form - b.form)
+}
+
 export function toPetVisualSpec(pet: CatalogPet) {
   return {
     id: pet.id,
     element: pet.element,
-    tier: pet.tier,
+    rank: pet.rank,
+    form: pet.form,
     speed: pet.speed,
     rig_archetype: pet.rig_archetype,
     nativeFacing: pet.native_facing,
     combatRole: pet.combat_role,
-    form: pet.form,
     vfxProfile: pet.vfx_profile,
   }
 }
@@ -555,14 +644,17 @@ export function getCatalogVersion(): number {
 }
 
 export function getDefaultStarterPetId(): string {
-  const starter = CATALOG_PETS.find((pet) => pet.tier === 'basic') ?? CATALOG_PETS[0]
+  const starter =
+    CATALOG_PETS.find((pet) => pet.form === 1 && pet.evolves_from === null && !petHasUltimate(pet)) ??
+    CATALOG_PETS.find((pet) => pet.form === 1 && pet.evolves_from === null) ??
+    CATALOG_PETS[0]
   if (!starter) throw new Error('Catalog không có Pet khởi đầu nào')
   return starter.id
 }
 
 export function getDefaultRivalPetId(excludePetId?: string): string {
   const rival =
-    CATALOG_PETS.find((pet) => pet.tier === 'basic' && pet.id !== excludePetId) ??
+    CATALOG_PETS.find((pet) => pet.form === 1 && pet.evolves_from === null && pet.id !== excludePetId) ??
     CATALOG_PETS.find((pet) => pet.id !== excludePetId) ??
     CATALOG_PETS[0]
   if (!rival) throw new Error('Catalog không có Pet đối thủ nào')
@@ -639,11 +731,16 @@ export function getPetRageSkill(petId: string): CatalogRageSkill {
 export function getPetUltimateCard(petId: string): CatalogCard | null {
   const loadout = getPetLoadout(petId)
   const pet = getPet(petId)
-  if (!loadout.ultimate_card_id) return null
+  if (!petHasUltimate(pet.rank) || !loadout.ultimate_card_id) return null
   const card = CATALOG_CARDS_BY_ID.get(loadout.ultimate_card_id)
   if (!card) throw new Error(`Thiếu thẻ Ultimate trong catalog: ${loadout.ultimate_card_id}`)
-  if ((card.owner_pet_id && card.owner_pet_id !== petId) || card.pet_tier !== pet.tier)
+  if (
+    (card.owner_pet_id && card.owner_pet_id !== petId) ||
+    card.pet_rank !== pet.rank ||
+    card.pet_form !== pet.form
+  ) {
     throw Error('Tuyệt kỹ không thuộc Pet ' + petId)
+  }
   return card
 }
 
@@ -753,7 +850,7 @@ export function buildCatalogMatchConfig(
       : undefined
     if (!pet || !loadout || !passive || !rage || (loadout.ultimate_card_id && !ultimate))
       throw Error('Thiếu cấu hình Pet ' + id)
-    if (ultimate && ultimate.pet_tier !== pet.tier)
+    if (ultimate && (!petHasUltimate(pet.rank) || ultimate.pet_rank !== pet.rank || ultimate.pet_form !== pet.form))
       throw Error('Tuyệt kỹ không thuộc Pet ' + id)
     return { pet, ultimate: ultimate ?? null, rage, passive }
   }

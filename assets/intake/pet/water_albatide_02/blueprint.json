@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_albatide_02",
     "name": "Crestwind",
     "element": "water",
-    "tier": "common_2",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_2",
+      "tier": "B",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "winged_majesty",
       "vibe": "fierce_agile",
       "has_wings": true,
-      "seed": "Linh thú trắng bay sang trái, đầu có mào cam nâu, mặt nạ xanh, cánh dài cam, các mảnh ngọc lam và dải đuôi xanh bạc hà. Giữ cả các móng và đỉnh cánh. Hãy minh họa mới từ đầu đúng một Pet Dạng 2 trong game Pokiwar, chất l"
+      "seed": "Linh thú trắng bay sang trái, đầu có mào cam nâu, mặt nạ xanh, cánh dài cam, các mảnh ngọc lam và dải đuôi xanh bạc hà. Giữ cả các móng và đỉnh cánh. Hãy minh họa mới từ đầu đúng một Pet Dạng 2 trong game Pokiwar, chất l",
+      "rank": "B",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1445,
-      "atk": 73,
-      "def": 44,
-      "speed": 114,
-      "max_shield": 485,
+      "hp": 1344,
+      "atk": 68,
+      "def": 45,
+      "speed": 108,
+      "max_shield": 474,
       "crit_rate": 0.15
     },
-    "rig_archetype": "flyer"
+    "rig_archetype": "flyer",
+    "rank": "B",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -142,10 +146,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_albatide_02_tidal_dive",
-      "name": "Phong Ba Hải Dực",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "albatide_rage_02",
+      "name": "Cuồng Phong Lướt Sóng",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/water_albatide_02/card_art_raw.png",
         "sha256": "80e0b91659bd656325fd9d394f916528656172b49643da83745c29f3ab479b3a",
@@ -156,7 +160,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Crestwind: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Crestwind bổ nhào cuốn cơn lốc hải lưu xoáy tròn trên bàn ngọc, hút ngọc Hệ Thủy.",
       "execution_sequence": [
         {
           "step": 1,

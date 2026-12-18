@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_hac_viem_dao_03",
     "name": "Kuroenryu",
     "element": "fire",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_3",
+      "tier": "B",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Long chiến vương giáp hắc diện thạch viền bạc và lõi huyết diễm phát sáng, mũ rồng sừng nhọn mắt đỏ rực, đuôi rồng gai dài, vung Hắc Viêm Long Đao khổng lồ chéo thân"
+      "seed": "Long chiến vương giáp hắc diện thạch viền bạc và lõi huyết diễm phát sáng, mũ rồng sừng nhọn mắt đỏ rực, đuôi rồng gai dài, vung Hắc Viêm Long Đao khổng lồ chéo thân",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -34,11 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1750,
-      "atk": 93,
-      "def": 47,
-      "crit_rate": 0.18
-    }
+      "hp": 1570,
+      "atk": 79,
+      "def": 51,
+      "crit_rate": 0.18,
+      "speed": 113,
+      "max_shield": 546
+    },
+    "rank": "B",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -132,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "dragon_inferno_cross",
-      "name": "Hắc Long Liệt Thiên Trảm",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "hac_viem_rage_03",
+      "name": "Long Đao Phá Thuẫn",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/fire_hac_viem_dao_03/cards/dragon_inferno_cross_art.png",
         "sha256": "6b4c08a107c7ca451e11fd13ae5b9049e4b9ae774a0e0cbd04f407b88cba9eed",
@@ -147,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Chém chữ X Hắc Long bùng nổ cột dung nham đỏ rực theo ngọc Ngũ Hành trên bàn cờ và gây Thiêu Đốt 32‰ trong 2 lượt.",
+      "description": "Vung đại đao rạch chữ X dung nham qua trung tâm bàn cờ, thu gom ngọc Nộ và phá vỡ lớp Khiên địch.",
       "execution_sequence": [
         {
           "step": 1,

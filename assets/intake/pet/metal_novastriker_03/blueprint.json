@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_novastriker_03",
     "name": "Novastriker",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "B",
       "material": "armored_metal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Linh thú trắng cơ thể khỏe bật vọt tới, một tay mở phóng sức mạnh xanh, tay kia co về sau, hai chân tách rõ. Mũ lửa xanh băng phân nhiều nhánh nổi bật vương miện"
+      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Linh thú trắng cơ thể khỏe bật vọt tới, một tay mở phóng sức mạnh xanh, tay kia co về sau, hai chân tách rõ. Mũ lửa xanh băng phân nhiều nhánh nổi bật vương miện",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1733,
-      "atk": 91,
-      "def": 51,
-      "speed": 117,
-      "max_shield": 567,
+      "hp": 1543,
+      "atk": 81,
+      "def": 50,
+      "speed": 115,
+      "max_shield": 546,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_novastriker_03_quasar_impact",
-      "name": "Siêu Tân Tinh Phá",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "novastriker_rage_03",
+      "name": "Tân Tinh Bát Hướng",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_novastriker_03/card_art_raw.png",
         "sha256": "29420e416b82d99e2bfaab2d7120823e350673b2d60cecf20616991d9e09c0e2",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Novastriker: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Novastriker phóng chưởng lực sao băng nổ tám hướng từ tâm bàn cờ, thu gom tối đa ngọc Hệ Kim.",
       "execution_sequence": [
         {
           "step": 1,

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_astralpegasus_03",
     "name": "Astralpegasus",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "A",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "winged_majesty",
       "vibe": "regal_mystic",
       "has_wings": true,
-      "seed": "Cho kỳ lân này lên Dạng 3 nhé. Dáng bay nhanh ngang sang phải, hạ đầu dẫn sừng, hai chân trước vươn dài, hai chân sau duỗi về sau. Một cặp cánh lông vũ trắng lớn xòe cao và rộng. Mũ giáp vương miện vàng trắng khảm ngọc đ"
+      "seed": "Cho kỳ lân này lên Dạng 3 nhé. Dáng bay nhanh ngang sang phải, hạ đầu dẫn sừng, hai chân trước vươn dài, hai chân sau duỗi về sau. Một cặp cánh lông vũ trắng lớn xòe cao và rộng. Mũ giáp vương miện vàng trắng khảm ngọc đ",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1753,
-      "atk": 88,
-      "def": 52,
-      "speed": 120,
-      "max_shield": 582,
+      "hp": 1746,
+      "atk": 90,
+      "def": 58,
+      "speed": 121,
+      "max_shield": 621,
       "crit_rate": 0.18
     },
-    "rig_archetype": "flyer"
+    "rig_archetype": "flyer",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +142,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_astralpegasus_03_pegasus_meteor",
-      "name": "Thiên Mã Giáng Thế",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "astralpegasus_rage_03",
+      "name": "Thiên Mã Lưu Quang",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_astralpegasus_03/card_art_raw.png",
         "sha256": "ef498a99a375a1a750bea2c85b33c093c03b9fdc6fdb7e8ab33ff7985bee3974",
@@ -152,7 +156,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Astralpegasus: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Phi thân hạ sừng lăng kính rải mưa lưu tinh khắp bàn cờ, chuyển hóa ngọc thành Mana và tăng tốc thiên mã.",
       "execution_sequence": [
         {
           "step": 1,

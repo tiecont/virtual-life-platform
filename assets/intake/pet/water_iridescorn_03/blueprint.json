@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_iridescorn_03",
     "name": "Iridescorn",
     "element": "water",
-    "tier": "common_3",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "C",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, phi nước đại trên không, sừng dài, đuôi tỏa dải lụa pha lê đa sắc, lông trắng tách lớp. Giữ linh thú trắng bốn chân lơ lửng, tai lớn, sừng cầu vồng, mắt trái ảnh cam mắt phải"
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, phi nước đại trên không, sừng dài, đuôi tỏa dải lụa pha lê đa sắc, lông trắng tách lớp. Giữ linh thú trắng bốn chân lơ lửng, tai lớn, sừng cầu vồng, mắt trái ảnh cam mắt phải",
+      "rank": "C",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1730,
-      "atk": 86,
-      "def": 52,
-      "speed": 119,
-      "max_shield": 570,
+      "hp": 1377,
+      "atk": 69,
+      "def": 44,
+      "speed": 110,
+      "max_shield": 479,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_iridescorn_03_iridescent_sky",
-      "name": "Thiên Hồng Hải Lân",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "iridescorn_rage_03",
+      "name": "Thiên Hồng Cực Quang Bạo",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_iridescorn_03/card_art_raw.png",
         "sha256": "e8037c1006bdce0286461f205d28895df966e552e0897c965857e3cc650c2a4b",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Iridescorn: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Iridescorn tung sừng cầu vồng vẽ vòng quang phổ hình sao tám cánh trên bàn cờ, khuếch đại sức đánh theo ngọc Ngũ Hành.",
       "execution_sequence": [
         {
           "step": 1,

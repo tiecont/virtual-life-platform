@@ -1,0 +1,195 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "water_glacivern_02",
+    "name": "Astrafrost",
+    "element": "water",
+    "rank": "A",
+    "form": 2,
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "rank": "A",
+      "form": 2,
+      "tier": "A",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan",
+        "mythic_ancient"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Cáo sao băng thiếu niên lông trắng tuyết quay phải, đôi tai lớn khắc chòm sao xanh ngọc viền vàng, bờm băng tinh thể, đuôi dài uốn sao chổi và quỹ đạo sao lam bao quanh thân."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "campaign_milestone",
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Astrafrost (Hạng A, Dạng 2) qua Chiến Dịch Pokiwar hoặc Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "boss_r2_hyorin",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1510,
+      "atk": 78,
+      "def": 51,
+      "speed": 113,
+      "max_shield": 545,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_glacivern_02/concept_raw.jpg",
+      "sha256": "e5f38df8d82a36bc717301d9f1b3a1edf603f0b6a93421ad902c1fd6d75bb9dd",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_glacivern_02/core_body_raw.png",
+      "sha256": "c8f3777aad68aff4e4adcf389b47923383a3c712cdaa0d30b1a82fb0ad5c660f",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_glacivern_02/rig/8c6e12d93e5e9fe4f2463beee500504d7dfd3c1f8109cd8674d1166caeb6ba9c/pet-rig.json",
+        "sha256": "8c6e12d93e5e9fe4f2463beee500504d7dfd3c1f8109cd8674d1166caeb6ba9c"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_glacivern_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_glacivern_02/rig/95a10d4437f7d826df8dc6249be58595199d29dd34e430d38e995863dd27eb46/parts/tail.png",
+          "sha256": "95a10d4437f7d826df8dc6249be58595199d29dd34e430d38e995863dd27eb46"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_glacivern_02/rig/decb813b3773c5a999d536034f9c80183599e19270c2d96341b56e9043ffe795/parts/body.png",
+          "sha256": "decb813b3773c5a999d536034f9c80183599e19270c2d96341b56e9043ffe795"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_glacivern_02/rig/edf8c19cce1ba967f2a0045eebad627c65e4591d03111d0cf40a24852df8bced/parts/head.png",
+          "sha256": "edf8c19cce1ba967f2a0045eebad627c65e4591d03111d0cf40a24852df8bced"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_glacivern_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_glacivern_02/rig/0659fe1d350e0f45da6b715a1dd9a44a96351d970cc3b5cda308aa517473732c/parts/front_fx.png",
+          "sha256": "0659fe1d350e0f45da6b715a1dd9a44a96351d970cc3b5cda308aa517473732c"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_water_glacivern_02_comet_ring"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_glacivern_02_comet_ring",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#60A5FA",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "boss_glacivern_rage_02",
+      "name": "Sao Chổi Hàn Lưu",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/water_glacivern_02/card_art_raw.png",
+        "sha256": "3cce849a295cb72e03a2e0742f10476857abec2fff5412ac6e06225cbde6be72",
+        "updated_at": "2026-12-18T05:09:35.048Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 95
+      },
+      "cooldown_turns": 0,
+      "description": "Vung đuôi sao chổi khai mở trận bát giác sao băng trên bàn cờ, gom ngọc Mana và củng cố Khiên băng.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.45,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 480
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.32",
+          "vfx": "vfx_water_glacivern_02_comet_ring",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_glacivern_02_comet_ring",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-85887155",
+    "last_published_r2_prefix": "bundles/pet/water_glacivern_02/v1.0.0-85887155/",
+    "last_published_at": "2026-12-18T05:11:21.058Z"
+  }
+}

@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use pokiwar_combat_core::{GemKind, LoadoutCardEffect, PassiveEffect, StatusInstance};
 
 use super::types::{
-    CampaignsFile, CardsFile, LoadoutsFile, OrbRewardKind, PetCatalogEntry, PetTier, PetsFile,
+    CampaignsFile, CardsFile, LoadoutsFile, OrbRewardKind, PetCatalogEntry, PetRank, PetsFile,
     ProgressionFile, SkillsFile, StageKind, element_name,
 };
 
@@ -30,6 +30,7 @@ pub(super) fn validate_cards(
     }
 
     let mut cards_by_id = HashMap::new();
+    let mut seen_owners = HashSet::new();
     for (idx, card) in cards_file.cards.iter().enumerate() {
         if card.id.trim().is_empty() {
             errors.push(format!("cards[{idx}].id must be non-empty"));
@@ -39,8 +40,26 @@ pub(super) fn validate_cards(
         if card.name.trim().is_empty() {
             errors.push(format!("cards[{idx}].name must be non-empty"));
         }
-        if card.pet_tier == PetTier::Basic {
-            errors.push(format!("cards[{idx}].pet_tier must be s or mega"));
+        if !card.pet_rank.is_s_plus() {
+            errors.push(format!(
+                "cards[{idx}].pet_rank must be an S+ rank (S..ancient), got '{}'",
+                card.pet_rank.as_str()
+            ));
+        }
+        if !(1..=3).contains(&card.pet_form) {
+            errors.push(format!(
+                "cards[{idx}].pet_form must be 1, 2, or 3, got {}",
+                card.pet_form
+            ));
+        }
+        if let Some(owner) = &card.owner_pet_id {
+            if owner.trim().is_empty() {
+                errors.push(format!(
+                    "cards[{idx}].owner_pet_id must be non-empty when set"
+                ));
+            } else if !seen_owners.insert(owner.as_str()) {
+                errors.push(format!("duplicate ultimate card owner_pet_id: {owner}"));
+            }
         }
         if card.description.trim().is_empty() {
             errors.push(format!("cards[{idx}].description must be non-empty"));
@@ -251,6 +270,12 @@ pub(super) fn validate_pets(
             pets_file.pets.len()
         ));
     }
+    if !pets_file.pets.len().is_multiple_of(PETS_PER_LINE) {
+        errors.push(format!(
+            "pets.json count must be a multiple of {PETS_PER_LINE} (0 single-form lines allowed), got {}",
+            pets_file.pets.len()
+        ));
+    }
 
     let mut pets_by_id = HashMap::new();
     for (idx, pet) in pets_file.pets.iter().enumerate() {
@@ -261,6 +286,18 @@ pub(super) fn validate_pets(
         }
         if pet.name.trim().is_empty() {
             errors.push(format!("pets[{idx}].name must be non-empty"));
+        }
+        if pet.progression_type != "evolvable" {
+            errors.push(format!(
+                "pets[{idx}].progression_type must be \"evolvable\", got \"{}\"",
+                pet.progression_type
+            ));
+        }
+        if !(1..=3).contains(&pet.form) {
+            errors.push(format!(
+                "pets[{idx}].form must be 1, 2, or 3, got {}",
+                pet.form
+            ));
         }
         if pet.evolution_line.trim().is_empty() {
             errors.push(format!("pets[{idx}].evolution_line must be non-empty"));
@@ -295,17 +332,12 @@ pub(super) fn validate_pets(
             if let Some(prev_id) = &current.evolves_from {
                 if let Some(&prev_idx) = pets_by_id.get(prev_id) {
                     let prev = &pets_file.pets[prev_idx];
-                    if prev.fixed_legendary {
-                        errors.push(format!(
-                            "pet '{}' cannot evolve from fixed_legendary pet '{}'",
-                            current.id, prev.id
-                        ));
-                    }
                     if prev.element != current.element
                         || prev.evolution_line != current.evolution_line
+                        || prev.rank != current.rank
                     {
                         errors.push(format!(
-                            "pet '{}' evolves_from '{}' crosses element or evolution line",
+                            "pet '{}' evolves_from '{}' crosses element, rank, or evolution line",
                             current.id, prev.id
                         ));
                     }
@@ -321,17 +353,6 @@ pub(super) fn validate_pets(
                 cursor = None;
             }
         }
-    }
-
-    let evolvable_count = pets_file
-        .pets
-        .iter()
-        .filter(|pet| !pet.fixed_legendary)
-        .count();
-    if evolvable_count < MIN_PET_COUNT || !evolvable_count.is_multiple_of(PETS_PER_LINE) {
-        errors.push(format!(
-            "pets.json evolvable pets count must be at least {MIN_PET_COUNT} and a multiple of {PETS_PER_LINE}, got {evolvable_count}"
-        ));
     }
 
     let mut next_evolution_by_id = HashMap::new();
@@ -352,101 +373,83 @@ pub(super) fn validate_pets(
             ));
             continue;
         }
-        if group.iter().any(|pet| pet.fixed_legendary) {
-            if group.len() != 1 {
-                errors.push(format!(
-                    "fixed_legendary evolution_line '{line}' must have exactly 1 pet, got {}",
-                    group.len()
-                ));
-                continue;
-            }
-            let fixed = group[0];
-            if fixed.tier == PetTier::Basic {
-                errors.push(format!(
-                    "fixed_legendary pet '{}' must have tier s or mega",
-                    fixed.id
-                ));
-            }
-            if fixed.evolves_from.is_some() {
-                errors.push(format!(
-                    "fixed_legendary pet '{}' must have evolves_from = null",
-                    fixed.id
-                ));
-            }
+        let first_rank = group[0].rank;
+        if group.iter().any(|pet| pet.rank != first_rank) {
+            errors.push(format!(
+                "evolution_line '{line}' must share ONE unified rank across all 3 forms"
+            ));
             continue;
         }
         if group.len() != PETS_PER_LINE {
             errors.push(format!(
-                "evolution_line '{line}' must have {PETS_PER_LINE} pets, got {}",
+                "evolution_line '{line}' must have exactly {PETS_PER_LINE} forms (0 single-form lines), got {}",
                 group.len()
             ));
             continue;
         }
 
-        let mut by_tier = HashMap::new();
-        let mut dup_tier = false;
+        let mut by_form = HashMap::new();
+        let mut dup_form = false;
         for pet in group {
-            if by_tier.insert(pet.tier, pet).is_some() {
+            if by_form.insert(pet.form, pet).is_some() {
                 errors.push(format!(
-                    "evolution_line '{line}' has duplicate tier '{}'",
-                    pet.tier.as_str()
+                    "evolution_line '{line}' has duplicate form {}",
+                    pet.form
                 ));
-                dup_tier = true;
+                dup_form = true;
             }
         }
-        if dup_tier {
+        if dup_form {
             continue;
         }
 
-        let (Some(basic), Some(stage_s), Some(mega)) = (
-            by_tier.get(&PetTier::Basic),
-            by_tier.get(&PetTier::S),
-            by_tier.get(&PetTier::Mega),
-        ) else {
+        let (Some(form1), Some(form2), Some(form3)) =
+            (by_form.get(&1), by_form.get(&2), by_form.get(&3))
+        else {
             errors.push(format!(
-                "evolution_line '{line}' must contain tiers basic, s, and mega"
+                "evolution_line '{line}' must contain forms 1, 2, and 3"
             ));
             continue;
         };
 
-        if basic.evolves_from.is_some() {
+        if form1.evolves_from.is_some() {
             errors.push(format!(
-                "basic pet '{}' must have evolves_from = null",
-                basic.id
+                "form 1 pet '{}' must have evolves_from = null",
+                form1.id
             ));
         }
-        if stage_s.evolves_from.as_deref() != Some(basic.id.as_str()) {
+        if form2.evolves_from.as_deref() != Some(form1.id.as_str()) {
             errors.push(format!(
-                "tier-s pet '{}' must evolve from '{}'",
-                stage_s.id, basic.id
+                "form 2 pet '{}' must evolve from '{}'",
+                form2.id, form1.id
             ));
         } else {
-            next_evolution_by_id.insert(basic.id.clone(), stage_s.id.clone());
+            next_evolution_by_id.insert(form1.id.clone(), form2.id.clone());
         }
-        if mega.evolves_from.as_deref() != Some(stage_s.id.as_str()) {
+        if form3.evolves_from.as_deref() != Some(form2.id.as_str()) {
             errors.push(format!(
-                "mega pet '{}' must evolve from '{}'",
-                mega.id, stage_s.id
+                "form 3 pet '{}' must evolve from '{}'",
+                form3.id, form2.id
             ));
         } else {
-            next_evolution_by_id.insert(stage_s.id.clone(), mega.id.clone());
+            next_evolution_by_id.insert(form2.id.clone(), form3.id.clone());
         }
 
-        for (label, b, s, m) in [
-            ("max_hp", basic.max_hp, stage_s.max_hp, mega.max_hp),
-            ("atk", basic.atk, stage_s.atk, mega.atk),
-            ("def", basic.def, stage_s.def, mega.def),
-            ("speed", basic.speed, stage_s.speed, mega.speed),
+        for (label, f1, f2, f3) in [
+            ("max_hp", form1.max_hp, form2.max_hp, form3.max_hp),
+            ("atk", form1.atk, form2.atk, form3.atk),
+            ("def", form1.def, form2.def, form3.def),
+            ("speed", form1.speed, form2.speed, form3.speed),
             (
                 "max_shield",
-                basic.max_shield,
-                stage_s.max_shield,
-                mega.max_shield,
+                form1.max_shield,
+                form2.max_shield,
+                form3.max_shield,
             ),
         ] {
-            if !(b < s && s < m) {
+            if !(f1 < f2 && f2 < f3) {
                 errors.push(format!(
-                    "stat '{label}' must strictly increase across line '{line}' ({b}, {s}, {m})"
+                    "stat '{label}' must strictly increase across line '{line}' ({f1}, {f2}, {f3})"
                 ));
             }
         }
@@ -544,22 +547,24 @@ pub(super) fn validate_loadouts(
         }
 
         if let Some(pet) = pet {
-            match (pet.tier, &loadout.ultimate_card_id) {
-                (PetTier::Basic, Some(card_id)) => {
+            match (pet.rank.has_ultimate(), &loadout.ultimate_card_id) {
+                (false, Some(card_id)) => {
                     errors.push(format!(
-                        "basic pet '{}' must have ultimate_card_id = null, got '{card_id}'",
-                        pet.id
+                        "sub-S pet '{}' (rank '{}') must have ultimate_card_id = null, got '{card_id}'",
+                        pet.id,
+                        pet.rank.as_str()
                     ));
                 }
-                (PetTier::Basic, None) => {}
-                (tier, None) => {
+                (false, None) => {}
+                (true, None) => {
                     errors.push(format!(
-                        "tier '{}' pet '{}' requires an ultimate_card_id",
-                        tier.as_str(),
-                        pet.id
+                        "S+ pet '{}' (rank '{}', form {}) requires an ultimate_card_id",
+                        pet.id,
+                        pet.rank.as_str(),
+                        pet.form
                     ));
                 }
-                (tier, Some(card_id)) => {
+                (true, Some(card_id)) => {
                     if !seen_ultimates.insert(card_id.as_str()) {
                         errors.push(format!("duplicate ultimate_card_id assignment '{card_id}'"));
                     }
@@ -572,9 +577,25 @@ pub(super) fn validate_loadouts(
                                     pet.id
                                 ));
                             }
-                            if card.pet_tier != tier {
+                            if card.pet_rank != pet.rank {
                                 errors.push(format!(
-                                    "ultimate card '{card_id}' pet_tier mismatch with pet '{}'",
+                                    "ultimate card '{card_id}' pet_rank '{}' mismatch with pet '{}' rank '{}'",
+                                    card.pet_rank.as_str(),
+                                    pet.id,
+                                    pet.rank.as_str()
+                                ));
+                            }
+                            if card.pet_form != pet.form {
+                                errors.push(format!(
+                                    "ultimate card '{card_id}' pet_form {} mismatch with pet '{}' form {}",
+                                    card.pet_form, pet.id, pet.form
+                                ));
+                            }
+                            if let Some(owner) = &card.owner_pet_id
+                                && owner != &pet.id
+                            {
+                                errors.push(format!(
+                                    "ultimate card '{card_id}' owner_pet_id '{owner}' does not match pet '{}'",
                                     pet.id
                                 ));
                             }
@@ -658,21 +679,16 @@ pub(super) fn validate_progression(
 
     let mut seen_evolutions = BTreeSet::new();
     for (idx, recipe) in progression.evolutions.iter().enumerate() {
-        let pair = (recipe.from_tier, recipe.to_tier);
-        if !matches!(
-            pair,
-            (PetTier::Basic, PetTier::S) | (PetTier::S, PetTier::Mega)
-        ) {
+        let pair = (recipe.from_form, recipe.to_form);
+        if !matches!(pair, (1, 2) | (2, 3)) {
             errors.push(format!(
-                "evolutions[{idx}] must be basic->s or s->mega, got {}->{}",
-                recipe.from_tier.as_str(),
-                recipe.to_tier.as_str()
+                "evolutions[{idx}] must be form 1->2 or 2->3, got {}->{}",
+                recipe.from_form, recipe.to_form
             ));
         } else if !seen_evolutions.insert(pair) {
             errors.push(format!(
-                "duplicate evolution recipe {}->{}",
-                recipe.from_tier.as_str(),
-                recipe.to_tier.as_str()
+                "duplicate evolution recipe form {}->{}",
+                recipe.from_form, recipe.to_form
             ));
         }
         if recipe.min_pet_level == 0 || recipe.min_pet_level > progression.max_level {
@@ -682,16 +698,65 @@ pub(super) fn validate_progression(
             ));
         }
     }
-    if !seen_evolutions.contains(&(PetTier::Basic, PetTier::S))
-        || !seen_evolutions.contains(&(PetTier::S, PetTier::Mega))
-    {
-        errors.push("progression.json evolutions must cover both basic->s and s->mega".to_string());
+    if !seen_evolutions.contains(&(1, 2)) || !seen_evolutions.contains(&(2, 3)) {
+        errors.push("progression.json evolutions must cover both form 1->2 and 2->3".to_string());
     }
 
-    let shards = progression.duplicate_shard_conversion;
-    if shards.basic == 0 || shards.s == 0 || shards.mega == 0 {
-        errors
-            .push("progression.json duplicate_shard_conversion values must all be > 0".to_string());
+    let mut prev_cost_pm = 0u32;
+    for rank in PetRank::ALL {
+        match progression.rank_evolution_cost_pm.get(&rank).copied() {
+            Some(val) if val >= 100 && val <= u32::from(u16::MAX) => {
+                if val < prev_cost_pm {
+                    errors.push(format!(
+                        "progression.json rank_evolution_cost_pm.{} ({val}) must not decrease across ranks",
+                        rank.as_str()
+                    ));
+                } else {
+                    prev_cost_pm = val;
+                }
+            }
+            Some(val) => {
+                errors.push(format!(
+                    "progression.json rank_evolution_cost_pm.{} ({val}) out of 100..={}",
+                    rank.as_str(),
+                    u16::MAX
+                ));
+            }
+            None => {
+                errors.push(format!(
+                    "progression.json rank_evolution_cost_pm is missing rank '{}'",
+                    rank.as_str()
+                ));
+            }
+        }
+    }
+
+    let mut prev_shards = 0u32;
+    for rank in PetRank::ALL {
+        match progression.duplicate_shard_conversion.0.get(&rank).copied() {
+            Some(val) if val > 0 => {
+                if val < prev_shards {
+                    errors.push(format!(
+                        "progression.json duplicate_shard_conversion.{} ({val}) must not decrease across ranks",
+                        rank.as_str()
+                    ));
+                } else {
+                    prev_shards = val;
+                }
+            }
+            Some(_) => {
+                errors.push(format!(
+                    "progression.json duplicate_shard_conversion.{} must be > 0",
+                    rank.as_str()
+                ));
+            }
+            None => {
+                errors.push(format!(
+                    "progression.json duplicate_shard_conversion is missing rank '{}'",
+                    rank.as_str()
+                ));
+            }
+        }
     }
 
     let mut orbs_by_tier = BTreeMap::new();
@@ -724,17 +789,17 @@ pub(super) fn validate_progression(
 
         let mut total_weight: u32 = 0;
         for (drop_idx, drop) in orb.drop_table.iter().enumerate() {
-            let needs_pet_tier = matches!(
+            let needs_pet_rank = matches!(
                 drop.reward_kind,
                 OrbRewardKind::Pet | OrbRewardKind::PetShard
             );
-            if needs_pet_tier && drop.pet_tier.is_none() {
+            if needs_pet_rank && drop.pet_rank.is_none() {
                 errors.push(format!(
-                    "capture_orbs[{idx}].drop_table[{drop_idx}].pet_tier is required"
+                    "capture_orbs[{idx}].drop_table[{drop_idx}].pet_rank is required"
                 ));
-            } else if !needs_pet_tier && drop.pet_tier.is_some() {
+            } else if !needs_pet_rank && drop.pet_rank.is_some() {
                 errors.push(format!(
-                    "capture_orbs[{idx}].drop_table[{drop_idx}].pet_tier must be null"
+                    "capture_orbs[{idx}].drop_table[{drop_idx}].pet_rank must be null"
                 ));
             }
             if drop.amount == 0 {
@@ -767,6 +832,7 @@ pub(super) fn validate_progression(
 
 pub(super) fn validate_campaigns(
     campaigns: &CampaignsFile,
+    pets_file: &PetsFile,
     pets_by_id: &HashMap<String, usize>,
     max_level: u8,
     errors: &mut Vec<String>,
@@ -801,6 +867,12 @@ pub(super) fn validate_campaigns(
             errors.push(format!("regions[{idx}].order out of range"));
         } else if !seen_region_orders.insert(region.order) {
             errors.push(format!("duplicate region order {}", region.order));
+        }
+        if !(1..=3).contains(&region.recommended_form) {
+            errors.push(format!(
+                "regions[{idx}].recommended_form must be 1, 2, or 3, got {}",
+                region.recommended_form
+            ));
         }
         if region.name.trim().is_empty() || region.description.trim().is_empty() {
             errors.push(format!("regions[{idx}] name/description must be non-empty"));
@@ -847,17 +919,33 @@ pub(super) fn validate_campaigns(
         if stage.name.trim().is_empty() {
             errors.push(format!("stages[{idx}].name must be non-empty"));
         }
-        if !pets_by_id.contains_key(&stage.enemy_pet_id) {
+        let enemy_pet = pets_by_id
+            .get(&stage.enemy_pet_id)
+            .map(|&p_idx| &pets_file.pets[p_idx]);
+        if enemy_pet.is_none() {
             errors.push(format!(
                 "stages[{idx}].enemy_pet_id references unknown pet '{}'",
                 stage.enemy_pet_id
             ));
         }
-        if !pets_by_id.contains_key(&stage.milestone_pet_id) {
-            errors.push(format!(
-                "stages[{idx}].milestone_pet_id references unknown pet '{}'",
-                stage.milestone_pet_id
-            ));
+        match pets_by_id
+            .get(&stage.milestone_pet_id)
+            .map(|&p_idx| &pets_file.pets[p_idx])
+        {
+            None => {
+                errors.push(format!(
+                    "stages[{idx}].milestone_pet_id references unknown pet '{}'",
+                    stage.milestone_pet_id
+                ));
+            }
+            Some(milestone_pet) => {
+                if milestone_pet.form != 1 {
+                    errors.push(format!(
+                        "stages[{idx}].milestone_pet_id '{}' must grant Form 1 (got form {})",
+                        milestone_pet.id, milestone_pet.form
+                    ));
+                }
+            }
         }
         if stage.enemy_level == 0 || stage.enemy_level > max_level {
             errors.push(format!(

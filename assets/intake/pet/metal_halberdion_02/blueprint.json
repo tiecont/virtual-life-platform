@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_halberdion_02",
     "name": "Lancehound",
     "element": "metal",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_2",
+      "tier": "A",
       "material": "armored_metal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Kỵ thú cơ khí bốn chân, thân trên giáp trắng xanh cổ vịt, mặt nạ một mắt tím, vai nhọn, các khớp tím, cầm duy nhất cây thương dài chéo xuống trái như mẫu. Cần hoàn thiện cả bốn chân giáp rõ ràng kể cả chân khuất trong ản"
+      "seed": "Kỵ thú cơ khí bốn chân, thân trên giáp trắng xanh cổ vịt, mặt nạ một mắt tím, vai nhọn, các khớp tím, cầm duy nhất cây thương dài chéo xuống trái như mẫu. Cần hoàn thiện cả bốn chân giáp rõ ràng kể cả chân khuất trong ản",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -38,14 +40,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1497,
-      "atk": 75,
-      "def": 46,
-      "speed": 108,
-      "max_shield": 511,
+      "hp": 1553,
+      "atk": 78,
+      "def": 53,
+      "speed": 111,
+      "max_shield": 556,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_halberdion_02_twin_spear",
-      "name": "Song Thương Liên Đột",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "halberdion_rage_02",
+      "name": "Kỵ Thương Đột Phá",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_halberdion_02/card_art_raw.png",
         "sha256": "196f7fcbc330b19937e7cdfe52297250ab5d4a1f6883759df1ccae8265c74709",
@@ -149,7 +153,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Lancehound: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "description": "Phi nước đại đâm thương xuyên dọc cột bàn cờ, chuyển hóa ngọc thành Kiếm và tăng tốc công kích.",
       "execution_sequence": [
         {
           "step": 1,

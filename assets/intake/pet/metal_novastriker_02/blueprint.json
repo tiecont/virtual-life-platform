@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_novastriker_02",
     "name": "Starcrest",
     "element": "metal",
-    "tier": "common_2",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_2",
+      "tier": "B",
       "material": "armored_metal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Tạo Dạng 2 trung gian đã biết chiến đấu của bé trong mẫu. Thân trắng nhỏ gọn, mũ lửa ngắn trắng xanh dựng lên quanh vương miện chữ V vàng đỏ và sao lam, khom người vào thế thủ, hai tay nắm chặt lệch trước sau, đuôi tua x"
+      "seed": "Tạo Dạng 2 trung gian đã biết chiến đấu của bé trong mẫu. Thân trắng nhỏ gọn, mũ lửa ngắn trắng xanh dựng lên quanh vương miện chữ V vàng đỏ và sao lam, khom người vào thế thủ, hai tay nắm chặt lệch trước sau, đuôi tua x",
+      "rank": "B",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1447,
-      "atk": 77,
-      "def": 43,
-      "speed": 112,
-      "max_shield": 486,
+      "hp": 1339,
+      "atk": 70,
+      "def": 44,
+      "speed": 108,
+      "max_shield": 473,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_novastriker_02_nova_palm",
-      "name": "Tinh Thần Liên Kích",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "novastriker_rage_02",
+      "name": "Tinh Quang Liên Quyền",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_novastriker_02/card_art_raw.png",
         "sha256": "db8c9ecfe22f2f0a53739deff831d0a3c45df0b9ac6065aebfe5c94116a7fcf7",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Starcrest: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "description": "Starcrest giáng mưa nắm đấm quang tử xuống bàn cờ, thu gom Khiên phòng thủ kiên cố.",
       "execution_sequence": [
         {
           "step": 1,

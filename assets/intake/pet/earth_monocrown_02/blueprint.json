@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_monocrown_02",
     "name": "Ribbonyx",
     "element": "earth",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_2",
+      "tier": "A",
       "material": "shadow_cloth",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "mischievous_dark",
       "has_wings": false,
-      "seed": "Minh họa mới tinh linh đáng yêu Dạng 2, lơ lửng như mẫu. Đôi tai trắng cực dài chóp nơ tím đen, mắt ruby long lanh và váy xếp ren. Giữ bạn ma nhỏ màu cam. Xóa sạch mảnh giao diện và nét bầu dục thừa bên dưới bạn ma, khôn"
+      "seed": "Minh họa mới tinh linh đáng yêu Dạng 2, lơ lửng như mẫu. Đôi tai trắng cực dài chóp nơ tím đen, mắt ruby long lanh và váy xếp ren. Giữ bạn ma nhỏ màu cam. Xóa sạch mảnh giao diện và nét bầu dục thừa bên dưới bạn ma, khôn",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1444,
-      "atk": 74,
-      "def": 44,
-      "speed": 115,
-      "max_shield": 484,
+      "hp": 1535,
+      "atk": 79,
+      "def": 51,
+      "speed": 113,
+      "max_shield": 536,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "earth_monocrown_02_crimson_gaze",
-      "name": "Ám Thạch Dải Ruy Băng",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "monocrown_rage_02",
+      "name": "Vũ Điệu Ma Cam",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/earth_monocrown_02/card_art_raw.png",
         "sha256": "9854451472525c3fd7517a26a0e436e09593072c5d1fca7106c3a7b66bfbb133",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Ribbonyx: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "description": "Thả chú ma nhỏ màu cam lướt theo bốn góc bàn cờ, chuyển hóa ngọc thành Ngũ Hành và dẫn dụ linh khí.",
       "execution_sequence": [
         {
           "step": 1,

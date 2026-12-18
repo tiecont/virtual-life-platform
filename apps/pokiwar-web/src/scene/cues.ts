@@ -5,11 +5,18 @@ import { coords, elementHue, gems, H, label, PET_X, PET_Y, TILE, W } from './pai
 import { cinderEcho, pressure, ribbon } from './performance-fx'
 import { playAttack, smooth } from './attack-motion'
 import { drawElementImpact, drawStatusAura, elementGlow, impactShader, ShaderVfx } from './vfx'
-import { hasCustomDeliveryAttack, paintDeliveryGuard, paintDeliveryImpact } from './delivery-fx'
+import { hasCustomDeliveryAttack, paintDeliveryGuard, paintDeliveryImpact, resolveRankGameFeel } from './delivery-fx'
 import { getBespokePetEntry } from '../combat/bespoke-registry'
 import { isCompiledPerformance } from './skinned-pet-mesh'
 import { wait, type Playback } from '../combat/timing'
-import { CATALOG_CARDS_BY_ID, CATALOG_RAGE_SKILLS_BY_ID, getPet, getPetUltimateCard } from '../combat/catalog'
+import {
+  CATALOG_CARDS_BY_ID,
+  CATALOG_RAGE_SKILLS_BY_ID,
+  getPet,
+  getPetUltimateCard,
+  isSPlusRank,
+  type PetRank,
+} from '../combat/catalog'
 import { SHAPE_LABELS_VI, ULTIMATE_RULE_LABELS_VI } from '../combat/pet-specs'
 import type { BattleEvent, Element, EventOf, Gem, Resource, Side } from '../combat/wire'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
@@ -33,6 +40,7 @@ export class Cues {
   private readonly skillSounds = new Map<Side, () => void>()
   private attackKind: EventOf<'pet_action_started'>['action_kind'] = 'sword_strike'
   private tail?: Promise<void>
+  private rankFeelPreview: PetRank | null = null
   readonly shaders = new ShaderVfx()
   constructor(
     private readonly arena: Arena,
@@ -41,6 +49,16 @@ export class Cues {
     private readonly cardCutIn: CardCutIn,
     private readonly assetResolver?: AssetManifestResolver,
   ) {}
+
+  setRankFeelPreview(rank: PetRank | null) {
+    this.rankFeelPreview = rank
+  }
+
+  private resolveEffectiveRank(side: Side): PetRank {
+    if (side === 'player' && this.rankFeelPreview) return this.rankFeelPreview
+    const spec = this.arena.rigs[side].spec
+    return spec.effectiveRank ?? spec.rank
+  }
 
   async play(event: BattleEvent, group: readonly BattleEvent[], p: Playback, _wave?: EventOf<'match_cleared'>) {
     const t = p.settings
@@ -481,16 +499,26 @@ export class Cues {
     this.attackKind = event.action_kind
     this.attackElement = event.element ?? rig.spec.element
     this.charged = event.action_kind === 'rage_skill' || event.action_kind === 'card_cast'
+    const effectiveRank = this.resolveEffectiveRank(event.actor)
+    const rankFeel = resolveRankGameFeel(effectiveRank, rig.spec.form)
+    const allowRankPreviewUltimate =
+      event.actor === 'player' && Boolean(this.rankFeelPreview && isSPlusRank(this.rankFeelPreview))
     if (this.charged) {
-      this.arena.pieces.alpha = 0.08
-      this.arena.setDramaticBackdrop(elementHue[this.attackElement], 0.75)
+      const dim = rankFeel.actionDimAlpha(event.action_kind)
+      this.arena.pieces.alpha = dim > 0 ? 0.08 : 0.25
+      if (dim > 0) {
+        this.arena.setDramaticBackdrop(elementHue[this.attackElement], Math.min(0.85, dim * 1.15))
+      }
     }
     const artwork = this.assetResolver?.resolvePet(rig.spec.id,attackCadence(rig.spec,event.action_kind).effect)
     const cinemaStyle =
       event.action_kind === 'card_cast'
         ? (this.activeCinemaStyle ?? getPetUltimateCard(rig.spec.id)?.cinema_style ?? undefined)
         : undefined
-    const { tail } = await playAttack(this.arena, event, p, this.attackElement, artwork, onset, cinemaStyle)
+    const { tail } = await playAttack(this.arena, event, p, this.attackElement, artwork, onset, cinemaStyle, {
+      effectiveRank,
+      allowRankPreviewUltimate,
+    })
     this.tail = tail
   }
 
@@ -603,20 +631,35 @@ export class Cues {
     this.arena.effects.addChildAt(flash, 0)
     const impactFront = customImpact ? this.arena.effects.addChildAt(new Container(), 1) : undefined
     try {
-      // Keep the contact pose for hit stop, but let the light and idle layers run.
-      const hold = p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`] * (finisher ? 1.45 : 1))
+      // Keep the contact pose for hit stop, scaled strictly by (effectiveRank, form) game-feel budget.
       const source = this.arena.pets[event.actor]
       const sourceRig = this.arena.rigs[event.actor]
+      const effectiveRank = this.resolveEffectiveRank(event.actor)
+      const rankFeel = resolveRankGameFeel(effectiveRank, sourceRig.spec.form)
+      const allowRankPreviewUltimate =
+        event.actor === 'player' && Boolean(this.rankFeelPreview && isSPlusRank(this.rankFeelPreview))
+      const baseHoldMs = impact[`hit_stop_${event.hit_stop_tier}_ms`]
+      const rankHoldMs =
+        this.attackKind === 'card_cast'
+          ? Math.max(baseHoldMs, rankFeel.hitstopMs)
+          : Math.round(baseHoldMs * (0.65 + (rankFeel.hitstopMs / 80) * 0.45))
+      const hold = p.hitStop(rankHoldMs * (finisher ? 1.45 : 1))
       const origin = { x: source.x, y: source.y, angle: sourceRig.pivot.angle, offset: sourceRig.pivot.y }
       const target = this.arena.pets[event.target]
       const targetRig = this.arena.rigs[event.target]
       const targetHome = PET_X[event.target]
+      const ultVisual =
+        this.attackKind === 'card_cast'
+          ? (bespokeEntry?.vfx.ultimate ?? (allowRankPreviewUltimate ? bespokeEntry?.rankPreviewUltimate : null))
+          : null
       const bespokeQuake =
-        this.attackKind === 'card_cast' && bespokeEntry?.vfx.ultimate?.quakeMul
-          ? Math.max(1, bespokeEntry.vfx.ultimate.quakeMul)
+        ultVisual?.quakeMul
+          ? Math.max(1, ultVisual.quakeMul)
           : 1
-      const quakeBoost = (this.finisherQuake ? 1.85 : this.attackKind === 'card_cast' ? 1.35 : 1) * bespokeQuake
-      const amplitude = !this.arena.battleEffects ? 0 : rhythm.shake * impact[`shake_px_${event.hit_stop_tier}`] * quakeBoost
+      const quakeBoost = (this.finisherQuake ? 1.65 : this.attackKind === 'card_cast' ? 1.25 : 1) * bespokeQuake
+      const amplitude = !this.arena.battleEffects
+        ? 0
+        : rhythm.shake * impact[`shake_px_${event.hit_stop_tier}`] * rankFeel.shakeMul * quakeBoost
       const vfx = rhythm.linger*Math.max(impact.hit_flash_ms, echo ? 450 : 0, impact.vfx_linger_ms * (finisher ? 3.2 : charged ? 1.55 : 1))
       const shaderDuration = Math.min(impact.hit_flash_ms, 130)
       const crossed = Math.abs(origin.x - PET_X[event.actor]) > 100
@@ -663,6 +706,9 @@ export class Cues {
               paintDeliveryImpact({
                 delivery: art?.delivery,
                 bespokeEntry,
+                effectiveRank,
+                petForm: sourceRig.spec.form,
+                allowRankPreviewUltimate,
                 vfxOverrides: art?.vfxOverrides,
                 cinemaStyle,
                 actionKind: this.attackKind,

@@ -386,9 +386,14 @@ export function PetCombatSpecCard({
               {bespoke.satCount > 0 ? ` · ${bespoke.satCount} vệ tinh` : ''}
             </strong>
             <span>Motif: {bespoke.motif ?? '—'}</span>
-            {bespoke.atmosphereKind && (
+            {bespoke.atmosphereKind ? (
               <small>Khí quyển Ultimate: {bespoke.atmosphereKind}</small>
-            )}
+            ) : bespoke.hasRankPreviewUltimate ? (
+              <small>
+                Thử Ultimate S+: {bespoke.previewMotif ?? '—'}
+                {bespoke.previewAtmosphereKind ? ` · ${bespoke.previewAtmosphereKind}` : ''}
+              </small>
+            ) : null}
           </div>
         </div>
       )}

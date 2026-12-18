@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_cryosaphira_03",
     "name": "Cryosaphira",
     "element": "water",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "A",
       "material": "crystal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Vẽ lại đúng Pet Dạng 3 này, giữ nguyên tư thế và ngoại hình. Giữ nữ hộ vệ băng tóc xanh, giáp trắng kín toàn thân, trượng băng và đuôi lông trắng, lơ lửng. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp ch"
+      "seed": "Vẽ lại đúng Pet Dạng 3 này, giữ nguyên tư thế và ngoại hình. Giữ nữ hộ vệ băng tóc xanh, giáp trắng kín toàn thân, trượng băng và đuôi lông trắng, lơ lửng. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp ch",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1755,
-      "atk": 88,
-      "def": 53,
-      "speed": 116,
-      "max_shield": 580,
+      "hp": 1757,
+      "atk": 91,
+      "def": 58,
+      "speed": 120,
+      "max_shield": 625,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_cryosaphira_03_saphira_zero",
-      "name": "Tuyệt Đối Linh Độ",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "cryosaphira_rage_03",
+      "name": "Tinh Tượng Đóng Băng",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/water_cryosaphira_03/card_art_raw.png",
         "sha256": "5e1276da65e69416dc041d7f544a41f6de06a85028444c7cb8fb2f0cc2168145",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Cryosaphira: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Giương thương sao vạch trận hình tám tia cực quang trên bàn cờ, chuyển hóa ngọc thành Mana và khóa nhịp đối thủ.",
       "execution_sequence": [
         {
           "step": 1,

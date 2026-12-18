@@ -1,5 +1,5 @@
 import { spawn, type ChildProcess } from 'node:child_process';
-import { accessSync, constants as fsConstants, existsSync } from 'node:fs';
+import { accessSync, constants as fsConstants, existsSync, statSync } from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
@@ -46,21 +46,28 @@ function isExecutable(filePath: string): boolean {
 
 export function resolveRuntimeBinary(): string | null {
   const envTarget = process.env.CARGO_TARGET_DIR?.trim();
+  if (envTarget) {
+    for (const rel of ['debug/aetheria-game-runtime', 'release/aetheria-game-runtime']) {
+      const candidate = path.join(envTarget, rel);
+      if (isExecutable(candidate)) return candidate;
+    }
+  }
   const candidates = [
-    envTarget ? path.join(envTarget, 'debug/aetheria-game-runtime') : null,
-    envTarget ? path.join(envTarget, 'release/aetheria-game-runtime') : null,
+    path.join(repoRoot, 'artifacts/rust/target/debug/aetheria-game-runtime'),
+    path.join(repoRoot, 'artifacts/rust/target/release/aetheria-game-runtime'),
+    path.join(repoRoot, 'artifacts/bin/aetheria-game-runtime'),
+    path.join(repoRoot, 'target/debug/aetheria-game-runtime'),
+    path.join(repoRoot, 'target/release/aetheria-game-runtime'),
     existsSync(SHARED_LOCAL_TARGET)
       ? path.join(SHARED_LOCAL_TARGET, 'debug/aetheria-game-runtime')
       : null,
     existsSync(SHARED_LOCAL_TARGET)
       ? path.join(SHARED_LOCAL_TARGET, 'release/aetheria-game-runtime')
       : null,
-    path.join(repoRoot, 'artifacts/rust/target/debug/aetheria-game-runtime'),
-    path.join(repoRoot, 'artifacts/rust/target/release/aetheria-game-runtime'),
-    path.join(repoRoot, 'target/debug/aetheria-game-runtime'),
-    path.join(repoRoot, 'target/release/aetheria-game-runtime'),
-  ].filter((v): v is string => Boolean(v));
-  return candidates.find(isExecutable) ?? null;
+  ].filter((v): v is string => Boolean(v) && isExecutable(v));
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+  return candidates[0];
 }
 
 async function waitForHttpOk(url: string, proc: ChildProcess, label: string, timeoutMs = 120_000): Promise<void> {

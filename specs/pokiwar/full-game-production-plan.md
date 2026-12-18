@@ -1,20 +1,21 @@
 # Bản Thiết Kế & Kế Hoạch Phát Triển Tổng Thể Pokiwar — Từ MVP Kỹ Thuật Lên Game Thương Mại Thực Thụ (`full-game-production-plan.md`)
 
-- **Phiên bản đặc tả:** `2.0.0-master-production`
-- **Ngày lập:** `2026-12-17`
+- **Phiên bản đặc tả:** `2.1.0-master-production-sop-v3.4`
+- **Ngày lập / cập nhật:** `2026-12-18` (Nâng chuẩn kiến trúc thống nhất **SOP v3.4: 11 Bậc × 3 Dạng Tiến Hóa**)
 - **Phạm vi áp dụng:** Toàn hệ thống Pokiwar (`crates/pokiwar-combat-core`, `crates/pokiwar-combat-wasm`, `crates/pokiwar-progression`, `crates/pokiwar-balance-sim`, `packages/pokiwar-catalog`, `apps/game-runtime`, `apps/pokiwar-web`, `apps/platform-api`, `apps/admin-web`)
 - **Nguyên tắc kiến trúc bất di bất dịch:**
-  1. **100% Data-Driven & Composable Capabilities** (tuân thủ `AGENTS.md` — Gameplay Configuration Authority & SOP v3.3 Luật 1, 7, 8, 13, 14): Cấm tuyệt đối hardcode `if (pet.id === '...')` hoặc bó hẹp luật chơi trong vài nhánh `enum` tĩnh.
-  2. **Deterministic Integer Permille Math (`‰`, `1000‰ = 1.00×`)**: Toàn bộ toán học chiến đấu, Bạo kích, Xuyên giáp, Hút máu, Hồi phục, Pity Gacha và biến đổi bàn cờ đều dùng số nguyên `u64/i64` + `SplitMix64`, đồng bộ bit-exact giữa Client WASM và Authoritative Rust Server.
-  3. **Zero-Dead-End UX**: Người chơi không bao giờ bị chặn ở nút mờ ("thiếu nguyên liệu") mà không có lối mua nhanh tại chỗ hoặc chuyển hướng có đường quay lại.
-  4. **Operator-First LiveOps**: Nhà quản lý cấu hình được Banner, Pity, Pet Độc Quyền, Boss, Tháp, Shop, Hệ số Pet và Kiểu ăn ngọc bàn cờ trực quan qua Admin Portal mà không cần sửa code hay redeploy.
+  1. **100% Data-Driven & Composable Capabilities** (tuân thủ `AGENTS.md` — Gameplay Configuration Authority & SOP v3.4 Luật 1, 3, 7, 8, 13, 14): Cấm tuyệt đối hardcode `if (pet.id === '...')` hoặc bó hẹp luật chơi trong vài nhánh `enum` tĩnh.
+  2. **Kiến Trúc Thống Nhất 11 Bậc (`D` → `ancient`) × 3 Dạng Tiến Hóa (`form: 1 | 2 | 3`)**: Bãi bỏ hoàn toàn `fixed_legendary` 1 dạng. Mọi Pet ở tất cả 11 bậc đều tiến hóa 3 dạng (`Lv 10` / `Lv 20`) dùng chung 1 `rank` và 1 Cấp độ chung; Sub-S (`D..A`) KHÔNG có Ultimate, chỉ S+ (`S..ancient`) mở khóa Ultimate ở cả 3 dạng theo Kim Tự Tháp 11 bậc.
+  3. **Deterministic Integer Permille Math (`‰`, `1000‰ = 1.00×`)**: Toàn bộ toán học chiến đấu, Bạo kích, Xuyên giáp, Hút máu, Hồi phục, Pity Gacha và biến đổi bàn cờ đều dùng số nguyên `u64/i64` + `SplitMix64`, đồng bộ bit-exact giữa Client WASM và Authoritative Rust Server.
+  4. **Zero-Dead-End UX**: Người chơi không bao giờ bị chặn ở nút mờ ("thiếu nguyên liệu") mà không có lối mua nhanh tại chỗ hoặc chuyển hướng có đường quay lại.
+  5. **Operator-First LiveOps**: Nhà quản lý cấu hình được Banner, Pity, Pet Độc Quyền, Boss, Tháp, Shop, Hệ số Pet và Kiểu ăn ngọc bàn cờ trực quan qua Admin Portal mà không cần sửa code hay redeploy.
 
 ---
 
 ## 1. Tầm Nhìn Sản Phẩm & Kiểm Toán Khoảng Cách Hiện Trạng (Tech MVP vs Game Thương Mại Thực Thụ)
 
 ### 1.1. Hiện trạng nền móng đã hoàn thành (Giữ vững & Kế thừa)
-Tính đến mốc `PR #131` (`180` Pet, `180` VFX, `382` asset bundles R2), dự án đã có khung kỹ thuật vững chắc:
+Tính đến mốc **SOP v3.4 Overhaul** (`PR #131+`: **64 dòng 3 dạng = 192 Pet playable**, `0` dòng đơn dạng, `192` VFX tách lớp, `390+` asset bundles R2), dự án đã có khung kỹ thuật vững chắc:
 - **Lõi mô phỏng thuần Rust (`crates/pokiwar-combat-core`)** `#![forbid(unsafe_code)]`, lưới `8×8`, 5 loại ngọc (`Sword`, `Shield`, `Mana`, `Rage`, `Elemental`), 5 hệ Ngũ Hành (`Kim > Mộc > Thổ > Thủy > Hỏa > Kim`), ăn `3/4/5/L/T`, cascade, deadlock shuffle, FNV-1a `state_hash`.
 - **Authoritative Backend (`apps/game-runtime`)**: PostgreSQL + JWT + single-use WebSocket ticket + rate-limiting, xác thực replay PvE, PvP WebSocket (`1v1`, `3v3`, `5v5`), Boss Thế Giới cơ bản, Replay Viewer.
 - **Pipeline Asset 2-Stage (`apps/admin-web` + `apps/platform-api`)**: Duyệt Pet, tách nền AI BiRefNet, Layer Rig, VFX đa lớp, phát hành nguyên tử trên R2 + PostgreSQL (`catalog_version`, Compatibility Gate).
@@ -34,7 +35,19 @@ Tính đến mốc `PR #131` (`180` Pet, `180` VFX, `382` asset bundles R2), d�
 
 ---
 
-## 2. Hệ Thống Chỉ Số Chiều Sâu RPG, Công Thức Toán Học `‰` & Buildcraft Độc Bản Cho 180+ Pet
+## 2. Hệ Thống 11 Bậc × 3 Dạng, Chỉ Số Chiều Sâu RPG, Công Thức Toán Học `‰` & Buildcraft Độc Bản Cho 192+ Pet
+
+### 2.0. Kim Tự Tháp Thống Nhất 11 Bậc (`D` → `ancient`) × 3 Dạng Tiến Hóa (SOP v3.4)
+- **Thang 11 Bậc duy nhất (`PET_RANKS`):** `D < C < B < A < S < legendary < mega < mega_s < galaxy < titan < ancient`.
+- **100% 3-Form Evolvable (`progression_type: "evolvable"`):** Toàn bộ Pet ở cả 11 bậc (`D` tới `ancient`) đều có đúng 3 dạng (`form: 1 -> 2` tại `Lv 10`, `form: 2 -> 3` tại `Lv 20`) chia sẻ **1 bậc `rank` duy nhất** và **1 Cấp độ chung (`Lv 1..30`)**, bảo toàn toàn bộ Cấp, EXP, Sao Tinh Hồn và Cổ Ngữ. Tuyệt đối không dùng lại nhánh `fixed_legendary` 1 dạng và không đánh đồng `form: 1/2/3` với `basic/s/mega`.
+- **Cổng Mở Khóa Ultimate & Phân Tầng Game-Feel:**
+  - **Sub-S (`D`, `C`, `B`, `A`):** **KHÔNG có Ultimate** ở cả 3 dạng (`Passive + Basic + Elemental + Auto-Rage`). Khung chân dung mộc mạc → tinh anh (`Matte Slate Stone → Tempered Bronze → Brushed Cobalt Steel → Royal Amethyst Crest`), phí tiến hóa rẻ (`600‰ → 1250‰`), hiệu ứng VFX/rung lắc tiết chế (`shakeMul 0.25×..0.65×`, `hitstop 40..66ms`, `atmosphere: none`, **cấm sky-dome vũ trụ**).
+  - **S+ (`S`, `legendary`, `mega`, `mega_s`, `galaxy`, `titan`, `ancient`):** Mở khóa **Ultimate độc quyền cho cả 3 dạng** (`Form 1 < Form 2 < Form 3`), tăng tiến đồng bộ:
+    - **Mana Ultimate:** `40 (S) → 44 (legendary) → 48 (mega) → 52 (mega_s) → 56 (galaxy) → 60 (titan) → 65 (ancient)`
+    - **Cooldown:** `3` lượt (`S..mega_s`) → `4` lượt (`galaxy..ancient`)
+    - **Ngân sách ngọc bàn cờ:** `4–6` ô (`S`) → `6–8` (`legendary`) → `8–10` (`mega`) → `10–12` (`mega_s`) → `12–14` (`galaxy`) → `14–15` (`titan`) → `16` ô (`ancient`)
+    - **Khung UI / Chân dung:** **Gold Crest → Mythic Amber → Platinum Blade → Astral Silk → Cosmic Nebula → Reactor Titan → Sacred Ancient Mandala**
+    - **Bầu không khí & Game-Feel:** `S` (*focal* crest vàng không nuốt màn hình, `0.82×` shake, `80ms` hitstop) → `legendary` (*horizon*) → `mega` (*field*) → `mega_s` (*dome*) → `galaxy` (*cosmic* tinh vân) → `titan` (*seismic* địa chấn) → `ancient` (*sacred* nhật thực Mandala toàn màn hình, `1.50×` shake, `145ms` hitstop).
 
 ### 2.1. Bảng 18 Chỉ Số & Hệ Số Chiến Đấu Cốt Lõi Của Mỗi Pet (`PetCombatProfile`)
 Mỗi Pet trong `packages/pokiwar-catalog/data/pets.json` và `crates/pokiwar-combat-core::PetConfig` sở hữu đầy đủ bộ chỉ số sau (toàn bộ trường mới dùng `#[serde(default = ...)]` để tương thích ngược tuyệt đối với các fixture/replay cũ):
@@ -98,9 +111,9 @@ Mỗi dòng Pet trong 180 Pet được định vị rõ thuộc 1 trong 8 vai tr
 1. **Cấp Độ & Đột Phá Mốc Cấp (`Lv 1 → Lv 60`)**:
    - Dùng Sách EXP + Beri tăng cấp (hỗ trợ bấm `+1`, `+5`, `Tối đa`).
    - Các mốc `Lv 10 / 20 / 30 / 40 / 50` yêu cầu Đá Ngũ Hành + Linh Thể để mở trần cấp kế tiếp.
-2. **Tiến Hóa Hình Thái (`Dạng 1 → Dạng 2 → Dạng 3`)**:
-   - Áp dụng cho các dòng Pet thường (`evolvable`); giữ nguyên quy chuẩn SOP Luật 3: mọi Pet bậc `S+` gốc là `fixed_legendary` (`evolution: null`), không đổi dáng.
-3. **Đột Phá Tinh Hồn (`1★ → 6★ Awakening`)** — *Áp dụng cho cả Pet thường lẫn `fixed_legendary`*:
+2. **Tiến Hóa Hình Thái (`Dạng 1 → Dạng 2 → Dạng 3` — Áp dụng cho TẤT CẢ 11 Bậc `D` → `ancient` theo SOP v3.4)**:
+   - Mọi dòng Pet (`progression_type: "evolvable"`, `0` dòng `fixed_legendary`) đều tiến hóa trong **cùng 1 `rank` duy nhất** tại mốc `Lv 10` (Dạng 1 → 2) và `Lv 20` (Dạng 2 → 3), bảo toàn toàn bộ Cấp độ, EXP, Sao Tinh Hồn (`1★–6★`) và Cổ Ngữ; chi phí tiến hóa nhân theo hệ số bậc `rank_evolution_cost_pm` (`D: 600‰` → `ancient: 5500‰`).
+3. **Đột Phá Tinh Hồn (`1★ → 6★ Awakening`)** — *Áp dụng cho toàn bộ 11 bậc và bảo lưu xuyên suốt 3 dạng tiến hóa*:
    - Tiêu hao **Mảnh Pet** cùng dòng tiến hóa (hoặc Mảnh Vạn Năng cùng bậc) giúp mọi lần mở trùng Gacha/đánh ải đều mang lại sức mạnh thật:
      - `1★`: `+6% HP / ATK / DEF` cơ bản.
      - `2★`: Mở khóa/cộng thêm `+40‰` hệ số chuyên biệt theo Vai trò (VD: `+4% Crit Rate` hoặc `+8% Hồi Khiên`).
@@ -154,7 +167,7 @@ Thay vì Ultimate chỉ trừ máu hoặc tất cả ăn ngọc giống hệt nh
    - `DevourAndSeed` *(Ăn sạch vòng ngoài, rơi ngọc xong gieo `seed_count` viên `focus_gem` hoặc Ngọc Bom tại tâm)*
    - `SiphonDevour` *(Thôn phệ ngọc chuyển hóa thành Khiên/Hồi máu + trừ tài nguyên tương ứng của đối thủ)*
 4. **Trục 4 & 5 — `focus_gem` (5 màu ngọc) × `radius` (`1..4`) × `count` (`1..18`) × `bonus_per_gem`**:
-   - Cho phép 122 Thẻ Ultimate và 180 Kỹ năng Nộ không bao giờ lặp cảm giác; khi chạy diễn hoạt PixiJS, sự kiện `BattleEvent::BoardPatternResolved` vẽ đúng khung hình học bằng bảng màu VFX của Pet đó, bật chữ báo kiểu ăn ngọc (`THẬP TỰ THÁNH PHÁN · ĂN 13 NGỌC!`), phóng hạt năng lượng về Pet rồi thả rơi ngọc Cascade thật!
+   - Cho phép mọi Thẻ Ultimate nhóm S+ (`S..ancient`, 3 dạng mỗi dòng) và toàn bộ 192+ Kỹ năng Nộ không bao giờ lặp cảm giác; khi chạy diễn hoạt PixiJS, sự kiện `BattleEvent::BoardPatternResolved` vẽ đúng khung hình học bằng bảng màu VFX của Pet đó (tỷ lệ theo bậc `RANK_VISUAL_TIERS`, nhóm Sub-S giữ tiết chế không sky-dome), bật chữ báo kiểu ăn ngọc (`THẬP TỰ THÁNH PHÁN · ĂN 13 NGỌC!`), phóng hạt năng lượng về Pet rồi thả rơi ngọc Cascade thật!
 
 ### 3.2. Ngọc Đặc Biệt & Địa Hình Ô Cờ (`Special Gems & Board Hazards`)
 Lớp trạng thái gắn trực tiếp lên từng ô `BoardTileState` (`[TileOverlay; 64]` trong `MatchState`):
@@ -213,7 +226,7 @@ pet_merit =
 - **Đánh thắng theo mốc (`required_wins`) để thu phục Pet** (chuẩn Pokiwar gốc):
   - Ải Pet thường (Khu vực 1–2): thắng **`3 lần`** nhận Pet gốc; lần 4+ rơi **Mảnh Pet** + nguyên liệu.
   - Ải Pet bậc Cao / Tinh Anh (Khu vực 3–5): thắng **`5 lần`** nhận Pet gốc; tỉ lệ xuất hiện **Phục Kích Pet Ẩn (Rare Encounter)** rơi thêm Mảnh S/Mega.
-  - Ải Boss Khu Vực / Boss Độc Bản: thắng **`5 lần`** hoặc **`10 lần`** (tích *Ấn Chinh Phục Boss*) để triệu hồi thẳng Pet Boss `fixed_legendary` bậc S+.
+  - Ải Boss Khu Vực / Boss Độc Bản: kẻ địch ra trận ở **Dạng 3** đầy đủ uy lực; thắng **`5 lần`** hoặc **`10 lần`** (tích *Ấn Chinh Phục Boss*) để triệu hồi **Dạng 1 (`form: 1`)** của dòng Pet Boss 3 dạng đó (`metal_raijin_01`, `water_glacivern_01`, `fire_solarius_01`, `wood_sylvarion_01`, `earth_necrodraxx_01`...) và tự nuôi tiến hóa lên Dạng 2 (Lv 10) → Dạng 3 (Lv 20).
   - **Càn Quét Nhanh (Blitz / Sweep)**: Khi đã đạt **3 Sao** tại ải (Thắng + Không mất Pet + Dưới `N` lượt), mở khóa nút **Càn Quét x1 / x3 / x5** giúp người chơi cày nguyên liệu/mảnh mượt mà không nhàm chán.
 
 ### 4.4. Hệ Thống Mời Bạn Bè Đánh Chung (Real-Time Co-op Party Raid 2–3 Người)
@@ -253,7 +266,7 @@ Leo tháp không phải là copy-paste 100 tầng tăng 5% máu/công nhàm chá
 
 ### 6.1. Năm Loại Banner Triệu Hồi
 1. **Banner Giới Hạn & Pet Độc Quyền (`limited_exclusive`)**:
-   - Mở theo khung thời gian (`start_at` → `end_at`), tâm điểm là 1 **Pet Độc Quyền (`banner_exclusive: true`)** bậc `S / Mega / Special Fantasy` không xuất hiện ở Tinh Cầu thường hay ải PvE.
+   - Mở theo khung thời gian (`start_at` → `end_at`), tâm điểm là 1 **Pet Độc Quyền (`banner_exclusive: true`)** thuộc nhóm S+ (`S / legendary / mega / mega_s / galaxy / titan / ancient` — nhận ở **Dạng 1** và tiến hóa đủ **3 dạng `1 → 2 → 3`** trong cùng 1 `rank`, mỗi dạng mở khóa Ultimate riêng) không xuất hiện ở Tinh Cầu thường hay ải PvE.
    - Dùng **Vé Tinh Cầu Giới Hạn (Astral Ticket)** (kiếm từ Nhiệm vụ, Leo Tháp, Boss, Sự kiện, Shop) hoặc **Ngọc Tinh Tú**.
 2. **Banner Thường Trực Ngũ Hành (`standard_permanent`)**:
    - Dùng Tinh Cầu C1/C2/C3 và Beri; tích hợp **Danh Sách Nguyện Ước (Wishlist 3 Pet)** giúp tăng trọng số ra đúng dòng Pet người chơi muốn đột phá `6★`.
@@ -409,7 +422,7 @@ crates/pokiwar-combat-core/           (Pure Deterministic Rust: StatMultipliers 
 ### Milestone M1 — Sửa Dứt Điểm Admin Scroll + Lõi Chiến Đấu Chiều Sâu + >10.000 Tổ Hợp Ăn Ngọc Bàn Cờ + Thiết Kế Độc Bản 180 Pet
 - **M1.1 (`apps/admin-web`)**: Sửa toàn bộ lỗi Scroll/Layout trên `/admin/pokiwar` (thay `<fieldset disabled>` scroll container, tách `.inspectorScroll`, chỉnh `.layout` + `<iframe>`), `/admin/assets` & `/admin/pet-studio` (gỡ `content-visibility: auto` trên `<tr>`/`.list button`).
 - **M1.2 (`crates/pokiwar-combat-core` & `pokiwar-progression`)**: Cài đặt **16+ chỉ số & hệ số `‰`** trên `PetConfig`, **Bạo kích / Xuyên giáp / Hút máu / Phản đòn / Hồi máu**, mở rộng **10+ cơ chế Nội tại**, và động cơ **`BoardImpact` 18 Hình học × 7 Điểm neo × 5 Chế độ** + sự kiện `BoardPatternResolved`.
-- **M1.3 (`packages/pokiwar-catalog` & `tools/pet-pipeline`)**: Thiết kế lại toàn bộ **180 Pet, 180 Nội tại, 180 Kỹ năng Nộ & 122 Thẻ Ultimate** với hệ số, vai trò, bể năng lượng và kiểu ăn ngọc bàn cờ độc bản (bảo toàn tương thích `studio-combat.mjs --check water_tidecrest`); chạy `pokiwar-balance-sim` (`106,280` trận) đạt **`0 Balance Flags`**.
+- **M1.3 (`packages/pokiwar-catalog` & `tools/pet-pipeline`)**: Hoàn thiện chuẩn **SOP v3.4: 64 dòng 3 dạng = 192 Pet playable** (`0` dòng đơn dạng `fixed_legendary`; phân bố `1 D`, `8 C`, `20 B`, `34 A`, `1 S` [`tidecrest_line`]), **192 Nội tại, 192 Kỹ năng Nộ**, Sub-S (`D..A`, 189 dạng) khóa `ultimate_card_id: null` / `vfx.ultimate: null`, nhóm S+ (`S..ancient`, mở đầu là 3 dạng `tidecrest_line`: `tide_ripple_guard` → `tide_prism_bastion` → `tide_sanctuary`) có Ultimate riêng theo `(rank, form)` (bảo toàn kiểm định `studio-combat.mjs --check tidecrest`); chạy `pokiwar-balance-sim` đạt **`0 Balance Flags`**.
 - **M1.4 (`apps/pokiwar-web` & `/admin/pokiwar`)**: Diễn hoạt phá ô bàn cờ theo đúng hình học + số nảy Bạo kích/Hút máu trên PixiJS; hiển thị bảng **16+ Hệ Số & Công Thức 4 Tầng Kỹ Năng + Sơ Đồ Ăn Ngọc Bàn Cờ** trên *Kho Pet*, *Sổ Tay*, *Kho Thẻ*, *HUD trong trận* và *Admin Combat Studio*.
 - **Cổng nghiệm thu M1**: `cargo test --workspace`, `pokiwar-balance-sim` = `0` flags, WASM + Web + Admin build xanh, Playwright headless xác nhận cuộn mượt 180–382 dòng & Ultimate các Pet khác nhau ăn các hình học khác nhau trên bàn cờ.
 

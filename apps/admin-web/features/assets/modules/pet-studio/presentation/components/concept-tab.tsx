@@ -5,12 +5,16 @@ import {
   COMPOSITION_GEOMETRIES,
   CULTURAL_MOTIFS,
   ENTITY_ARCHETYPES,
-  EVOLVABLE_TIERS,
-  FIXED_LEGENDARY_TIERS,
-  isFixedLegendaryTier,
   MOTION_RIGS,
   PET_ELEMENTS,
+  PET_FORMS,
+  PET_RANKS,
+  RANK_VISUAL_TIERS,
+  isSPlusRank,
+  normalizePetRank,
   type CulturalMotif,
+  type PetForm,
+  type PetRank,
 } from '@aetheria/asset-manifest-core';
 import {
   ANCHOR_FORM_SPECS,
@@ -106,6 +110,10 @@ export default function ConceptTab({
   const { axes, petId, petName, attackStyle, skillName, skillDescription } = draft;
   const conceptBrief = axes.concept_brief;
   const briefFieldsId = useId();
+  const activeRank: PetRank = axes.rank ?? normalizePetRank(axes.tier) ?? 'S';
+  const activeForm: PetForm =
+    axes.form ?? (axes.tier === 'common_1' ? 1 : axes.tier === 'common_2' ? 2 : 3);
+  const activeHasUltimate = isSPlusRank(activeRank);
 
   const [activePromptTab, setActivePromptTab] =
     useState<keyof CompiledPromptBundle['prompts']>('01_concept.txt');
@@ -243,12 +251,14 @@ export default function ConceptTab({
           ) : null}
         </section>
 
-        {/* SECTION 1: IDENTITY, ELEMENT & TIER */}
+        {/* SECTION 1: IDENTITY, ELEMENT & 11-RANK × 3-FORM */}
         <section className="studio-section">
           <div className="studio-section-header">
-            <h3>1. Danh Tính, Hệ Ngũ Hành &amp; Phân Bậc</h3>
+            <h3>1. Danh Tính, Hệ Ngũ Hành &amp; Phân Bậc (11 Bậc × 3 Dạng)</h3>
             <span className="studio-section-badge">
-              {isFixedLegendaryTier(axes.tier) ? 'S+ Fixed Legendary' : 'Evolvable 1→3'}
+              {activeHasUltimate
+                ? `${RANK_VISUAL_TIERS[activeRank].labelVi} · 4 đòn + Ultimate`
+                : `${RANK_VISUAL_TIERS[activeRank].labelVi} · 3 đòn (Sub-S)`}
             </span>
           </div>
 
@@ -272,35 +282,46 @@ export default function ConceptTab({
           </div>
 
           <div className="chip-group-label">
-            <span>Nhóm Tiến Hóa Căn Bản (Common 1 → 3)</span>
+            <span>11 Bậc Phẩm Chất (D → Ancient · SOP v3.4)</span>
+            <span className={`sample-status ${activeHasUltimate ? 'fresh' : 'stale'}`}>
+              {activeHasUltimate ? 'S+ Mở Khóa Ultimate (4 đòn)' : 'D–A: 3 đòn · Mở Ultimate từ Bậc S'}
+            </span>
           </div>
-          <div className="chip-grid" role="group" aria-label="Bậc Căn Bản">
-            {EVOLVABLE_TIERS.map((tier) => (
+          <div className="chip-grid" role="group" aria-label="Chọn 11 Bậc Pet">
+            {PET_RANKS.map((rank) => (
               <button
-                key={tier}
+                key={rank}
                 type="button"
-                aria-pressed={axes.tier === tier}
-                className={`choice-chip ${axes.tier === tier ? 'selected' : ''}`}
-                onClick={() => onUpdateAxes({ tier })}
+                aria-pressed={activeRank === rank}
+                className={`choice-chip ${activeRank === rank ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ rank, tier: rank })}
               >
-                {tier}
+                {RANK_VISUAL_TIERS[rank].labelVi}
+                {isSPlusRank(rank) ? ' ★' : ''}
               </button>
             ))}
           </div>
 
           <div className="chip-group-label">
-            <span>Nhóm Bậc S+ Cố Định Ngoại Hình (SOP Law 3 · Khóa evolution = null)</span>
+            <span>3 Dạng Tiến Hóa Chung 1 Bậc (Form 1 → 2 → 3 · Cấp Lv 1..30)</span>
+            <span className="sample-status fresh">
+              {activeForm === 1
+                ? 'Dạng 1 (Lv 1–9 · Tiến hóa tại Lv 10)'
+                : activeForm === 2
+                  ? 'Dạng 2 (Lv 10–19 · Tiến hóa tại Lv 20)'
+                  : 'Dạng 3 (Lv 20–30 · Dạng Tối Thượng)'}
+            </span>
           </div>
-          <div className="chip-grid" role="group" aria-label="Bậc S+ Cố Định">
-            {FIXED_LEGENDARY_TIERS.map((tier) => (
+          <div className="chip-grid" role="group" aria-label="Chọn Dạng Tiến Hóa">
+            {PET_FORMS.map((form) => (
               <button
-                key={tier}
+                key={form}
                 type="button"
-                aria-pressed={axes.tier === tier}
-                className={`choice-chip ${axes.tier === tier ? 'selected' : ''}`}
-                onClick={() => onUpdateAxes({ tier })}
+                aria-pressed={activeForm === form}
+                className={`choice-chip ${activeForm === form ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ form })}
               >
-                {tier}
+                Dạng {form} {form === 1 ? '(Lv 1)' : form === 2 ? '(Lv 10)' : '(Lv 20)'}
               </button>
             ))}
           </div>
@@ -329,7 +350,7 @@ export default function ConceptTab({
         <section className="studio-section">
           <div className="studio-section-header">
             <h3>2. Hình Thể Fantasy, Khung Chuyển Động &amp; Chất Liệu</h3>
-            <span className="studio-section-badge">SOP v3.3 Decoupled</span>
+            <span className="studio-section-badge">SOP v3.4 Decoupled</span>
           </div>
 
           <div className="chip-group-label">
@@ -581,9 +602,16 @@ export default function ConceptTab({
         {/* SECTION 4: CREATIVE SEED & SKILL CARD */}
         <section className="studio-section">
           <div className="studio-section-header">
-            <h3>Tuyệt Kỹ Thẻ Bài</h3>
-            <span className="studio-section-badge">Skill Cut-in</span>
+            <h3>{activeHasUltimate ? 'Tuyệt Kỹ Ultimate & Đánh Thường' : 'Đánh Thường & Chiêu Nộ (Sub-S không có Ultimate)'}</h3>
+            <span className="studio-section-badge">
+              {activeHasUltimate ? '4 đòn · Có Ultimate' : '3 đòn · Sub-S'}
+            </span>
           </div>
+          {!activeHasUltimate ? (
+            <p className="small muted">
+              SOP v3.4 Ultimate Gate: Bậc D–A chỉ dùng 3 đòn (Nội tại + Đánh/Hệ + Nộ), mở khóa Thẻ Ultimate từ Bậc S trở lên.
+            </p>
+          ) : null}
 
           <div className="chip-group-label">
             <span>Kiểu Đánh Thường (Normal Attack)</span>
@@ -637,13 +665,15 @@ export default function ConceptTab({
               <span className="live-pet-id">{displayedCompiled?.petId ?? petId}</span>
             </div>
             <span className="sample-status fresh">
-              {displayedCompiled?.progressionType ?? 'fixed_legendary'}
+              {displayedCompiled?.progressionType ?? 'evolvable'} · Dạng {activeForm}/3
             </span>
           </div>
 
           <div className="live-axes-summary">
             <span className="live-tag">{ELEMENT_SPECS[axes.element].label}</span>
-            <span className="live-tag">Tier: {axes.tier}</span>
+            <span className="live-tag">{RANK_VISUAL_TIERS[activeRank].labelVi}</span>
+            <span className="live-tag">Dạng {activeForm}</span>
+            <span className="live-tag">{activeHasUltimate ? '4 đòn + Ultimate' : '3 đòn (Sub-S)'}</span>
             <span className="live-tag">{MATERIAL_SPECS[axes.material].label}</span>
             <span className="live-tag">{MOTION_RIG_SPECS[axes.motion_rig].label}</span>
             <span className="live-tag">{axes.cultural_motif.join(' + ')}</span>
@@ -737,7 +767,7 @@ export default function ConceptTab({
                 ? `Không thể biên dịch prompt: ${compileError}`
                 : activePromptTab === '06_back_aura.txt'
                   ? '(null — Chỉ các bậc từ legendary / mega_s trở lên mới cần lớp hào quang nền Back Aura #000000)'
-                  : '(null — Bậc S+ khóa cứng fixed_legendary; không sinh prompt tiến hóa đổi dáng theo SOP Law 3)')}
+                  : '(null — Dạng 3 đã là dạng tiến hóa cao nhất ở Lv 20+; chọn Dạng 1 hoặc Dạng 2 để sinh prompt tiến hóa)')}
           </pre>
         </section>
       </aside>

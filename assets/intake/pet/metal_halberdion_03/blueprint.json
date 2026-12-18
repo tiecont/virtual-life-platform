@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_halberdion_03",
     "name": "Halberdion",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "A",
       "material": "armored_metal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Kỵ thú bốn chân trưởng thành giáp trắng xanh cổ vịt, ngọc tím, mào nhọn, cặp thương dài song song chéo xuống bên trái, đủ cả đầu và cuối thương. Cần hoàn thiện cả bốn chân giáp rõ ràng kể cả chân khuất trong ảnh gốc. Từn"
+      "seed": "Kỵ thú bốn chân trưởng thành giáp trắng xanh cổ vịt, ngọc tím, mào nhọn, cặp thương dài song song chéo xuống bên trái, đủ cả đầu và cuối thương. Cần hoàn thiện cả bốn chân giáp rõ ràng kể cả chân khuất trong ảnh gốc. Từn",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -34,14 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1793,
+      "hp": 1792,
       "atk": 88,
-      "def": 54,
-      "speed": 113,
-      "max_shield": 597,
+      "def": 60,
+      "speed": 118,
+      "max_shield": 641,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -131,10 +135,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_halberdion_03_halberd_volley",
-      "name": "Thánh Thương Kỵ Sĩ",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "halberdion_rage_03",
+      "name": "Tử Tinh Kỵ Trận",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_halberdion_03/card_art_raw.png",
         "sha256": "5c51c6d94e0eea0bb0a376843f5e693e461d614edbe8d34952d26d6e1655044b",
@@ -145,7 +149,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Halberdion: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Phóng song thương song song tạo mũi giáo chữ V trên bàn cờ, gom ngọc Khiên và gia cố hộ thuẫn kỵ sĩ.",
       "execution_sequence": [
         {
           "step": 1,

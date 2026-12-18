@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_cryocrown_02",
     "name": "Frostclaw",
     "element": "water",
-    "tier": "common_2",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_2",
+      "tier": "C",
       "material": "crystal",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Cho Pet này ở Dạng 2 trung gian biết chiến đấu, hai tay băng đã nhú vuốt, đuôi khói uốn cong, nghiêng người sẵn sàng đánh. Giữ linh hồn tuyết tròn trắng xanh bay lơ lửng, mắt xanh sẫm xếch, miệng hồng hai nanh, mào băng,"
+      "seed": "Cho Pet này ở Dạng 2 trung gian biết chiến đấu, hai tay băng đã nhú vuốt, đuôi khói uốn cong, nghiêng người sẵn sàng đánh. Giữ linh hồn tuyết tròn trắng xanh bay lơ lửng, mắt xanh sẫm xếch, miệng hồng hai nanh, mào băng,",
+      "rank": "C",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1415,
-      "atk": 74,
-      "def": 43,
-      "speed": 110,
-      "max_shield": 470,
+      "hp": 1180,
+      "atk": 63,
+      "def": 38,
+      "speed": 104,
+      "max_shield": 405,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_cryocrown_02_ice_gauntlet",
-      "name": "Lốc Xoáy Băng Giá",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "cryocrown_rage_02",
+      "name": "Băng Trảo Lốc Xoáy",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_cryocrown_02/card_art_raw.png",
         "sha256": "e74bb0d8dbe1c99c0a3cf85418ab720591675ded3b44d9eee3271929ef579f6c",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Frostclaw: giáng đòn mạnh gây 108 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Frostclaw điều khiển đôi trảo băng tách rời cuộn xoáy trôn ốc giữa bàn cờ, đóng băng ngọc và gia cố lớp Khiên.",
       "execution_sequence": [
         {
           "step": 1,

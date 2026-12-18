@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_rhombarch_02",
     "name": "Sigilmage",
     "element": "metal",
-    "tier": "common_2",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_2",
+      "tier": "C",
       "material": "shadow_cloth",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Cho Pet này ở Dạng 2 trung gian biết chiến đấu, chân bước tấn, một tay giơ ấn thoi, áo trùm bay nhẹ. Giữ tiểu pháp sư hai chân, mặt nạ ngà mắt đen hạt đỏ, mũ trùm trắng hai tai xanh xám, áo choàng trắng lót chàm thêu hìn"
+      "seed": "Cho Pet này ở Dạng 2 trung gian biết chiến đấu, chân bước tấn, một tay giơ ấn thoi, áo trùm bay nhẹ. Giữ tiểu pháp sư hai chân, mặt nạ ngà mắt đen hạt đỏ, mũ trùm trắng hai tai xanh xám, áo choàng trắng lót chàm thêu hìn",
+      "rank": "C",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -38,14 +40,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1467,
-      "atk": 74,
-      "def": 45,
-      "speed": 110,
-      "max_shield": 496,
+      "hp": 1224,
+      "atk": 62,
+      "def": 40,
+      "speed": 101,
+      "max_shield": 423,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_rhombarch_02_tri_rhombus",
-      "name": "Lăng Ấn Xuyên Thấu",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "rhombarch_rage_02",
+      "name": "Tam Lăng Kim Ấn Hội Tụ",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/metal_rhombarch_02/card_art_raw.png",
         "sha256": "c69b79ec3ae4b4b1772d0884735edbb9ef94c869bd98b3a491cb397359905a31",
@@ -149,7 +153,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Sigilmage: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Sigilmage kết ấn phóng chùm tia hình thoi vàng-chàm xuyên qua hình thoi trung tâm bàn cờ, thu hoạch ngọc Mana và Ngũ Hành.",
       "execution_sequence": [
         {
           "step": 1,

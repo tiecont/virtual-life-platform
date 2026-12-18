@@ -3,6 +3,7 @@ import {
   getPetPassive,
   getPetRageSkill,
   getPetUltimateCard,
+  getRankIndex,
   type BoardImpact,
   type CatalogCard,
   type CatalogPet,
@@ -199,7 +200,8 @@ export function computePetFullSpecs(
   ]
 
   const baseScore = Math.floor(hp / 2) + atk * 14 + def * 12 + spd * 6 + Math.floor(shield / 2)
-  const meritEstimate = Math.floor(baseScore * 1.48) + (starRank - 1) * 220 + (pet.tier !== 'basic' ? 260 : 0)
+  const rankBonus = getRankIndex(pet.rank) * 140 + (pet.form - 1) * 110
+  const meritEstimate = Math.floor(baseScore * 1.48) + (starRank - 1) * 220 + rankBonus
 
   return {
     role: { key: roleKey, ...roleInfo },

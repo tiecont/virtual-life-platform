@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_ryugetsu_03",
     "name": "Ryugetsu",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "A",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Cho võ sĩ thú này lên Dạng 3 nhé, đứng hai chân như cũ. Đổi hẳn sang thế võ chùng gối thấp nghiêng người, một tay tung cú đấm thẳng ra trước, tay kia gập ngang ngực. Mào vàng xếp tầng vuốt ngược, giáp tay khảm lam và lưỡ"
+      "seed": "Cho võ sĩ thú này lên Dạng 3 nhé, đứng hai chân như cũ. Đổi hẳn sang thế võ chùng gối thấp nghiêng người, một tay tung cú đấm thẳng ra trước, tay kia gập ngang ngực. Mào vàng xếp tầng vuốt ngược, giáp tay khảm lam và lưỡ",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1723,
-      "atk": 90,
-      "def": 51,
-      "speed": 116,
-      "max_shield": 562,
+      "hp": 1784,
+      "atk": 89,
+      "def": 60,
+      "speed": 119,
+      "max_shield": 633,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_ryugetsu_03_ryugetsu_palm",
-      "name": "Long Nguyệt Phá Sơn",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "ryugetsu_rage_03",
+      "name": "Bích Long Phá Phong",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_ryugetsu_03/card_art_raw.png",
         "sha256": "ab672b33b985eb91bceb25ac63d8a9811d42bd920231e74407437c2a16345002",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Ryugetsu: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Tung cú đấm thẳng càn quét hàng ngang bàn cờ bằng lưỡi đao cẳng tay, chuyển hóa ngọc thành Kiếm và tăng khí thế.",
       "execution_sequence": [
         {
           "step": 1,

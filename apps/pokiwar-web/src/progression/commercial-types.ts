@@ -1,3 +1,4 @@
+import type { PetForm, PetRank } from '../combat/catalog'
 import type { Element } from '../combat/wire'
 
 export type RuneSetKind =
@@ -44,7 +45,8 @@ export interface PullHistoryEntry {
   banner_id: string
   pet_id: string
   pet_name: string
-  tier: 'basic' | 's' | 'mega'
+  rank: PetRank
+  form: PetForm
   was_featured: boolean
   was_pity: boolean
   converted_shards: number
@@ -140,7 +142,8 @@ export interface BannerInfo {
   featured_pet_id: string
   featured_pet_name: string
   featured_pet_element: Element
-  featured_pet_tier: 'basic' | 's' | 'mega'
+  featured_pet_rank: PetRank
+  featured_pet_form: PetForm
   exclusive_featured: boolean
   rate_up_s_pet_ids: string[]
   soft_pity_start: number
@@ -158,7 +161,8 @@ export interface BannerPullItem {
   pet_id: string
   pet_name: string
   element: Element
-  tier: 'basic' | 's' | 'mega'
+  rank: PetRank
+  form: PetForm
   was_featured: boolean
   was_pity: boolean
   grant:

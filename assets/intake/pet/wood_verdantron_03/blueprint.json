@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_verdantron_03",
     "name": "Verdantron",
     "element": "wood",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_3",
+      "tier": "A",
       "material": "mecha",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_heavy",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Cho Pet này tiến hóa lên Dạng 3 oai phong, giáp vai mở lớp, vuốt pha lê dài, nắm tay sẵn sàng xung trận. Giữ robot thú đứng hai chân giáp đen lục bảo, tay giáp lớn, móng trắng, gai xanh cyan, lõi hình thoi. Chuẩn Pokiwar"
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 oai phong, giáp vai mở lớp, vuốt pha lê dài, nắm tay sẵn sàng xung trận. Giữ robot thú đứng hai chân giáp đen lục bảo, tay giáp lớn, móng trắng, gai xanh cyan, lõi hình thoi. Chuẩn Pokiwar",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1856,
-      "atk": 86,
-      "def": 57,
-      "speed": 110,
-      "max_shield": 620,
+      "hp": 1784,
+      "atk": 90,
+      "def": 59,
+      "speed": 119,
+      "max_shield": 628,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "wood_verdantron_03_verdant_reactor",
-      "name": "Cự Nhân Mộc Giáp",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "verdantron_rage_03",
+      "name": "Song Đao Pha Lê Trấn Địa",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/wood_verdantron_03/card_art_raw.png",
         "sha256": "94bb535c8340165b1eec14b1719d3524edf024454652dc2233a57dbb7de4269a",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Verdantron: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Verdantron khóa hai nắm đấm gai pha lê giáng đòn chữ thập rung chuyển bàn cờ, càn quét tuyến giữa và tích tụ Khiên cơ giới.",
       "execution_sequence": [
         {
           "step": 1,

@@ -21,22 +21,22 @@ describe('anatomical-rig-compiler (16 motion families & zero triangle folds)', (
   it('compiles valid, unique 8-clip Performances across all 16 motion families with positive triangle areas', () => {
     clearAnatomicalPerformanceCache()
     const samples: AnatomicalCompileSpec[] = [
-      { id: 'test_iaido', element: 'fire', tier: 'mega', rig_archetype: 'walker', combatRole: 'striker', delivery: 'iaido_flash' },
-      { id: 'test_dragoon', element: 'metal', tier: 's', rig_archetype: 'walker', combatRole: 'striker', delivery: 'spear_hex_array' },
-      { id: 'test_colossus', element: 'earth', tier: 'mega', rig_archetype: 'walker', combatRole: 'juggernaut', delivery: 'faultline_spires' },
-      { id: 'test_predator', element: 'metal', tier: 's', rig_archetype: 'walker', combatRole: 'vampiric', delivery: 'amethyst_claws' },
-      { id: 'test_serpent', element: 'water', tier: 'mega', rig_archetype: 'flyer', motionRig: 'serpentine_coil', combatRole: 'striker', delivery: 'tsunami_deluge' },
-      { id: 'test_valkyrie', element: 'metal', tier: 'mega', rig_archetype: 'flyer', combatRole: 'assassin', delivery: 'sovereign_rain' },
-      { id: 'test_arcanist', element: 'fire', tier: 's', rig_archetype: 'flyer', combatRole: 'arcanist', delivery: 'void_cast' },
-      { id: 'test_pugilist', element: 'fire', tier: 's', rig_archetype: 'walker', combatRole: 'striker', delivery: 'meteor_knuckle' },
-      { id: 'test_assassin', element: 'fire', tier: 'mega', rig_archetype: 'walker', combatRole: 'assassin', delivery: 'rapier_cross' },
-      { id: 'test_warden', element: 'metal', tier: 'mega', rig_archetype: 'walker', combatRole: 'warden', delivery: 'aegis_wall_cleave' },
-      { id: 'test_wyvern', element: 'fire', tier: 'mega', rig_archetype: 'flyer', combatRole: 'juggernaut', delivery: 'dragon_helix' },
-      { id: 'test_druid', element: 'wood', tier: 's', rig_archetype: 'walker', combatRole: 'controller', delivery: 'worldtree_cyclone' },
-      { id: 'test_arachnid', element: 'wood', tier: 'basic', rig_archetype: 'walker', combatRole: 'controller', delivery: 'stinger_dart' },
-      { id: 'test_sovereign', element: 'metal', tier: 'mega', rig_archetype: 'flyer', motionRig: 'radiant_emblem', combatRole: 'arcanist', delivery: 'eclipse_corona' },
-      { id: 'test_raiju', element: 'metal', tier: 's', rig_archetype: 'walker', combatRole: 'striker', delivery: 'thunder_sky_split' },
-      { id: 'test_siren', element: 'water', tier: 'mega', rig_archetype: 'flyer', combatRole: 'arcanist', delivery: 'whirlpool_vortex' },
+      { id: 'test_iaido', element: 'fire', rank: 'A', form: 3, rig_archetype: 'walker', combatRole: 'striker', delivery: 'iaido_flash' },
+      { id: 'test_dragoon', element: 'metal', rank: 'B', form: 2, rig_archetype: 'walker', combatRole: 'striker', delivery: 'spear_hex_array' },
+      { id: 'test_colossus', element: 'earth', rank: 'titan', form: 3, rig_archetype: 'walker', combatRole: 'juggernaut', delivery: 'faultline_spires' },
+      { id: 'test_predator', element: 'metal', rank: 'B', form: 2, rig_archetype: 'walker', combatRole: 'vampiric', delivery: 'amethyst_claws' },
+      { id: 'test_serpent', element: 'water', rank: 'S', form: 3, rig_archetype: 'flyer', motionRig: 'serpentine_coil', combatRole: 'striker', delivery: 'tsunami_deluge' },
+      { id: 'test_valkyrie', element: 'metal', rank: 'mega', form: 3, rig_archetype: 'flyer', combatRole: 'assassin', delivery: 'sovereign_rain' },
+      { id: 'test_arcanist', element: 'fire', rank: 'A', form: 2, rig_archetype: 'flyer', combatRole: 'arcanist', delivery: 'void_cast' },
+      { id: 'test_pugilist', element: 'fire', rank: 'B', form: 2, rig_archetype: 'walker', combatRole: 'striker', delivery: 'meteor_knuckle' },
+      { id: 'test_assassin', element: 'fire', rank: 'A', form: 3, rig_archetype: 'walker', combatRole: 'assassin', delivery: 'rapier_cross' },
+      { id: 'test_warden', element: 'metal', rank: 'legendary', form: 3, rig_archetype: 'walker', combatRole: 'warden', delivery: 'aegis_wall_cleave' },
+      { id: 'test_wyvern', element: 'fire', rank: 'galaxy', form: 3, rig_archetype: 'flyer', combatRole: 'juggernaut', delivery: 'dragon_helix' },
+      { id: 'test_druid', element: 'wood', rank: 'C', form: 2, rig_archetype: 'walker', combatRole: 'controller', delivery: 'worldtree_cyclone' },
+      { id: 'test_arachnid', element: 'wood', rank: 'D', form: 1, rig_archetype: 'walker', combatRole: 'controller', delivery: 'stinger_dart' },
+      { id: 'test_sovereign', element: 'metal', rank: 'ancient', form: 3, rig_archetype: 'flyer', motionRig: 'radiant_emblem', combatRole: 'arcanist', delivery: 'eclipse_corona' },
+      { id: 'test_raiju', element: 'metal', rank: 'A', form: 2, rig_archetype: 'walker', combatRole: 'striker', delivery: 'thunder_sky_split' },
+      { id: 'test_siren', element: 'water', rank: 'S', form: 3, rig_archetype: 'flyer', combatRole: 'arcanist', delivery: 'whirlpool_vortex' },
     ]
 
     const seenFamilies = new Set<string>()

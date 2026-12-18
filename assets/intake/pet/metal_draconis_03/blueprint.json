@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_draconis_03",
     "name": "Draconis",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "B",
       "material": "armored_metal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "winged_majesty",
       "vibe": "playful_bright",
       "has_wings": true,
-      "seed": "Tạo Dạng 3 trưởng thành của linh thú rồng vàng chibi trong ảnh, lớn hơn với thân khỏe, bốn chân, mõm ngắn hiền và mắt lục bảo lớn đặc trưng. Rồng bay lượn nghiêng người qua phải, đầu ngẩng, đuôi dài uốn lên, móng vuốt xa"
+      "seed": "Tạo Dạng 3 trưởng thành của linh thú rồng vàng chibi trong ảnh, lớn hơn với thân khỏe, bốn chân, mõm ngắn hiền và mắt lục bảo lớn đặc trưng. Rồng bay lượn nghiêng người qua phải, đầu ngẩng, đuôi dài uốn lên, móng vuốt xa",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1793,
-      "atk": 88,
-      "def": 54,
+      "hp": 1582,
+      "atk": 79,
+      "def": 52,
       "speed": 113,
-      "max_shield": 597,
+      "max_shield": 557,
       "crit_rate": 0.18
     },
-    "rig_archetype": "flyer"
+    "rig_archetype": "flyer",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +142,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_draconis_03_imperial_dragon",
-      "name": "Hoàng Đế Kim Long",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "draconis_rage_03",
+      "name": "Kim Long Uy Áp Hoàn",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_draconis_03/card_art_raw.png",
         "sha256": "ac14d77398df29ff09dd265b4140ee91296e7d4efad01ba3476bec73bdc17a00",
@@ -152,7 +156,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Draconis: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Draconis sải đôi cánh rồng tạo vòng uy áp hoàng kim nghiền ép bàn ngọc, gom tối đa Nộ khí.",
       "execution_sequence": [
         {
           "step": 1,

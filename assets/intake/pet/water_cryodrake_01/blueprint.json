@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_cryodrake_01",
     "name": "Finlet",
     "element": "water",
-    "tier": "common_1",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_1",
+      "tier": "B",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Thú nhỏ bốn chân, mắt xanh lớn, chỏm đầu xanh đậm, hai vây tai xanh ngọc, giáp ngực dấu X lam viền vàng, hai dấu gấp góc lơ lửng bên vai, đuôi chóp hình lá. Giữ bốn chân ngắn màu trắng. Vẽ lại sắc nét đúng Pet trong ảnh "
+      "seed": "Thú nhỏ bốn chân, mắt xanh lớn, chỏm đầu xanh đậm, hai vây tai xanh ngọc, giáp ngực dấu X lam viền vàng, hai dấu gấp góc lơ lửng bên vai, đuôi chóp hình lá. Giữ bốn chân ngắn màu trắng. Vẽ lại sắc nét đúng Pet trong ảnh ",
+      "rank": "B",
+      "form": 1
     },
     "attack_style": "melee",
     "scale_ratio": 0.78,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1230,
-      "atk": 61,
-      "def": 38,
-      "speed": 102,
-      "max_shield": 435,
+      "hp": 1183,
+      "atk": 59,
+      "def": 39,
+      "speed": 98,
+      "max_shield": 418,
       "crit_rate": 0.12
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -137,7 +141,7 @@
       "id": "cryodrake_rage_01",
       "name": "Song Băng Giao Trảm · Sơ Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/water_cryodrake_01/card_art_raw.png",
         "sha256": "6ea52295c78104603b846ddff2797589210d8e1df4024ad9f621298baaca927d",
@@ -148,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ nhận +78 Khiên và tăng 15% Công trong 2 lượt, giữ lượt.",
+      "description": "Finlet xoay hai lưỡi băng chữ V quét vòng viền bàn cờ, gom ngọc Kiếm và gia cường khiên băng.",
       "execution_sequence": [
         {
           "step": 1,

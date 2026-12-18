@@ -8,6 +8,7 @@ import { resolveDeliverySignature } from './signatures'
 import {
   clamp,
   easeOut,
+  resolveRankGameFeel,
   smooth,
   type DeliveryGuardContext,
   type DeliveryImpactContext,
@@ -60,10 +61,11 @@ export function paintDeliveryImpact(ctx: DeliveryImpactContext): boolean {
   } = ctx
 
   const act = actionScale(actionKind)
+  const rankFeel = resolveRankGameFeel(ctx.effectiveRank, ctx.petForm)
   const decay = 1 - smooth(q)
   const pop = smooth(Math.min(1, q * 5.2))
   const advBoost = elementRelation === 'advantage' ? 1.24 : 1.0
-  const burstSize = (charged ? 235 : 165) * act.scale * advBoost
+  const burstSize = (charged ? 235 : 165) * act.scale * rankFeel.vfxScale * advBoost
 
   flash.clear()
   backFlash.clear()
@@ -136,7 +138,7 @@ export function paintDeliveryImpact(ctx: DeliveryImpactContext): boolean {
       frontStage.placeFlare(pointX, pointY, 128 * act.scale * (0.6 + 0.6 * flare), secondary, flare * 0.98, recoil * q * 0.7)
     }
 
-    const sparkCount = Math.round((charged ? 22 : 14) * act.countMul)
+    const sparkCount = Math.max(6, Math.round((charged ? 22 : 14) * act.countMul * rankFeel.moteScale))
     for (let i = 0; i < sparkCount; i++) {
       const theta = i * 2.39996 + recoil * 0.4
       const speed = (68 + (i % 5) * 44) * act.scale * advBoost

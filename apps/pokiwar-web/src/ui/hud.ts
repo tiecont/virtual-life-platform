@@ -1,4 +1,4 @@
-import { CATALOG_PETS_BY_ID } from '../combat/catalog'
+import { CATALOG_PETS_BY_ID, formatRankShort } from '../combat/catalog'
 import { animate, type Arena } from '../scene/arena'
 import type { Playback } from '../combat/timing'
 import { elementHue, gems } from '../scene/paint'
@@ -314,8 +314,14 @@ export class Hud {
     panel.style.setProperty('--pet-color', `#${elementHue[pet.stats.element].toString(16).padStart(6, '0')}`)
     panel.querySelector('[data-name]')!.textContent = this.arena.name(side, pet.stats.name)
     const element = { fire: 'Hỏa', water: 'Thủy', earth: 'Thổ', metal: 'Kim', wood: 'Mộc' }[pet.stats.element]
-    const tier = CATALOG_PETS_BY_ID.get(pet.stats.id)?.tier
-    panel.querySelector('[data-element]')!.textContent = tier === 's' ? 'S · ' + element : element
+    const catPet = CATALOG_PETS_BY_ID.get(pet.stats.id)
+    const effectiveRank = this.arena.rigs[side]?.spec.effectiveRank ?? catPet?.rank
+    if (effectiveRank) panel.dataset.rank = effectiveRank
+    else delete panel.dataset.rank
+    if (catPet?.form) panel.dataset.form = String(catPet.form)
+    panel.querySelector('[data-element]')!.textContent = catPet
+      ? `${formatRankShort(effectiveRank ?? catPet.rank)} · Dạng ${catPet.form} · ${element}`
+      : element
     for (const key of bars) this.drawMeter(panel, pet, key)
     this.drawDomain(panel, pet)
     const list = panel.querySelector('[data-statuses]')!

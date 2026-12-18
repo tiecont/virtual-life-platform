@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_aetherblade_01",
     "name": "Auronis",
     "element": "metal",
-    "tier": "common_1",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_1",
+      "tier": "A",
       "material": "mecha",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Tiểu cơ giáp tóc vàng cầm đại kiếm năng lượng lam trắng."
+      "seed": "Tiểu cơ giáp tóc vàng cầm đại kiếm năng lượng lam trắng.",
+      "rank": "A",
+      "form": 1
     },
     "attack_style": "melee",
     "scale_ratio": 0.78,
@@ -37,12 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1220,
-      "atk": 140,
-      "def": 80,
-      "crit_rate": 0.15
+      "hp": 1301,
+      "atk": 69,
+      "def": 44,
+      "crit_rate": 0.15,
+      "speed": 106,
+      "max_shield": 463
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -132,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_aetherblade_01_blade_shift",
-      "name": "Aether Blade Shift",
-      "type": "active_card",
-      "rarity": "common_1",
+      "id": "aetherblade_rage_01",
+      "name": "Đại Kiếm Xung Phá",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_aetherblade_01/card_art_raw.png",
         "sha256": "0afadf331628d1b2ed6b0f6de7c2543ebbf52b50ae898af729eeebf34fd51d8f",
@@ -146,7 +152,7 @@
         "rage": 60
       },
       "cooldown_turns": 2,
-      "description": "Chuyển 2 viên ngọc Mộc thành ngọc Kiếm và vung đại kiếm năng lượng gây sát thương theo số ngọc Kiếm trên bàn cờ.",
+      "description": "Tiêu 100 Nộ lướt chém đường chéo năng lượng qua bàn cờ, gom ngọc Kiếm và chém xuyên giáp địch.",
       "execution_sequence": [
         {
           "step": 1,

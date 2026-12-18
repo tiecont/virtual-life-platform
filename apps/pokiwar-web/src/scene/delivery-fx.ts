@@ -12,8 +12,16 @@ import {
 } from './delivery-fx/cinema-ultimates'
 import { actionScale, paintRuneLayer, paintSocketTrails } from './delivery-fx/primitives'
 import { resolveDeliverySignature } from './delivery-fx/signatures'
-import { clamp, smooth, type AttackFrame, type DeliveryAttackContext, type DeliverySignature } from './delivery-fx/types'
+import {
+  clamp,
+  resolveRankGameFeel,
+  smooth,
+  type AttackFrame,
+  type DeliveryAttackContext,
+  type DeliverySignature,
+} from './delivery-fx/types'
 
+export { resolveRankGameFeel }
 export type {
   DeliveryAttackContext,
   DeliveryFormation,
@@ -22,6 +30,7 @@ export type {
   DeliveryRuneMode,
   DeliverySignature,
   DeliverySignatureOverrides,
+  RankGameFeelMetrics,
   StrikeKind,
 } from './delivery-fx/types'
 export {
@@ -41,6 +50,8 @@ export {
   paintBespokeAttack,
   paintBespokeImpact,
   paintBespokeTrajectory,
+  paintRankAtmosphereTier,
+  resolveBespokeUltimateSpec,
 } from './delivery-fx/bespoke-sequencer'
 
 const CINEMA_FALLBACK_SIGNATURE: DeliverySignature = {
@@ -115,16 +126,15 @@ export function paintDeliveryAttack(ctx: DeliveryAttackContext): boolean {
   const isBasic = actionKind === 'sword_strike'
   const isUltimate = actionKind === 'card_cast'
   const isRage = actionKind === 'rage_skill'
+  const rankFeel = resolveRankGameFeel(ctx.effectiveRank ?? (isUltimate ? 'S' : 'B'), ctx.petForm)
 
-  // 4-Tier Action Separation: Basic Attack NEVER darkens the viewport or summons sky mandalas!
+  // 11-Rank × 4-Tier Action Separation: Basic NEVER darkens; Sub-S stays grounded!
   tintOverlay.alpha = isBasic
     ? 0
-    : isUltimate
-      ? clamp(energy * Math.max(0.54, sig.dramaticDim * 1.45))
-      : clamp(energy * sig.dramaticDim * act.dimMul)
+    : clamp(energy * rankFeel.actionDimAlpha(actionKind))
 
-  if (motion && (isRage || isUltimate)) {
-    const maxEchoes = isUltimate ? 4 : 2
+  if (motion && (isRage || isUltimate) && rankFeel.maxEchoes > 0) {
+    const maxEchoes = isUltimate ? rankFeel.maxEchoes : Math.min(2, rankFeel.maxEchoes)
     if (q > 0.2 + echoes.length * 0.16 && echoes.length < maxEchoes && decay <= 0.02) {
       echoes.push({ image: motion.echo(back), birth: time })
     }
@@ -133,7 +143,7 @@ export function paintDeliveryAttack(ctx: DeliveryAttackContext): boolean {
     }
   }
 
-  if (!isBasic) {
+  if (!isBasic && rankFeel.atmosphereAllowance !== 'none') {
     paintRuneLayer(backStage, sig, runeTex, homeX, targetX, dir, primary, secondary, actionKind, wind, q, energy, time)
   }
   paintSocketTrails(frontStage, ctx.weaponSamples, ctx.offhandSamples, time, primary, secondary, energy)
@@ -172,9 +182,9 @@ export function paintDeliveryAttack(ctx: DeliveryAttackContext): boolean {
     q,
     energy,
     time,
-    pSize: sig.primaryScale * act.scale,
+    pSize: sig.primaryScale * act.scale * rankFeel.vfxScale,
     count: Math.max(1, Math.round(sig.projectileCount * act.countMul)),
-    motes: Math.max(6, Math.round(sig.moteCount * act.countMul)),
+    motes: Math.max(4, Math.round(sig.moteCount * act.countMul * rankFeel.moteScale)),
   }
 
   if (isBasic) {

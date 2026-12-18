@@ -1,8 +1,42 @@
 import type { ResolvedCardAssets } from '../assets/manifest-resolver'
-import { CATALOG_CARDS, ELEMENT_LABELS, TIER_LABELS, getPet } from '../combat/catalog'
+import {
+  CATALOG_CARDS,
+  CATALOG_PROGRESSION,
+  ELEMENT_LABELS,
+  formatRankBadge,
+  formatRankShort,
+  getPet,
+  petHasUltimate,
+  petLabel,
+  type PetRank,
+} from '../combat/catalog'
 import type { Element } from '../combat/wire'
 import { buildMiniBoardGrid } from '../combat/pet-specs'
 import type { PlayerProfile } from '../progression/adapter'
+
+function cardCraftCostForRank(rank: PetRank): {
+  beriCost: number
+  stoneCost: number
+  spiritCost: number
+  soulCost: number
+} {
+  switch (rank) {
+    case 'legendary':
+      return { beriCost: 700, stoneCost: 8, spiritCost: 5, soulCost: 1 }
+    case 'mega':
+      return { beriCost: 1000, stoneCost: 12, spiritCost: 8, soulCost: 2 }
+    case 'mega_s':
+      return { beriCost: 1400, stoneCost: 16, spiritCost: 11, soulCost: 3 }
+    case 'galaxy':
+      return { beriCost: 1900, stoneCost: 20, spiritCost: 14, soulCost: 4 }
+    case 'titan':
+      return { beriCost: 2500, stoneCost: 25, spiritCost: 18, soulCost: 6 }
+    case 'ancient':
+      return { beriCost: 3200, stoneCost: 32, spiritCost: 24, soulCost: 8 }
+    default:
+      return { beriCost: 400, stoneCost: 5, spiritCost: 3, soulCost: 0 }
+  }
+}
 
 export interface CardsPanelHandlers {
   onEquipCard(petId: string, cardId: string): void
@@ -61,7 +95,7 @@ export class CardsPanel {
       const pet = getPet(owned.pet_id)
       const opt = document.createElement('option')
       opt.value = pet.id
-      opt.textContent = `${pet.name} (Lv ${owned.level})`
+      opt.textContent = `${pet.name} (${petLabel(pet)} · Lv ${owned.level}/${CATALOG_PROGRESSION.max_level})`
       if (pet.id === this.selectedPetId) opt.selected = true
       petSelect.append(opt)
     }
@@ -72,6 +106,8 @@ export class CardsPanel {
     targetBox.append(petSelect)
 
     const currentPet = this.selectedPetId ? profile.owned_pets[this.selectedPetId] : null
+    const currentCatalogPet = currentPet ? getPet(currentPet.pet_id) : null
+    const currentPetCanUseUlt = currentCatalogPet ? petHasUltimate(currentCatalogPet.rank) : false
     if (currentPet?.equipped_card_id) {
       const unequipBtn = document.createElement('button')
       unequipBtn.type = 'button'
@@ -82,6 +118,15 @@ export class CardsPanel {
     }
     header.append(titleBox, targetBox)
     wrap.append(header)
+
+    if (currentCatalogPet && !currentPetCanUseUlt) {
+      const gateNotice = document.createElement('div')
+      gateNotice.className = 'ultimate-gate-notice'
+      gateNotice.dataset.ultimateGateLocked = 'true'
+      gateNotice.innerHTML = `<strong>🔒 ${currentCatalogPet.name} (${formatRankBadge(currentCatalogPet.rank)} · Dạng ${currentCatalogPet.form}): Mở khóa thẻ Ultimate từ Bậc S trở lên</strong>
+        <small>Các Linh Thú Bậc D / C / B / A chiến đấu bằng bộ kỹ năng Nội Tại + Đánh Thường + Ngũ Hành + Kỹ Năng Nộ thuần túy ở cả 3 dạng tiến hóa.</small>`
+      wrap.append(gateNotice)
+    }
 
     const filterRow = document.createElement('div')
     filterRow.className = 'pve-tabs'
@@ -110,8 +155,10 @@ export class CardsPanel {
       const owned = ownedCards[card.id]
       const element = card.element ?? 'metal'
       const cardEl = document.createElement('article')
-      cardEl.className = 'pve-pet-card armory-card'
+      cardEl.className = 'pve-pet-card armory-card rank-frame'
       cardEl.dataset.element = element
+      cardEl.dataset.rank = card.pet_rank
+      cardEl.dataset.form = String(card.pet_form)
       const equippedHere = currentPet?.equipped_card_id === card.id
       if (equippedHere) cardEl.classList.add('is-active')
 
@@ -132,8 +179,9 @@ export class CardsPanel {
       title.textContent = owned ? `${card.name} (Lv ${owned.level}/${MAX_CARD_LEVEL})` : card.name
       titleRow.append(title)
       const badge = document.createElement('span')
-      badge.className = 'pve-badge'
-      badge.textContent = `${ELEMENT_LABELS[element]} · ${TIER_LABELS[card.pet_tier]}`
+      badge.className = 'rank-badge'
+      badge.dataset.rank = card.pet_rank
+      badge.textContent = `${formatRankShort(card.pet_rank)} · Dạng ${card.pet_form} · ${ELEMENT_LABELS[element]}`
       head.append(titleRow, badge)
 
       const desc = document.createElement('small')
@@ -149,13 +197,25 @@ export class CardsPanel {
       actions.className = 'pve-pet-actions'
 
       if (owned) {
+        const compatible =
+          Boolean(currentCatalogPet) &&
+          currentPetCanUseUlt &&
+          card.pet_rank === currentCatalogPet!.rank &&
+          card.pet_form === currentCatalogPet!.form &&
+          (!card.owner_pet_id || card.owner_pet_id === currentCatalogPet!.id)
         const equipBtn = document.createElement('button')
         equipBtn.type = 'button'
-        if (!equippedHere) equipBtn.className = 'btn-primary'
-        equipBtn.disabled = busy || !currentPet || equippedHere
-        equipBtn.textContent = equippedHere ? 'Đang lắp cho Pet này' : 'Lắp cho Pet đã chọn'
+        if (!equippedHere && compatible) equipBtn.className = 'btn-primary'
+        equipBtn.disabled = busy || !currentPet || equippedHere || !compatible
+        equipBtn.textContent = equippedHere
+          ? 'Đang lắp cho Pet này'
+          : !currentPetCanUseUlt
+            ? 'Mở khóa từ Bậc S+'
+            : !compatible
+              ? `Dành riêng ${card.owner_pet_id}`
+              : 'Lắp cho Pet đã chọn'
         equipBtn.onclick = () => {
-          if (currentPet) this.handlers.onEquipCard(currentPet.pet_id, card.id)
+          if (currentPet && compatible) this.handlers.onEquipCard(currentPet.pet_id, card.id)
         }
         actions.append(equipBtn)
 
@@ -181,11 +241,7 @@ export class CardsPanel {
         upBtn.onclick = () => this.handlers.onUpgradeCard(card.id)
         actions.append(upBtn)
       } else {
-        const isMega = card.pet_tier === 'mega'
-        const beriCost = isMega ? 1000 : 400
-        const stoneCost = isMega ? 12 : 5
-        const spiritCost = isMega ? 8 : 3
-        const soulCost = isMega ? 2 : 0
+        const { beriCost, stoneCost, spiritCost, soulCost } = cardCraftCostForRank(card.pet_rank)
         const canCraft =
           profile.beri >= beriCost &&
           profile.element_stones[element] >= stoneCost &&

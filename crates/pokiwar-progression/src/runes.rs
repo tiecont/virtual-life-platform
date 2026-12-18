@@ -4,7 +4,7 @@ use pokiwar_combat_core::PetConfig;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    catalog::{PetTier, ProgressionCatalog},
+    catalog::ProgressionCatalog,
     error::ProgressionError,
     merit::count_completed_evolution_lines,
     model::{OwnedPet, OwnedRune, PlayerProfile, RuneSetKind, RuneStatKind, RuneSubstat},
@@ -289,9 +289,10 @@ pub fn awaken_pet_star(
     }
 
     let line_available = profile.shard_count(&entry.evolution_line);
-    let uni_available = match entry.tier {
-        PetTier::Mega => profile.universal_shards_mega,
-        PetTier::S | PetTier::Basic => profile.universal_shards_s,
+    let uni_available = if entry.rank.is_s_plus() {
+        profile.universal_shards_mega
+    } else {
+        profile.universal_shards_s
     };
     if line_available.saturating_add(uni_available) < required_shards {
         return Err(ProgressionError::InsufficientResources {
@@ -310,9 +311,10 @@ pub fn awaken_pet_star(
             .or_insert(0) -= line_spent;
     }
     if uni_spent > 0 {
-        match entry.tier {
-            PetTier::Mega => profile.universal_shards_mega -= uni_spent,
-            PetTier::S | PetTier::Basic => profile.universal_shards_s -= uni_spent,
+        if entry.rank.is_s_plus() {
+            profile.universal_shards_mega -= uni_spent;
+        } else {
+            profile.universal_shards_s -= uni_spent;
         }
     }
     profile.beri -= required_beri;

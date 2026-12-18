@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Raikid — Tia Sét Khoanh Tay VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "mecha",
+    "delivery": "spark_bite",
+    "board_style": "volt_crest",
+    "primary_color": "#FFE52A",
+    "secondary_color": "#3BD9FF",
+    "backdrop_tint": "#10172A",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 234,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_raijin_01_volt_spark/primary.png",
+      "sha256": "0adfd017baa1c95e131e73179403c7a5fea9b62ddbdc1d04718dea2fd7ee28f0",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_raijin_01_volt_spark/impact.png",
+      "sha256": "ee4387cae81df281a5b393c1e51552c6ddd3212694c86515c91407d5f0480cb1",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_raijin_01_volt_spark/board_rune.png",
+      "sha256": "0f2c7b875494b517ac660b78c12f891261c440546a50c3f8b3a1edf488aeb1e6",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-3c2acc48",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_raijin_01_volt_spark/v1.0.0-3c2acc48/",
+    "last_published_at": "2026-12-18T05:10:51.799Z"
+  }
+}

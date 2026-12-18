@@ -5,7 +5,7 @@ use pokiwar_combat_core::{
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    catalog::{PetTier, ProgressionCatalog},
+    catalog::{PetRank, ProgressionCatalog},
     engine::resolve_pet_combat_unit,
     error::ProgressionError,
     merit::{BossMeritSuppression, compute_pet_merit},
@@ -140,18 +140,41 @@ fn enemy_pet_for_floor(
     tower_elem: Option<Element>,
     floor: u16,
 ) -> &crate::catalog::PetCatalogEntry {
-    let target_tier = if floor <= 8 {
-        PetTier::Basic
-    } else if floor <= 20 {
-        PetTier::S
+    let (target_form, min_rank, max_rank) = if floor <= 6 {
+        (1u8, PetRank::D, PetRank::B)
+    } else if floor <= 12 {
+        (2u8, PetRank::C, PetRank::B)
+    } else if floor <= 18 {
+        (2u8, PetRank::B, PetRank::A)
+    } else if floor <= 24 {
+        (3u8, PetRank::B, PetRank::A)
     } else {
-        PetTier::Mega
+        (3u8, PetRank::A, PetRank::Ancient)
     };
-    let candidates: Vec<&crate::catalog::PetCatalogEntry> = catalog
+    let mut candidates: Vec<&crate::catalog::PetCatalogEntry> = catalog
         .pets
         .iter()
-        .filter(|p| p.tier == target_tier && tower_elem.is_none_or(|el| p.element == el))
+        .filter(|p| {
+            p.form == target_form
+                && p.rank >= min_rank
+                && p.rank <= max_rank
+                && tower_elem.is_none_or(|el| p.element == el)
+        })
         .collect();
+    if candidates.is_empty() {
+        candidates = catalog
+            .pets
+            .iter()
+            .filter(|p| p.form == target_form && tower_elem.is_none_or(|el| p.element == el))
+            .collect();
+    }
+    if candidates.is_empty() {
+        candidates = catalog
+            .pets
+            .iter()
+            .filter(|p| tower_elem.is_none_or(|el| p.element == el))
+            .collect();
+    }
     if candidates.is_empty() {
         &catalog.pets[(usize::from(floor) * 7) % catalog.pets.len()]
     } else {

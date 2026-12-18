@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_novastriker_01",
     "name": "Vexlet",
     "element": "metal",
-    "tier": "common_1",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_1",
+      "tier": "B",
       "material": "armored_metal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Linh thú trắng lướt tới, mũ lửa trắng xanh có vương miện đỏ vàng hình chữ V, sao lam, mắt sắc, đuôi tua xanh có hạt vàng. Bỏ chữ và mẩu khung dưới. Hãy minh họa mới từ đầu đúng một Pet Dạng 1 trong game Pokiwar, chất lượ"
+      "seed": "Linh thú trắng lướt tới, mũ lửa trắng xanh có vương miện đỏ vàng hình chữ V, sao lam, mắt sắc, đuôi tua xanh có hạt vàng. Bỏ chữ và mẩu khung dưới. Hãy minh họa mới từ đầu đúng một Pet Dạng 1 trong game Pokiwar, chất lượ",
+      "rank": "B",
+      "form": 1
     },
     "attack_style": "melee",
     "scale_ratio": 0.78,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1205,
-      "atk": 64,
-      "def": 35,
-      "speed": 106,
-      "max_shield": 415,
+      "hp": 1158,
+      "atk": 61,
+      "def": 38,
+      "speed": 101,
+      "max_shield": 411,
       "crit_rate": 0.12
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,9 +139,9 @@
   "skill_cards": [
     {
       "id": "novastriker_rage_01",
-      "name": "Lam Quang Bộc Phát · Sơ Kích",
+      "name": "Lam Quang Xung Chưởng · Sơ Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_novastriker_01/card_art_raw.png",
         "sha256": "ccaedd8e151e6b63349143043ff06c91aed37b767f168dbfd9a509d72b1522f0",
@@ -148,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ nhận +78 Khiên và tăng 15% Công trong 2 lượt, giữ lượt.",
+      "description": "Vexlet lao thẳng phóng chưởng lam quang quét ngang một hàng ngọc, nhận thêm Khiên và 15% Công.",
       "execution_sequence": [
         {
           "step": 1,

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_aurumguard_01",
     "name": "Spearkid",
     "element": "metal",
-    "tier": "common_1",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_1",
+      "tier": "A",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Cho Pet này về Dạng 1 chibi nhỏ nhắn đáng yêu. Giữ chiến binh giáp trắng vàng hai chân, sừng cong, trường thương tua nâu và lửa trên nắm tay. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp chất liệu, đổ bó"
+      "seed": "Cho Pet này về Dạng 1 chibi nhỏ nhắn đáng yêu. Giữ chiến binh giáp trắng vàng hai chân, sừng cong, trường thương tua nâu và lửa trên nắm tay. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp chất liệu, đổ bó",
+      "rank": "A",
+      "form": 1
     },
     "attack_style": "melee",
     "scale_ratio": 0.78,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1240,
-      "atk": 58,
-      "def": 39,
-      "speed": 97,
-      "max_shield": 445,
+      "hp": 1297,
+      "atk": 67,
+      "def": 44,
+      "speed": 104,
+      "max_shield": 465,
       "crit_rate": 0.12
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -137,7 +141,7 @@
       "id": "aurumguard_rage_01",
       "name": "Hoàng Kim Đột Phá · Sơ Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_aurumguard_01/card_art_raw.png",
         "sha256": "9c14ec385c2855731e8cb99c6c4a33bf9a389dfa4c9cb980d45146d5d5b1341a",
@@ -148,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "description": "Đâm mũi thương tua nâu kết hợp nắm đấm lửa đâm xuyên hình mũi tên, gom ngọc Kiếm và tăng Công cho bản thân.",
       "execution_sequence": [
         {
           "step": 1,

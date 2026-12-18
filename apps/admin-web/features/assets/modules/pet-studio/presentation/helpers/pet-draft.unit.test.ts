@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { PetBlueprintV33 } from '@aetheria/asset-manifest-core';
 import { compilePetPrompts } from '@aetheria/pet-prompt-compiler';
 import { catalogPetDraft } from './pokiwar-catalog';
 import { applyConceptDirection, getConceptDirections } from './concept-directions';
@@ -26,13 +27,16 @@ describe('pet-draft helpers (Pet Studio)', () => {
         expect(prompt).toContain(direction.signature);
         expect(prompt).toContain(pet.rig_archetype === 'flyer' ? direction.airborne : direction.grounded);
         expect(prompt.includes('lovable collectible creature')).toBe(
-          pet.form === 1 || (pet.form == null && pet.tier === 'basic' && !pet.fixed_legendary),
+          pet.form === 1 && pet.rank !== 'S',
         );
         expect(prompt).toContain('NO WINGS');
         expect(prompt).not.toContain('Pose & Body Language');
         expect(prompt).not.toContain('Cultural Motif Blend');
         expect(bundle!.blueprintDraft.pet.id).toBe(pet.id);
-        expect(bundle!.blueprintDraft.pet.progression_type).toBe(pet.tier === 'basic' ? 'evolvable' : 'fixed_legendary');
+        expect(bundle!.blueprintDraft.schema_version).toBe('3.4.0');
+        expect(bundle!.blueprintDraft.pet.progression_type).toBe('evolvable');
+        expect(bundle!.blueprintDraft.pet.rank).toBe(pet.rank);
+        expect(bundle!.blueprintDraft.pet.form).toBe(pet.form);
         const saved = compileDraftSafe(catalogPetDraft(pet)).bundle!.blueprintDraft;
         saved.pet.base_stats.hp = 999;
         const intake = applyDraftConceptToBlueprint(saved, bundle!.blueprintDraft);
@@ -47,29 +51,27 @@ describe('pet-draft helpers (Pet Studio)', () => {
     }
   });
 
-  it('compiles all catalog identities while keeping the v3.3 tier and wing rules', () => {
-    const evolvablePets = catalog.pets.filter((pet) => !('fixed_legendary' in pet && pet.fixed_legendary));
-    expect(evolvablePets.length).toBeGreaterThanOrEqual(3);
-    expect(evolvablePets.length % 3).toBe(0);
+  it('compiles all 192 catalog identities while keeping SOP v3.4 11-Rank × 3-Form & wing rules', () => {
+    expect(catalog.pets.length).toBe(192);
+    expect(catalog.pets.length % 3).toBe(0);
     for (const pet of catalog.pets as Parameters<typeof catalogPetDraft>[0][]) {
       const draft = catalogPetDraft(pet);
       const { bundle, error } = compileDraftSafe(draft);
       expect(error, pet.id).toBeNull();
-      const expectedTier = pet.fixed_legendary
-        ? (pet.tier === 's' ? 'S' : 'mega')
-        : pet.form
-          ? 'common_' + pet.form
-          : pet.tier === 'basic'
-            ? 'common_1'
-            : pet.tier === 's'
-              ? 'S'
-              : 'mega';
+      expect(bundle?.blueprintDraft.schema_version).toBe('3.4.0');
       expect(bundle?.blueprintDraft.pet).toMatchObject({
-        id: pet.id, name: pet.name, element: pet.element,
-        tier: expectedTier,
-        progression_type: pet.tier === 'basic' && !pet.fixed_legendary ? 'evolvable' : 'fixed_legendary',
-        ...(pet.tier === 'basic' && !pet.fixed_legendary ? {} : { evolution: null }),
+        id: pet.id,
+        name: pet.name,
+        element: pet.element,
+        rank: pet.rank,
+        form: pet.form,
+        progression_type: 'evolvable',
+        ...(pet.form === 3 ? { evolution: null } : {}),
       });
+      if (pet.form < 3) {
+        expect(bundle?.blueprintDraft.pet.evolution).not.toBeNull();
+      }
+      expect(bundle?.hasUltimate).toBe(pet.rank === 'S');
       expect(draft.axes.motion_rig).toBe(pet.rig_archetype === 'flyer' ? 'floating_hover' : 'grounded_agile');
       expect(bundle?.hasWings).toBe(false);
     }
@@ -109,7 +111,7 @@ describe('pet-draft helpers (Pet Studio)', () => {
 
   it('opens a legacy v3.2 Pet whose optional design axes were never authored', () => {
     const baseline = compileDraftSafe(DEFAULT_PET_DRAFT).bundle!.blueprintDraft;
-    const legacy = structuredClone(baseline);
+    const legacy: PetBlueprintV33 = structuredClone(baseline);
     delete (legacy.pet as Partial<typeof legacy.pet>).design_axes;
     delete (legacy.pet as Partial<typeof legacy.pet>).attack_style;
     legacy.schema_version = '3.2.0';

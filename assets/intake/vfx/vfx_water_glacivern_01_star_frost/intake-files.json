@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_glacivern_01_star_frost/primary.png",
+    "sha256": "8e74452d63eece5746396242d9242e27d23c82eb12bf88831e2de086b70c8892",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_glacivern_01_star_frost/impact.png",
+    "sha256": "15502709a3f4a7fe05023d786db24ce85aed2a40a21669461ffc74706ddf6e26",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_glacivern_01_star_frost/board_rune.png",
+    "sha256": "1fd62265fb71bc725afa62c12225e70f6ea9af6ee9708131f87f82f769cb2ec6",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

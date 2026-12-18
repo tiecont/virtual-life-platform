@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_crimsonfang_03",
     "name": "Crimsonfang",
     "element": "fire",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_3",
+      "tier": "A",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "low_predator_coil",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Vẽ mới thật chi tiết Pet này Dạng 3 tối thượng uy nghi theo chuẩn Pokiwar. Giữ mãnh thú bốn chân tím rượu vang, giáp trán cam sừng vàng, đao cong ngà viền vàng trên hai chân trước, đuôi dài chóp nhọn, vươn vuốt, bờm tím "
+      "seed": "Vẽ mới thật chi tiết Pet này Dạng 3 tối thượng uy nghi theo chuẩn Pokiwar. Giữ mãnh thú bốn chân tím rượu vang, giáp trán cam sừng vàng, đao cong ngà viền vàng trên hai chân trước, đuôi dài chóp nhọn, vươn vuốt, bờm tím ",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1735,
-      "atk": 84,
-      "def": 53,
-      "speed": 113,
-      "max_shield": 571,
+      "hp": 1731,
+      "atk": 90,
+      "def": 57,
+      "speed": 121,
+      "max_shield": 609,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "fire_crimsonfang_03_crimson_maul",
-      "name": "Dung Nham Bạo Thú",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "crimsonfang_rage_03",
+      "name": "Dung Nham Bạo Đao Chấn",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/fire_crimsonfang_03/card_art_raw.png",
         "sha256": "5d7ad68880aef6579728f43510a56271597a699007fd1f2faf4106aae0085e72",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Crimsonfang: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Crimsonfang vung đôi cự đao ngà và đuôi thương hồng ngọc xé toạc hàng ngang bàn cờ, làm vỡ ngọc Kiếm và tăng mạnh Công.",
       "execution_sequence": [
         {
           "step": 1,

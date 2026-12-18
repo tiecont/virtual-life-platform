@@ -43,7 +43,7 @@ import {
   hydratePetDraftFromBlueprint,
   type PetDraftState,
 } from '../helpers/pet-draft';
-import { catalogPetDraft, studioTier, type PokiwarStudioPet } from '../helpers/pokiwar-catalog';
+import { catalogPetDraft, studioRankAndForm, type PokiwarStudioPet } from '../helpers/pokiwar-catalog';
 
 type DraftAction =
   | { type: 'SET_AXES'; patch: Partial<PetDesignAxes>; traitRegistry?: PetTraitRegistry }
@@ -480,8 +480,7 @@ export function usePetWorkspace({
 
   function selectCatalogPet(pet: PokiwarStudioPet) {
     const existing = localPets.find(({ asset_key }) => asset_key === pet.id)?.blueprint;
-    const tier = studioTier(pet);
-    const fixed = pet.tier !== 'basic';
+    const { rank, form } = studioRankAndForm(pet);
     const canonical = existing ? {
       ...existing,
       pet: {
@@ -489,10 +488,14 @@ export function usePetWorkspace({
         id: pet.id,
         name: pet.name,
         element: pet.element,
-        tier,
-        progression_type: fixed ? 'fixed_legendary' as const : 'evolvable' as const,
-        evolution: fixed ? null : existing.pet.evolution,
-        ...(existing.pet.design_axes ? { design_axes: { ...existing.pet.design_axes, tier, element: pet.element } } : {}),
+        tier: rank,
+        rank,
+        form,
+        progression_type: 'evolvable' as const,
+        evolution: form === 3 ? null : existing.pet.evolution,
+        ...(existing.pet.design_axes
+          ? { design_axes: { ...existing.pet.design_axes, tier: rank, rank, form, element: pet.element } }
+          : {}),
       },
     } : undefined;
     setCatalogPet(pet);

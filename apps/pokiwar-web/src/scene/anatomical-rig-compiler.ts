@@ -1,7 +1,7 @@
 import type { MotionClip, MotionCue, MotionPiece, Performance } from '@aetheria/pet-layer-rig'
 import type { Texture } from 'pixi.js'
 import { getBespokePetEntry, type BespokePetEntry } from '../combat/bespoke-registry'
-import type { CombatRole, PetTier, RigArchetype } from '../combat/catalog'
+import { getRankIndex, type CombatRole, type PetForm, type PetRank, type RigArchetype } from '../combat/catalog'
 import type { Element } from '../combat/wire'
 import { compileBespokePerformance } from './bespoke-pet-rig'
 import { markCompiledPerformance, sampleTextureAlphaGrid } from './skinned-pet-mesh'
@@ -30,12 +30,12 @@ export type MotionFamilyId = (typeof MOTION_FAMILIES)[number]
 export interface AnatomicalCompileSpec {
   id: string
   element: Element
-  tier: PetTier
+  rank: PetRank
+  form: PetForm
   rig_archetype: RigArchetype
   motionRig?: string
   nativeFacing?: 'left' | 'right'
   combatRole?: CombatRole
-  form?: number | null
   delivery?: string
   bespokeEntry?: BespokePetEntry
 }
@@ -807,7 +807,8 @@ export function compileAnatomicalPerformance(
       bespokeEntry,
       spec.nativeFacing ?? 'right',
       spec.rig_archetype,
-      spec.tier,
+      spec.rank,
+      spec.form,
       texKey,
     )
     performanceCache.set(cacheKey, bespokePerf)
@@ -817,10 +818,12 @@ export function compileAnatomicalPerformance(
   const anatomy = analyzePetAnatomy(wholeSprite, spec.nativeFacing, spec.rig_archetype)
   const familyId = selectMotionFamily(spec, anatomy)
   const fam = FAMILY_BLUEPRINTS[familyId]
-  const h = fnv1a(`${spec.id}:${familyId}:${spec.tier}:${spec.form ?? 0}`)
+  const h = fnv1a(`${spec.id}:${familyId}:${spec.rank}:${spec.form}`)
 
-  // Individualize every Pet's motion amplitude, tempo, and cadence by evolution form & deterministic hash.
-  const tierAmp = spec.tier === 'mega' ? 1.16 : spec.tier === 's' ? 1.05 : 0.92
+  // Individualize every Pet's motion amplitude, tempo, and cadence by rank, form & deterministic hash.
+  const formAmp = spec.form === 3 ? 1.1 : spec.form === 2 ? 1.0 : 0.91
+  const rankAmp = 0.94 + (getRankIndex(spec.rank) / 10) * 0.16
+  const tierAmp = Math.max(0.86, Math.min(1.18, formAmp * rankAmp))
   const jitter = 0.88 + ((h & 0x1f) / 31) * 0.24 // 0.88..1.12
   const altSign = ((h >>> 5) & 1) === 0 ? 1 : -1
   const amp = tierAmp * jitter

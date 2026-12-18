@@ -5,6 +5,8 @@ import {
   ELEMENT_LABELS,
   getDefaultStarterPetId,
   getPetPassive,
+  petHasUltimate,
+  petLabel,
   type CatalogPet,
 } from '../combat/catalog'
 
@@ -47,7 +49,7 @@ export class AuthScreen {
   }
 
   render(): void {
-    const starters = CATALOG_PETS.filter((p) => p.tier === 'basic')
+    const starters = CATALOG_PETS.filter((p) => p.form === 1 && p.evolves_from === null && !petHasUltimate(p)).slice(0, 15)
     if (starters.length > 0 && !starters.some((p) => p.id === this.starterPetId)) {
       this.starterPetId = starters[0].id
     }
@@ -72,7 +74,7 @@ export class AuthScreen {
     const h1 = document.createElement('h1')
     h1.textContent = 'Đấu Trường Giải Đố Đối Kháng Ngũ Hành'
     const lead = document.createElement('p')
-    lead.textContent = `Thu phục ${CATALOG_PETS.length} Linh Thú qua ${CATALOG_STAGES.length} ải PvE, tiến hóa 3 bậc Cơ Bản → S → Mega, lắp Thẻ Bài Ultimate và tranh hạng PvP 1v1 / 3v3 / 5v5 thời gian thực.`
+    lead.textContent = `Thu phục ${CATALOG_PETS.length} Linh Thú (64 nhánh × 3 dạng) qua ${CATALOG_STAGES.length} ải PvE, tiến hóa Dạng 1 → Dạng 2 (Lv 10) → Dạng 3 (Lv 20) trên 11 bậc phẩm chất D → Ancient, mở khóa Thẻ Ultimate từ Bậc S và tranh hạng PvP 1v1 / 3v3 / 5v5 thời gian thực.`
 
     const highlights = document.createElement('div')
     highlights.className = 'auth-highlights'
@@ -244,9 +246,10 @@ export class AuthScreen {
     for (const pet of starters) {
       const btn = document.createElement('button')
       btn.type = 'button'
-      btn.className = 'starter-option'
+      btn.className = 'starter-option rank-frame'
       btn.dataset.starterPet = pet.id
       btn.dataset.element = pet.element
+      btn.dataset.rank = pet.rank
       btn.setAttribute('aria-pressed', String(this.starterPetId === pet.id))
       const art = this.handlers.resolvePetAssets?.(pet.id)
       const imgUrl = art?.portraitUrl ?? art?.spriteUrl
@@ -260,7 +263,7 @@ export class AuthScreen {
       const name = document.createElement('strong')
       name.textContent = pet.name
       const el = document.createElement('small')
-      el.textContent = `${ELEMENT_LABELS[pet.element]} · HP ${pet.max_hp}`
+      el.textContent = `${petLabel(pet)} · ${ELEMENT_LABELS[pet.element]} · HP ${pet.max_hp}`
       const passive = getPetPassive(pet.id)
       const role = document.createElement('span')
       role.className = 'starter-passive-tag'

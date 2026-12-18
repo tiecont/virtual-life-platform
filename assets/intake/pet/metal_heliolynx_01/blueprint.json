@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_heliolynx_01",
     "name": "Solpup",
     "element": "metal",
-    "tier": "common_1",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_1",
+      "tier": "B",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Thú non xanh đậm bốn chân, mắt xanh ngọc, tai lớn đầu trắng vàng, vệt xoáy vàng trên trán, má trắng và hai chùm lông vàng hai bên, thân thấp, đuôi xù. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ nguyên dáng, tỉ lệ,"
+      "seed": "Thú non xanh đậm bốn chân, mắt xanh ngọc, tai lớn đầu trắng vàng, vệt xoáy vàng trên trán, má trắng và hai chùm lông vàng hai bên, thân thấp, đuôi xù. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ nguyên dáng, tỉ lệ,",
+      "rank": "B",
+      "form": 1
     },
     "attack_style": "melee",
     "scale_ratio": 0.78,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1195,
-      "atk": 61,
-      "def": 36,
-      "speed": 107,
-      "max_shield": 415,
+      "hp": 1176,
+      "atk": 59,
+      "def": 39,
+      "speed": 99,
+      "max_shield": 414,
       "crit_rate": 0.12
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,9 +139,9 @@
   "skill_cards": [
     {
       "id": "heliolynx_rage_01",
-      "name": "Hoàng Kim Phá Trận · Sơ Kích",
+      "name": "Nhật Trảo Sơ Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_heliolynx_01/card_art_raw.png",
         "sha256": "c2ae6e6507a20d866bd82d02b35cc36be23ab5f677f23e8d76cf5d6ec960c612",
@@ -148,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "description": "Solpup phóng tới tung vuốt quang kim kéo theo vệt cầu lửa vàng từ hai chùm lông vai, phá ngọc theo hình chữ V.",
       "execution_sequence": [
         {
           "step": 1,

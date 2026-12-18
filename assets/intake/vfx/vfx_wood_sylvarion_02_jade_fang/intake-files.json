@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_wood_sylvarion_02_jade_fang/primary.png",
+    "sha256": "7a68a9d14d709e35c167919b3808d615c2bdde6af3b5f01eb2de1b228828c131",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_wood_sylvarion_02_jade_fang/impact.png",
+    "sha256": "e11f6cd7e23638c626d80b26f6b878a5a34a71815bc9d093672be48a452441c1",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_wood_sylvarion_02_jade_fang/board_rune.png",
+    "sha256": "c7915cb39336ab300b10b36f7a9717d25ed0c2a1c10cd1fc0d6e293931a43aac",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

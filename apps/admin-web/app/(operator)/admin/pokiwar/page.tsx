@@ -10,6 +10,7 @@ type RawBespokeEntry = {
     basic?: { motif?: string };
     ultimate?: { motif?: string; atmosphereKind?: string } | null;
   };
+  rankPreviewUltimate?: { motif?: string; atmosphereKind?: string } | null;
 };
 
 const bespokeBadges: Record<string, BespokeBadgeInfo> = Object.fromEntries(
@@ -20,6 +21,9 @@ const bespokeBadges: Record<string, BespokeBadgeInfo> = Object.fromEntries(
       satCount: entry.rig?.detachedParts?.length ?? 0,
       motif: entry.vfx?.ultimate?.motif ?? entry.vfx?.basic?.motif,
       atmosphereKind: entry.vfx?.ultimate?.atmosphereKind,
+      hasRankPreviewUltimate: Boolean(entry.rankPreviewUltimate),
+      previewMotif: entry.rankPreviewUltimate?.motif,
+      previewAtmosphereKind: entry.rankPreviewUltimate?.atmosphereKind,
     },
   ]),
 );

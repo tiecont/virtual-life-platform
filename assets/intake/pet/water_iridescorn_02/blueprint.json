@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_iridescorn_02",
     "name": "Skylance",
     "element": "water",
-    "tier": "common_2",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_2",
+      "tier": "C",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Cho linh thú kỳ lân nhỏ này lên Dạng 2 trung gian, bay ngang thân song song mặt đất như ngựa phi, bốn chân thú có móng guốc nhỏ, tuyệt đối không đứng thẳng và không có bàn tay người. Tai lớn, nơ xanh, mắt trái ảnh cam mắ"
+      "seed": "Cho linh thú kỳ lân nhỏ này lên Dạng 2 trung gian, bay ngang thân song song mặt đất như ngựa phi, bốn chân thú có móng guốc nhỏ, tuyệt đối không đứng thẳng và không có bàn tay người. Tai lớn, nơ xanh, mắt trái ảnh cam mắ",
+      "rank": "C",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1445,
-      "atk": 73,
-      "def": 44,
-      "speed": 114,
-      "max_shield": 485,
+      "hp": 1214,
+      "atk": 61,
+      "def": 39,
+      "speed": 102,
+      "max_shield": 417,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_iridescorn_02_rainbow_horn",
-      "name": "Pha Lê Phi Mã",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "iridescorn_rage_02",
+      "name": "Phi Mã Lăng Kính Xuyên",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_iridescorn_02/card_art_raw.png",
         "sha256": "eb80571ff859111015ac7cbd2e30335c7419fd4c35d4674b47491a980e29921f",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Skylance: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Skylance phóng ngang bầu trời tung tia cầu vồng xuyên chéo hình chữ X qua bàn cờ, bùng nổ ngọc Ngũ Hành.",
       "execution_sequence": [
         {
           "step": 1,

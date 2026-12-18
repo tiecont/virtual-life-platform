@@ -4,12 +4,16 @@ import {
   CATALOG_PETS,
   CATALOG_PROGRESSION,
   ELEMENT_LABELS,
-  TIER_LABELS,
+  formatRankBadge,
   getDefaultStarterPetId,
+  getEvolutionChainForPet,
   getPet,
   getPetPassive,
   getPetRageSkill,
   getPetUltimateCard,
+  isSPlusRank,
+  petHasUltimate,
+  petLabel,
 } from '../combat/catalog'
 import { buildMiniBoardGrid, computePetFullSpecs } from '../combat/pet-specs'
 import {
@@ -220,8 +224,10 @@ export class PetsSquadPanel {
       const pet = getPet(owned.pet_id)
       const specs = computePetFullSpecs(pet, owned.level, owned.star_rank ?? 1)
       const card = document.createElement('article')
-      card.className = `commercial-card ${owned.pet_id === activePetId ? 'is-featured' : ''}`
+      card.className = `commercial-card rank-frame ${owned.pet_id === activePetId ? 'is-featured' : ''}`
       card.dataset.ownedPetId = owned.pet_id
+      card.dataset.rank = pet.rank
+      card.dataset.form = String(pet.form)
 
       const art = this.handlers.resolvePetAssets?.(pet.id)
       const imgSrc = art?.spriteUrl ?? art?.portraitUrl
@@ -241,7 +247,10 @@ export class PetsSquadPanel {
       }
       const meta = document.createElement('div')
       meta.innerHTML = `<strong>${art?.displayName ?? pet.name} ${'★'.repeat(owned.star_rank ?? 1)}</strong>
-        <div style="font-size:0.76rem;color:#c9d6f4">${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]} · ${specs.role.badge}</div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0">
+          <span class="rank-badge" data-rank="${pet.rank}">${petLabel(pet)}</span>
+          <span style="font-size:0.76rem;color:#c9d6f4">${ELEMENT_LABELS[pet.element]} · ${specs.role.badge}</span>
+        </div>
         <small>Lv ${owned.level}/${CATALOG_PROGRESSION.max_level} · Chiến Tích: ${specs.meritEstimate.toLocaleString('vi-VN')}</small>`
       head.append(meta)
 
@@ -297,8 +306,10 @@ export class PetsSquadPanel {
     const art = this.handlers.resolvePetAssets?.(pet.id)
 
     const panel = document.createElement('section')
-    panel.className = 'commercial-card is-featured'
+    panel.className = 'commercial-card rank-frame is-featured'
     panel.dataset.petInspector = petId
+    panel.dataset.rank = pet.rank
+    panel.dataset.form = String(pet.form)
 
     // Header
     const head = document.createElement('div')
@@ -308,7 +319,11 @@ export class PetsSquadPanel {
     head.style.flexWrap = 'wrap'
     head.style.gap = '10px'
     head.innerHTML = `<div>
-      <h3>${art?.displayName ?? pet.name} ${'★'.repeat(starRank)} · Lv ${owned.level}/${CATALOG_PROGRESSION.max_level}</h3>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">${art?.displayName ?? pet.name} ${'★'.repeat(starRank)}</h3>
+        <span class="rank-badge" data-rank="${pet.rank}">${petLabel(pet)}</span>
+        <span class="pve-badge">Lv ${owned.level}/${CATALOG_PROGRESSION.max_level}</span>
+      </div>
       <small>${specs.role.title} — ${specs.role.desc} · Chiến Tích ước tính: <strong>${specs.meritEstimate.toLocaleString('vi-VN')}</strong></small>
     </div>`
     const closeBtn = document.createElement('button')
@@ -397,7 +412,7 @@ export class PetsSquadPanel {
       uCard.innerHTML = `<strong>Thẻ Ultimate (${ult.cost.mana} Mana · Hồi ${ult.cooldown} lượt): ${ult.name}</strong><small>${ult.description}</small>`
       if (ult.board_impact || ult.ultimate_rule) uCard.append(buildMiniBoardGrid(ult.board_impact, true, ult))
     } else {
-      uCard.innerHTML = '<strong>Thẻ Ultimate</strong><small>Tiến hóa lên bậc S hoặc lắp Thẻ Ultimate từ Kho Thẻ để mở khóa sức mạnh ăn bàn cờ 8×8!</small>'
+      uCard.innerHTML = '<strong>Thẻ Ultimate</strong><small>Bậc D–A không có Ultimate · Mở khóa từ Bậc S trở lên!</small>'
     }
 
     skills.append(pCard, rCard, uCard)
@@ -487,7 +502,7 @@ export class PetsSquadPanel {
     const reqShards = 15 + starRank * 15
     const reqBeri = 400 * starRank
     const lineShards = profile.pet_shards[pet.evolution_line] ?? 0
-    const uniShards = pet.tier === 'mega' ? profile.universal_shards_mega ?? 0 : profile.universal_shards_s ?? 0
+    const uniShards = isSPlusRank(pet.rank) ? profile.universal_shards_mega ?? 0 : profile.universal_shards_s ?? 0
     const totalShards = lineShards + uniShards
 
     starBox.innerHTML = `<h4>Đột Phá Sao (${'★'.repeat(starRank)}${'☆'.repeat(Math.max(0, 6 - starRank))}) · +7% HP/ATK/DEF, +1.5% Bạo, +1.2% Xuyên Giáp mỗi Sao!</h4>`
@@ -529,18 +544,63 @@ export class PetsSquadPanel {
   ): void {
     const owned = profile.owned_pets[petId]
     const pet = getPet(petId)
+    const chain = getEvolutionChainForPet(petId)
     const evo = nextEvolutionTarget(petId)
+
+    const box = document.createElement('div')
+    box.className = 'commercial-card rank-frame'
+    box.dataset.rank = pet.rank
+
+    const header = document.createElement('div')
+    header.style.display = 'flex'
+    header.style.justifyContent = 'space-between'
+    header.style.alignItems = 'center'
+    header.style.flexWrap = 'wrap'
+    header.style.gap = '8px'
+    header.innerHTML = `<h4>Chuỗi Tiến Hóa 3 Dạng · ${formatRankBadge(pet.rank)}</h4>
+      <span class="pve-badge">Cấp Chung: Lv ${owned.level}/${CATALOG_PROGRESSION.max_level} · Bảo toàn EXP, Sao &amp; Cổ Ngữ</span>`
+    box.append(header)
+
+    if (chain.length > 0) {
+      const strip = document.createElement('div')
+      strip.className = 'evo-chain-strip'
+      for (const stagePet of chain) {
+        const node = document.createElement('div')
+        node.className = `evo-chain-node ${stagePet.id === pet.id ? 'is-current' : ''}`
+        const sArt = this.handlers.resolvePetAssets?.(stagePet.id)
+        const sImg = sArt?.portraitUrl ?? sArt?.spriteUrl
+        if (sImg) {
+          const img = document.createElement('img')
+          img.src = sImg
+          img.alt = stagePet.name
+          img.onerror = () => img.remove()
+          node.append(img)
+        }
+        const milestone = stagePet.form === 1 ? 'Dạng 1 (Khởi đầu)' : stagePet.form === 2 ? 'Dạng 2 (Lv 10)' : 'Dạng 3 (Lv 20)'
+        const title = document.createElement('strong')
+        title.textContent = stagePet.name
+        const sub = document.createElement('small')
+        sub.textContent = `${milestone} · HP ${stagePet.max_hp} · ATK ${stagePet.atk}`
+        node.append(title, sub)
+        strip.append(node)
+      }
+      box.append(strip)
+    }
+
     if (!evo) {
-      host.innerHTML = `<p class="pve-notice">${pet.name} đã đạt dạng tiến hóa cao nhất hoặc là Pet Huyền Thoại Cố Định (Fixed Legendary).</p>`
+      const doneNote = document.createElement('p')
+      doneNote.className = 'pve-notice'
+      doneNote.textContent = `${pet.name} đã đạt Dạng 3 tối thượng trong ${formatRankBadge(pet.rank)}!`
+      box.append(doneNote)
+      host.append(box)
       return
     }
     const { target, recipe } = evo
     const stonesHave = profile.element_stones[pet.element]
     const shardsHave = profile.pet_shards[pet.evolution_line] ?? 0
-    const box = document.createElement('div')
-    box.className = 'commercial-card'
-    box.innerHTML = `<h4>Tiến Hóa: ${pet.name} (${TIER_LABELS[pet.tier]}) → ${target.name} (${TIER_LABELS[target.tier]})</h4>
-      <small>Yêu cầu tối thiểu Lv ${recipe.min_pet_level} (Hiện tại Lv ${owned.level}). Bấm bất kỳ nguyên liệu nào còn thiếu để Mua Nhanh / Càn Quét ngay!</small>`
+    const nextDesc = document.createElement('small')
+    nextDesc.textContent = `Tiến hóa ${pet.name} (Dạng ${pet.form}) → ${target.name} (Dạng ${target.form}) · Yêu cầu tối thiểu Lv ${recipe.min_pet_level} (Hiện tại Lv ${owned.level}). Bấm nguyên liệu thiếu để Mua Nhanh / Càn Quét!`
+    box.append(nextDesc)
 
     const mRow = document.createElement('div')
     mRow.className = 'material-slot-row'
@@ -566,7 +626,7 @@ export class PetsSquadPanel {
     evoBtn.className = 'btn-primary'
     evoBtn.dataset.evolvePet = petId
     evoBtn.disabled = busy || !ready
-    evoBtn.textContent = ready ? `Tiến Hóa Ngay → ${target.name}` : 'Chưa đủ điều kiện (Bấm nguyên liệu đỏ để mua nhanh)'
+    evoBtn.textContent = ready ? `Tiến Hóa Ngay → ${target.name} (Dạng ${target.form})` : 'Chưa đủ điều kiện (Bấm nguyên liệu đỏ để mua nhanh)'
     evoBtn.onclick = () => this.handlers.onEvolvePet(petId)
 
     box.append(mRow, evoBtn)
@@ -580,12 +640,23 @@ export class PetsSquadPanel {
     busy: boolean,
   ): void {
     const owned = profile.owned_pets[petId]
+    const pet = getPet(petId)
+    if (!petHasUltimate(pet.rank)) {
+      const locked = document.createElement('div')
+      locked.className = 'ultimate-gate-notice'
+      locked.dataset.ultimateGateLocked = 'true'
+      locked.innerHTML = `<strong>🔒 Mở khóa thẻ Ultimate từ Bậc S trở lên</strong>
+        <small>${pet.name} thuộc ${formatRankBadge(pet.rank)} (Dạng ${pet.form}) nên chiến đấu thuần túy với Nội Tại + Đánh Thường + Chiêu Ngũ Hành + Kỹ Năng Nộ.</small>`
+      host.append(locked)
+      return
+    }
     const equippedId = owned.equipped_card_id ?? getPetUltimateCard(petId)?.id ?? null
     const equipped = equippedId ? CATALOG_CARDS_BY_ID.get(equippedId) ?? null : null
 
     const box = document.createElement('div')
-    box.className = 'commercial-card'
-    box.innerHTML = `<h4>Thẻ Bài Ultimate Đang Lắp: ${equipped ? equipped.name : 'Chưa lắp'}</h4>`
+    box.className = 'commercial-card rank-frame'
+    box.dataset.rank = pet.rank
+    box.innerHTML = `<h4>Thẻ Bài Ultimate (${formatRankBadge(pet.rank)} · Dạng ${pet.form}): ${equipped ? equipped.name : 'Chưa lắp'}</h4>`
     if (equipped) {
       const desc = document.createElement('small')
       desc.textContent = equipped.description
@@ -603,13 +674,20 @@ export class PetsSquadPanel {
       }
     }
 
-    const ownedCards = Object.values(profile.owned_cards ?? {})
+    const ownedCards = Object.values(profile.owned_cards ?? {}).filter((oc) => {
+      const meta = CATALOG_CARDS_BY_ID.get(oc.card_id)
+      return (
+        meta &&
+        meta.pet_rank === pet.rank &&
+        meta.pet_form === pet.form &&
+        (!meta.owner_pet_id || meta.owner_pet_id === pet.id)
+      )
+    })
     if (ownedCards.length > 0 && this.handlers.onEquipCard) {
       const list = document.createElement('div')
       list.className = 'material-slot-row'
       for (const oc of ownedCards) {
-        const meta = CATALOG_CARDS_BY_ID.get(oc.card_id)
-        if (!meta) continue
+        const meta = CATALOG_CARDS_BY_ID.get(oc.card_id)!
         const b = document.createElement('button')
         b.type = 'button'
         b.className = owned.equipped_card_id === oc.card_id ? 'btn-primary' : ''

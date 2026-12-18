@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_argentis_03",
     "name": "Argentis",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "A",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "radiant_emblem",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, hai càng giáp mở rộng đối xứng, lộ lõi pha lê khúc xạ đa tầng và các phiến bạc sắc sảo. Giữ tinh linh máy lơ lửng không chân, vỏ bạc trắng, mắt lục sau mặt nạ đen, ngọc giọt "
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, hai càng giáp mở rộng đối xứng, lộ lõi pha lê khúc xạ đa tầng và các phiến bạc sắc sảo. Giữ tinh linh máy lơ lửng không chân, vỏ bạc trắng, mắt lục sau mặt nạ đen, ngọc giọt ",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1833,
-      "atk": 85,
-      "def": 56,
-      "speed": 111,
-      "max_shield": 612,
+      "hp": 1756,
+      "atk": 89,
+      "def": 58,
+      "speed": 119,
+      "max_shield": 628,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_argentis_03_argent_nova",
-      "name": "Bạch Ngân Tinh Thể",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "argentis_rage_03",
+      "name": "Song Kìm Quang Pháo Liên Xạ",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_argentis_03/card_art_raw.png",
         "sha256": "269a6c662a50ebbac45f59bc24daf0f2ffe7259c43de0b89b5a3a28d422ebaf5",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Argentis: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Argentis khóa mục tiêu khai hỏa liên hoàn song pháo dọc trục trung tâm bàn cờ, xuyên phá hàng phòng ngự và thu tụ ngọc Kiếm.",
       "execution_sequence": [
         {
           "step": 1,

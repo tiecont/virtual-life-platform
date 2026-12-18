@@ -1,6 +1,6 @@
 {
-  "schema_version": "3.3.0",
-  "engine_schema_version": "3.3.0",
+  "schema_version": "3.4.0",
+  "engine_schema_version": "3.4.0",
   "board_ops": [
     "CONVERT_GEMS",
     "CLEAR_ROW",
@@ -233,7 +233,19 @@
     "vfx_water_mitsunami_01_frost_curl",
     "vfx_water_mitsunami_02_twin_tide",
     "vfx_water_mitsunami_03_mitsu_deluge",
-    "vfx_water_tidecrest_prism_aegis"
+    "vfx_water_tidecrest_prism_aegis",
+    "vfx_fire_solarius_01_ember_plume",
+    "vfx_fire_solarius_02_solar_plume",
+    "vfx_metal_raijin_01_volt_spark",
+    "vfx_metal_raijin_02_arc_blade",
+    "vfx_wood_sylvarion_01_horn_gleam",
+    "vfx_wood_sylvarion_02_jade_fang",
+    "vfx_water_glacivern_01_star_frost",
+    "vfx_water_glacivern_02_comet_ring",
+    "vfx_earth_necrodraxx_01_bone_crack",
+    "vfx_earth_necrodraxx_02_magma_spine",
+    "vfx_water_tidecrest_01_ripple_guard",
+    "vfx_water_tidecrest_02_prism_bastion"
   ],
   "ui_frames": [
     "card_frame_metal",

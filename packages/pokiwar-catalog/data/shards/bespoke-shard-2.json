@@ -9,12 +9,30 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.60, 0.50],
-        "chestCore": [0.55, 0.78],
-        "weaponGrip": [0.66, 0.87],
-        "weaponTip": [0.73, 0.88],
-        "castEmitter": [0.67, 0.46],
-        "tailTip": [0.16, 0.58],
+        "headAnchor": [
+          0.6,
+          0.5
+        ],
+        "chestCore": [
+          0.55,
+          0.78
+        ],
+        "weaponGrip": [
+          0.66,
+          0.87
+        ],
+        "weaponTip": [
+          0.73,
+          0.88
+        ],
+        "castEmitter": [
+          0.67,
+          0.46
+        ],
+        "tailTip": [
+          0.16,
+          0.58
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.35,
         "windupLeanDeg": 12,
@@ -24,9 +42,36 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "obsidian_crescent_blade", "trajectory": "melee_arc_cleave", "primaryColor": "#FFD33D", "secondaryColor": "#4B67E8", "coreColor": "#FFF8D6", "salvoCount": 1, "scaleMul": 0.82, "spinSpeed": 1.2 },
-        "elemental": { "motif": "obsidian_crescent_blade", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#FFAE24", "secondaryColor": "#2CE1EC", "coreColor": "#FFFCE6", "salvoCount": 2, "scaleMul": 0.92, "spinSpeed": 1.8 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "ground_erupting_wave", "primaryColor": "#FF9B24", "secondaryColor": "#4B67E8", "coreColor": "#FFF5C2", "salvoCount": 3, "scaleMul": 1.05, "spinSpeed": 2.1 },
+        "basic": {
+          "motif": "obsidian_crescent_blade",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#FFD33D",
+          "secondaryColor": "#4B67E8",
+          "coreColor": "#FFF8D6",
+          "salvoCount": 1,
+          "scaleMul": 0.82,
+          "spinSpeed": 1.2
+        },
+        "elemental": {
+          "motif": "obsidian_crescent_blade",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#FFAE24",
+          "secondaryColor": "#2CE1EC",
+          "coreColor": "#FFFCE6",
+          "salvoCount": 2,
+          "scaleMul": 0.92,
+          "spinSpeed": 1.8
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#FF9B24",
+          "secondaryColor": "#4B67E8",
+          "coreColor": "#FFF5C2",
+          "salvoCount": 3,
+          "scaleMul": 1.05,
+          "spinSpeed": 2.1
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -47,12 +92,30 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.77, 0.36],
-        "chestCore": [0.68, 0.53],
-        "weaponGrip": [0.81, 0.67],
-        "weaponTip": [0.91, 0.79],
-        "castEmitter": [0.81, 0.35],
-        "tailTip": [0.09, 0.28],
+        "headAnchor": [
+          0.77,
+          0.36
+        ],
+        "chestCore": [
+          0.68,
+          0.53
+        ],
+        "weaponGrip": [
+          0.81,
+          0.67
+        ],
+        "weaponTip": [
+          0.91,
+          0.79
+        ],
+        "castEmitter": [
+          0.81,
+          0.35
+        ],
+        "tailTip": [
+          0.09,
+          0.28
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.12,
         "windupLeanDeg": 15,
@@ -62,10 +125,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "obsidian_crescent_blade", "trajectory": "melee_arc_cleave", "primaryColor": "#FFD84B", "secondaryColor": "#3AE5F6", "coreColor": "#FFF9DB", "salvoCount": 2, "scaleMul": 0.96, "spinSpeed": 1.6 },
-        "elemental": { "motif": "obsidian_crescent_blade", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#FFAE2B", "secondaryColor": "#4660DE", "coreColor": "#E5FFFF", "salvoCount": 3, "scaleMul": 1.10, "spinSpeed": 2.2 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "ground_erupting_wave", "primaryColor": "#FFE159", "secondaryColor": "#3FE4F7", "coreColor": "#FFFFFF", "salvoCount": 5, "scaleMul": 1.24, "spinSpeed": 2.6 },
-        "ultimate": { "motif": "obsidian_crescent_blade", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#FFD84B", "secondaryColor": "#3AE5F6", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.38, "spinSpeed": 3.0, "skyBackdropTint": "#1B254B", "atmosphereKind": "golden_imperial_throne", "climaxMotif": "solar_phoenix_wings", "quakeMul": 1.28 }
+        "basic": {
+          "motif": "obsidian_crescent_blade",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#FFD84B",
+          "secondaryColor": "#3AE5F6",
+          "coreColor": "#FFF9DB",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 1.6
+        },
+        "elemental": {
+          "motif": "obsidian_crescent_blade",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#FFAE2B",
+          "secondaryColor": "#4660DE",
+          "coreColor": "#E5FFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.2
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#FFE159",
+          "secondaryColor": "#3FE4F7",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.24,
+          "spinSpeed": 2.6
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Giáp Lam Quang Nha · Thức Tỉnh",
@@ -74,17 +164,21 @@
         "rageDescVi": "Aurafang bứt tốc dọc tuyến tấn công, vung cặp móng trước rực lửa lam vàng xé toạc cột ngọc đối phương.",
         "rageBoardShape": "col_pierce",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Quang Nha Liên Trảm",
-          "descVi": "Phóng thân giữa vòng lửa vàng và lam ngọc, tạo đường trảm chữ V nuốt trọn cụm ngọc tấn công dày đặc nhất.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "sword",
-          "boardShape": "v_chevron",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 9
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "obsidian_crescent_blade",
+        "trajectory": "zigzag_phantom_blitz",
+        "primaryColor": "#FFD84B",
+        "secondaryColor": "#3AE5F6",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.38,
+        "spinSpeed": 3,
+        "skyBackdropTint": "#1B254B",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "solar_phoenix_wings",
+        "quakeMul": 1.28
       }
     },
     {
@@ -95,12 +189,30 @@
       "rig": {
         "stance": "quadruped_colossus",
         "facingInArt": "right",
-        "headAnchor": [0.83, 0.51],
-        "chestCore": [0.80, 0.63],
-        "weaponGrip": [0.82, 0.76],
-        "weaponTip": [0.91, 0.82],
-        "castEmitter": [0.80, 0.63],
-        "tailTip": [0.08, 0.34],
+        "headAnchor": [
+          0.83,
+          0.51
+        ],
+        "chestCore": [
+          0.8,
+          0.63
+        ],
+        "weaponGrip": [
+          0.82,
+          0.76
+        ],
+        "weaponTip": [
+          0.91,
+          0.82
+        ],
+        "castEmitter": [
+          0.8,
+          0.63
+        ],
+        "tailTip": [
+          0.08,
+          0.34
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.88,
         "windupLeanDeg": 16,
@@ -110,10 +222,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "obsidian_crescent_blade", "trajectory": "melee_arc_cleave", "primaryColor": "#FFD63B", "secondaryColor": "#2AE7FF", "coreColor": "#FFFCE0", "salvoCount": 3, "scaleMul": 1.12, "spinSpeed": 1.9 },
-        "elemental": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#FFA51F", "secondaryColor": "#3E58DA", "coreColor": "#E8FFFF", "salvoCount": 5, "scaleMul": 1.28, "spinSpeed": 2.4 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "ground_erupting_wave", "primaryColor": "#FFE65A", "secondaryColor": "#2EE8FF", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.44, "spinSpeed": 2.9 },
-        "ultimate": { "motif": "solar_phoenix_wings", "trajectory": "orbital_converge_beams", "primaryColor": "#FFD63B", "secondaryColor": "#2AE7FF", "coreColor": "#FFFFFF", "salvoCount": 10, "scaleMul": 1.68, "spinSpeed": 3.4, "skyBackdropTint": "#1E224A", "atmosphereKind": "golden_imperial_throne", "climaxMotif": "celestial_star_lance", "quakeMul": 1.72 }
+        "basic": {
+          "motif": "obsidian_crescent_blade",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#FFD63B",
+          "secondaryColor": "#2AE7FF",
+          "coreColor": "#FFFCE0",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 1.9
+        },
+        "elemental": {
+          "motif": "celestial_star_lance",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFA51F",
+          "secondaryColor": "#3E58DA",
+          "coreColor": "#E8FFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.28,
+          "spinSpeed": 2.4
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#FFE65A",
+          "secondaryColor": "#2EE8FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.44,
+          "spinSpeed": 2.9
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Thái Dương Huy Chương · Tối Thượng",
@@ -122,13 +261,21 @@
         "rageDescVi": "Bờm trăng lưỡi liềm khổng lồ bùng sáng, quét xoáy năng lượng mặt trời khắp bàn ngọc và tích tụ Nộ khí.",
         "rageBoardShape": "spiral_coil",
         "rageFocusGem": "rage",
-        "ultimateCard": {
-          "nameVi": "Thái Dương Lôi Sư",
-          "descVi": "Kích hoạt Ấn Lĩnh Vực Thái Dương: mỗi ngọc Kiếm hoặc Hệ được thu thập cộng dồn công kích, khiên và kích nổ lôi quang hoàng kim.",
-          "ruleKind": "runic_gem_bounty",
-          "favoredGem": "sword",
-          "altGem": "elemental"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "solar_phoenix_wings",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#FFD63B",
+        "secondaryColor": "#2AE7FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 10,
+        "scaleMul": 1.68,
+        "spinSpeed": 3.4,
+        "skyBackdropTint": "#1E224A",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "celestial_star_lance",
+        "quakeMul": 1.72
       }
     },
     {
@@ -139,12 +286,30 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.55, 0.42],
-        "chestCore": [0.55, 0.67],
-        "weaponGrip": [0.45, 0.78],
-        "weaponTip": [0.24, 0.82],
-        "castEmitter": [0.66, 0.40],
-        "tailTip": [0.24, 0.82],
+        "headAnchor": [
+          0.55,
+          0.42
+        ],
+        "chestCore": [
+          0.55,
+          0.67
+        ],
+        "weaponGrip": [
+          0.45,
+          0.78
+        ],
+        "weaponTip": [
+          0.24,
+          0.82
+        ],
+        "castEmitter": [
+          0.66,
+          0.4
+        ],
+        "tailTip": [
+          0.24,
+          0.82
+        ],
         "idleHoverPx": 8,
         "idleBreathHz": 1.38,
         "windupLeanDeg": 12,
@@ -154,9 +319,36 @@
         "weaponSpinDeg": 15
       },
       "vfx": {
-        "basic": { "motif": "abyssal_imp_trident", "trajectory": "multi_fan_salvo", "primaryColor": "#DF3638", "secondaryColor": "#3B3B8E", "coreColor": "#FFEA4A", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.4 },
-        "elemental": { "motif": "abyssal_imp_trident", "trajectory": "chain_bind_detonation", "primaryColor": "#FF5D57", "secondaryColor": "#B43DD8", "coreColor": "#FFF399", "salvoCount": 2, "scaleMul": 0.90, "spinSpeed": 1.9 },
-        "rage": { "motif": "abyssal_imp_trident", "trajectory": "ground_erupting_wave", "primaryColor": "#E03A38", "secondaryColor": "#F7C531", "coreColor": "#FFEFA8", "salvoCount": 3, "scaleMul": 1.04, "spinSpeed": 2.3 },
+        "basic": {
+          "motif": "abyssal_imp_trident",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#DF3638",
+          "secondaryColor": "#3B3B8E",
+          "coreColor": "#FFEA4A",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "abyssal_imp_trident",
+          "trajectory": "chain_bind_detonation",
+          "primaryColor": "#FF5D57",
+          "secondaryColor": "#B43DD8",
+          "coreColor": "#FFF399",
+          "salvoCount": 2,
+          "scaleMul": 0.9,
+          "spinSpeed": 1.9
+        },
+        "rage": {
+          "motif": "abyssal_imp_trident",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#E03A38",
+          "secondaryColor": "#F7C531",
+          "coreColor": "#FFEFA8",
+          "salvoCount": 3,
+          "scaleMul": 1.04,
+          "spinSpeed": 2.3
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -177,12 +369,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "right",
-        "headAnchor": [0.63, 0.41],
-        "chestCore": [0.63, 0.68],
-        "weaponGrip": [0.76, 0.64],
-        "weaponTip": [0.78, 0.63],
-        "castEmitter": [0.71, 0.39],
-        "tailTip": [0.16, 0.58],
+        "headAnchor": [
+          0.63,
+          0.41
+        ],
+        "chestCore": [
+          0.63,
+          0.68
+        ],
+        "weaponGrip": [
+          0.76,
+          0.64
+        ],
+        "weaponTip": [
+          0.78,
+          0.63
+        ],
+        "castEmitter": [
+          0.71,
+          0.39
+        ],
+        "tailTip": [
+          0.16,
+          0.58
+        ],
         "idleHoverPx": 2,
         "idleBreathHz": 1.18,
         "windupLeanDeg": 15,
@@ -192,10 +402,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "abyssal_imp_trident", "trajectory": "melee_arc_cleave", "primaryColor": "#D92E32", "secondaryColor": "#2C2E7B", "coreColor": "#FFEA4B", "salvoCount": 2, "scaleMul": 0.95, "spinSpeed": 1.7 },
-        "elemental": { "motif": "abyssal_imp_trident", "trajectory": "multi_fan_salvo", "primaryColor": "#FF564A", "secondaryColor": "#AF36D6", "coreColor": "#FFF19C", "salvoCount": 3, "scaleMul": 1.10, "spinSpeed": 2.3 },
-        "rage": { "motif": "blazing_dragon_fist", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#E83438", "secondaryColor": "#F7C531", "coreColor": "#FFF6B8", "salvoCount": 5, "scaleMul": 1.24, "spinSpeed": 2.7 },
-        "ultimate": { "motif": "abyssal_imp_trident", "trajectory": "chain_bind_detonation", "primaryColor": "#E03236", "secondaryColor": "#AF36D6", "coreColor": "#FFEA4B", "salvoCount": 7, "scaleMul": 1.38, "spinSpeed": 3.1, "skyBackdropTint": "#2B112B", "atmosphereKind": "molten_hellfire_rift", "climaxMotif": "abyssal_imp_trident", "quakeMul": 1.30 }
+        "basic": {
+          "motif": "abyssal_imp_trident",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#D92E32",
+          "secondaryColor": "#2C2E7B",
+          "coreColor": "#FFEA4B",
+          "salvoCount": 2,
+          "scaleMul": 0.95,
+          "spinSpeed": 1.7
+        },
+        "elemental": {
+          "motif": "abyssal_imp_trident",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FF564A",
+          "secondaryColor": "#AF36D6",
+          "coreColor": "#FFF19C",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.3
+        },
+        "rage": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#E83438",
+          "secondaryColor": "#F7C531",
+          "coreColor": "#FFF6B8",
+          "salvoCount": 5,
+          "scaleMul": 1.24,
+          "spinSpeed": 2.7
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Ấn Sao Ma Quỷ · Thức Tỉnh",
@@ -204,17 +441,21 @@
         "rageDescVi": "Pyrefiend tung liên hoàn đấm cùng cú quất đuôi xích tiễn tạo hình nanh nhọn đốt cháy bàn ngọc.",
         "rageBoardShape": "caret_fang",
         "rageFocusGem": "rage",
-        "ultimateCard": {
-          "nameVi": "Huyết Hỏa Chú Sát",
-          "descVi": "Chọn 1 cột bất kỳ để phóng mũi thương đuôi đỏ rực lửa xuyên phá toàn cột và gieo mầm ngọc Khiên cho lượt sau.",
-          "ruleKind": "select_col",
-          "favoredGem": "elemental",
-          "boardShape": "col_pierce",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_and_seed",
-          "radius": 2,
-          "count": 2
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "abyssal_imp_trident",
+        "trajectory": "chain_bind_detonation",
+        "primaryColor": "#E03236",
+        "secondaryColor": "#AF36D6",
+        "coreColor": "#FFEA4B",
+        "salvoCount": 7,
+        "scaleMul": 1.38,
+        "spinSpeed": 3.1,
+        "skyBackdropTint": "#2B112B",
+        "atmosphereKind": "molten_hellfire_rift",
+        "climaxMotif": "abyssal_imp_trident",
+        "quakeMul": 1.3
       }
     },
     {
@@ -225,12 +466,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "right",
-        "headAnchor": [0.64, 0.39],
-        "chestCore": [0.53, 0.56],
-        "weaponGrip": [0.81, 0.55],
-        "weaponTip": [0.90, 0.70],
-        "castEmitter": [0.68, 0.36],
-        "tailTip": [0.90, 0.70],
+        "headAnchor": [
+          0.64,
+          0.39
+        ],
+        "chestCore": [
+          0.53,
+          0.56
+        ],
+        "weaponGrip": [
+          0.81,
+          0.55
+        ],
+        "weaponTip": [
+          0.9,
+          0.7
+        ],
+        "castEmitter": [
+          0.68,
+          0.36
+        ],
+        "tailTip": [
+          0.9,
+          0.7
+        ],
         "idleHoverPx": 4,
         "idleBreathHz": 0.94,
         "windupLeanDeg": 18,
@@ -240,10 +499,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "blazing_dragon_fist", "trajectory": "melee_arc_cleave", "primaryColor": "#F03B34", "secondaryColor": "#303571", "coreColor": "#FFE94D", "salvoCount": 3, "scaleMul": 1.12, "spinSpeed": 2.0 },
-        "elemental": { "motif": "abyssal_imp_trident", "trajectory": "polearm_pierce_rush", "primaryColor": "#FF5744", "secondaryColor": "#9E38B6", "coreColor": "#FFE970", "salvoCount": 5, "scaleMul": 1.28, "spinSpeed": 2.6 },
-        "rage": { "motif": "abyssal_imp_trident", "trajectory": "ground_erupting_wave", "primaryColor": "#D9332D", "secondaryColor": "#E9B439", "coreColor": "#FFF4B0", "salvoCount": 7, "scaleMul": 1.44, "spinSpeed": 3.1 },
-        "ultimate": { "motif": "abyssal_imp_trident", "trajectory": "chain_bind_detonation", "primaryColor": "#F03B34", "secondaryColor": "#9E38B6", "coreColor": "#FFE970", "salvoCount": 10, "scaleMul": 1.66, "spinSpeed": 3.6, "skyBackdropTint": "#260B1E", "atmosphereKind": "molten_hellfire_rift", "climaxMotif": "blazing_dragon_fist", "quakeMul": 1.76 }
+        "basic": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#F03B34",
+          "secondaryColor": "#303571",
+          "coreColor": "#FFE94D",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 2
+        },
+        "elemental": {
+          "motif": "abyssal_imp_trident",
+          "trajectory": "polearm_pierce_rush",
+          "primaryColor": "#FF5744",
+          "secondaryColor": "#9E38B6",
+          "coreColor": "#FFE970",
+          "salvoCount": 5,
+          "scaleMul": 1.28,
+          "spinSpeed": 2.6
+        },
+        "rage": {
+          "motif": "abyssal_imp_trident",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#D9332D",
+          "secondaryColor": "#E9B439",
+          "coreColor": "#FFF4B0",
+          "salvoCount": 7,
+          "scaleMul": 1.44,
+          "spinSpeed": 3.1
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Ma Giáp Lôi Viêm · Tối Thượng",
@@ -252,12 +538,21 @@
         "rageDescVi": "Ignisdaemon phóng mũi đuôi thương xích hỏa quét ngang toàn hàng ngọc giữa tiếng sấm địa ngục.",
         "rageBoardShape": "row_sweep",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Địa Ngục Ma Viêm",
-          "descVi": "Khắc Tinh Ấn Hỏa Ngục lên địch: tích lũy sức mạnh theo mỗi ngọc Hỏa ghép được rồi giáng đòn kết liễu xuyên giáp bùng nổ.",
-          "ruleKind": "astral_seal",
-          "favoredGem": "elemental"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "abyssal_imp_trident",
+        "trajectory": "chain_bind_detonation",
+        "primaryColor": "#F03B34",
+        "secondaryColor": "#9E38B6",
+        "coreColor": "#FFE970",
+        "salvoCount": 10,
+        "scaleMul": 1.66,
+        "spinSpeed": 3.6,
+        "skyBackdropTint": "#260B1E",
+        "atmosphereKind": "molten_hellfire_rift",
+        "climaxMotif": "blazing_dragon_fist",
+        "quakeMul": 1.76
       }
     },
     {
@@ -268,14 +563,57 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.46, 0.57],
-        "chestCore": [0.47, 0.76],
-        "weaponGrip": [0.56, 0.75],
-        "weaponTip": [0.70, 0.43],
-        "castEmitter": [0.48, 0.50],
+        "headAnchor": [
+          0.46,
+          0.57
+        ],
+        "chestCore": [
+          0.47,
+          0.76
+        ],
+        "weaponGrip": [
+          0.56,
+          0.75
+        ],
+        "weaponTip": [
+          0.7,
+          0.43
+        ],
+        "castEmitter": [
+          0.48,
+          0.5
+        ],
         "detachedParts": [
-          { "id": "left_solar_ring", "box": [0.06, 0.58, 0.30, 0.85], "anchor": [0.18, 0.72], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "right_concentric_halo", "box": [0.58, 0.29, 0.84, 0.57], "anchor": [0.70, 0.43], "behavior": "orbit_sigils", "phaseOffset": 3.14 }
+          {
+            "id": "left_solar_ring",
+            "box": [
+              0.06,
+              0.58,
+              0.3,
+              0.85
+            ],
+            "anchor": [
+              0.18,
+              0.72
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "right_concentric_halo",
+            "box": [
+              0.58,
+              0.29,
+              0.84,
+              0.57
+            ],
+            "anchor": [
+              0.7,
+              0.43
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 10,
         "idleBreathHz": 1.32,
@@ -286,9 +624,36 @@
         "weaponSpinDeg": 90
       },
       "vfx": {
-        "basic": { "motif": "rhombus_prism_sigils", "trajectory": "multi_fan_salvo", "primaryColor": "#FFE642", "secondaryColor": "#3E89F6", "coreColor": "#E3FFFF", "salvoCount": 2, "scaleMul": 0.80, "spinSpeed": 2.4 },
-        "elemental": { "motif": "rhombus_prism_sigils", "trajectory": "refracting_lens_matrix", "primaryColor": "#F3A61E", "secondaryColor": "#B5F2F8", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 0.90, "spinSpeed": 3.0 },
-        "rage": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#FFE642", "secondaryColor": "#E5283B", "coreColor": "#FFFCE6", "salvoCount": 4, "scaleMul": 1.04, "spinSpeed": 3.4 },
+        "basic": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FFE642",
+          "secondaryColor": "#3E89F6",
+          "coreColor": "#E3FFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.8,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#F3A61E",
+          "secondaryColor": "#B5F2F8",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 0.9,
+          "spinSpeed": 3
+        },
+        "rage": {
+          "motif": "celestial_star_lance",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFE642",
+          "secondaryColor": "#E5283B",
+          "coreColor": "#FFFCE6",
+          "salvoCount": 4,
+          "scaleMul": 1.04,
+          "spinSpeed": 3.4
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -309,14 +674,57 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.65, 0.47],
-        "chestCore": [0.62, 0.71],
-        "weaponGrip": [0.77, 0.69],
-        "weaponTip": [0.85, 0.68],
-        "castEmitter": [0.70, 0.35],
+        "headAnchor": [
+          0.65,
+          0.47
+        ],
+        "chestCore": [
+          0.62,
+          0.71
+        ],
+        "weaponGrip": [
+          0.77,
+          0.69
+        ],
+        "weaponTip": [
+          0.85,
+          0.68
+        ],
+        "castEmitter": [
+          0.7,
+          0.35
+        ],
         "detachedParts": [
-          { "id": "left_golden_ring", "box": [0.20, 0.51, 0.46, 0.85], "anchor": [0.34, 0.68], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "right_golden_ring", "box": [0.75, 0.61, 0.89, 0.79], "anchor": [0.82, 0.70], "behavior": "orbit_sigils", "phaseOffset": 3.14 }
+          {
+            "id": "left_golden_ring",
+            "box": [
+              0.2,
+              0.51,
+              0.46,
+              0.85
+            ],
+            "anchor": [
+              0.34,
+              0.68
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "right_golden_ring",
+            "box": [
+              0.75,
+              0.61,
+              0.89,
+              0.79
+            ],
+            "anchor": [
+              0.82,
+              0.7
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 11,
         "idleBreathHz": 1.12,
@@ -327,10 +735,37 @@
         "weaponSpinDeg": 135
       },
       "vfx": {
-        "basic": { "motif": "rhombus_prism_sigils", "trajectory": "multi_fan_salvo", "primaryColor": "#FFE44A", "secondaryColor": "#7CF0FF", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 0.94, "spinSpeed": 3.0 },
-        "elemental": { "motif": "rhombus_prism_sigils", "trajectory": "refracting_lens_matrix", "primaryColor": "#F2A21C", "secondaryColor": "#377DF0", "coreColor": "#E5FFFF", "salvoCount": 4, "scaleMul": 1.08, "spinSpeed": 3.6 },
-        "rage": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#FFE44A", "secondaryColor": "#D92B3A", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.24, "spinSpeed": 4.1 },
-        "ultimate": { "motif": "rhombus_prism_sigils", "trajectory": "refracting_lens_matrix", "primaryColor": "#FFE44A", "secondaryColor": "#7CF0FF", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.40, "spinSpeed": 4.6, "skyBackdropTint": "#18264A", "atmosphereKind": "aurora_prism_firmament", "climaxMotif": "celestial_star_lance", "quakeMul": 1.26 }
+        "basic": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FFE44A",
+          "secondaryColor": "#7CF0FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 0.94,
+          "spinSpeed": 3
+        },
+        "elemental": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#F2A21C",
+          "secondaryColor": "#377DF0",
+          "coreColor": "#E5FFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.08,
+          "spinSpeed": 3.6
+        },
+        "rage": {
+          "motif": "celestial_star_lance",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFE44A",
+          "secondaryColor": "#D92B3A",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.24,
+          "spinSpeed": 4.1
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Vòng Quang Lăng Kính · Thức Tỉnh",
@@ -339,17 +774,21 @@
         "rageDescVi": "Astracloak phóng hai vòng vàng đan chéo nổ hình thoi trên bàn ngọc, thu gom Năng Lượng tức thì.",
         "rageBoardShape": "diamond_burst",
         "rageFocusGem": "mana",
-        "ultimateCard": {
-          "nameVi": "Thiên La Kim Ấn",
-          "descVi": "Triệu hồi lưới song luân truy tìm và chuyển hóa tới 6 ngọc Hệ thành nguồn sáng phòng ngự và công kích.",
-          "ruleKind": "auto_gem_hunt",
-          "favoredGem": "elemental",
-          "boardShape": "gem_hunt",
-          "boardAnchor": "top_sky",
-          "boardMode": "transmute",
-          "radius": 1,
-          "count": 6
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "rhombus_prism_sigils",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#FFE44A",
+        "secondaryColor": "#7CF0FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.4,
+        "spinSpeed": 4.6,
+        "skyBackdropTint": "#18264A",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "celestial_star_lance",
+        "quakeMul": 1.26
       }
     },
     {
@@ -360,15 +799,61 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.53, 0.41],
-        "chestCore": [0.55, 0.56],
-        "weaponGrip": [0.67, 0.54],
-        "weaponTip": [0.76, 0.42],
-        "castEmitter": [0.55, 0.31],
-        "tailTip": [0.52, 0.94],
+        "headAnchor": [
+          0.53,
+          0.41
+        ],
+        "chestCore": [
+          0.55,
+          0.56
+        ],
+        "weaponGrip": [
+          0.67,
+          0.54
+        ],
+        "weaponTip": [
+          0.76,
+          0.42
+        ],
+        "castEmitter": [
+          0.55,
+          0.31
+        ],
+        "tailTip": [
+          0.52,
+          0.94
+        ],
         "detachedParts": [
-          { "id": "left_astrolabe_ring", "box": [0.15, 0.33, 0.38, 0.67], "anchor": [0.27, 0.50], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "right_astrolabe_ring", "box": [0.63, 0.29, 0.82, 0.54], "anchor": [0.73, 0.42], "behavior": "orbit_sigils", "phaseOffset": 3.14 }
+          {
+            "id": "left_astrolabe_ring",
+            "box": [
+              0.15,
+              0.33,
+              0.38,
+              0.67
+            ],
+            "anchor": [
+              0.27,
+              0.5
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "right_astrolabe_ring",
+            "box": [
+              0.63,
+              0.29,
+              0.82,
+              0.54
+            ],
+            "anchor": [
+              0.73,
+              0.42
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 13,
         "idleBreathHz": 0.92,
@@ -379,10 +864,37 @@
         "weaponSpinDeg": 180
       },
       "vfx": {
-        "basic": { "motif": "rhombus_prism_sigils", "trajectory": "refracting_lens_matrix", "primaryColor": "#FFE347", "secondaryColor": "#76F2FF", "coreColor": "#FFFFFF", "salvoCount": 4, "scaleMul": 1.10, "spinSpeed": 3.6 },
-        "elemental": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#F59D18", "secondaryColor": "#2E7CF2", "coreColor": "#ECFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 4.2 },
-        "rage": { "motif": "rhombus_prism_sigils", "trajectory": "refracting_lens_matrix", "primaryColor": "#FFCF36", "secondaryColor": "#D92A38", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.44, "spinSpeed": 4.8 },
-        "ultimate": { "motif": "rhombus_prism_sigils", "trajectory": "orbital_converge_beams", "primaryColor": "#FFE347", "secondaryColor": "#76F2FF", "coreColor": "#FFFFFF", "salvoCount": 11, "scaleMul": 1.68, "spinSpeed": 5.4, "skyBackdropTint": "#15234C", "atmosphereKind": "aurora_prism_firmament", "climaxMotif": "celestial_star_lance", "quakeMul": 1.70 }
+        "basic": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#FFE347",
+          "secondaryColor": "#76F2FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 3.6
+        },
+        "elemental": {
+          "motif": "celestial_star_lance",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F59D18",
+          "secondaryColor": "#2E7CF2",
+          "coreColor": "#ECFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 4.2
+        },
+        "rage": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#FFCF36",
+          "secondaryColor": "#D92A38",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.44,
+          "spinSpeed": 4.8
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Song Luân Thiên Cầu · Tối Thượng",
@@ -391,17 +903,21 @@
         "rageDescVi": "Solvalkyr chém xéo hai vòng luân thiên bàn rực lửa dọc đường chéo chính, gom Khiên và áp sát nhịp đánh.",
         "rageBoardShape": "slash_main",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Thánh Quang Lăng Kính",
-          "descVi": "Chọn 1 hàng ngang để khai hỏa chùm tia lăng kính từ song luân thiên bàn, thiêu rụi toàn hàng và gom tối đa ngọc Kiếm.",
-          "ruleKind": "select_row",
-          "favoredGem": "sword",
-          "boardShape": "row_sweep",
-          "boardAnchor": "caster_flank",
-          "boardMode": "devour_focus",
-          "radius": 1,
-          "count": 1
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "rhombus_prism_sigils",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#FFE347",
+        "secondaryColor": "#76F2FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.68,
+        "spinSpeed": 5.4,
+        "skyBackdropTint": "#15234C",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "celestial_star_lance",
+        "quakeMul": 1.7
       }
     },
     {
@@ -412,13 +928,42 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "front",
-        "headAnchor": [0.45, 0.45],
-        "chestCore": [0.45, 0.71],
-        "weaponGrip": [0.35, 0.73],
-        "weaponTip": [0.24, 0.77],
-        "castEmitter": [0.42, 0.34],
+        "headAnchor": [
+          0.45,
+          0.45
+        ],
+        "chestCore": [
+          0.45,
+          0.71
+        ],
+        "weaponGrip": [
+          0.35,
+          0.73
+        ],
+        "weaponTip": [
+          0.24,
+          0.77
+        ],
+        "castEmitter": [
+          0.42,
+          0.34
+        ],
         "detachedParts": [
-          { "id": "lunar_flame_wisp", "box": [0.15, 0.66, 0.34, 0.88], "anchor": [0.24, 0.77], "behavior": "orbit_sigils", "phaseOffset": 0.0 }
+          {
+            "id": "lunar_flame_wisp",
+            "box": [
+              0.15,
+              0.66,
+              0.34,
+              0.88
+            ],
+            "anchor": [
+              0.24,
+              0.77
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          }
         ],
         "idleHoverPx": 9,
         "idleBreathHz": 1.28,
@@ -429,9 +974,36 @@
         "weaponSpinDeg": 45
       },
       "vfx": {
-        "basic": { "motif": "crescent_moon_starfall", "trajectory": "multi_fan_salvo", "primaryColor": "#38EAB5", "secondaryColor": "#FFEA66", "coreColor": "#F2FFF9", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.6 },
-        "elemental": { "motif": "crescent_moon_starfall", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#18C483", "secondaryColor": "#33A8FF", "coreColor": "#FFFCE0", "salvoCount": 2, "scaleMul": 0.90, "spinSpeed": 2.2 },
-        "rage": { "motif": "rhombus_prism_sigils", "trajectory": "orbital_converge_beams", "primaryColor": "#4BF2B5", "secondaryColor": "#F8B62D", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.04, "spinSpeed": 2.6 },
+        "basic": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#38EAB5",
+          "secondaryColor": "#FFEA66",
+          "coreColor": "#F2FFF9",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1.6
+        },
+        "elemental": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#18C483",
+          "secondaryColor": "#33A8FF",
+          "coreColor": "#FFFCE0",
+          "salvoCount": 2,
+          "scaleMul": 0.9,
+          "spinSpeed": 2.2
+        },
+        "rage": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#4BF2B5",
+          "secondaryColor": "#F8B62D",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.04,
+          "spinSpeed": 2.6
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -452,15 +1024,72 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "front",
-        "headAnchor": [0.49, 0.41],
-        "chestCore": [0.49, 0.58],
-        "weaponGrip": [0.32, 0.54],
-        "weaponTip": [0.20, 0.54],
-        "castEmitter": [0.47, 0.28],
+        "headAnchor": [
+          0.49,
+          0.41
+        ],
+        "chestCore": [
+          0.49,
+          0.58
+        ],
+        "weaponGrip": [
+          0.32,
+          0.54
+        ],
+        "weaponTip": [
+          0.2,
+          0.54
+        ],
+        "castEmitter": [
+          0.47,
+          0.28
+        ],
         "detachedParts": [
-          { "id": "jade_moon_orb", "box": [0.12, 0.46, 0.28, 0.61], "anchor": [0.20, 0.54], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "lunar_flame_wisp", "box": [0.65, 0.41, 0.76, 0.55], "anchor": [0.71, 0.49], "behavior": "orbit_sigils", "phaseOffset": 2.09 },
-          { "id": "crown_orbital_ring", "box": [0.22, 0.13, 0.88, 0.36], "anchor": [0.55, 0.24], "behavior": "orbit_sigils", "phaseOffset": 4.19 }
+          {
+            "id": "jade_moon_orb",
+            "box": [
+              0.12,
+              0.46,
+              0.28,
+              0.61
+            ],
+            "anchor": [
+              0.2,
+              0.54
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "lunar_flame_wisp",
+            "box": [
+              0.65,
+              0.41,
+              0.76,
+              0.55
+            ],
+            "anchor": [
+              0.71,
+              0.49
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 2.09
+          },
+          {
+            "id": "crown_orbital_ring",
+            "box": [
+              0.22,
+              0.13,
+              0.88,
+              0.36
+            ],
+            "anchor": [
+              0.55,
+              0.24
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 4.19
+          }
         ],
         "idleHoverPx": 11,
         "idleBreathHz": 1.08,
@@ -471,10 +1100,37 @@
         "weaponSpinDeg": 75
       },
       "vfx": {
-        "basic": { "motif": "crescent_moon_starfall", "trajectory": "multi_fan_salvo", "primaryColor": "#4BF2C4", "secondaryColor": "#FFE65C", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.94, "spinSpeed": 2.2 },
-        "elemental": { "motif": "crescent_moon_starfall", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#18BA82", "secondaryColor": "#C4ECF5", "coreColor": "#FFFCE0", "salvoCount": 3, "scaleMul": 1.08, "spinSpeed": 2.8 },
-        "rage": { "motif": "rhombus_prism_sigils", "trajectory": "refracting_lens_matrix", "primaryColor": "#2BD99B", "secondaryColor": "#F5AE28", "coreColor": "#FFFFFF", "salvoCount": 5, "scaleMul": 1.24, "spinSpeed": 3.3 },
-        "ultimate": { "motif": "crescent_moon_starfall", "trajectory": "orbital_converge_beams", "primaryColor": "#4BF2C4", "secondaryColor": "#FFE65C", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.38, "spinSpeed": 3.8, "skyBackdropTint": "#122938", "atmosphereKind": "heavens_cloud_palace", "climaxMotif": "rhombus_prism_sigils", "quakeMul": 1.25 }
+        "basic": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#4BF2C4",
+          "secondaryColor": "#FFE65C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.94,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#18BA82",
+          "secondaryColor": "#C4ECF5",
+          "coreColor": "#FFFCE0",
+          "salvoCount": 3,
+          "scaleMul": 1.08,
+          "spinSpeed": 2.8
+        },
+        "rage": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#2BD99B",
+          "secondaryColor": "#F5AE28",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.24,
+          "spinSpeed": 3.3
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Nguyệt Ngọc Thanh Huy · Thức Tỉnh",
@@ -483,13 +1139,21 @@
         "rageDescVi": "Crescelia phóng đường trăng lưỡi liềm xẻ chéo ngược bàn ngọc, gom Nộ khí dồi dào cho đòn quyết định.",
         "rageBoardShape": "slash_anti",
         "rageFocusGem": "rage",
-        "ultimateCard": {
-          "nameVi": "Tân Nguyệt Kim Quang",
-          "descVi": "Vào Nội Khí Thế Trăng Ngọc: tích tầng theo ngọc Hệ và Năng Lượng, cường hóa công kích và tung đòn kết liễu xuyên giáp.",
-          "ruleKind": "inner_qi_stance",
-          "favoredGem": "elemental",
-          "altGem": "mana"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "crescent_moon_starfall",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#4BF2C4",
+        "secondaryColor": "#FFE65C",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.38,
+        "spinSpeed": 3.8,
+        "skyBackdropTint": "#122938",
+        "atmosphereKind": "heavens_cloud_palace",
+        "climaxMotif": "rhombus_prism_sigils",
+        "quakeMul": 1.25
       }
     },
     {
@@ -500,18 +1164,64 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "front",
-        "headAnchor": [0.46, 0.39],
-        "chestCore": [0.45, 0.54],
-        "weaponGrip": [0.68, 0.61],
-        "weaponTip": [0.69, 0.56],
-        "castEmitter": [0.43, 0.23],
-        "tailTip": [0.84, 0.79],
+        "headAnchor": [
+          0.46,
+          0.39
+        ],
+        "chestCore": [
+          0.45,
+          0.54
+        ],
+        "weaponGrip": [
+          0.68,
+          0.61
+        ],
+        "weaponTip": [
+          0.69,
+          0.56
+        ],
+        "castEmitter": [
+          0.43,
+          0.23
+        ],
+        "tailTip": [
+          0.84,
+          0.79
+        ],
         "detachedParts": [
-          { "id": "solar_fire_orb", "box": [0.13, 0.30, 0.35, 0.64], "anchor": [0.25, 0.51], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "jade_lunar_vortex", "box": [0.59, 0.45, 0.79, 0.68], "anchor": [0.69, 0.56], "behavior": "orbit_sigils", "phaseOffset": 3.14 }
+          {
+            "id": "solar_fire_orb",
+            "box": [
+              0.13,
+              0.3,
+              0.35,
+              0.64
+            ],
+            "anchor": [
+              0.25,
+              0.51
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "jade_lunar_vortex",
+            "box": [
+              0.59,
+              0.45,
+              0.79,
+              0.68
+            ],
+            "anchor": [
+              0.69,
+              0.56
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 13,
-        "idleBreathHz": 0.90,
+        "idleBreathHz": 0.9,
         "windupLeanDeg": 12,
         "strikeArcDeg": 20,
         "leapHeightPx": 28,
@@ -519,10 +1229,37 @@
         "weaponSpinDeg": 110
       },
       "vfx": {
-        "basic": { "motif": "crescent_moon_starfall", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#47F2BF", "secondaryColor": "#FF881C", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.10, "spinSpeed": 2.8 },
-        "elemental": { "motif": "prismatic_unicorn_horn", "trajectory": "orbital_converge_beams", "primaryColor": "#19CA8B", "secondaryColor": "#FFE14D", "coreColor": "#EFFFFA", "salvoCount": 5, "scaleMul": 1.26, "spinSpeed": 3.4 },
-        "rage": { "motif": "crescent_moon_starfall", "trajectory": "refracting_lens_matrix", "primaryColor": "#39B2FF", "secondaryColor": "#FF881C", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.44, "spinSpeed": 4.0 },
-        "ultimate": { "motif": "crescent_moon_starfall", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#47F2BF", "secondaryColor": "#FF881C", "coreColor": "#FFFCE0", "salvoCount": 10, "scaleMul": 1.68, "spinSpeed": 4.8, "skyBackdropTint": "#102836", "atmosphereKind": "aurora_prism_firmament", "climaxMotif": "prismatic_unicorn_horn", "quakeMul": 1.66 }
+        "basic": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#47F2BF",
+          "secondaryColor": "#FF881C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.8
+        },
+        "elemental": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#19CA8B",
+          "secondaryColor": "#FFE14D",
+          "coreColor": "#EFFFFA",
+          "salvoCount": 5,
+          "scaleMul": 1.26,
+          "spinSpeed": 3.4
+        },
+        "rage": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#39B2FF",
+          "secondaryColor": "#FF881C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.44,
+          "spinSpeed": 4
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Nhật Hỏa Nguyệt Tuyền · Tối Thượng",
@@ -531,17 +1268,21 @@
         "rageDescVi": "Selenor thả đồng thời cầu hỏa và xoáy ngọc săn lùng toàn bộ ngọc Nộ trên bàn cờ.",
         "rageBoardShape": "gem_hunt",
         "rageFocusGem": "rage",
-        "ultimateCard": {
-          "nameVi": "Ngân Nguyệt Thiên Luân",
-          "descVi": "Chọn 1 vùng trên bàn ngọc để hợp nhất dương hỏa và nguyệt xoáy, tạo hố vuông hút cạn tài nguyên và hồi phục sinh lực.",
-          "ruleKind": "select_zone",
-          "favoredGem": "rage",
-          "boardShape": "square_crater",
-          "boardAnchor": "caster_flank",
-          "boardMode": "siphon_devour",
-          "radius": 1,
-          "count": 10
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "crescent_moon_starfall",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#47F2BF",
+        "secondaryColor": "#FF881C",
+        "coreColor": "#FFFCE0",
+        "salvoCount": 10,
+        "scaleMul": 1.68,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#102836",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "prismatic_unicorn_horn",
+        "quakeMul": 1.66
       }
     },
     {
@@ -552,15 +1293,50 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.69, 0.42],
-        "chestCore": [0.60, 0.64],
-        "weaponGrip": [0.72, 0.28],
-        "weaponTip": [0.79, 0.21],
-        "castEmitter": [0.86, 0.65],
-        "tailTip": [0.08, 0.72],
-        "wingLeftTip": [0.11, 0.39],
+        "headAnchor": [
+          0.69,
+          0.42
+        ],
+        "chestCore": [
+          0.6,
+          0.64
+        ],
+        "weaponGrip": [
+          0.72,
+          0.28
+        ],
+        "weaponTip": [
+          0.79,
+          0.21
+        ],
+        "castEmitter": [
+          0.86,
+          0.65
+        ],
+        "tailTip": [
+          0.08,
+          0.72
+        ],
+        "wingLeftTip": [
+          0.11,
+          0.39
+        ],
         "detachedParts": [
-          { "id": "jade_spirit_pearl", "box": [0.79, 0.59, 0.93, 0.72], "anchor": [0.86, 0.65], "behavior": "orbit_sigils", "phaseOffset": 0.0 }
+          {
+            "id": "jade_spirit_pearl",
+            "box": [
+              0.79,
+              0.59,
+              0.93,
+              0.72
+            ],
+            "anchor": [
+              0.86,
+              0.65
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          }
         ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.32,
@@ -571,9 +1347,36 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "prismatic_unicorn_horn", "trajectory": "polearm_pierce_rush", "primaryColor": "#E8A623", "secondaryColor": "#15C2A3", "coreColor": "#FFF8C4", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.0 },
-        "elemental": { "motif": "fern_razor_vines", "trajectory": "ground_erupting_wave", "primaryColor": "#0E9F8B", "secondaryColor": "#4BE4F2", "coreColor": "#ECFFF8", "salvoCount": 2, "scaleMul": 0.90, "spinSpeed": 1.6 },
-        "rage": { "motif": "prismatic_unicorn_horn", "trajectory": "sky_drop_colossus", "primaryColor": "#F6CE33", "secondaryColor": "#085E6B", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.04, "spinSpeed": 2.0 },
+        "basic": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "polearm_pierce_rush",
+          "primaryColor": "#E8A623",
+          "secondaryColor": "#15C2A3",
+          "coreColor": "#FFF8C4",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1
+        },
+        "elemental": {
+          "motif": "fern_razor_vines",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#0E9F8B",
+          "secondaryColor": "#4BE4F2",
+          "coreColor": "#ECFFF8",
+          "salvoCount": 2,
+          "scaleMul": 0.9,
+          "spinSpeed": 1.6
+        },
+        "rage": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#F6CE33",
+          "secondaryColor": "#085E6B",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.04,
+          "spinSpeed": 2
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -594,17 +1397,49 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.71, 0.39],
-        "chestCore": [0.61, 0.58],
-        "weaponGrip": [0.74, 0.31],
-        "weaponTip": [0.85, 0.21],
-        "castEmitter": [0.87, 0.58],
-        "tailTip": [0.10, 0.37],
+        "headAnchor": [
+          0.71,
+          0.39
+        ],
+        "chestCore": [
+          0.61,
+          0.58
+        ],
+        "weaponGrip": [
+          0.74,
+          0.31
+        ],
+        "weaponTip": [
+          0.85,
+          0.21
+        ],
+        "castEmitter": [
+          0.87,
+          0.58
+        ],
+        "tailTip": [
+          0.1,
+          0.37
+        ],
         "detachedParts": [
-          { "id": "jade_spirit_pearl", "box": [0.82, 0.52, 0.93, 0.64], "anchor": [0.87, 0.58], "behavior": "orbit_sigils", "phaseOffset": 0.0 }
+          {
+            "id": "jade_spirit_pearl",
+            "box": [
+              0.82,
+              0.52,
+              0.93,
+              0.64
+            ],
+            "anchor": [
+              0.87,
+              0.58
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          }
         ],
         "idleHoverPx": 0,
-        "idleBreathHz": 1.10,
+        "idleBreathHz": 1.1,
         "windupLeanDeg": 16,
         "strikeArcDeg": 24,
         "leapHeightPx": 34,
@@ -612,10 +1447,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "prismatic_unicorn_horn", "trajectory": "polearm_pierce_rush", "primaryColor": "#E5A421", "secondaryColor": "#12B39B", "coreColor": "#FFF7C7", "salvoCount": 2, "scaleMul": 0.95, "spinSpeed": 1.4 },
-        "elemental": { "motif": "fern_razor_vines", "trajectory": "ground_erupting_wave", "primaryColor": "#14C7A6", "secondaryColor": "#99E84B", "coreColor": "#EBFFFA", "salvoCount": 3, "scaleMul": 1.10, "spinSpeed": 2.1 },
-        "rage": { "motif": "prismatic_unicorn_horn", "trajectory": "orbital_converge_beams", "primaryColor": "#F5C932", "secondaryColor": "#086A7A", "coreColor": "#FFFFFF", "salvoCount": 5, "scaleMul": 1.24, "spinSpeed": 2.5 },
-        "ultimate": { "motif": "fern_razor_vines", "trajectory": "ground_erupting_wave", "primaryColor": "#12B39B", "secondaryColor": "#FFE15A", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.40, "spinSpeed": 2.9, "skyBackdropTint": "#0F2D2A", "atmosphereKind": "ancient_worldtree_canopy", "climaxMotif": "prismatic_unicorn_horn", "quakeMul": 1.32 }
+        "basic": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "polearm_pierce_rush",
+          "primaryColor": "#E5A421",
+          "secondaryColor": "#12B39B",
+          "coreColor": "#FFF7C7",
+          "salvoCount": 2,
+          "scaleMul": 0.95,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "fern_razor_vines",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#14C7A6",
+          "secondaryColor": "#99E84B",
+          "coreColor": "#EBFFFA",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.1
+        },
+        "rage": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F5C932",
+          "secondaryColor": "#086A7A",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.24,
+          "spinSpeed": 2.5
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Ngọc Châu Kim Giác · Thức Tỉnh",
@@ -624,17 +1486,21 @@
         "rageDescVi": "Verdantus phóng linh châu kích hoạt bốn ấn góc trên bàn cờ, gom ngọc Hệ Mộc để ép thế trận.",
         "rageBoardShape": "corner_sigils",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Thanh Mộc Sừng Rừng",
-          "descVi": "Triệu hồi rễ mộc đan lưới giữa trung tâm bàn ngọc, chuyển hóa tới 9 viên ngọc thành Khiên bảo hộ vững chắc.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "shield",
-          "boardShape": "checker_web",
-          "boardAnchor": "center",
-          "boardMode": "transmute",
-          "radius": 2,
-          "count": 9
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "fern_razor_vines",
+        "trajectory": "ground_erupting_wave",
+        "primaryColor": "#12B39B",
+        "secondaryColor": "#FFE15A",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.4,
+        "spinSpeed": 2.9,
+        "skyBackdropTint": "#0F2D2A",
+        "atmosphereKind": "ancient_worldtree_canopy",
+        "climaxMotif": "prismatic_unicorn_horn",
+        "quakeMul": 1.32
       }
     },
     {
@@ -645,17 +1511,49 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.69, 0.41],
-        "chestCore": [0.61, 0.58],
-        "weaponGrip": [0.72, 0.32],
-        "weaponTip": [0.80, 0.19],
-        "castEmitter": [0.85, 0.53],
-        "tailTip": [0.09, 0.36],
+        "headAnchor": [
+          0.69,
+          0.41
+        ],
+        "chestCore": [
+          0.61,
+          0.58
+        ],
+        "weaponGrip": [
+          0.72,
+          0.32
+        ],
+        "weaponTip": [
+          0.8,
+          0.19
+        ],
+        "castEmitter": [
+          0.85,
+          0.53
+        ],
+        "tailTip": [
+          0.09,
+          0.36
+        ],
         "detachedParts": [
-          { "id": "jade_spirit_pearl", "box": [0.78, 0.45, 0.93, 0.61], "anchor": [0.85, 0.53], "behavior": "orbit_sigils", "phaseOffset": 0.0 }
+          {
+            "id": "jade_spirit_pearl",
+            "box": [
+              0.78,
+              0.45,
+              0.93,
+              0.61
+            ],
+            "anchor": [
+              0.85,
+              0.53
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          }
         ],
         "idleHoverPx": 0,
-        "idleBreathHz": 0.90,
+        "idleBreathHz": 0.9,
         "windupLeanDeg": 18,
         "strikeArcDeg": 28,
         "leapHeightPx": 42,
@@ -663,10 +1561,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "prismatic_unicorn_horn", "trajectory": "polearm_pierce_rush", "primaryColor": "#F2B528", "secondaryColor": "#19B79A", "coreColor": "#FFF9D4", "salvoCount": 3, "scaleMul": 1.12, "spinSpeed": 1.8 },
-        "elemental": { "motif": "fern_razor_vines", "trajectory": "ground_erupting_wave", "primaryColor": "#18B99D", "secondaryColor": "#99E84B", "coreColor": "#E5FFFF", "salvoCount": 5, "scaleMul": 1.28, "spinSpeed": 2.4 },
-        "rage": { "motif": "prismatic_unicorn_horn", "trajectory": "orbital_converge_beams", "primaryColor": "#3CEFF0", "secondaryColor": "#EBBA2C", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.44, "spinSpeed": 3.0 },
-        "ultimate": { "motif": "prismatic_unicorn_horn", "trajectory": "polearm_pierce_rush", "primaryColor": "#29E6D4", "secondaryColor": "#F2B528", "coreColor": "#FFFFFF", "salvoCount": 10, "scaleMul": 1.66, "spinSpeed": 3.5, "skyBackdropTint": "#0B2926", "atmosphereKind": "ancient_worldtree_canopy", "climaxMotif": "fern_razor_vines", "quakeMul": 1.72 }
+        "basic": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "polearm_pierce_rush",
+          "primaryColor": "#F2B528",
+          "secondaryColor": "#19B79A",
+          "coreColor": "#FFF9D4",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 1.8
+        },
+        "elemental": {
+          "motif": "fern_razor_vines",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#18B99D",
+          "secondaryColor": "#99E84B",
+          "coreColor": "#E5FFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.28,
+          "spinSpeed": 2.4
+        },
+        "rage": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#3CEFF0",
+          "secondaryColor": "#EBBA2C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.44,
+          "spinSpeed": 3
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Linh Châu Sâm Lâm · Tối Thượng",
@@ -675,13 +1600,21 @@
         "rageDescVi": "Sylvanox bật phóng tạo sóng lá chữ V quét qua bàn ngọc, gom trọn tinh hoa Hệ Mộc.",
         "rageBoardShape": "v_chevron",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Thần Lộc Sâm Lâm",
-          "descVi": "Mở Lĩnh Vực Cổ Mộc: mỗi ngọc Hệ hoặc Khiên ghép được ban thêm công kích, giáp rừng và kích hoạt truy kích sừng vàng.",
-          "ruleKind": "runic_gem_bounty",
-          "favoredGem": "elemental",
-          "altGem": "shield"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "prismatic_unicorn_horn",
+        "trajectory": "polearm_pierce_rush",
+        "primaryColor": "#29E6D4",
+        "secondaryColor": "#F2B528",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 10,
+        "scaleMul": 1.66,
+        "spinSpeed": 3.5,
+        "skyBackdropTint": "#0B2926",
+        "atmosphereKind": "ancient_worldtree_canopy",
+        "climaxMotif": "fern_razor_vines",
+        "quakeMul": 1.72
       }
     },
     {
@@ -692,18 +1625,64 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "left",
-        "headAnchor": [0.34, 0.45],
-        "chestCore": [0.31, 0.68],
-        "weaponGrip": [0.22, 0.81],
-        "weaponTip": [0.13, 0.63],
-        "castEmitter": [0.31, 0.68],
-        "tailTip": [0.89, 0.46],
+        "headAnchor": [
+          0.34,
+          0.45
+        ],
+        "chestCore": [
+          0.31,
+          0.68
+        ],
+        "weaponGrip": [
+          0.22,
+          0.81
+        ],
+        "weaponTip": [
+          0.13,
+          0.63
+        ],
+        "castEmitter": [
+          0.31,
+          0.68
+        ],
+        "tailTip": [
+          0.89,
+          0.46
+        ],
         "detachedParts": [
-          { "id": "front_ice_chevron", "box": [0.06, 0.54, 0.19, 0.72], "anchor": [0.13, 0.63], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "rear_ice_chevron", "box": [0.52, 0.46, 0.73, 0.76], "anchor": [0.62, 0.61], "behavior": "orbit_sigils", "phaseOffset": 3.14 }
+          {
+            "id": "front_ice_chevron",
+            "box": [
+              0.06,
+              0.54,
+              0.19,
+              0.72
+            ],
+            "anchor": [
+              0.13,
+              0.63
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "rear_ice_chevron",
+            "box": [
+              0.52,
+              0.46,
+              0.73,
+              0.76
+            ],
+            "anchor": [
+              0.62,
+              0.61
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 0,
-        "idleBreathHz": 1.30,
+        "idleBreathHz": 1.3,
         "windupLeanDeg": 12,
         "strikeArcDeg": 18,
         "leapHeightPx": 24,
@@ -711,9 +1690,36 @@
         "weaponSpinDeg": 60
       },
       "vfx": {
-        "basic": { "motif": "cyber_floating_blades", "trajectory": "multi_fan_salvo", "primaryColor": "#6BF5F2", "secondaryColor": "#2EA6FF", "coreColor": "#EFFFFF", "salvoCount": 2, "scaleMul": 0.80, "spinSpeed": 2.2 },
-        "elemental": { "motif": "cyber_floating_blades", "trajectory": "melee_arc_cleave", "primaryColor": "#33B8FF", "secondaryColor": "#E8AD26", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 0.90, "spinSpeed": 2.8 },
-        "rage": { "motif": "yeti_chained_glacier", "trajectory": "ground_erupting_wave", "primaryColor": "#64F2FF", "secondaryColor": "#253C8F", "coreColor": "#F0FFFF", "salvoCount": 4, "scaleMul": 1.05, "spinSpeed": 2.4 },
+        "basic": {
+          "motif": "cyber_floating_blades",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#6BF5F2",
+          "secondaryColor": "#2EA6FF",
+          "coreColor": "#EFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.8,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "cyber_floating_blades",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#33B8FF",
+          "secondaryColor": "#E8AD26",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 0.9,
+          "spinSpeed": 2.8
+        },
+        "rage": {
+          "motif": "yeti_chained_glacier",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#64F2FF",
+          "secondaryColor": "#253C8F",
+          "coreColor": "#F0FFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.05,
+          "spinSpeed": 2.4
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -734,14 +1740,38 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "left",
-        "headAnchor": [0.28, 0.51],
-        "chestCore": [0.33, 0.66],
-        "weaponGrip": [0.17, 0.76],
-        "weaponTip": [0.08, 0.81],
-        "castEmitter": [0.33, 0.66],
-        "tailTip": [0.86, 0.44],
-        "wingLeftTip": [0.10, 0.19],
-        "wingRightTip": [0.86, 0.13],
+        "headAnchor": [
+          0.28,
+          0.51
+        ],
+        "chestCore": [
+          0.33,
+          0.66
+        ],
+        "weaponGrip": [
+          0.17,
+          0.76
+        ],
+        "weaponTip": [
+          0.08,
+          0.81
+        ],
+        "castEmitter": [
+          0.33,
+          0.66
+        ],
+        "tailTip": [
+          0.86,
+          0.44
+        ],
+        "wingLeftTip": [
+          0.1,
+          0.19
+        ],
+        "wingRightTip": [
+          0.86,
+          0.13
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.08,
         "windupLeanDeg": 15,
@@ -751,10 +1781,37 @@
         "weaponSpinDeg": 30
       },
       "vfx": {
-        "basic": { "motif": "cyber_floating_blades", "trajectory": "melee_arc_cleave", "primaryColor": "#5AF2FF", "secondaryColor": "#2D96F2", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 0.96, "spinSpeed": 2.4 },
-        "elemental": { "motif": "cyber_floating_blades", "trajectory": "multi_fan_salvo", "primaryColor": "#6AF3E8", "secondaryColor": "#F2B830", "coreColor": "#ECFFFF", "salvoCount": 4, "scaleMul": 1.10, "spinSpeed": 3.0 },
-        "rage": { "motif": "yeti_chained_glacier", "trajectory": "ground_erupting_wave", "primaryColor": "#40B5FA", "secondaryColor": "#A9F774", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 2.8 },
-        "ultimate": { "motif": "cyber_floating_blades", "trajectory": "sky_drop_colossus", "primaryColor": "#5AF2FF", "secondaryColor": "#2864CC", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.42, "spinSpeed": 3.4, "skyBackdropTint": "#0F2242", "atmosphereKind": "nine_tail_blizzard_moon", "climaxMotif": "yeti_chained_glacier", "quakeMul": 1.35 }
+        "basic": {
+          "motif": "cyber_floating_blades",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#5AF2FF",
+          "secondaryColor": "#2D96F2",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 0.96,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "cyber_floating_blades",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#6AF3E8",
+          "secondaryColor": "#F2B830",
+          "coreColor": "#ECFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 3
+        },
+        "rage": {
+          "motif": "yeti_chained_glacier",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#40B5FA",
+          "secondaryColor": "#A9F774",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 2.8
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Giáp Băng Chữ X · Thức Tỉnh",
@@ -763,17 +1820,21 @@
         "rageDescVi": "Glaciovex chém chéo chữ X từ lõi băng trước ngực, phá vỡ đội hình ngọc và dựng giáp băng kiên cố.",
         "rageBoardShape": "x_slash",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Hàn Long Thập Tự",
-          "descVi": "Chọn 1 vùng tâm điểm để giáng cặp kiếm băng chém chữ X, càn quét tới 8 viên ngọc và nạp đầy Khiên băng.",
-          "ruleKind": "select_zone",
-          "favoredGem": "shield",
-          "boardShape": "x_slash",
-          "boardAnchor": "center",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "cyber_floating_blades",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#5AF2FF",
+        "secondaryColor": "#2864CC",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.42,
+        "spinSpeed": 3.4,
+        "skyBackdropTint": "#0F2242",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "yeti_chained_glacier",
+        "quakeMul": 1.35
       }
     },
     {
@@ -784,17 +1845,69 @@
       "rig": {
         "stance": "quadruped_colossus",
         "facingInArt": "left",
-        "headAnchor": [0.29, 0.57],
-        "chestCore": [0.32, 0.66],
-        "weaponGrip": [0.22, 0.77],
-        "weaponTip": [0.08, 0.82],
-        "castEmitter": [0.32, 0.66],
-        "tailTip": [0.91, 0.45],
-        "wingLeftTip": [0.09, 0.19],
-        "wingRightTip": [0.88, 0.11],
+        "headAnchor": [
+          0.29,
+          0.57
+        ],
+        "chestCore": [
+          0.32,
+          0.66
+        ],
+        "weaponGrip": [
+          0.22,
+          0.77
+        ],
+        "weaponTip": [
+          0.08,
+          0.82
+        ],
+        "castEmitter": [
+          0.32,
+          0.66
+        ],
+        "tailTip": [
+          0.91,
+          0.45
+        ],
+        "wingLeftTip": [
+          0.09,
+          0.19
+        ],
+        "wingRightTip": [
+          0.88,
+          0.11
+        ],
         "detachedParts": [
-          { "id": "upper_glacier_blade", "box": [0.50, 0.10, 0.89, 0.59], "anchor": [0.69, 0.34], "behavior": "orbit_cannon", "phaseOffset": 0.0 },
-          { "id": "rear_glacier_fin", "box": [0.56, 0.44, 0.84, 0.62], "anchor": [0.70, 0.53], "behavior": "orbit_sigils", "phaseOffset": 2.1 }
+          {
+            "id": "upper_glacier_blade",
+            "box": [
+              0.5,
+              0.1,
+              0.89,
+              0.59
+            ],
+            "anchor": [
+              0.69,
+              0.34
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 0
+          },
+          {
+            "id": "rear_glacier_fin",
+            "box": [
+              0.56,
+              0.44,
+              0.84,
+              0.62
+            ],
+            "anchor": [
+              0.7,
+              0.53
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 2.1
+          }
         ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.84,
@@ -805,10 +1918,37 @@
         "weaponSpinDeg": 45
       },
       "vfx": {
-        "basic": { "motif": "cyber_floating_blades", "trajectory": "melee_arc_cleave", "primaryColor": "#36D8FF", "secondaryColor": "#2E7BFF", "coreColor": "#FFFFFF", "salvoCount": 4, "scaleMul": 1.14, "spinSpeed": 2.8 },
-        "elemental": { "motif": "yeti_chained_glacier", "trajectory": "ground_erupting_wave", "primaryColor": "#23D4FF", "secondaryColor": "#A3F74B", "coreColor": "#EBFFFF", "salvoCount": 6, "scaleMul": 1.30, "spinSpeed": 3.2 },
-        "rage": { "motif": "cyber_floating_blades", "trajectory": "orbital_converge_beams", "primaryColor": "#9EFFFF", "secondaryColor": "#F5BC2E", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.48, "spinSpeed": 3.8 },
-        "ultimate": { "motif": "yeti_chained_glacier", "trajectory": "sky_drop_colossus", "primaryColor": "#36D8FF", "secondaryColor": "#8C72F5", "coreColor": "#FFFFFF", "salvoCount": 11, "scaleMul": 1.72, "spinSpeed": 4.2, "skyBackdropTint": "#0B1B3B", "atmosphereKind": "crystalline_spider_cathedral", "climaxMotif": "cyber_floating_blades", "quakeMul": 1.82 }
+        "basic": {
+          "motif": "cyber_floating_blades",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#36D8FF",
+          "secondaryColor": "#2E7BFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.14,
+          "spinSpeed": 2.8
+        },
+        "elemental": {
+          "motif": "yeti_chained_glacier",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#23D4FF",
+          "secondaryColor": "#A3F74B",
+          "coreColor": "#EBFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.3,
+          "spinSpeed": 3.2
+        },
+        "rage": {
+          "motif": "cyber_floating_blades",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#9EFFFF",
+          "secondaryColor": "#F5BC2E",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.48,
+          "spinSpeed": 3.8
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Cực Hàn Cự Kiếm · Tối Thượng",
@@ -817,17 +1957,21 @@
         "rageDescVi": "Cryodrake lao vuốt băng mở luồng sóng chữ thập khổng lồ nghiền nát bàn ngọc và tích trữ ngọc Kiếm.",
         "rageBoardShape": "cross_plus",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Cực Hàn Long Phá",
-          "descVi": "Phóng toàn bộ đại kiếm băng trôi giáng mưa thiên thạch băng xuống phe địch, càn quét 12 viên ngọc và tạo lá chắn hàn tinh.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "elemental",
-          "boardShape": "meteor_rain",
-          "boardAnchor": "enemy_flank",
-          "boardMode": "devour_and_seed",
-          "radius": 3,
-          "count": 12
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "yeti_chained_glacier",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#36D8FF",
+        "secondaryColor": "#8C72F5",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.72,
+        "spinSpeed": 4.2,
+        "skyBackdropTint": "#0B1B3B",
+        "atmosphereKind": "crystalline_spider_cathedral",
+        "climaxMotif": "cyber_floating_blades",
+        "quakeMul": 1.82
       }
     },
     {
@@ -838,14 +1982,38 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.66, 0.56],
-        "chestCore": [0.65, 0.77],
-        "weaponGrip": [0.64, 0.88],
-        "weaponTip": [0.75, 0.51],
-        "castEmitter": [0.73, 0.49],
-        "tailTip": [0.12, 0.37],
-        "wingLeftTip": [0.30, 0.56],
-        "wingRightTip": [0.29, 0.70],
+        "headAnchor": [
+          0.66,
+          0.56
+        ],
+        "chestCore": [
+          0.65,
+          0.77
+        ],
+        "weaponGrip": [
+          0.64,
+          0.88
+        ],
+        "weaponTip": [
+          0.75,
+          0.51
+        ],
+        "castEmitter": [
+          0.73,
+          0.49
+        ],
+        "tailTip": [
+          0.12,
+          0.37
+        ],
+        "wingLeftTip": [
+          0.3,
+          0.56
+        ],
+        "wingRightTip": [
+          0.29,
+          0.7
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.32,
         "windupLeanDeg": 10,
@@ -855,9 +2023,36 @@
         "weaponSpinDeg": 30
       },
       "vfx": {
-        "basic": { "motif": "royal_blossom_mandala", "trajectory": "multi_fan_salvo", "primaryColor": "#C948A6", "secondaryColor": "#F5BC28", "coreColor": "#FFF0FA", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.6 },
-        "elemental": { "motif": "amethyst_crystal_spires", "trajectory": "refracting_lens_matrix", "primaryColor": "#9A7EF0", "secondaryColor": "#43F8EE", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.90, "spinSpeed": 2.2 },
-        "rage": { "motif": "royal_blossom_mandala", "trajectory": "orbital_converge_beams", "primaryColor": "#D63395", "secondaryColor": "#EDA81B", "coreColor": "#FFF6FF", "salvoCount": 3, "scaleMul": 1.04, "spinSpeed": 2.6 },
+        "basic": {
+          "motif": "royal_blossom_mandala",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#C948A6",
+          "secondaryColor": "#F5BC28",
+          "coreColor": "#FFF0FA",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1.6
+        },
+        "elemental": {
+          "motif": "amethyst_crystal_spires",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#9A7EF0",
+          "secondaryColor": "#43F8EE",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.9,
+          "spinSpeed": 2.2
+        },
+        "rage": {
+          "motif": "royal_blossom_mandala",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#D63395",
+          "secondaryColor": "#EDA81B",
+          "coreColor": "#FFF6FF",
+          "salvoCount": 3,
+          "scaleMul": 1.04,
+          "spinSpeed": 2.6
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -878,14 +2073,38 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.60, 0.50],
-        "chestCore": [0.57, 0.66],
-        "weaponGrip": [0.74, 0.68],
-        "weaponTip": [0.92, 0.68],
-        "castEmitter": [0.65, 0.44],
-        "tailTip": [0.09, 0.36],
-        "wingLeftTip": [0.26, 0.46],
-        "wingRightTip": [0.25, 0.60],
+        "headAnchor": [
+          0.6,
+          0.5
+        ],
+        "chestCore": [
+          0.57,
+          0.66
+        ],
+        "weaponGrip": [
+          0.74,
+          0.68
+        ],
+        "weaponTip": [
+          0.92,
+          0.68
+        ],
+        "castEmitter": [
+          0.65,
+          0.44
+        ],
+        "tailTip": [
+          0.09,
+          0.36
+        ],
+        "wingLeftTip": [
+          0.26,
+          0.46
+        ],
+        "wingRightTip": [
+          0.25,
+          0.6
+        ],
         "idleHoverPx": 4,
         "idleBreathHz": 1.12,
         "windupLeanDeg": 13,
@@ -895,10 +2114,37 @@
         "weaponSpinDeg": 45
       },
       "vfx": {
-        "basic": { "motif": "amethyst_crystal_spires", "trajectory": "multi_fan_salvo", "primaryColor": "#FF6CD8", "secondaryColor": "#9A7CF2", "coreColor": "#FFF0FC", "salvoCount": 2, "scaleMul": 0.95, "spinSpeed": 2.2 },
-        "elemental": { "motif": "royal_blossom_mandala", "trajectory": "refracting_lens_matrix", "primaryColor": "#DC3B9C", "secondaryColor": "#45F7F0", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.10, "spinSpeed": 2.8 },
-        "rage": { "motif": "amethyst_crystal_spires", "trajectory": "orbital_converge_beams", "primaryColor": "#F4BC2A", "secondaryColor": "#FF63D2", "coreColor": "#FFF5FE", "salvoCount": 5, "scaleMul": 1.24, "spinSpeed": 3.2 },
-        "ultimate": { "motif": "royal_blossom_mandala", "trajectory": "refracting_lens_matrix", "primaryColor": "#FF6CD8", "secondaryColor": "#9A7CF2", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.40, "spinSpeed": 3.8, "skyBackdropTint": "#26153E", "atmosphereKind": "ancient_worldtree_canopy", "climaxMotif": "amethyst_crystal_spires", "quakeMul": 1.28 }
+        "basic": {
+          "motif": "amethyst_crystal_spires",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FF6CD8",
+          "secondaryColor": "#9A7CF2",
+          "coreColor": "#FFF0FC",
+          "salvoCount": 2,
+          "scaleMul": 0.95,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "royal_blossom_mandala",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#DC3B9C",
+          "secondaryColor": "#45F7F0",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.8
+        },
+        "rage": {
+          "motif": "amethyst_crystal_spires",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F4BC2A",
+          "secondaryColor": "#FF63D2",
+          "coreColor": "#FFF5FE",
+          "salvoCount": 5,
+          "scaleMul": 1.24,
+          "spinSpeed": 3.2
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Vương Miện Tử Tinh · Thức Tỉnh",
@@ -907,17 +2153,21 @@
         "rageDescVi": "Amethorn phóng chùm gai hồng quang xuyên dọc một hàng ngọc, thu gom Kiếm khí tăng công.",
         "rageBoardShape": "row_sweep",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Tử Đằng Hoàng Gia",
-          "descVi": "Nở đóa mạn đà la tử tinh tám cánh quanh điểm giàu ngọc nhất, thu hút tinh hoa và khuếch đại sát thương chí mạng.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "elemental",
-          "boardShape": "starburst8",
-          "boardAnchor": "richest_gem",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 9
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "royal_blossom_mandala",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#FF6CD8",
+        "secondaryColor": "#9A7CF2",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.4,
+        "spinSpeed": 3.8,
+        "skyBackdropTint": "#26153E",
+        "atmosphereKind": "ancient_worldtree_canopy",
+        "climaxMotif": "amethyst_crystal_spires",
+        "quakeMul": 1.28
       }
     },
     {
@@ -928,16 +2178,54 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "right",
-        "headAnchor": [0.78, 0.45],
-        "chestCore": [0.70, 0.59],
-        "weaponGrip": [0.72, 0.83],
-        "weaponTip": [0.78, 0.82],
-        "castEmitter": [0.83, 0.39],
-        "tailTip": [0.09, 0.28],
-        "wingLeftTip": [0.24, 0.14],
-        "wingRightTip": [0.65, 0.10],
+        "headAnchor": [
+          0.78,
+          0.45
+        ],
+        "chestCore": [
+          0.7,
+          0.59
+        ],
+        "weaponGrip": [
+          0.72,
+          0.83
+        ],
+        "weaponTip": [
+          0.78,
+          0.82
+        ],
+        "castEmitter": [
+          0.83,
+          0.39
+        ],
+        "tailTip": [
+          0.09,
+          0.28
+        ],
+        "wingLeftTip": [
+          0.24,
+          0.14
+        ],
+        "wingRightTip": [
+          0.65,
+          0.1
+        ],
         "detachedParts": [
-          { "id": "amethyst_crystal_shards", "box": [0.73, 0.76, 0.83, 0.88], "anchor": [0.78, 0.82], "behavior": "orbit_sigils", "phaseOffset": 0.0 }
+          {
+            "id": "amethyst_crystal_shards",
+            "box": [
+              0.73,
+              0.76,
+              0.83,
+              0.88
+            ],
+            "anchor": [
+              0.78,
+              0.82
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          }
         ],
         "idleHoverPx": 9,
         "idleBreathHz": 0.92,
@@ -948,10 +2236,37 @@
         "weaponSpinDeg": 60
       },
       "vfx": {
-        "basic": { "motif": "amethyst_crystal_spires", "trajectory": "multi_fan_salvo", "primaryColor": "#E04EC2", "secondaryColor": "#A677F5", "coreColor": "#FFF2FC", "salvoCount": 3, "scaleMul": 1.12, "spinSpeed": 2.6 },
-        "elemental": { "motif": "royal_blossom_mandala", "trajectory": "refracting_lens_matrix", "primaryColor": "#F372D8", "secondaryColor": "#48F8FA", "coreColor": "#FFFFFF", "salvoCount": 5, "scaleMul": 1.28, "spinSpeed": 3.4 },
-        "rage": { "motif": "amethyst_crystal_spires", "trajectory": "orbital_converge_beams", "primaryColor": "#F6C130", "secondaryColor": "#DF34A4", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.44, "spinSpeed": 4.0 },
-        "ultimate": { "motif": "royal_blossom_mandala", "trajectory": "orbital_converge_beams", "primaryColor": "#F372D8", "secondaryColor": "#A677F5", "coreColor": "#FFF6FF", "salvoCount": 10, "scaleMul": 1.68, "spinSpeed": 4.6, "skyBackdropTint": "#22113B", "atmosphereKind": "aurora_prism_firmament", "climaxMotif": "amethyst_crystal_spires", "quakeMul": 1.68 }
+        "basic": {
+          "motif": "amethyst_crystal_spires",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#E04EC2",
+          "secondaryColor": "#A677F5",
+          "coreColor": "#FFF2FC",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 2.6
+        },
+        "elemental": {
+          "motif": "royal_blossom_mandala",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#F372D8",
+          "secondaryColor": "#48F8FA",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.28,
+          "spinSpeed": 3.4
+        },
+        "rage": {
+          "motif": "amethyst_crystal_spires",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F6C130",
+          "secondaryColor": "#DF34A4",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.44,
+          "spinSpeed": 4
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Tinh Hà Thánh Hoa · Tối Thượng",
@@ -960,12 +2275,21 @@
         "rageDescVi": "Floracrown trải mạn đà la hoa hoàng kim kết tinh bốn góc bàn ngọc, hội tụ toàn bộ ngọc Hệ Mộc.",
         "rageBoardShape": "corner_sigils",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Thánh Hoa Vĩnh Lạc",
-          "descVi": "Khắc Tinh Ấn Thánh Hoa lên mục tiêu: mỗi ngọc Hệ ghép được khuếch đại cơn mưa tinh thể hồng và giáng đòn kết liễu xuyên giáp.",
-          "ruleKind": "astral_seal",
-          "favoredGem": "elemental"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "royal_blossom_mandala",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#F372D8",
+        "secondaryColor": "#A677F5",
+        "coreColor": "#FFF6FF",
+        "salvoCount": 10,
+        "scaleMul": 1.68,
+        "spinSpeed": 4.6,
+        "skyBackdropTint": "#22113B",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "amethyst_crystal_spires",
+        "quakeMul": 1.68
       }
     },
     {
@@ -976,14 +2300,38 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "left",
-        "headAnchor": [0.35, 0.39],
-        "chestCore": [0.37, 0.72],
-        "weaponGrip": [0.53, 0.85],
-        "weaponTip": [0.22, 0.44],
-        "castEmitter": [0.37, 0.72],
-        "tailTip": [0.92, 0.66],
-        "wingLeftTip": [0.08, 0.44],
-        "wingRightTip": [0.87, 0.31],
+        "headAnchor": [
+          0.35,
+          0.39
+        ],
+        "chestCore": [
+          0.37,
+          0.72
+        ],
+        "weaponGrip": [
+          0.53,
+          0.85
+        ],
+        "weaponTip": [
+          0.22,
+          0.44
+        ],
+        "castEmitter": [
+          0.37,
+          0.72
+        ],
+        "tailTip": [
+          0.92,
+          0.66
+        ],
+        "wingLeftTip": [
+          0.08,
+          0.44
+        ],
+        "wingRightTip": [
+          0.87,
+          0.31
+        ],
         "idleHoverPx": 9,
         "idleBreathHz": 1.36,
         "windupLeanDeg": 12,
@@ -993,9 +2341,36 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "siren_tidal_symphony", "trajectory": "multi_fan_salvo", "primaryColor": "#62EBD9", "secondaryColor": "#EC973C", "coreColor": "#EFFFFC", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.4 },
-        "elemental": { "motif": "solar_phoenix_wings", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#5AEFD9", "secondaryColor": "#BCA3F7", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.90, "spinSpeed": 2.0 },
-        "rage": { "motif": "siren_tidal_symphony", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#8DF5E2", "secondaryColor": "#F28522", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.04, "spinSpeed": 2.4 },
+        "basic": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#62EBD9",
+          "secondaryColor": "#EC973C",
+          "coreColor": "#EFFFFC",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#5AEFD9",
+          "secondaryColor": "#BCA3F7",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.9,
+          "spinSpeed": 2
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#8DF5E2",
+          "secondaryColor": "#F28522",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.04,
+          "spinSpeed": 2.4
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -1016,16 +2391,40 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "left",
-        "headAnchor": [0.16, 0.39],
-        "chestCore": [0.25, 0.58],
-        "weaponGrip": [0.46, 0.80],
-        "weaponTip": [0.44, 0.87],
-        "castEmitter": [0.25, 0.58],
-        "tailTip": [0.90, 0.70],
-        "wingLeftTip": [0.76, 0.14],
-        "wingRightTip": [0.68, 0.29],
+        "headAnchor": [
+          0.16,
+          0.39
+        ],
+        "chestCore": [
+          0.25,
+          0.58
+        ],
+        "weaponGrip": [
+          0.46,
+          0.8
+        ],
+        "weaponTip": [
+          0.44,
+          0.87
+        ],
+        "castEmitter": [
+          0.25,
+          0.58
+        ],
+        "tailTip": [
+          0.9,
+          0.7
+        ],
+        "wingLeftTip": [
+          0.76,
+          0.14
+        ],
+        "wingRightTip": [
+          0.68,
+          0.29
+        ],
         "idleHoverPx": 12,
-        "idleBreathHz": 1.10,
+        "idleBreathHz": 1.1,
         "windupLeanDeg": 15,
         "strikeArcDeg": 24,
         "leapHeightPx": 42,
@@ -1033,10 +2432,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "siren_tidal_symphony", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#5BF3DC", "secondaryColor": "#EE9940", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.95, "spinSpeed": 1.8 },
-        "elemental": { "motif": "solar_phoenix_wings", "trajectory": "multi_fan_salvo", "primaryColor": "#58F0DB", "secondaryColor": "#A79BF0", "coreColor": "#ECFFFD", "salvoCount": 4, "scaleMul": 1.10, "spinSpeed": 2.4 },
-        "rage": { "motif": "siren_tidal_symphony", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#8AF5E3", "secondaryColor": "#E89036", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 3.0 },
-        "ultimate": { "motif": "siren_tidal_symphony", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#5BF3DC", "secondaryColor": "#EE9940", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.42, "spinSpeed": 3.5, "skyBackdropTint": "#0F293B", "atmosphereKind": "deep_sea_siren_sanctuary", "climaxMotif": "solar_phoenix_wings", "quakeMul": 1.30 }
+        "basic": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#5BF3DC",
+          "secondaryColor": "#EE9940",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.95,
+          "spinSpeed": 1.8
+        },
+        "elemental": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#58F0DB",
+          "secondaryColor": "#A79BF0",
+          "coreColor": "#ECFFFD",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.4
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#8AF5E3",
+          "secondaryColor": "#E89036",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 3
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Hải Ngọc Vũ Dực · Thức Tỉnh",
@@ -1045,17 +2471,21 @@
         "rageDescVi": "Crestwind bổ nhào cuốn cơn lốc hải lưu xoáy tròn trên bàn ngọc, hút ngọc Hệ Thủy.",
         "rageBoardShape": "spiral_coil",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Phong Ba Hải Dực",
-          "descVi": "Quét cánh dọc cột ngọc do người chơi chọn, triệu hồi cơn sóng thủy triều nuốt trọn cả cột và nạp đầy năng lượng Hệ.",
-          "ruleKind": "select_col",
-          "favoredGem": "elemental",
-          "boardShape": "col_pierce",
-          "boardAnchor": "richest_gem",
-          "boardMode": "devour_focus",
-          "radius": 1,
-          "count": 2
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "siren_tidal_symphony",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#5BF3DC",
+        "secondaryColor": "#EE9940",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.42,
+        "spinSpeed": 3.5,
+        "skyBackdropTint": "#0F293B",
+        "atmosphereKind": "deep_sea_siren_sanctuary",
+        "climaxMotif": "solar_phoenix_wings",
+        "quakeMul": 1.3
       }
     },
     {
@@ -1066,14 +2496,38 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "left",
-        "headAnchor": [0.15, 0.40],
-        "chestCore": [0.27, 0.63],
-        "weaponGrip": [0.47, 0.82],
-        "weaponTip": [0.47, 0.91],
-        "castEmitter": [0.27, 0.63],
-        "tailTip": [0.91, 0.52],
-        "wingLeftTip": [0.09, 0.16],
-        "wingRightTip": [0.89, 0.14],
+        "headAnchor": [
+          0.15,
+          0.4
+        ],
+        "chestCore": [
+          0.27,
+          0.63
+        ],
+        "weaponGrip": [
+          0.47,
+          0.82
+        ],
+        "weaponTip": [
+          0.47,
+          0.91
+        ],
+        "castEmitter": [
+          0.27,
+          0.63
+        ],
+        "tailTip": [
+          0.91,
+          0.52
+        ],
+        "wingLeftTip": [
+          0.09,
+          0.16
+        ],
+        "wingRightTip": [
+          0.89,
+          0.14
+        ],
         "idleHoverPx": 14,
         "idleBreathHz": 0.88,
         "windupLeanDeg": 18,
@@ -1083,10 +2537,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "solar_phoenix_wings", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#60F5DF", "secondaryColor": "#EC953D", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.12, "spinSpeed": 2.2 },
-        "elemental": { "motif": "siren_tidal_symphony", "trajectory": "multi_fan_salvo", "primaryColor": "#5CF4DD", "secondaryColor": "#B69BF7", "coreColor": "#F0FFFD", "salvoCount": 5, "scaleMul": 1.28, "spinSpeed": 2.9 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#F7B458", "secondaryColor": "#8FF8E4", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.46, "spinSpeed": 3.5 },
-        "ultimate": { "motif": "siren_tidal_symphony", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#60F5DF", "secondaryColor": "#EC953D", "coreColor": "#FFFFFF", "salvoCount": 11, "scaleMul": 1.70, "spinSpeed": 4.2, "skyBackdropTint": "#0B2436", "atmosphereKind": "deep_sea_siren_sanctuary", "climaxMotif": "solar_phoenix_wings", "quakeMul": 1.74 }
+        "basic": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#60F5DF",
+          "secondaryColor": "#EC953D",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#5CF4DD",
+          "secondaryColor": "#B69BF7",
+          "coreColor": "#F0FFFD",
+          "salvoCount": 5,
+          "scaleMul": 1.28,
+          "spinSpeed": 2.9
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#F7B458",
+          "secondaryColor": "#8FF8E4",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.46,
+          "spinSpeed": 3.5
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Bão Triều Thần Dực · Tối Thượng",
@@ -1095,17 +2576,21 @@
         "rageDescVi": "Albatide sải cánh triệu hồi cơn lốc viền ngoài cuốn sạch biên bàn cờ, tích tụ năng lượng và Nộ khí.",
         "rageBoardShape": "border_vortex",
         "rageFocusGem": "mana",
-        "ultimateCard": {
-          "nameVi": "Hải Vương Bão Táp",
-          "descVi": "Gọi Đại Cuồng Phong Hải Lưu xoáy thẳng trung tâm bàn cờ, nuốt và hút sinh lực từ 10 viên ngọc Hệ Thủy.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "elemental",
-          "boardShape": "spiral_coil",
-          "boardAnchor": "center",
-          "boardMode": "siphon_devour",
-          "radius": 3,
-          "count": 10
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "siren_tidal_symphony",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#60F5DF",
+        "secondaryColor": "#EC953D",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.7,
+        "spinSpeed": 4.2,
+        "skyBackdropTint": "#0B2436",
+        "atmosphereKind": "deep_sea_siren_sanctuary",
+        "climaxMotif": "solar_phoenix_wings",
+        "quakeMul": 1.74
       }
     },
     {
@@ -1116,14 +2601,57 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "front",
-        "headAnchor": [0.42, 0.61],
-        "chestCore": [0.44, 0.79],
-        "weaponGrip": [0.44, 0.79],
-        "weaponTip": [0.71, 0.78],
-        "castEmitter": [0.36, 0.52],
+        "headAnchor": [
+          0.42,
+          0.61
+        ],
+        "chestCore": [
+          0.44,
+          0.79
+        ],
+        "weaponGrip": [
+          0.44,
+          0.79
+        ],
+        "weaponTip": [
+          0.71,
+          0.78
+        ],
+        "castEmitter": [
+          0.36,
+          0.52
+        ],
         "detachedParts": [
-          { "id": "ember_wisp_familiar", "box": [0.54, 0.54, 0.89, 0.94], "anchor": [0.71, 0.78], "behavior": "hover_companion", "phaseOffset": 0.0 },
-          { "id": "crown_flame_tail", "box": [0.62, 0.22, 0.72, 0.51], "anchor": [0.67, 0.38], "behavior": "orbit_sigils", "phaseOffset": 1.57 }
+          {
+            "id": "ember_wisp_familiar",
+            "box": [
+              0.54,
+              0.54,
+              0.89,
+              0.94
+            ],
+            "anchor": [
+              0.71,
+              0.78
+            ],
+            "behavior": "hover_companion",
+            "phaseOffset": 0
+          },
+          {
+            "id": "crown_flame_tail",
+            "box": [
+              0.62,
+              0.22,
+              0.72,
+              0.51
+            ],
+            "anchor": [
+              0.67,
+              0.38
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 1.57
+          }
         ],
         "idleHoverPx": 10,
         "idleBreathHz": 1.32,
@@ -1134,9 +2662,36 @@
         "weaponSpinDeg": 40
       },
       "vfx": {
-        "basic": { "motif": "obsidian_crescent_blade", "trajectory": "multi_fan_salvo", "primaryColor": "#FAD243", "secondaryColor": "#6DF2FC", "coreColor": "#FFFCE0", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.8 },
-        "elemental": { "motif": "crescent_moon_starfall", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#FF9724", "secondaryColor": "#28B2E6", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.92, "spinSpeed": 2.3 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "orbital_converge_beams", "primaryColor": "#DF4A16", "secondaryColor": "#FAD243", "coreColor": "#FFF4B8", "salvoCount": 3, "scaleMul": 1.05, "spinSpeed": 2.7 },
+        "basic": {
+          "motif": "obsidian_crescent_blade",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FAD243",
+          "secondaryColor": "#6DF2FC",
+          "coreColor": "#FFFCE0",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1.8
+        },
+        "elemental": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#FF9724",
+          "secondaryColor": "#28B2E6",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.92,
+          "spinSpeed": 2.3
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#DF4A16",
+          "secondaryColor": "#FAD243",
+          "coreColor": "#FFF4B8",
+          "salvoCount": 3,
+          "scaleMul": 1.05,
+          "spinSpeed": 2.7
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -1157,17 +2712,60 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "front",
-        "headAnchor": [0.46, 0.51],
-        "chestCore": [0.51, 0.69],
-        "weaponGrip": [0.67, 0.63],
-        "weaponTip": [0.77, 0.56],
-        "castEmitter": [0.43, 0.40],
+        "headAnchor": [
+          0.46,
+          0.51
+        ],
+        "chestCore": [
+          0.51,
+          0.69
+        ],
+        "weaponGrip": [
+          0.67,
+          0.63
+        ],
+        "weaponTip": [
+          0.77,
+          0.56
+        ],
+        "castEmitter": [
+          0.43,
+          0.4
+        ],
         "detachedParts": [
-          { "id": "ember_wisp_familiar", "box": [0.12, 0.49, 0.37, 0.89], "anchor": [0.25, 0.73], "behavior": "hover_companion", "phaseOffset": 0.0 },
-          { "id": "solar_flame_arc", "box": [0.64, 0.35, 0.91, 0.71], "anchor": [0.77, 0.56], "behavior": "orbit_sigils", "phaseOffset": 3.14 }
+          {
+            "id": "ember_wisp_familiar",
+            "box": [
+              0.12,
+              0.49,
+              0.37,
+              0.89
+            ],
+            "anchor": [
+              0.25,
+              0.73
+            ],
+            "behavior": "hover_companion",
+            "phaseOffset": 0
+          },
+          {
+            "id": "solar_flame_arc",
+            "box": [
+              0.64,
+              0.35,
+              0.91,
+              0.71
+            ],
+            "anchor": [
+              0.77,
+              0.56
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 11,
-        "idleBreathHz": 1.10,
+        "idleBreathHz": 1.1,
         "windupLeanDeg": 12,
         "strikeArcDeg": 20,
         "leapHeightPx": 26,
@@ -1175,10 +2773,37 @@
         "weaponSpinDeg": 65
       },
       "vfx": {
-        "basic": { "motif": "obsidian_crescent_blade", "trajectory": "multi_fan_salvo", "primaryColor": "#FFD44F", "secondaryColor": "#6CEBFF", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.95, "spinSpeed": 2.4 },
-        "elemental": { "motif": "crescent_moon_starfall", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#EE9A22", "secondaryColor": "#4694F2", "coreColor": "#FFFCE0", "salvoCount": 4, "scaleMul": 1.10, "spinSpeed": 3.0 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "orbital_converge_beams", "primaryColor": "#DF4815", "secondaryColor": "#FFD44F", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 3.4 },
-        "ultimate": { "motif": "obsidian_crescent_blade", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#FF8C1F", "secondaryColor": "#6CEBFF", "coreColor": "#FFF8D0", "salvoCount": 8, "scaleMul": 1.42, "spinSpeed": 4.0, "skyBackdropTint": "#2B1520", "atmosphereKind": "molten_hellfire_rift", "climaxMotif": "crescent_moon_starfall", "quakeMul": 1.32 }
+        "basic": {
+          "motif": "obsidian_crescent_blade",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FFD44F",
+          "secondaryColor": "#6CEBFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.95,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#EE9A22",
+          "secondaryColor": "#4694F2",
+          "coreColor": "#FFFCE0",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 3
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#DF4815",
+          "secondaryColor": "#FFD44F",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 3.4
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Hỏa Linh Song Nguyệt · Thức Tỉnh",
@@ -1187,17 +2812,21 @@
         "rageDescVi": "Embersickle phóng hai luồng lửa cong chém chữ X cắt ngang bàn cờ, gom ngọc Khiên và Hệ Hỏa.",
         "rageBoardShape": "x_slash",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Hổ Phách Hỏa Nguyệt",
-          "descVi": "Triệu hồi nhật thực song hỏa săn lùng tới 7 viên ngọc Khiên và chuyển hóa thành nguồn năng lượng Hỏa hộ thân.",
-          "ruleKind": "auto_gem_hunt",
-          "favoredGem": "shield",
-          "boardShape": "gem_hunt",
-          "boardAnchor": "caster_flank",
-          "boardMode": "transmute",
-          "radius": 1,
-          "count": 7
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "obsidian_crescent_blade",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#FF8C1F",
+        "secondaryColor": "#6CEBFF",
+        "coreColor": "#FFF8D0",
+        "salvoCount": 8,
+        "scaleMul": 1.42,
+        "spinSpeed": 4,
+        "skyBackdropTint": "#2B1520",
+        "atmosphereKind": "molten_hellfire_rift",
+        "climaxMotif": "crescent_moon_starfall",
+        "quakeMul": 1.32
       }
     },
     {
@@ -1208,14 +2837,57 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "front",
-        "headAnchor": [0.49, 0.40],
-        "chestCore": [0.48, 0.55],
-        "weaponGrip": [0.68, 0.56],
-        "weaponTip": [0.76, 0.54],
-        "castEmitter": [0.49, 0.31],
+        "headAnchor": [
+          0.49,
+          0.4
+        ],
+        "chestCore": [
+          0.48,
+          0.55
+        ],
+        "weaponGrip": [
+          0.68,
+          0.56
+        ],
+        "weaponTip": [
+          0.76,
+          0.54
+        ],
+        "castEmitter": [
+          0.49,
+          0.31
+        ],
         "detachedParts": [
-          { "id": "left_corona_sickle", "box": [0.08, 0.37, 0.35, 0.71], "anchor": [0.24, 0.60], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "right_corona_sickle", "box": [0.63, 0.28, 0.91, 0.64], "anchor": [0.75, 0.54], "behavior": "orbit_sigils", "phaseOffset": 3.14 }
+          {
+            "id": "left_corona_sickle",
+            "box": [
+              0.08,
+              0.37,
+              0.35,
+              0.71
+            ],
+            "anchor": [
+              0.24,
+              0.6
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "right_corona_sickle",
+            "box": [
+              0.63,
+              0.28,
+              0.91,
+              0.64
+            ],
+            "anchor": [
+              0.75,
+              0.54
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 14,
         "idleBreathHz": 0.88,
@@ -1226,10 +2898,37 @@
         "weaponSpinDeg": 100
       },
       "vfx": {
-        "basic": { "motif": "obsidian_crescent_blade", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#FF6B1A", "secondaryColor": "#6AEBF8", "coreColor": "#FFFCE0", "salvoCount": 3, "scaleMul": 1.12, "spinSpeed": 3.0 },
-        "elemental": { "motif": "crescent_moon_starfall", "trajectory": "orbital_converge_beams", "primaryColor": "#FFE85E", "secondaryColor": "#3DA4F2", "coreColor": "#FFFFFF", "salvoCount": 5, "scaleMul": 1.28, "spinSpeed": 3.6 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#F5C13A", "secondaryColor": "#FF6B1A", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.46, "spinSpeed": 4.2 },
-        "ultimate": { "motif": "obsidian_crescent_blade", "trajectory": "orbital_converge_beams", "primaryColor": "#FF6B1A", "secondaryColor": "#6AEBF8", "coreColor": "#FFFFFF", "salvoCount": 11, "scaleMul": 1.70, "spinSpeed": 4.8, "skyBackdropTint": "#24112B", "atmosphereKind": "yin_yang_eclipse", "climaxMotif": "solar_phoenix_wings", "quakeMul": 1.74 }
+        "basic": {
+          "motif": "obsidian_crescent_blade",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#FF6B1A",
+          "secondaryColor": "#6AEBF8",
+          "coreColor": "#FFFCE0",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 3
+        },
+        "elemental": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFE85E",
+          "secondaryColor": "#3DA4F2",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.28,
+          "spinSpeed": 3.6
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#F5C13A",
+          "secondaryColor": "#FF6B1A",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.46,
+          "spinSpeed": 4.2
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Nhật Nguyệt Phần Thiên · Tối Thượng",
@@ -1238,13 +2937,21 @@
         "rageDescVi": "Solarcrescent cuộn đôi dải lửa mặt trời càn quét hình thoi lớn tại bàn cờ, hút cạn tinh hoa Hệ Hỏa.",
         "rageBoardShape": "diamond_burst",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Nhật Nguyệt Phần Thiên",
-          "descVi": "Vào Thế Nhật Nguyệt: mỗi ngọc Hệ hoặc Năng Lượng ghép được tích tầng lửa nhật thực, bùng nổ cú chém xuyên giáp hủy diệt.",
-          "ruleKind": "inner_qi_stance",
-          "favoredGem": "elemental",
-          "altGem": "mana"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "obsidian_crescent_blade",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#FF6B1A",
+        "secondaryColor": "#6AEBF8",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.7,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#24112B",
+        "atmosphereKind": "yin_yang_eclipse",
+        "climaxMotif": "solar_phoenix_wings",
+        "quakeMul": 1.74
       }
     },
     {
@@ -1255,11 +2962,26 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "right",
-        "headAnchor": [0.55, 0.48],
-        "chestCore": [0.59, 0.72],
-        "weaponGrip": [0.73, 0.67],
-        "weaponTip": [0.75, 0.64],
-        "castEmitter": [0.61, 0.35],
+        "headAnchor": [
+          0.55,
+          0.48
+        ],
+        "chestCore": [
+          0.59,
+          0.72
+        ],
+        "weaponGrip": [
+          0.73,
+          0.67
+        ],
+        "weaponTip": [
+          0.75,
+          0.64
+        ],
+        "castEmitter": [
+          0.61,
+          0.35
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.32,
         "windupLeanDeg": 13,
@@ -1269,9 +2991,36 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "blazing_dragon_fist", "trajectory": "melee_arc_cleave", "primaryColor": "#55B8FA", "secondaryColor": "#C82545", "coreColor": "#EBFBFF", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.2 },
-        "elemental": { "motif": "nine_tail_frost_fox", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#8CF0FF", "secondaryColor": "#2874EE", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.92, "spinSpeed": 1.8 },
-        "rage": { "motif": "blazing_dragon_fist", "trajectory": "ground_erupting_wave", "primaryColor": "#55B8FA", "secondaryColor": "#EDB62E", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.05, "spinSpeed": 2.2 },
+        "basic": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#55B8FA",
+          "secondaryColor": "#C82545",
+          "coreColor": "#EBFBFF",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1.2
+        },
+        "elemental": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#8CF0FF",
+          "secondaryColor": "#2874EE",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.92,
+          "spinSpeed": 1.8
+        },
+        "rage": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#55B8FA",
+          "secondaryColor": "#EDB62E",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.05,
+          "spinSpeed": 2.2
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -1292,11 +3041,26 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "right",
-        "headAnchor": [0.57, 0.45],
-        "chestCore": [0.58, 0.71],
-        "weaponGrip": [0.73, 0.64],
-        "weaponTip": [0.77, 0.60],
-        "castEmitter": [0.64, 0.31],
+        "headAnchor": [
+          0.57,
+          0.45
+        ],
+        "chestCore": [
+          0.58,
+          0.71
+        ],
+        "weaponGrip": [
+          0.73,
+          0.64
+        ],
+        "weaponTip": [
+          0.77,
+          0.6
+        ],
+        "castEmitter": [
+          0.64,
+          0.31
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.12,
         "windupLeanDeg": 16,
@@ -1306,10 +3070,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "blazing_dragon_fist", "trajectory": "melee_arc_cleave", "primaryColor": "#5CEBFF", "secondaryColor": "#3588F5", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.96, "spinSpeed": 1.6 },
-        "elemental": { "motif": "nine_tail_frost_fox", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#3588F5", "secondaryColor": "#C72442", "coreColor": "#E8FFFF", "salvoCount": 4, "scaleMul": 1.10, "spinSpeed": 2.2 },
-        "rage": { "motif": "blazing_dragon_fist", "trajectory": "ground_erupting_wave", "primaryColor": "#5CEBFF", "secondaryColor": "#8B9CB5", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 2.7 },
-        "ultimate": { "motif": "blazing_dragon_fist", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#5CEBFF", "secondaryColor": "#226EEB", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.42, "spinSpeed": 3.2, "skyBackdropTint": "#0F1E3F", "atmosphereKind": "nine_tail_blizzard_moon", "climaxMotif": "nine_tail_frost_fox", "quakeMul": 1.34 }
+        "basic": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#5CEBFF",
+          "secondaryColor": "#3588F5",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 1.6
+        },
+        "elemental": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#3588F5",
+          "secondaryColor": "#C72442",
+          "coreColor": "#E8FFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.2
+        },
+        "rage": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#5CEBFF",
+          "secondaryColor": "#8B9CB5",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 2.7
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Song Hỏa Lang Hồn · Thức Tỉnh",
@@ -1318,17 +3109,21 @@
         "rageDescVi": "Azurfang vung song chưởng linh hỏa cắt hình nanh sói trên bàn cờ, gom ngọc Kiếm dồi dào.",
         "rageBoardShape": "caret_fang",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Lam Viêm Liên Trảo",
-          "descVi": "Lao chớp nhoáng qua điểm tấn công dày đặc nhất, tung liên hoàn lam trảo càn quét vùng vuông và nạp mạnh Kiếm khí.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "sword",
-          "boardShape": "square_crater",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 9
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "blazing_dragon_fist",
+        "trajectory": "zigzag_phantom_blitz",
+        "primaryColor": "#5CEBFF",
+        "secondaryColor": "#226EEB",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.42,
+        "spinSpeed": 3.2,
+        "skyBackdropTint": "#0F1E3F",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "nine_tail_frost_fox",
+        "quakeMul": 1.34
       }
     },
     {
@@ -1339,12 +3134,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "right",
-        "headAnchor": [0.60, 0.36],
-        "chestCore": [0.60, 0.52],
-        "weaponGrip": [0.66, 0.58],
-        "weaponTip": [0.87, 0.47],
-        "castEmitter": [0.62, 0.28],
-        "tailTip": [0.12, 0.49],
+        "headAnchor": [
+          0.6,
+          0.36
+        ],
+        "chestCore": [
+          0.6,
+          0.52
+        ],
+        "weaponGrip": [
+          0.66,
+          0.58
+        ],
+        "weaponTip": [
+          0.87,
+          0.47
+        ],
+        "castEmitter": [
+          0.62,
+          0.28
+        ],
+        "tailTip": [
+          0.12,
+          0.49
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.92,
         "windupLeanDeg": 19,
@@ -1354,10 +3167,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "blazing_dragon_fist", "trajectory": "melee_arc_cleave", "primaryColor": "#53EBFF", "secondaryColor": "#2C7EF0", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.14, "spinSpeed": 2.0 },
-        "elemental": { "motif": "nine_tail_frost_fox", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#4BD8FF", "secondaryColor": "#C3263E", "coreColor": "#ECFFFF", "salvoCount": 5, "scaleMul": 1.30, "spinSpeed": 2.7 },
-        "rage": { "motif": "blazing_dragon_fist", "trajectory": "ground_erupting_wave", "primaryColor": "#59E9FF", "secondaryColor": "#E3B542", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.48, "spinSpeed": 3.3 },
-        "ultimate": { "motif": "blazing_dragon_fist", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#53EBFF", "secondaryColor": "#2E83F5", "coreColor": "#FFFFFF", "salvoCount": 11, "scaleMul": 1.72, "spinSpeed": 3.8, "skyBackdropTint": "#0C193A", "atmosphereKind": "nine_tail_blizzard_moon", "climaxMotif": "nine_tail_frost_fox", "quakeMul": 1.76 }
+        "basic": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#53EBFF",
+          "secondaryColor": "#2C7EF0",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.14,
+          "spinSpeed": 2
+        },
+        "elemental": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#4BD8FF",
+          "secondaryColor": "#C3263E",
+          "coreColor": "#ECFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.3,
+          "spinSpeed": 2.7
+        },
+        "rage": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#59E9FF",
+          "secondaryColor": "#E3B542",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.48,
+          "spinSpeed": 3.3
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Thương Lang Thủy Phách · Tối Thượng",
@@ -1366,13 +3206,21 @@
         "rageDescVi": "Aetherwolf tung cú vồ lam hỏa tạo vết chém chữ X xé đôi bàn ngọc, gom Nộ khí cho chuỗi đòn sát thủ.",
         "rageBoardShape": "x_slash",
         "rageFocusGem": "rage",
-        "ultimateCard": {
-          "nameVi": "Thương Lang Thủy Phách",
-          "descVi": "Vào Thế Nội Khí Thương Lang: mỗi ngọc Kiếm hoặc Nộ ghép được tăng sức mạnh vuốt băng lửa và kích hoạt cú xé kết liễu xuyên giáp.",
-          "ruleKind": "inner_qi_stance",
-          "favoredGem": "sword",
-          "altGem": "rage"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "blazing_dragon_fist",
+        "trajectory": "zigzag_phantom_blitz",
+        "primaryColor": "#53EBFF",
+        "secondaryColor": "#2E83F5",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.72,
+        "spinSpeed": 3.8,
+        "skyBackdropTint": "#0C193A",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "nine_tail_frost_fox",
+        "quakeMul": 1.76
       }
     },
     {
@@ -1383,15 +3231,72 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.55, 0.49],
-        "chestCore": [0.59, 0.63],
-        "weaponGrip": [0.50, 0.61],
-        "weaponTip": [0.60, 0.63],
-        "castEmitter": [0.58, 0.43],
+        "headAnchor": [
+          0.55,
+          0.49
+        ],
+        "chestCore": [
+          0.59,
+          0.63
+        ],
+        "weaponGrip": [
+          0.5,
+          0.61
+        ],
+        "weaponTip": [
+          0.6,
+          0.63
+        ],
+        "castEmitter": [
+          0.58,
+          0.43
+        ],
         "detachedParts": [
-          { "id": "left_ring_star", "box": [0.08, 0.75, 0.24, 0.89], "anchor": [0.16, 0.82], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "right_ring_star", "box": [0.78, 0.68, 0.92, 0.82], "anchor": [0.85, 0.75], "behavior": "orbit_sigils", "phaseOffset": 2.09 },
-          { "id": "bottom_lime_star", "box": [0.63, 0.78, 0.79, 0.94], "anchor": [0.71, 0.86], "behavior": "orbit_sigils", "phaseOffset": 4.19 }
+          {
+            "id": "left_ring_star",
+            "box": [
+              0.08,
+              0.75,
+              0.24,
+              0.89
+            ],
+            "anchor": [
+              0.16,
+              0.82
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "right_ring_star",
+            "box": [
+              0.78,
+              0.68,
+              0.92,
+              0.82
+            ],
+            "anchor": [
+              0.85,
+              0.75
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 2.09
+          },
+          {
+            "id": "bottom_lime_star",
+            "box": [
+              0.63,
+              0.78,
+              0.79,
+              0.94
+            ],
+            "anchor": [
+              0.71,
+              0.86
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 4.19
+          }
         ],
         "idleHoverPx": 11,
         "idleBreathHz": 1.38,
@@ -1402,9 +3307,36 @@
         "weaponSpinDeg": 90
       },
       "vfx": {
-        "basic": { "motif": "crescent_moon_starfall", "trajectory": "multi_fan_salvo", "primaryColor": "#FF9924", "secondaryColor": "#38CCF5", "coreColor": "#FFFCE0", "salvoCount": 2, "scaleMul": 0.80, "spinSpeed": 2.2 },
-        "elemental": { "motif": "crescent_moon_starfall", "trajectory": "orbital_converge_beams", "primaryColor": "#FFE46B", "secondaryColor": "#90E82E", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 0.90, "spinSpeed": 2.8 },
-        "rage": { "motif": "crescent_moon_starfall", "trajectory": "sky_drop_colossus", "primaryColor": "#EA4B28", "secondaryColor": "#FFE46B", "coreColor": "#FFF8D6", "salvoCount": 4, "scaleMul": 1.04, "spinSpeed": 3.2 },
+        "basic": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FF9924",
+          "secondaryColor": "#38CCF5",
+          "coreColor": "#FFFCE0",
+          "salvoCount": 2,
+          "scaleMul": 0.8,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFE46B",
+          "secondaryColor": "#90E82E",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 0.9,
+          "spinSpeed": 2.8
+        },
+        "rage": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#EA4B28",
+          "secondaryColor": "#FFE46B",
+          "coreColor": "#FFF8D6",
+          "salvoCount": 4,
+          "scaleMul": 1.04,
+          "spinSpeed": 3.2
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -1425,15 +3357,61 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.59, 0.48],
-        "chestCore": [0.63, 0.65],
-        "weaponGrip": [0.55, 0.64],
-        "weaponTip": [0.64, 0.65],
-        "castEmitter": [0.63, 0.42],
-        "tailTip": [0.49, 0.84],
+        "headAnchor": [
+          0.59,
+          0.48
+        ],
+        "chestCore": [
+          0.63,
+          0.65
+        ],
+        "weaponGrip": [
+          0.55,
+          0.64
+        ],
+        "weaponTip": [
+          0.64,
+          0.65
+        ],
+        "castEmitter": [
+          0.63,
+          0.42
+        ],
+        "tailTip": [
+          0.49,
+          0.84
+        ],
         "detachedParts": [
-          { "id": "left_orbit_star", "box": [0.07, 0.70, 0.23, 0.86], "anchor": [0.15, 0.78], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "right_orbit_star", "box": [0.81, 0.63, 0.93, 0.79], "anchor": [0.87, 0.71], "behavior": "orbit_sigils", "phaseOffset": 3.14 }
+          {
+            "id": "left_orbit_star",
+            "box": [
+              0.07,
+              0.7,
+              0.23,
+              0.86
+            ],
+            "anchor": [
+              0.15,
+              0.78
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "right_orbit_star",
+            "box": [
+              0.81,
+              0.63,
+              0.93,
+              0.79
+            ],
+            "anchor": [
+              0.87,
+              0.71
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 12,
         "idleBreathHz": 1.14,
@@ -1444,10 +3422,37 @@
         "weaponSpinDeg": 120
       },
       "vfx": {
-        "basic": { "motif": "crescent_moon_starfall", "trajectory": "multi_fan_salvo", "primaryColor": "#FFD84B", "secondaryColor": "#48D6FF", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 0.95, "spinSpeed": 2.8 },
-        "elemental": { "motif": "crescent_moon_starfall", "trajectory": "orbital_converge_beams", "primaryColor": "#F28E1C", "secondaryColor": "#9CE838", "coreColor": "#FFFCE6", "salvoCount": 4, "scaleMul": 1.10, "spinSpeed": 3.4 },
-        "rage": { "motif": "crescent_moon_starfall", "trajectory": "sky_drop_colossus", "primaryColor": "#F06E28", "secondaryColor": "#FFD84B", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 4.0 },
-        "ultimate": { "motif": "crescent_moon_starfall", "trajectory": "sky_drop_colossus", "primaryColor": "#FFD84B", "secondaryColor": "#48D6FF", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.42, "spinSpeed": 4.4, "skyBackdropTint": "#1E1945", "atmosphereKind": "heavens_cloud_palace", "climaxMotif": "crescent_moon_starfall", "quakeMul": 1.30 }
+        "basic": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FFD84B",
+          "secondaryColor": "#48D6FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 0.95,
+          "spinSpeed": 2.8
+        },
+        "elemental": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F28E1C",
+          "secondaryColor": "#9CE838",
+          "coreColor": "#FFFCE6",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 3.4
+        },
+        "rage": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#F06E28",
+          "secondaryColor": "#FFD84B",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 4
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Tinh Thố Ngự Nguyệt · Thức Tỉnh",
@@ -1456,17 +3461,21 @@
         "rageDescVi": "Lunahop tung sao pha lê tỏa tám hướng trên bàn cờ, hút gọn ngọc Năng Lượng.",
         "rageBoardShape": "starburst8",
         "rageFocusGem": "mana",
-        "ultimateCard": {
-          "nameVi": "Nguyệt Quang Tinh Bộc",
-          "descVi": "Phóng hai ngôi sao quỹ đạo truy tìm tới 8 viên ngọc Năng Lượng và chuyển hóa thành tinh hỏa bùng nổ.",
-          "ruleKind": "auto_gem_hunt",
-          "favoredGem": "mana",
-          "boardShape": "gem_hunt",
-          "boardAnchor": "caster_flank",
-          "boardMode": "transmute",
-          "radius": 1,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "crescent_moon_starfall",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#FFD84B",
+        "secondaryColor": "#48D6FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.42,
+        "spinSpeed": 4.4,
+        "skyBackdropTint": "#1E1945",
+        "atmosphereKind": "heavens_cloud_palace",
+        "climaxMotif": "crescent_moon_starfall",
+        "quakeMul": 1.3
       }
     },
     {
@@ -1477,16 +3486,76 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.53, 0.42],
-        "chestCore": [0.56, 0.59],
-        "weaponGrip": [0.68, 0.51],
-        "weaponTip": [0.76, 0.38],
-        "castEmitter": [0.55, 0.36],
-        "tailTip": [0.38, 0.65],
+        "headAnchor": [
+          0.53,
+          0.42
+        ],
+        "chestCore": [
+          0.56,
+          0.59
+        ],
+        "weaponGrip": [
+          0.68,
+          0.51
+        ],
+        "weaponTip": [
+          0.76,
+          0.38
+        ],
+        "castEmitter": [
+          0.55,
+          0.36
+        ],
+        "tailTip": [
+          0.38,
+          0.65
+        ],
         "detachedParts": [
-          { "id": "astral_lead_star", "box": [0.67, 0.28, 0.86, 0.47], "anchor": [0.76, 0.38], "behavior": "orbit_sigils", "phaseOffset": 0.0 },
-          { "id": "astral_upper_star", "box": [0.81, 0.25, 0.89, 0.33], "anchor": [0.85, 0.29], "behavior": "orbit_sigils", "phaseOffset": 2.09 },
-          { "id": "astral_lower_star", "box": [0.79, 0.48, 0.86, 0.55], "anchor": [0.82, 0.52], "behavior": "orbit_sigils", "phaseOffset": 4.19 }
+          {
+            "id": "astral_lead_star",
+            "box": [
+              0.67,
+              0.28,
+              0.86,
+              0.47
+            ],
+            "anchor": [
+              0.76,
+              0.38
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "astral_upper_star",
+            "box": [
+              0.81,
+              0.25,
+              0.89,
+              0.33
+            ],
+            "anchor": [
+              0.85,
+              0.29
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 2.09
+          },
+          {
+            "id": "astral_lower_star",
+            "box": [
+              0.79,
+              0.48,
+              0.86,
+              0.55
+            ],
+            "anchor": [
+              0.82,
+              0.52
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 4.19
+          }
         ],
         "idleHoverPx": 14,
         "idleBreathHz": 0.94,
@@ -1497,10 +3566,37 @@
         "weaponSpinDeg": 160
       },
       "vfx": {
-        "basic": { "motif": "crescent_moon_starfall", "trajectory": "multi_fan_salvo", "primaryColor": "#FAD452", "secondaryColor": "#4EEEF5", "coreColor": "#FFFFFF", "salvoCount": 4, "scaleMul": 1.12, "spinSpeed": 3.4 },
-        "elemental": { "motif": "crescent_moon_starfall", "trajectory": "orbital_converge_beams", "primaryColor": "#F57828", "secondaryColor": "#8FFFFF", "coreColor": "#FFFDE6", "salvoCount": 6, "scaleMul": 1.28, "spinSpeed": 4.0 },
-        "rage": { "motif": "crescent_moon_starfall", "trajectory": "sky_drop_colossus", "primaryColor": "#FAD452", "secondaryColor": "#9CE842", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.46, "spinSpeed": 4.6 },
-        "ultimate": { "motif": "crescent_moon_starfall", "trajectory": "sky_drop_colossus", "primaryColor": "#FAD452", "secondaryColor": "#4EEEF5", "coreColor": "#FFFFFF", "salvoCount": 12, "scaleMul": 1.72, "spinSpeed": 5.2, "skyBackdropTint": "#181442", "atmosphereKind": "aurora_prism_firmament", "climaxMotif": "crescent_moon_starfall", "quakeMul": 1.70 }
+        "basic": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FAD452",
+          "secondaryColor": "#4EEEF5",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.12,
+          "spinSpeed": 3.4
+        },
+        "elemental": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F57828",
+          "secondaryColor": "#8FFFFF",
+          "coreColor": "#FFFDE6",
+          "salvoCount": 6,
+          "scaleMul": 1.28,
+          "spinSpeed": 4
+        },
+        "rage": {
+          "motif": "crescent_moon_starfall",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FAD452",
+          "secondaryColor": "#9CE842",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.46,
+          "spinSpeed": 4.6
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Thiên Hà Ngự Nguyệt · Tối Thượng",
@@ -1509,17 +3605,21 @@
         "rageDescVi": "Astralhare phóng bốn ngôi sao pha lê trấn giữ bốn góc bàn ngọc, gom trọn Năng Lượng cho tuyệt kỹ.",
         "rageBoardShape": "corner_sigils",
         "rageFocusGem": "mana",
-        "ultimateCard": {
-          "nameVi": "Thiên Hà Hỏa Thố",
-          "descVi": "Chọn 1 hàng ngang để giáng cơn mưa sao băng từ vầng trăng vàng, càn quét 2 hàng liền kề và tích tụ Nộ khí rực cháy.",
-          "ruleKind": "select_row",
-          "favoredGem": "rage",
-          "boardShape": "row_sweep",
-          "boardAnchor": "center",
-          "boardMode": "devour",
-          "radius": 1,
-          "count": 2
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "crescent_moon_starfall",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#FAD452",
+        "secondaryColor": "#4EEEF5",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.72,
+        "spinSpeed": 5.2,
+        "skyBackdropTint": "#181442",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "crescent_moon_starfall",
+        "quakeMul": 1.7
       }
     },
     {
@@ -1530,12 +3630,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "left",
-        "headAnchor": [0.45, 0.54],
-        "chestCore": [0.47, 0.72],
-        "weaponGrip": [0.30, 0.74],
-        "weaponTip": [0.24, 0.76],
-        "castEmitter": [0.47, 0.45],
-        "tailTip": [0.87, 0.70],
+        "headAnchor": [
+          0.45,
+          0.54
+        ],
+        "chestCore": [
+          0.47,
+          0.72
+        ],
+        "weaponGrip": [
+          0.3,
+          0.74
+        ],
+        "weaponTip": [
+          0.24,
+          0.76
+        ],
+        "castEmitter": [
+          0.47,
+          0.45
+        ],
+        "tailTip": [
+          0.87,
+          0.7
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.36,
         "windupLeanDeg": 14,
@@ -1545,9 +3663,36 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "blazing_dragon_fist", "trajectory": "melee_arc_cleave", "primaryColor": "#3AF4FF", "secondaryColor": "#FAD13C", "coreColor": "#FFFFFF", "salvoCount": 1, "scaleMul": 0.82, "spinSpeed": 1.5 },
-        "elemental": { "motif": "celestial_star_lance", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#187AF2", "secondaryColor": "#E03142", "coreColor": "#E8FFFF", "salvoCount": 2, "scaleMul": 0.92, "spinSpeed": 2.1 },
-        "rage": { "motif": "blazing_dragon_fist", "trajectory": "escalating_cannon_barrage", "primaryColor": "#3AF4FF", "secondaryColor": "#E03142", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.05, "spinSpeed": 2.6 },
+        "basic": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#3AF4FF",
+          "secondaryColor": "#FAD13C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 1,
+          "scaleMul": 0.82,
+          "spinSpeed": 1.5
+        },
+        "elemental": {
+          "motif": "celestial_star_lance",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#187AF2",
+          "secondaryColor": "#E03142",
+          "coreColor": "#E8FFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.92,
+          "spinSpeed": 2.1
+        },
+        "rage": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#3AF4FF",
+          "secondaryColor": "#E03142",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.05,
+          "spinSpeed": 2.6
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -1568,12 +3713,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "left",
-        "headAnchor": [0.39, 0.50],
-        "chestCore": [0.42, 0.69],
-        "weaponGrip": [0.29, 0.71],
-        "weaponTip": [0.25, 0.70],
-        "castEmitter": [0.37, 0.42],
-        "tailTip": [0.78, 0.53],
+        "headAnchor": [
+          0.39,
+          0.5
+        ],
+        "chestCore": [
+          0.42,
+          0.69
+        ],
+        "weaponGrip": [
+          0.29,
+          0.71
+        ],
+        "weaponTip": [
+          0.25,
+          0.7
+        ],
+        "castEmitter": [
+          0.37,
+          0.42
+        ],
+        "tailTip": [
+          0.78,
+          0.53
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.14,
         "windupLeanDeg": 16,
@@ -1583,10 +3746,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "blazing_dragon_fist", "trajectory": "melee_arc_cleave", "primaryColor": "#33F0FF", "secondaryColor": "#DE2E3E", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.96, "spinSpeed": 2.0 },
-        "elemental": { "motif": "celestial_star_lance", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#1576F0", "secondaryColor": "#FAD13C", "coreColor": "#E5FFFF", "salvoCount": 4, "scaleMul": 1.12, "spinSpeed": 2.6 },
-        "rage": { "motif": "blazing_dragon_fist", "trajectory": "escalating_cannon_barrage", "primaryColor": "#33F0FF", "secondaryColor": "#52BCEF", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 3.2 },
-        "ultimate": { "motif": "celestial_star_lance", "trajectory": "escalating_cannon_barrage", "primaryColor": "#33F0FF", "secondaryColor": "#DE2E3E", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.44, "spinSpeed": 3.8, "skyBackdropTint": "#101E42", "atmosphereKind": "cyber_orbital_grid", "climaxMotif": "blazing_dragon_fist", "quakeMul": 1.36 }
+        "basic": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#33F0FF",
+          "secondaryColor": "#DE2E3E",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 2
+        },
+        "elemental": {
+          "motif": "celestial_star_lance",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#1576F0",
+          "secondaryColor": "#FAD13C",
+          "coreColor": "#E5FFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.12,
+          "spinSpeed": 2.6
+        },
+        "rage": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#33F0FF",
+          "secondaryColor": "#52BCEF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 3.2
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Vương Miện Chữ V · Thức Tỉnh",
@@ -1595,13 +3785,21 @@
         "rageDescVi": "Starcrest giáng mưa nắm đấm quang tử xuống bàn cờ, thu gom Khiên phòng thủ kiên cố.",
         "rageBoardShape": "meteor_rain",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Tinh Thần Liên Kích",
-          "descVi": "Vào Nội Khí Thế Tân Tinh: tích tầng theo ngọc Khiên và Kiếm, khuếch đại công thủ và tung cú đấm sao chổi xuyên giáp.",
-          "ruleKind": "inner_qi_stance",
-          "favoredGem": "shield",
-          "altGem": "sword"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "celestial_star_lance",
+        "trajectory": "escalating_cannon_barrage",
+        "primaryColor": "#33F0FF",
+        "secondaryColor": "#DE2E3E",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.44,
+        "spinSpeed": 3.8,
+        "skyBackdropTint": "#101E42",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "blazing_dragon_fist",
+        "quakeMul": 1.36
       }
     },
     {
@@ -1612,12 +3810,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "left",
-        "headAnchor": [0.40, 0.42],
-        "chestCore": [0.46, 0.55],
-        "weaponGrip": [0.25, 0.54],
-        "weaponTip": [0.13, 0.57],
-        "castEmitter": [0.40, 0.36],
-        "tailTip": [0.87, 0.63],
+        "headAnchor": [
+          0.4,
+          0.42
+        ],
+        "chestCore": [
+          0.46,
+          0.55
+        ],
+        "weaponGrip": [
+          0.25,
+          0.54
+        ],
+        "weaponTip": [
+          0.13,
+          0.57
+        ],
+        "castEmitter": [
+          0.4,
+          0.36
+        ],
+        "tailTip": [
+          0.87,
+          0.63
+        ],
         "idleHoverPx": 2,
         "idleBreathHz": 0.94,
         "windupLeanDeg": 20,
@@ -1627,10 +3843,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "blazing_dragon_fist", "trajectory": "melee_arc_cleave", "primaryColor": "#5CEBFF", "secondaryColor": "#CE323B", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.14, "spinSpeed": 2.4 },
-        "elemental": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#36F2FF", "secondaryColor": "#E5AC2A", "coreColor": "#ECFFFF", "salvoCount": 5, "scaleMul": 1.30, "spinSpeed": 3.1 },
-        "rage": { "motif": "blazing_dragon_fist", "trajectory": "escalating_cannon_barrage", "primaryColor": "#68E8FF", "secondaryColor": "#DC2A3C", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.48, "spinSpeed": 3.8 },
-        "ultimate": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#36F2FF", "secondaryColor": "#E5AC2A", "coreColor": "#FFFFFF", "salvoCount": 12, "scaleMul": 1.74, "spinSpeed": 4.5, "skyBackdropTint": "#0C183D", "atmosphereKind": "cyber_orbital_grid", "climaxMotif": "blazing_dragon_fist", "quakeMul": 1.80 }
+        "basic": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#5CEBFF",
+          "secondaryColor": "#CE323B",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.14,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "celestial_star_lance",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#36F2FF",
+          "secondaryColor": "#E5AC2A",
+          "coreColor": "#ECFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.3,
+          "spinSpeed": 3.1
+        },
+        "rage": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#68E8FF",
+          "secondaryColor": "#DC2A3C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.48,
+          "spinSpeed": 3.8
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Siêu Tân Tinh Hạch · Tối Thượng",
@@ -1639,17 +3882,21 @@
         "rageDescVi": "Novastriker phóng chưởng lực sao băng nổ tám hướng từ tâm bàn cờ, thu gom tối đa ngọc Hệ Kim.",
         "rageBoardShape": "starburst8",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Siêu Tân Tinh Phá",
-          "descVi": "Chọn 1 vùng trên bàn ngọc để giáng chưởng lực siêu tân tinh tạo dấu thập khổng lồ, càn quét 10 ngọc và gieo mầm Hệ Kim.",
-          "ruleKind": "select_zone",
-          "favoredGem": "elemental",
-          "boardShape": "cross_plus",
-          "boardAnchor": "top_sky",
-          "boardMode": "devour_and_seed",
-          "radius": 2,
-          "count": 10
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "celestial_star_lance",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#36F2FF",
+        "secondaryColor": "#E5AC2A",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.74,
+        "spinSpeed": 4.5,
+        "skyBackdropTint": "#0C183D",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "blazing_dragon_fist",
+        "quakeMul": 1.8
       }
     },
     {
@@ -1660,12 +3907,30 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.63, 0.46],
-        "chestCore": [0.66, 0.67],
-        "weaponGrip": [0.63, 0.86],
-        "weaponTip": [0.75, 0.56],
-        "castEmitter": [0.67, 0.40],
-        "tailTip": [0.47, 0.92],
+        "headAnchor": [
+          0.63,
+          0.46
+        ],
+        "chestCore": [
+          0.66,
+          0.67
+        ],
+        "weaponGrip": [
+          0.63,
+          0.86
+        ],
+        "weaponTip": [
+          0.75,
+          0.56
+        ],
+        "castEmitter": [
+          0.67,
+          0.4
+        ],
+        "tailTip": [
+          0.47,
+          0.92
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.34,
         "windupLeanDeg": 12,
@@ -1675,9 +3940,36 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "nine_tail_frost_fox", "trajectory": "melee_arc_cleave", "primaryColor": "#5AB8EB", "secondaryColor": "#C774DB", "coreColor": "#E4FAFF", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.4 },
-        "elemental": { "motif": "yeti_chained_glacier", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#A5EAFA", "secondaryColor": "#C43AB5", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.90, "spinSpeed": 2.0 },
-        "rage": { "motif": "nine_tail_frost_fox", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#5AB8EB", "secondaryColor": "#F7BD34", "coreColor": "#EFF6FC", "salvoCount": 3, "scaleMul": 1.04, "spinSpeed": 2.4 },
+        "basic": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#5AB8EB",
+          "secondaryColor": "#C774DB",
+          "coreColor": "#E4FAFF",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "yeti_chained_glacier",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#A5EAFA",
+          "secondaryColor": "#C43AB5",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.9,
+          "spinSpeed": 2
+        },
+        "rage": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#5AB8EB",
+          "secondaryColor": "#F7BD34",
+          "coreColor": "#EFF6FC",
+          "salvoCount": 3,
+          "scaleMul": 1.04,
+          "spinSpeed": 2.4
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -1698,12 +3990,30 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.64, 0.46],
-        "chestCore": [0.67, 0.64],
-        "weaponGrip": [0.66, 0.88],
-        "weaponTip": [0.73, 0.89],
-        "castEmitter": [0.68, 0.40],
-        "tailTip": [0.16, 0.82],
+        "headAnchor": [
+          0.64,
+          0.46
+        ],
+        "chestCore": [
+          0.67,
+          0.64
+        ],
+        "weaponGrip": [
+          0.66,
+          0.88
+        ],
+        "weaponTip": [
+          0.73,
+          0.89
+        ],
+        "castEmitter": [
+          0.68,
+          0.4
+        ],
+        "tailTip": [
+          0.16,
+          0.82
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 1.12,
         "windupLeanDeg": 15,
@@ -1713,10 +4023,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "nine_tail_frost_fox", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#54B5EB", "secondaryColor": "#C970DC", "coreColor": "#DCF9FF", "salvoCount": 2, "scaleMul": 0.95, "spinSpeed": 1.8 },
-        "elemental": { "motif": "yeti_chained_glacier", "trajectory": "melee_arc_cleave", "primaryColor": "#96E5FA", "secondaryColor": "#C234B0", "coreColor": "#FFFFFF", "salvoCount": 4, "scaleMul": 1.10, "spinSpeed": 2.4 },
-        "rage": { "motif": "nine_tail_frost_fox", "trajectory": "ground_erupting_wave", "primaryColor": "#54B5EB", "secondaryColor": "#F6BC32", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 2.9 },
-        "ultimate": { "motif": "yeti_chained_glacier", "trajectory": "whirlpool_spiral_surge", "primaryColor": "#96E5FA", "secondaryColor": "#C970DC", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.42, "spinSpeed": 3.4, "skyBackdropTint": "#181B45", "atmosphereKind": "nine_tail_blizzard_moon", "climaxMotif": "nine_tail_frost_fox", "quakeMul": 1.32 }
+        "basic": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#54B5EB",
+          "secondaryColor": "#C970DC",
+          "coreColor": "#DCF9FF",
+          "salvoCount": 2,
+          "scaleMul": 0.95,
+          "spinSpeed": 1.8
+        },
+        "elemental": {
+          "motif": "yeti_chained_glacier",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#96E5FA",
+          "secondaryColor": "#C234B0",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.4
+        },
+        "rage": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#54B5EB",
+          "secondaryColor": "#F6BC32",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 2.9
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Đuôi Băng Tử Lam · Thức Tỉnh",
@@ -1725,17 +4062,21 @@
         "rageDescVi": "Dusklunge quét đuôi băng răng cưa đóng băng viền ngoài bàn ngọc, gom ngọc Kiếm tăng áp lực tấn công.",
         "rageBoardShape": "border_vortex",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Huyền Thủy Phá Ảnh",
-          "descVi": "Lướt ảnh tử lam quét xoáy bên sườn địch, hấp thụ sinh lực và nuốt tới 8 viên ngọc Hệ Thủy.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "elemental",
-          "boardShape": "spiral_coil",
-          "boardAnchor": "enemy_flank",
-          "boardMode": "siphon_devour",
-          "radius": 2,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "yeti_chained_glacier",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#96E5FA",
+        "secondaryColor": "#C970DC",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.42,
+        "spinSpeed": 3.4,
+        "skyBackdropTint": "#181B45",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "nine_tail_frost_fox",
+        "quakeMul": 1.32
       }
     },
     {
@@ -1746,14 +4087,32 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "left",
-        "headAnchor": [0.30, 0.46],
-        "chestCore": [0.38, 0.58],
-        "weaponGrip": [0.32, 0.81],
-        "weaponTip": [0.29, 0.89],
-        "castEmitter": [0.27, 0.39],
-        "tailTip": [0.59, 0.21],
+        "headAnchor": [
+          0.3,
+          0.46
+        ],
+        "chestCore": [
+          0.38,
+          0.58
+        ],
+        "weaponGrip": [
+          0.32,
+          0.81
+        ],
+        "weaponTip": [
+          0.29,
+          0.89
+        ],
+        "castEmitter": [
+          0.27,
+          0.39
+        ],
+        "tailTip": [
+          0.59,
+          0.21
+        ],
         "idleHoverPx": 0,
-        "idleBreathHz": 0.90,
+        "idleBreathHz": 0.9,
         "windupLeanDeg": 18,
         "strikeArcDeg": 30,
         "leapHeightPx": 46,
@@ -1761,10 +4120,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "nine_tail_frost_fox", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#4BB5EB", "secondaryColor": "#CE72E0", "coreColor": "#E3FBFF", "salvoCount": 3, "scaleMul": 1.14, "spinSpeed": 2.2 },
-        "elemental": { "motif": "yeti_chained_glacier", "trajectory": "melee_arc_cleave", "primaryColor": "#8AE8FF", "secondaryColor": "#DF36BE", "coreColor": "#FFFFFF", "salvoCount": 5, "scaleMul": 1.30, "spinSpeed": 2.9 },
-        "rage": { "motif": "yeti_chained_glacier", "trajectory": "ground_erupting_wave", "primaryColor": "#8AE8FF", "secondaryColor": "#C16AD8", "coreColor": "#FFFFFF", "salvoCount": 7, "scaleMul": 1.46, "spinSpeed": 3.5 },
-        "ultimate": { "motif": "yeti_chained_glacier", "trajectory": "zigzag_phantom_blitz", "primaryColor": "#8AE8FF", "secondaryColor": "#DF36BE", "coreColor": "#FFFFFF", "salvoCount": 11, "scaleMul": 1.70, "spinSpeed": 4.2, "skyBackdropTint": "#15163F", "atmosphereKind": "nine_tail_blizzard_moon", "climaxMotif": "yeti_chained_glacier", "quakeMul": 1.74 }
+        "basic": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#4BB5EB",
+          "secondaryColor": "#CE72E0",
+          "coreColor": "#E3FBFF",
+          "salvoCount": 3,
+          "scaleMul": 1.14,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "yeti_chained_glacier",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#8AE8FF",
+          "secondaryColor": "#DF36BE",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.3,
+          "spinSpeed": 2.9
+        },
+        "rage": {
+          "motif": "yeti_chained_glacier",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#8AE8FF",
+          "secondaryColor": "#C16AD8",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.46,
+          "spinSpeed": 3.5
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Bão Băng Dạ Miêu · Tối Thượng",
@@ -1773,13 +4159,21 @@
         "rageDescVi": "Tempestlynx vồ xuống quật roi đuôi băng chém chữ thập khắp bàn ngọc, thu hồi Khiên bảo hộ.",
         "rageBoardShape": "cross_plus",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Bão Tố Dạ Miêu",
-          "descVi": "Mở Lĩnh Vực Bão Tuyết: mỗi ngọc Hệ hoặc Kiếm được thu thập cộng dồn công kích, khiên băng và kích hoạt cú quất roi đuôi kết liễu.",
-          "ruleKind": "runic_gem_bounty",
-          "favoredGem": "elemental",
-          "altGem": "sword"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "yeti_chained_glacier",
+        "trajectory": "zigzag_phantom_blitz",
+        "primaryColor": "#8AE8FF",
+        "secondaryColor": "#DF36BE",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.7,
+        "spinSpeed": 4.2,
+        "skyBackdropTint": "#15163F",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "yeti_chained_glacier",
+        "quakeMul": 1.74
       }
     },
     {
@@ -1790,14 +4184,38 @@
       "rig": {
         "stance": "winged_seraph",
         "facingInArt": "left",
-        "headAnchor": [0.35, 0.49],
-        "chestCore": [0.39, 0.67],
-        "weaponGrip": [0.22, 0.65],
-        "weaponTip": [0.17, 0.64],
-        "castEmitter": [0.39, 0.67],
-        "tailTip": [0.90, 0.56],
-        "wingLeftTip": [0.09, 0.36],
-        "wingRightTip": [0.76, 0.30],
+        "headAnchor": [
+          0.35,
+          0.49
+        ],
+        "chestCore": [
+          0.39,
+          0.67
+        ],
+        "weaponGrip": [
+          0.22,
+          0.65
+        ],
+        "weaponTip": [
+          0.17,
+          0.64
+        ],
+        "castEmitter": [
+          0.39,
+          0.67
+        ],
+        "tailTip": [
+          0.9,
+          0.56
+        ],
+        "wingLeftTip": [
+          0.09,
+          0.36
+        ],
+        "wingRightTip": [
+          0.76,
+          0.3
+        ],
         "idleHoverPx": 11,
         "idleBreathHz": 1.34,
         "windupLeanDeg": 10,
@@ -1807,9 +4225,36 @@
         "weaponSpinDeg": 30
       },
       "vfx": {
-        "basic": { "motif": "celestial_star_lance", "trajectory": "multi_fan_salvo", "primaryColor": "#49EDFF", "secondaryColor": "#FAD234", "coreColor": "#FFFFFF", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.6 },
-        "elemental": { "motif": "rhombus_prism_sigils", "trajectory": "refracting_lens_matrix", "primaryColor": "#2AA8FF", "secondaryColor": "#EC2878", "coreColor": "#F0FFFF", "salvoCount": 2, "scaleMul": 0.90, "spinSpeed": 2.2 },
-        "rage": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#FAD234", "secondaryColor": "#52E4FF", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 1.04, "spinSpeed": 2.6 },
+        "basic": {
+          "motif": "celestial_star_lance",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#49EDFF",
+          "secondaryColor": "#FAD234",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1.6
+        },
+        "elemental": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#2AA8FF",
+          "secondaryColor": "#EC2878",
+          "coreColor": "#F0FFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.9,
+          "spinSpeed": 2.2
+        },
+        "rage": {
+          "motif": "celestial_star_lance",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FAD234",
+          "secondaryColor": "#52E4FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.04,
+          "spinSpeed": 2.6
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -1830,16 +4275,40 @@
       "rig": {
         "stance": "winged_seraph",
         "facingInArt": "front",
-        "headAnchor": [0.49, 0.42],
-        "chestCore": [0.49, 0.56],
-        "weaponGrip": [0.68, 0.62],
-        "weaponTip": [0.84, 0.76],
-        "castEmitter": [0.49, 0.56],
-        "tailTip": [0.91, 0.61],
-        "wingLeftTip": [0.08, 0.31],
-        "wingRightTip": [0.91, 0.31],
+        "headAnchor": [
+          0.49,
+          0.42
+        ],
+        "chestCore": [
+          0.49,
+          0.56
+        ],
+        "weaponGrip": [
+          0.68,
+          0.62
+        ],
+        "weaponTip": [
+          0.84,
+          0.76
+        ],
+        "castEmitter": [
+          0.49,
+          0.56
+        ],
+        "tailTip": [
+          0.91,
+          0.61
+        ],
+        "wingLeftTip": [
+          0.08,
+          0.31
+        ],
+        "wingRightTip": [
+          0.91,
+          0.31
+        ],
         "idleHoverPx": 13,
-        "idleBreathHz": 1.10,
+        "idleBreathHz": 1.1,
         "windupLeanDeg": 11,
         "strikeArcDeg": 18,
         "leapHeightPx": 30,
@@ -1847,10 +4316,37 @@
         "weaponSpinDeg": 45
       },
       "vfx": {
-        "basic": { "motif": "celestial_star_lance", "trajectory": "multi_fan_salvo", "primaryColor": "#5EF4FF", "secondaryColor": "#F4C036", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.95, "spinSpeed": 2.2 },
-        "elemental": { "motif": "rhombus_prism_sigils", "trajectory": "refracting_lens_matrix", "primaryColor": "#2BB8F7", "secondaryColor": "#E23476", "coreColor": "#ECFFFF", "salvoCount": 4, "scaleMul": 1.10, "spinSpeed": 2.8 },
-        "rage": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#63ECFF", "secondaryColor": "#F4C036", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 3.4 },
-        "ultimate": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#5EF4FF", "secondaryColor": "#F4C036", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.42, "spinSpeed": 4.0, "skyBackdropTint": "#14244A", "atmosphereKind": "heavens_cloud_palace", "climaxMotif": "rhombus_prism_sigils", "quakeMul": 1.32 }
+        "basic": {
+          "motif": "celestial_star_lance",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#5EF4FF",
+          "secondaryColor": "#F4C036",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.95,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#2BB8F7",
+          "secondaryColor": "#E23476",
+          "coreColor": "#ECFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.8
+        },
+        "rage": {
+          "motif": "celestial_star_lance",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#63ECFF",
+          "secondaryColor": "#F4C036",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 3.4
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Thiên Dực Tinh Huy · Thức Tỉnh",
@@ -1859,17 +4355,21 @@
         "rageDescVi": "Halosprite giương đôi cánh trắng bắn luồng quang tiễn xuyên thẳng cột ngọc, thu gom Kiếm khí.",
         "rageBoardShape": "col_pierce",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Thánh Ca Kim Vũ",
-          "descVi": "Chọn 1 cột bất kỳ để phóng song chưởng quang tiễn từ đôi cánh thiên thần, càn quét 2 cột liên hoàn và nạp đầy ngọc Kiếm.",
-          "ruleKind": "select_col",
-          "favoredGem": "sword",
-          "boardShape": "col_pierce",
-          "boardAnchor": "center",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 2
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "celestial_star_lance",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#5EF4FF",
+        "secondaryColor": "#F4C036",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.42,
+        "spinSpeed": 4,
+        "skyBackdropTint": "#14244A",
+        "atmosphereKind": "heavens_cloud_palace",
+        "climaxMotif": "rhombus_prism_sigils",
+        "quakeMul": 1.32
       }
     },
     {
@@ -1880,14 +4380,38 @@
       "rig": {
         "stance": "winged_seraph",
         "facingInArt": "left",
-        "headAnchor": [0.38, 0.48],
-        "chestCore": [0.39, 0.64],
-        "weaponGrip": [0.22, 0.63],
-        "weaponTip": [0.16, 0.62],
-        "castEmitter": [0.39, 0.64],
-        "tailTip": [0.77, 0.50],
-        "wingLeftTip": [0.08, 0.26],
-        "wingRightTip": [0.90, 0.18],
+        "headAnchor": [
+          0.38,
+          0.48
+        ],
+        "chestCore": [
+          0.39,
+          0.64
+        ],
+        "weaponGrip": [
+          0.22,
+          0.63
+        ],
+        "weaponTip": [
+          0.16,
+          0.62
+        ],
+        "castEmitter": [
+          0.39,
+          0.64
+        ],
+        "tailTip": [
+          0.77,
+          0.5
+        ],
+        "wingLeftTip": [
+          0.08,
+          0.26
+        ],
+        "wingRightTip": [
+          0.9,
+          0.18
+        ],
         "idleHoverPx": 15,
         "idleBreathHz": 0.88,
         "windupLeanDeg": 14,
@@ -1897,10 +4421,37 @@
         "weaponSpinDeg": 60
       },
       "vfx": {
-        "basic": { "motif": "celestial_star_lance", "trajectory": "multi_fan_salvo", "primaryColor": "#58F2FF", "secondaryColor": "#F5C438", "coreColor": "#FFFFFF", "salvoCount": 4, "scaleMul": 1.12, "spinSpeed": 2.8 },
-        "elemental": { "motif": "solar_phoenix_wings", "trajectory": "refracting_lens_matrix", "primaryColor": "#2CB8FF", "secondaryColor": "#E5357B", "coreColor": "#F0FFFF", "salvoCount": 6, "scaleMul": 1.28, "spinSpeed": 3.4 },
-        "rage": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#F5C438", "secondaryColor": "#5CEBFF", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.46, "spinSpeed": 4.0 },
-        "ultimate": { "motif": "celestial_star_lance", "trajectory": "orbital_converge_beams", "primaryColor": "#58F2FF", "secondaryColor": "#F5C438", "coreColor": "#FFFFFF", "salvoCount": 12, "scaleMul": 1.72, "spinSpeed": 4.8, "skyBackdropTint": "#11224D", "atmosphereKind": "aurora_prism_firmament", "climaxMotif": "solar_phoenix_wings", "quakeMul": 1.74 }
+        "basic": {
+          "motif": "celestial_star_lance",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#58F2FF",
+          "secondaryColor": "#F5C438",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.12,
+          "spinSpeed": 2.8
+        },
+        "elemental": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#2CB8FF",
+          "secondaryColor": "#E5357B",
+          "coreColor": "#F0FFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.28,
+          "spinSpeed": 3.4
+        },
+        "rage": {
+          "motif": "celestial_star_lance",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F5C438",
+          "secondaryColor": "#5CEBFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.46,
+          "spinSpeed": 4
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Tứ Dực Thánh Phán · Tối Thượng",
@@ -1909,12 +4460,21 @@
         "rageDescVi": "Seraphine mở bốn cánh phát quang hình thoi rực rỡ trên bàn cờ, gom ngọc Khiên bảo hộ toàn diện.",
         "rageBoardShape": "diamond_burst",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Thiên Sứ Thánh Phán",
-          "descVi": "Khắc Tinh Ấn Thánh Phán lên địch: tích lũy quang năng theo mỗi ngọc Năng Lượng ghép được rồi giáng cột sáng thiên sứ xuyên giáp.",
-          "ruleKind": "astral_seal",
-          "favoredGem": "mana"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "celestial_star_lance",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#58F2FF",
+        "secondaryColor": "#F5C438",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.72,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#11224D",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "solar_phoenix_wings",
+        "quakeMul": 1.74
       }
     },
     {
@@ -1925,14 +4485,38 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "right",
-        "headAnchor": [0.73, 0.39],
-        "chestCore": [0.65, 0.61],
-        "weaponGrip": [0.69, 0.72],
-        "weaponTip": [0.91, 0.43],
-        "castEmitter": [0.81, 0.29],
-        "tailTip": [0.16, 0.69],
-        "wingLeftTip": [0.09, 0.22],
-        "wingRightTip": [0.25, 0.23],
+        "headAnchor": [
+          0.73,
+          0.39
+        ],
+        "chestCore": [
+          0.65,
+          0.61
+        ],
+        "weaponGrip": [
+          0.69,
+          0.72
+        ],
+        "weaponTip": [
+          0.91,
+          0.43
+        ],
+        "castEmitter": [
+          0.81,
+          0.29
+        ],
+        "tailTip": [
+          0.16,
+          0.69
+        ],
+        "wingLeftTip": [
+          0.09,
+          0.22
+        ],
+        "wingRightTip": [
+          0.25,
+          0.23
+        ],
         "idleHoverPx": 8,
         "idleBreathHz": 1.32,
         "windupLeanDeg": 12,
@@ -1942,9 +4526,36 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "solar_phoenix_wings", "trajectory": "multi_fan_salvo", "primaryColor": "#FFD95A", "secondaryColor": "#E82458", "coreColor": "#FFF9DE", "salvoCount": 1, "scaleMul": 0.80, "spinSpeed": 1.2 },
-        "elemental": { "motif": "royal_runesword", "trajectory": "escalating_cannon_barrage", "primaryColor": "#F5B22C", "secondaryColor": "#2BB85A", "coreColor": "#FFFFFF", "salvoCount": 2, "scaleMul": 0.92, "spinSpeed": 1.8 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "sky_drop_colossus", "primaryColor": "#F8CD4B", "secondaryColor": "#E6285A", "coreColor": "#FFF6C8", "salvoCount": 3, "scaleMul": 1.05, "spinSpeed": 2.2 },
+        "basic": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FFD95A",
+          "secondaryColor": "#E82458",
+          "coreColor": "#FFF9DE",
+          "salvoCount": 1,
+          "scaleMul": 0.8,
+          "spinSpeed": 1.2
+        },
+        "elemental": {
+          "motif": "royal_runesword",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#F5B22C",
+          "secondaryColor": "#2BB85A",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.92,
+          "spinSpeed": 1.8
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#F8CD4B",
+          "secondaryColor": "#E6285A",
+          "coreColor": "#FFF6C8",
+          "salvoCount": 3,
+          "scaleMul": 1.05,
+          "spinSpeed": 2.2
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -1965,14 +4576,38 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "right",
-        "headAnchor": [0.75, 0.44],
-        "chestCore": [0.69, 0.65],
-        "weaponGrip": [0.73, 0.74],
-        "weaponTip": [0.92, 0.49],
-        "castEmitter": [0.83, 0.39],
-        "tailTip": [0.23, 0.72],
-        "wingLeftTip": [0.09, 0.14],
-        "wingRightTip": [0.27, 0.20],
+        "headAnchor": [
+          0.75,
+          0.44
+        ],
+        "chestCore": [
+          0.69,
+          0.65
+        ],
+        "weaponGrip": [
+          0.73,
+          0.74
+        ],
+        "weaponTip": [
+          0.92,
+          0.49
+        ],
+        "castEmitter": [
+          0.83,
+          0.39
+        ],
+        "tailTip": [
+          0.23,
+          0.72
+        ],
+        "wingLeftTip": [
+          0.09,
+          0.14
+        ],
+        "wingRightTip": [
+          0.27,
+          0.2
+        ],
         "idleHoverPx": 11,
         "idleBreathHz": 1.08,
         "windupLeanDeg": 15,
@@ -1982,10 +4617,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "solar_phoenix_wings", "trajectory": "escalating_cannon_barrage", "primaryColor": "#FFDA4E", "secondaryColor": "#EC1D68", "coreColor": "#FFFBE0", "salvoCount": 2, "scaleMul": 0.96, "spinSpeed": 1.6 },
-        "elemental": { "motif": "royal_runesword", "trajectory": "multi_fan_salvo", "primaryColor": "#F0A822", "secondaryColor": "#21C05A", "coreColor": "#FFFFFF", "salvoCount": 4, "scaleMul": 1.12, "spinSpeed": 2.2 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "sky_drop_colossus", "primaryColor": "#F7C334", "secondaryColor": "#E8225A", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.26, "spinSpeed": 2.8 },
-        "ultimate": { "motif": "solar_phoenix_wings", "trajectory": "escalating_cannon_barrage", "primaryColor": "#FFDA4E", "secondaryColor": "#EC1D68", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.44, "spinSpeed": 3.4, "skyBackdropTint": "#2B1B0F", "atmosphereKind": "golden_imperial_throne", "climaxMotif": "royal_runesword", "quakeMul": 1.38 }
+        "basic": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#FFDA4E",
+          "secondaryColor": "#EC1D68",
+          "coreColor": "#FFFBE0",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 1.6
+        },
+        "elemental": {
+          "motif": "royal_runesword",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#F0A822",
+          "secondaryColor": "#21C05A",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.12,
+          "spinSpeed": 2.2
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#F7C334",
+          "secondaryColor": "#E8225A",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.26,
+          "spinSpeed": 2.8
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Hoàng Kim Long Lân · Thức Tỉnh",
@@ -1994,17 +4656,21 @@
         "rageDescVi": "Aureldrake vỗ cánh giáng chấn động vuông xuống bàn cờ, thu gom Nộ khí dồi dào.",
         "rageBoardShape": "square_crater",
         "rageFocusGem": "rage",
-        "ultimateCard": {
-          "nameVi": "Thánh Kim Long Vũ",
-          "descVi": "Phóng ba phiến đao đuôi vàng truy tìm và nuốt tới 8 viên ngọc Nộ, đồng thời dựng giáp vảy rồng kiên cố.",
-          "ruleKind": "auto_gem_hunt",
-          "favoredGem": "rage",
-          "boardShape": "gem_hunt",
-          "boardAnchor": "caster_flank",
-          "boardMode": "devour",
-          "radius": 1,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "solar_phoenix_wings",
+        "trajectory": "escalating_cannon_barrage",
+        "primaryColor": "#FFDA4E",
+        "secondaryColor": "#EC1D68",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.44,
+        "spinSpeed": 3.4,
+        "skyBackdropTint": "#2B1B0F",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "royal_runesword",
+        "quakeMul": 1.38
       }
     },
     {
@@ -2015,14 +4681,38 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "right",
-        "headAnchor": [0.61, 0.40],
-        "chestCore": [0.62, 0.59],
-        "weaponGrip": [0.64, 0.70],
-        "weaponTip": [0.69, 0.43],
-        "castEmitter": [0.65, 0.37],
-        "tailTip": [0.24, 0.53],
-        "wingLeftTip": [0.08, 0.21],
-        "wingRightTip": [0.92, 0.22],
+        "headAnchor": [
+          0.61,
+          0.4
+        ],
+        "chestCore": [
+          0.62,
+          0.59
+        ],
+        "weaponGrip": [
+          0.64,
+          0.7
+        ],
+        "weaponTip": [
+          0.69,
+          0.43
+        ],
+        "castEmitter": [
+          0.65,
+          0.37
+        ],
+        "tailTip": [
+          0.24,
+          0.53
+        ],
+        "wingLeftTip": [
+          0.08,
+          0.21
+        ],
+        "wingRightTip": [
+          0.92,
+          0.22
+        ],
         "idleHoverPx": 14,
         "idleBreathHz": 0.86,
         "windupLeanDeg": 16,
@@ -2032,10 +4722,37 @@
         "weaponSpinDeg": 0
       },
       "vfx": {
-        "basic": { "motif": "solar_phoenix_wings", "trajectory": "escalating_cannon_barrage", "primaryColor": "#FCD34C", "secondaryColor": "#E52154", "coreColor": "#FFFCE0", "salvoCount": 4, "scaleMul": 1.14, "spinSpeed": 2.0 },
-        "elemental": { "motif": "royal_runesword", "trajectory": "orbital_converge_beams", "primaryColor": "#E39E22", "secondaryColor": "#26B958", "coreColor": "#FFFFFF", "salvoCount": 6, "scaleMul": 1.30, "spinSpeed": 2.7 },
-        "rage": { "motif": "solar_phoenix_wings", "trajectory": "sky_drop_colossus", "primaryColor": "#F5C032", "secondaryColor": "#E52154", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.48, "spinSpeed": 3.3 },
-        "ultimate": { "motif": "solar_phoenix_wings", "trajectory": "orbital_converge_beams", "primaryColor": "#FCD34C", "secondaryColor": "#E52154", "coreColor": "#FFFFFF", "salvoCount": 12, "scaleMul": 1.74, "spinSpeed": 4.0, "skyBackdropTint": "#2E1C0C", "atmosphereKind": "golden_imperial_throne", "climaxMotif": "celestial_star_lance", "quakeMul": 1.84 }
+        "basic": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#FCD34C",
+          "secondaryColor": "#E52154",
+          "coreColor": "#FFFCE0",
+          "salvoCount": 4,
+          "scaleMul": 1.14,
+          "spinSpeed": 2
+        },
+        "elemental": {
+          "motif": "royal_runesword",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#E39E22",
+          "secondaryColor": "#26B958",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.3,
+          "spinSpeed": 2.7
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#F5C032",
+          "secondaryColor": "#E52154",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.48,
+          "spinSpeed": 3.3
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Hoàng Đế Kim Long · Tối Thượng",
@@ -2044,17 +4761,21 @@
         "rageDescVi": "Draconis sải đôi cánh rồng tạo vòng uy áp hoàng kim nghiền ép bàn ngọc, gom tối đa Nộ khí.",
         "rageBoardShape": "hollow_ring",
         "rageFocusGem": "rage",
-        "ultimateCard": {
-          "nameVi": "Hoàng Đế Kim Long",
-          "descVi": "Chọn 1 hàng ngang để khai hỏa long tức hoàng kim kết hợp tia hồng ngọc, thiêu rụi 2 hàng dày ngọc nhất và kích hoạt bạo nộ.",
-          "ruleKind": "select_row",
-          "favoredGem": "rage",
-          "boardShape": "row_sweep",
-          "boardAnchor": "richest_gem",
-          "boardMode": "devour",
-          "radius": 2,
-          "count": 2
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "solar_phoenix_wings",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#FCD34C",
+        "secondaryColor": "#E52154",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.74,
+        "spinSpeed": 4,
+        "skyBackdropTint": "#2E1C0C",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "celestial_star_lance",
+        "quakeMul": 1.84
       }
     },
     {
@@ -2065,17 +4786,60 @@
       "rig": {
         "stance": "companion_summoner",
         "facingInArt": "front",
-        "headAnchor": [0.48, 0.37],
-        "chestCore": [0.46, 0.63],
-        "weaponGrip": [0.71, 0.64],
-        "weaponTip": [0.82, 0.72],
-        "castEmitter": [0.45, 0.25],
+        "headAnchor": [
+          0.48,
+          0.37
+        ],
+        "chestCore": [
+          0.46,
+          0.63
+        ],
+        "weaponGrip": [
+          0.71,
+          0.64
+        ],
+        "weaponTip": [
+          0.82,
+          0.72
+        ],
+        "castEmitter": [
+          0.45,
+          0.25
+        ],
         "detachedParts": [
-          { "id": "yin_obsidian_dragon_cannon", "box": [0.07, 0.51, 0.26, 0.72], "anchor": [0.17, 0.62], "behavior": "orbit_cannon", "phaseOffset": 0.0 },
-          { "id": "yang_ivory_dragon_cannon", "box": [0.73, 0.62, 0.93, 0.81], "anchor": [0.82, 0.72], "behavior": "orbit_cannon", "phaseOffset": 3.14 }
+          {
+            "id": "yin_obsidian_dragon_cannon",
+            "box": [
+              0.07,
+              0.51,
+              0.26,
+              0.72
+            ],
+            "anchor": [
+              0.17,
+              0.62
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 0
+          },
+          {
+            "id": "yang_ivory_dragon_cannon",
+            "box": [
+              0.73,
+              0.62,
+              0.93,
+              0.81
+            ],
+            "anchor": [
+              0.82,
+              0.72
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 10,
-        "idleBreathHz": 1.30,
+        "idleBreathHz": 1.3,
         "windupLeanDeg": 8,
         "strikeArcDeg": 14,
         "leapHeightPx": 22,
@@ -2083,9 +4847,36 @@
         "weaponSpinDeg": 20
       },
       "vfx": {
-        "basic": { "motif": "yin_yang_dragon_cannons", "trajectory": "escalating_cannon_barrage", "primaryColor": "#269AF5", "secondaryColor": "#2B2F3C", "coreColor": "#F4F8FF", "salvoCount": 2, "scaleMul": 0.82, "spinSpeed": 1.4 },
-        "elemental": { "motif": "yin_yang_dragon_cannons", "trajectory": "orbital_converge_beams", "primaryColor": "#E5E6E0", "secondaryColor": "#33A8FF", "coreColor": "#FFF6D6", "salvoCount": 3, "scaleMul": 0.94, "spinSpeed": 2.0 },
-        "rage": { "motif": "cyber_floating_blades", "trajectory": "escalating_cannon_barrage", "primaryColor": "#33A8FF", "secondaryColor": "#DC9422", "coreColor": "#FFFFFF", "salvoCount": 4, "scaleMul": 1.08, "spinSpeed": 2.4 },
+        "basic": {
+          "motif": "yin_yang_dragon_cannons",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#269AF5",
+          "secondaryColor": "#2B2F3C",
+          "coreColor": "#F4F8FF",
+          "salvoCount": 2,
+          "scaleMul": 0.82,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "yin_yang_dragon_cannons",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#E5E6E0",
+          "secondaryColor": "#33A8FF",
+          "coreColor": "#FFF6D6",
+          "salvoCount": 3,
+          "scaleMul": 0.94,
+          "spinSpeed": 2
+        },
+        "rage": {
+          "motif": "cyber_floating_blades",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#33A8FF",
+          "secondaryColor": "#DC9422",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.08,
+          "spinSpeed": 2.4
+        },
         "ultimate": null
       },
       "gameplay": {
@@ -2106,14 +4897,57 @@
       "rig": {
         "stance": "companion_summoner",
         "facingInArt": "right",
-        "headAnchor": [0.43, 0.26],
-        "chestCore": [0.38, 0.43],
-        "weaponGrip": [0.66, 0.41],
-        "weaponTip": [0.74, 0.41],
-        "castEmitter": [0.67, 0.29],
+        "headAnchor": [
+          0.43,
+          0.26
+        ],
+        "chestCore": [
+          0.38,
+          0.43
+        ],
+        "weaponGrip": [
+          0.66,
+          0.41
+        ],
+        "weaponTip": [
+          0.74,
+          0.41
+        ],
+        "castEmitter": [
+          0.67,
+          0.29
+        ],
         "detachedParts": [
-          { "id": "yin_obsidian_dragon_cannon", "box": [0.07, 0.27, 0.26, 0.48], "anchor": [0.17, 0.38], "behavior": "orbit_cannon", "phaseOffset": 0.0 },
-          { "id": "yang_ivory_dragon_cannon", "box": [0.59, 0.20, 0.75, 0.37], "anchor": [0.67, 0.29], "behavior": "orbit_cannon", "phaseOffset": 3.14 }
+          {
+            "id": "yin_obsidian_dragon_cannon",
+            "box": [
+              0.07,
+              0.27,
+              0.26,
+              0.48
+            ],
+            "anchor": [
+              0.17,
+              0.38
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 0
+          },
+          {
+            "id": "yang_ivory_dragon_cannon",
+            "box": [
+              0.59,
+              0.2,
+              0.75,
+              0.37
+            ],
+            "anchor": [
+              0.67,
+              0.29
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 12,
         "idleBreathHz": 1.06,
@@ -2124,10 +4958,37 @@
         "weaponSpinDeg": 30
       },
       "vfx": {
-        "basic": { "motif": "yin_yang_dragon_cannons", "trajectory": "escalating_cannon_barrage", "primaryColor": "#28A2FF", "secondaryColor": "#222633", "coreColor": "#FFFFFF", "salvoCount": 3, "scaleMul": 0.98, "spinSpeed": 2.0 },
-        "elemental": { "motif": "yin_yang_dragon_cannons", "trajectory": "orbital_converge_beams", "primaryColor": "#E2E2DA", "secondaryColor": "#E0901C", "coreColor": "#E8F8FF", "salvoCount": 5, "scaleMul": 1.14, "spinSpeed": 2.6 },
-        "rage": { "motif": "yin_yang_dragon_cannons", "trajectory": "escalating_cannon_barrage", "primaryColor": "#28A2FF", "secondaryColor": "#1E222E", "coreColor": "#FFFCE6", "salvoCount": 6, "scaleMul": 1.30, "spinSpeed": 3.1 },
-        "ultimate": { "motif": "yin_yang_dragon_cannons", "trajectory": "orbital_converge_beams", "primaryColor": "#28A2FF", "secondaryColor": "#1B1E2B", "coreColor": "#FFFFFF", "salvoCount": 8, "scaleMul": 1.46, "spinSpeed": 3.6, "skyBackdropTint": "#12172E", "atmosphereKind": "yin_yang_eclipse", "climaxMotif": "yin_yang_dragon_cannons", "quakeMul": 1.40 }
+        "basic": {
+          "motif": "yin_yang_dragon_cannons",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#28A2FF",
+          "secondaryColor": "#222633",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 0.98,
+          "spinSpeed": 2
+        },
+        "elemental": {
+          "motif": "yin_yang_dragon_cannons",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#E2E2DA",
+          "secondaryColor": "#E0901C",
+          "coreColor": "#E8F8FF",
+          "salvoCount": 5,
+          "scaleMul": 1.14,
+          "spinSpeed": 2.6
+        },
+        "rage": {
+          "motif": "yin_yang_dragon_cannons",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#28A2FF",
+          "secondaryColor": "#1E222E",
+          "coreColor": "#FFFCE6",
+          "salvoCount": 6,
+          "scaleMul": 1.3,
+          "spinSpeed": 3.1
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Âm Dương Cơ Long · Thức Tỉnh",
@@ -2136,13 +4997,21 @@
         "rageDescVi": "Argentia chỉ huy hai đầu rồng máy khóa bắn đồng loạt bốn góc bàn ngọc, gom Khiên phòng tuyến vững vàng.",
         "rageBoardShape": "corner_sigils",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Âm Dương Cơ Long Trận",
-          "descVi": "Vào Thế Âm Dương Giao Hòa: mỗi ngọc Khiên hoặc Kiếm ghép được nạp năng lượng cho Song Pháo Hắc Bạch, phóng chùm tia xuyên giáp kết liễu.",
-          "ruleKind": "inner_qi_stance",
-          "favoredGem": "shield",
-          "altGem": "sword"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "yin_yang_dragon_cannons",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#28A2FF",
+        "secondaryColor": "#1B1E2B",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.46,
+        "spinSpeed": 3.6,
+        "skyBackdropTint": "#12172E",
+        "atmosphereKind": "yin_yang_eclipse",
+        "climaxMotif": "yin_yang_dragon_cannons",
+        "quakeMul": 1.4
       }
     },
     {
@@ -2153,14 +5022,57 @@
       "rig": {
         "stance": "companion_summoner",
         "facingInArt": "front",
-        "headAnchor": [0.48, 0.22],
-        "chestCore": [0.46, 0.35],
-        "weaponGrip": [0.24, 0.35],
-        "weaponTip": [0.20, 0.36],
-        "castEmitter": [0.46, 0.35],
+        "headAnchor": [
+          0.48,
+          0.22
+        ],
+        "chestCore": [
+          0.46,
+          0.35
+        ],
+        "weaponGrip": [
+          0.24,
+          0.35
+        ],
+        "weaponTip": [
+          0.2,
+          0.36
+        ],
+        "castEmitter": [
+          0.46,
+          0.35
+        ],
         "detachedParts": [
-          { "id": "yin_obsidian_dragon_cannon", "box": [0.17, 0.08, 0.36, 0.29], "anchor": [0.27, 0.19], "behavior": "orbit_cannon", "phaseOffset": 0.0 },
-          { "id": "yang_ivory_dragon_cannon", "box": [0.64, 0.10, 0.83, 0.32], "anchor": [0.73, 0.21], "behavior": "orbit_cannon", "phaseOffset": 3.14 }
+          {
+            "id": "yin_obsidian_dragon_cannon",
+            "box": [
+              0.17,
+              0.08,
+              0.36,
+              0.29
+            ],
+            "anchor": [
+              0.27,
+              0.19
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 0
+          },
+          {
+            "id": "yang_ivory_dragon_cannon",
+            "box": [
+              0.64,
+              0.1,
+              0.83,
+              0.32
+            ],
+            "anchor": [
+              0.73,
+              0.21
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 3.14
+          }
         ],
         "idleHoverPx": 11,
         "idleBreathHz": 0.86,
@@ -2171,10 +5083,37 @@
         "weaponSpinDeg": 40
       },
       "vfx": {
-        "basic": { "motif": "yin_yang_dragon_cannons", "trajectory": "escalating_cannon_barrage", "primaryColor": "#29A4FF", "secondaryColor": "#1E222E", "coreColor": "#FFFFFF", "salvoCount": 4, "scaleMul": 1.16, "spinSpeed": 2.4 },
-        "elemental": { "motif": "cyber_floating_blades", "trajectory": "orbital_converge_beams", "primaryColor": "#F2F4F8", "secondaryColor": "#E5981C", "coreColor": "#E8F9FF", "salvoCount": 6, "scaleMul": 1.32, "spinSpeed": 3.1 },
-        "rage": { "motif": "yin_yang_dragon_cannons", "trajectory": "escalating_cannon_barrage", "primaryColor": "#29A4FF", "secondaryColor": "#1C1F2B", "coreColor": "#FFFCE6", "salvoCount": 8, "scaleMul": 1.50, "spinSpeed": 3.8 },
-        "ultimate": { "motif": "yin_yang_dragon_cannons", "trajectory": "orbital_converge_beams", "primaryColor": "#29A4FF", "secondaryColor": "#181B26", "coreColor": "#FFFFFF", "salvoCount": 12, "scaleMul": 1.75, "spinSpeed": 4.4, "skyBackdropTint": "#0D1124", "atmosphereKind": "yin_yang_eclipse", "climaxMotif": "yin_yang_dragon_cannons", "quakeMul": 1.85 }
+        "basic": {
+          "motif": "yin_yang_dragon_cannons",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#29A4FF",
+          "secondaryColor": "#1E222E",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.16,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "cyber_floating_blades",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F2F4F8",
+          "secondaryColor": "#E5981C",
+          "coreColor": "#E8F9FF",
+          "salvoCount": 6,
+          "scaleMul": 1.32,
+          "spinSpeed": 3.1
+        },
+        "rage": {
+          "motif": "yin_yang_dragon_cannons",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#29A4FF",
+          "secondaryColor": "#1C1F2B",
+          "coreColor": "#FFFCE6",
+          "salvoCount": 8,
+          "scaleMul": 1.5,
+          "spinSpeed": 3.8
+        },
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Nhật Thực Song Long · Tối Thượng",
@@ -2183,17 +5122,21 @@
         "rageDescVi": "Celestblade ra lệnh hai đầu rồng Hắc Bạch hội tụ hỏa lực hình nanh rồng trên bàn ngọc, gom trọn tinh hoa Hệ Kim.",
         "rageBoardShape": "caret_fang",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Thiên Thực Hắc Bạch Long Pháo",
-          "descVi": "Chọn 1 vùng trên bàn cờ để Song Pháo Hắc Bạch khai hỏa chéo chữ X giữa bầu trời Nhật Thực, càn quét 10 ngọc và gia tăng sát thương tối đa.",
-          "ruleKind": "select_zone",
-          "favoredGem": "elemental",
-          "boardShape": "x_slash",
-          "boardAnchor": "enemy_flank",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 10
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "yin_yang_dragon_cannons",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#29A4FF",
+        "secondaryColor": "#181B26",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.75,
+        "spinSpeed": 4.4,
+        "skyBackdropTint": "#0D1124",
+        "atmosphereKind": "yin_yang_eclipse",
+        "climaxMotif": "yin_yang_dragon_cannons",
+        "quakeMul": 1.85
       }
     }
   ]

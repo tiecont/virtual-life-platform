@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_rhombarch_01",
     "name": "Runetot",
     "element": "metal",
-    "tier": "common_1",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_1",
+      "tier": "C",
       "material": "shadow_cloth",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_small",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Pháp sư chibi Dạng 1 Pokiwar trong mẫu, đầu lớn gấp rưỡi thân, hai chân ngắn đứng vững, ẩn trong áo choàng ngắn trắng lót xanh đêm thêu chỉ vàng, không giáp, không thắt lưng. Mũ trùm trắng hai tai xanh xám, mặt nạ ngà tr"
+      "seed": "Pháp sư chibi Dạng 1 Pokiwar trong mẫu, đầu lớn gấp rưỡi thân, hai chân ngắn đứng vững, ẩn trong áo choàng ngắn trắng lót xanh đêm thêu chỉ vàng, không giáp, không thắt lưng. Mũ trùm trắng hai tai xanh xám, mặt nạ ngà tr",
+      "rank": "C",
+      "form": 1
     },
     "attack_style": "ranged",
     "scale_ratio": 0.78,
@@ -38,14 +40,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1215,
-      "atk": 61,
-      "def": 37,
-      "speed": 104,
-      "max_shield": 425,
+      "hp": 1059,
+      "atk": 53,
+      "def": 34,
+      "speed": 94,
+      "max_shield": 366,
       "crit_rate": 0.12
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -136,9 +140,9 @@
   "skill_cards": [
     {
       "id": "rhombarch_rage_01",
-      "name": "Kim Thêu Pháp Trận · Sơ Kích",
+      "name": "Kim Thoi Pháp Trận · Sơ Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/metal_rhombarch_01/card_art_raw.png",
         "sha256": "baa797023e8d0c1542da317641675c098fbf2ddb6e65920fc2856ec46712786a",
@@ -149,7 +153,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 76 + 11/ngọc Hệ sát thương.",
+      "description": "Runetot giơ lòng bàn tay tụ tia sáng vàng phóng ấn hình thoi hội tụ trên bốn góc bàn cờ, khuếch đại sát thương theo ngọc Hệ.",
       "execution_sequence": [
         {
           "step": 1,

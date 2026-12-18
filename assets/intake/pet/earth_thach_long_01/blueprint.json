@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_thach_long_01",
     "name": "Ameton",
     "element": "earth",
-    "tier": "common_1",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_1",
+      "tier": "B",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "low_predator_coil",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Tiểu rồng thạch anh tròn thấp chân ngắn, mõm nâu hơi hếch, bụng kem phồng, mầm tinh thể tím lam mọc dọc sống lưng và đuôi nhỏ, mắt xanh ngọc rạng rỡ."
+      "seed": "Tiểu rồng thạch anh tròn thấp chân ngắn, mõm nâu hơi hếch, bụng kem phồng, mầm tinh thể tím lam mọc dọc sống lưng và đuôi nhỏ, mắt xanh ngọc rạng rỡ.",
+      "rank": "B",
+      "form": 1
     },
     "attack_style": "melee",
     "scale_ratio": 0.78,
@@ -32,18 +34,21 @@
     },
     "evolution": {
       "next_pet_id": "earth_thach_long_02",
-      "min_level": 15,
+      "min_level": 10,
       "stone_cost": 25
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1270,
+      "hp": 1154,
       "atk": 60,
-      "def": 42,
-      "speed": 97,
-      "max_shield": 445,
+      "def": 38,
+      "speed": 100,
+      "max_shield": 411,
       "crit_rate": 0.12
-    }
+    },
+    "rank": "B",
+    "form": 1,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,8 +140,8 @@
     {
       "id": "thach_long_rage_01",
       "name": "Thạch Tinh Phá Giáp",
-      "type": "active_card",
-      "rarity": "common_1",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/earth_thach_long_01/cards/thach_long_rage_01_art.png",
         "sha256": "588500d9051680158bfc2edbda772c5d2006941256b1594d92e772557f7f2bbc",
@@ -147,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ tung trảo tinh thạch và tăng 16% Thủ trong 2 lượt.",
+      "description": "Tiêu 100 Nộ lao vuốt tinh thạch hình mũi tên phá vỡ phòng tuyến, tụ ngọc Khiên và tăng Thủ bản thân.",
       "execution_sequence": [
         {
           "step": 1,

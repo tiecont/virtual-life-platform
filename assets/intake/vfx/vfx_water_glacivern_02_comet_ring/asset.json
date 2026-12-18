@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Astrafrost — Sao Chổi Hàn Lưu VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "glacier_rend",
+    "board_style": "comet_orbit",
+    "primary_color": "#38E4FF",
+    "secondary_color": "#60A5FA",
+    "backdrop_tint": "#081829",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 266,
+    "impact_spin": 0.88,
+    "dramatic_dim": 0.08
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_glacivern_02_comet_ring/primary.png",
+      "sha256": "7c22ced60fd17f93bd54de5414a6e790467b4105472e7620c7b72cc5e9bc2306",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_glacivern_02_comet_ring/impact.png",
+      "sha256": "48f1610a40ed0c6283cba44195518d9809802cf104cdbbb574aebee271d7cb34",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_glacivern_02_comet_ring/board_rune.png",
+      "sha256": "db031548e9f11ed78a2cdf6249ac6ce54093bef3b1b2eb4fd6d9130e65dbabfe",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-445d0146",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_glacivern_02_comet_ring/v1.0.0-445d0146/",
+    "last_published_at": "2026-12-18T05:10:57.304Z"
+  }
+}

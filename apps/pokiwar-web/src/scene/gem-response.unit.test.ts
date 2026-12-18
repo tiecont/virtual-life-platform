@@ -59,7 +59,7 @@ describe('motion continuity and rhythm', () => {
     expect(glide(.87,.87)).toBe(1)
   })
   it('separates the quick cut, dive, sustained breath and wing charge', () => {
-    const rig: PetVisualSpec = { id:'fixture', tier:'s', element:'water', speed:106, rig_archetype:'flyer' }
+    const rig: PetVisualSpec = { id:'fixture', rank:'S', form:2, element:'water', speed:106, rig_archetype:'flyer' }
     const dive = attackCadence(rig, 'sword_strike', false, true)
     const breath = attackCadence(rig, 'elemental_cast', false, true)
     const charged = attackCadence(rig, 'rage_skill', false, true)
@@ -70,7 +70,7 @@ describe('motion continuity and rhythm', () => {
     expect(attackCadence(rig, 'sword_strike', true, false).focus).toBeLessThan(dive.focus)
   })
   it('lets a heavy earth walker load and settle longer with a distinct release', () => {
-    const spec: PetVisualSpec = { id:'fixture', tier:'s',element:'earth',speed:100,rig_archetype:'walker' }
+    const spec: PetVisualSpec = { id:'fixture', rank:'S', form:2, element:'earth',speed:100,rig_archetype:'walker' }
     const heavy = attackCadence(spec,'sword_strike',false,false)
     const agile = attackCadence({...spec,element:'wood',speed:109},'sword_strike',true,false)
     const wing = attackCadence({...spec,element:'water',rig_archetype:'flyer'},'rage_skill',false,true)

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_shirakitsune_03",
     "name": "Shirakitsune",
     "element": "water",
-    "tier": "common_3",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "C",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Vẽ mới cáo băng Dạng 3 trong mẫu, đứng kiêu hãnh nghiêng sang phải trên bốn chân thanh thoát, cổ và thân cân đối. Giữ mõm cáo dài, cặp tai trắng dựng, mắt lam rực rõ, ngọc trán xanh, giáp ngực chàm viền vàng, chùm đuôi c"
+      "seed": "Vẽ mới cáo băng Dạng 3 trong mẫu, đứng kiêu hãnh nghiêng sang phải trên bốn chân thanh thoát, cổ và thân cân đối. Giữ mõm cáo dài, cặp tai trắng dựng, mắt lam rực rõ, ngọc trán xanh, giáp ngực chàm viền vàng, chùm đuôi c",
+      "rank": "C",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1740,
-      "atk": 87,
-      "def": 52,
-      "speed": 120,
-      "max_shield": 575,
+      "hp": 1382,
+      "atk": 70,
+      "def": 45,
+      "speed": 110,
+      "max_shield": 482,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_shirakitsune_03_kitsune_frost",
-      "name": "Cửu Hàn Bạch Hồ",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "shirakitsune_rage_03",
+      "name": "Cửu Hàn Bão Tuyết Vòng",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_shirakitsune_03/card_art_raw.png",
         "sha256": "51f01f55d9538429e9b395076e66a3e8e09eecdc44d59244e0b5ada77858af6f",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Shirakitsune: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Shirakitsune quét chùm cửu vĩ tạo vòng xoáy băng quanh viền bàn cờ, gom mạnh ngọc Hệ Thủy để bạo phát hàn khí.",
       "execution_sequence": [
         {
           "step": 1,

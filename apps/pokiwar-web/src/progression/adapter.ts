@@ -21,9 +21,12 @@ import {
   ELEMENT_LABELS,
   getCatalogBundleJson,
   getPet,
+  scaleEvolutionRecipeForRank,
   type CatalogEvolutionRecipe,
   type CatalogPet,
   type CatalogStage,
+  type PetForm,
+  type PetRank,
 } from '../combat/catalog'
 import type { Element } from '../combat/wire'
 import type {
@@ -141,8 +144,9 @@ export interface LevelUpOutcome {
 export interface EvolutionOutcome {
   from_pet_id: string
   to_pet_id: string
-  from_tier: 'basic' | 's' | 'mega'
-  to_tier: 'basic' | 's' | 'mega'
+  rank: PetRank
+  from_form: PetForm
+  to_form: PetForm
   level_preserved: number
   element_stones_spent: number
   spirit_essence_spent: number
@@ -471,16 +475,14 @@ export function nextEvolutionTarget(
   petId: string,
 ): { target: CatalogPet; recipe: CatalogEvolutionRecipe } | null {
   const current = CATALOG_PETS.find((pet) => pet.id === petId)
-  if (!current || current.fixed_legendary || current.progression_type === 'fixed_legendary') return null
+  if (!current || current.form >= 3) return null
   const target = CATALOG_PETS.find((pet) => pet.evolves_from === petId)
   if (!target) return null
-  const recipe = CATALOG_PROGRESSION.evolutions.find(
-    (entry) =>
-      (entry.from_tier !== undefined && entry.from_tier === current.tier && entry.to_tier === target.tier) ||
-      (entry.from_form !== undefined && current.form != null && entry.from_form === current.form && entry.to_form === target.form),
+  const baseRecipe = CATALOG_PROGRESSION.evolutions.find(
+    (entry) => entry.from_form === current.form && entry.to_form === target.form,
   )
-  if (!recipe) return null
-  return { target, recipe }
+  if (!baseRecipe) return null
+  return { target, recipe: scaleEvolutionRecipeForRank(baseRecipe, current.rank) }
 }
 
 function petDisplayName(petId: string): string {

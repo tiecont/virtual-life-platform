@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "boss_r1_raijin",
     "name": "Raijinken",
     "element": "metal",
-    "tier": "S",
-    "progression_type": "fixed_legendary",
+    "tier": "A",
+    "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "S",
+      "tier": "A",
       "material": "mecha",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_heavy",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Kỵ sĩ máy lôi điện giáp trắng lam viền vàng, mào sét đôi hoàng kim, áo choàng xanh thẫm tung bay, tay khoanh uy nghiêm phóng hồ quang điện."
+      "seed": "Kỵ sĩ máy lôi điện giáp trắng lam viền vàng, mào sét đôi hoàng kim, áo choàng xanh thẫm tung bay, tay khoanh uy nghiêm phóng hồ quang điện.",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 0.96,
@@ -32,26 +34,18 @@
       "album_hint": "Chạm trán và chinh phục Boss Vùng tại Chiến Dịch Pokiwar."
     },
     "evolution": null,
-    "fixed_upgrade": {
-      "max_stars": 5,
-      "breakthrough_levels": [
-        25,
-        45,
-        65
-      ],
-      "aura_vfx_by_star": {
-        "3": "vfx_boss_raijinken_thunder_cleave",
-        "5": "vfx_boss_raijinken_thunder_cleave"
-      }
-    },
+    "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1620,
-      "atk": 76,
-      "def": 48,
-      "speed": 106,
-      "max_shield": 520,
+      "hp": 1746,
+      "atk": 91,
+      "def": 58,
+      "speed": 120,
+      "max_shield": 613,
       "crit_rate": 0.16
-    }
+    },
+    "rank": "A",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -145,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "raijinken_thunder_decree",
-      "name": "Lôi Đình Phán Quyết",
-      "type": "active_card",
-      "rarity": "S",
+      "id": "boss_raijin_rage",
+      "name": "Thiên Lôi Trảm Kích",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/boss_r1_raijin/cards/raijinken_thunder_decree_art.png",
         "sha256": "c0c9cb46228ad9d1d7596653e8b3e8e087a88d08c894996abbb72e57f5604611",
@@ -160,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Thẻ Ultimate của Boss Raijinken: giáng lôi kiếm thanh lam và tăng 20% Công trong 2 lượt.",
+      "description": "Phóng lôi điện chữ thập giáng xuống bàn cờ, hút ngọc Kiếm và khuếch đại điện áp cho đòn kế tiếp.",
       "execution_sequence": [
         {
           "step": 1,

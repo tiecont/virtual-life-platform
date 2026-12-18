@@ -31,13 +31,16 @@ export type BespokeBadgeInfo = {
   satCount: number;
   motif?: string;
   atmosphereKind?: string;
+  hasRankPreviewUltimate?: boolean;
+  previewMotif?: string;
+  previewAtmosphereKind?: string;
 };
 export type Pet = {
   id: string;
   name: string;
-  tier: string;
-  element: string;
   rank?: string;
+  tier?: string;
+  element: string;
   form: number | null;
   rig_archetype: string;
   evolves_from: string | null;
@@ -70,6 +73,8 @@ export type CardEntry = {
   id: string;
   name?: string;
   owner_pet_id?: string;
+  pet_rank?: string;
+  pet_form?: number;
   description: string;
   effect: { type: string };
   board_impact?: BoardImpact | null;

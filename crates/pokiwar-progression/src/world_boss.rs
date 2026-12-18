@@ -7,7 +7,7 @@ use pokiwar_combat_core::{
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    catalog::{PetCatalogEntry, ProgressionCatalog, scale_stat_pm},
+    catalog::{ALL_ELEMENTS, PetCatalogEntry, ProgressionCatalog, StageKind, scale_stat_pm},
     engine::resolve_pet_combat_unit,
     error::ProgressionError,
     model::PlayerProfile,
@@ -89,20 +89,49 @@ pub const fn is_world_boss_golden_hour(now_epoch_secs: u64) -> bool {
     (hour >= 12 && hour < 14) || (hour >= 19 && hour < 22)
 }
 
-/// Selects today's World Boss from `catalog.pets` using only `fixed_legendary` Boss entries
-/// so roster growth automatically expands the daily rotation without hardcoded Pet IDs.
+/// Selects today's World Boss from `catalog`: prefers unique Form 3 campaign Bosses
+/// (`stage_kind == Boss`), falling back to highest-rank Form 3 apex Pets across elements.
 pub fn select_world_boss_for_day(
     catalog: &ProgressionCatalog,
     day_bucket: u64,
 ) -> Result<&PetCatalogEntry, ProgressionError> {
-    let bosses: Vec<&PetCatalogEntry> = catalog
-        .pets
-        .iter()
-        .filter(|pet| pet.fixed_legendary)
-        .collect();
+    let mut bosses: Vec<&PetCatalogEntry> = Vec::new();
+    let mut seen: BTreeSet<&str> = BTreeSet::new();
+
+    for stage in &catalog.stages {
+        if stage.stage_kind == StageKind::Boss
+            && let Some(pet) = catalog.pet(&stage.enemy_pet_id)
+            && pet.form == 3
+            && seen.insert(pet.id.as_str())
+        {
+            bosses.push(pet);
+        }
+    }
+
+    if bosses.is_empty() {
+        for element in ALL_ELEMENTS {
+            if let Some(apex) = catalog
+                .pets
+                .iter()
+                .filter(|pet| pet.form == 3 && pet.element == element)
+                .max_by(|a, b| a.rank.cmp(&b.rank).then_with(|| b.id.cmp(&a.id)))
+                && seen.insert(apex.id.as_str())
+            {
+                bosses.push(apex);
+            }
+        }
+    }
+
+    if bosses.is_empty() {
+        let mut form3: Vec<&PetCatalogEntry> =
+            catalog.pets.iter().filter(|pet| pet.form == 3).collect();
+        form3.sort_by(|a, b| b.rank.cmp(&a.rank).then_with(|| a.id.cmp(&b.id)));
+        bosses = form3;
+    }
+
     if bosses.is_empty() {
         return Err(ProgressionError::CatalogInvalid(vec![
-            "no fixed_legendary world boss entries available in catalog".to_string(),
+            "no form-3 apex world boss entries available in catalog".to_string(),
         ]));
     }
     let idx = usize::try_from(day_bucket % (bosses.len() as u64)).unwrap_or(0);

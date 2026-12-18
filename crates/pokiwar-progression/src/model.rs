@@ -4,9 +4,17 @@ use pokiwar_combat_core::Element;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    catalog::{PetTier, ProgressionCatalog, element_name},
+    catalog::{PetRank, ProgressionCatalog, element_name},
     error::ProgressionError,
 };
+
+const fn default_pull_rank() -> PetRank {
+    PetRank::C
+}
+
+const fn default_form_one() -> u8 {
+    1
+}
 
 /// Inventory counts for five-element stones (Đá Ngũ Hành).
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
@@ -191,7 +199,10 @@ pub struct PullHistoryEntry {
     pub banner_id: String,
     pub pet_id: String,
     pub pet_name: String,
-    pub tier: PetTier,
+    #[serde(default = "default_pull_rank")]
+    pub rank: PetRank,
+    #[serde(default = "default_form_one")]
+    pub form: u8,
     pub was_featured: bool,
     pub was_pity: bool,
     pub converted_shards: u32,
@@ -416,7 +427,7 @@ pub struct PlayerProfile {
 }
 
 impl PlayerProfile {
-    /// Initializes a clean starter profile owning one basic-tier Pet at Lv 1.
+    /// Initializes a clean starter profile owning one Form 1 Pet at Lv 1.
     pub fn new_starter(
         catalog: &ProgressionCatalog,
         starter_pet_id: &str,
@@ -424,7 +435,7 @@ impl PlayerProfile {
         let pet = catalog
             .pet(starter_pet_id)
             .ok_or_else(|| ProgressionError::PetNotFound(starter_pet_id.to_string()))?;
-        if pet.tier != PetTier::Basic {
+        if pet.form != 1 {
             return Err(ProgressionError::StarterMustBeBasic {
                 pet_id: starter_pet_id.to_string(),
             });
@@ -529,18 +540,14 @@ impl PlayerProfile {
         let primary_card_id = catalog
             .cards
             .iter()
-            .find(|card| card.pet_tier == PetTier::S && card.element == Some(pet.element))
-            .or_else(|| {
-                catalog
-                    .cards
-                    .iter()
-                    .find(|card| card.pet_tier == PetTier::S)
-            })
+            .find(|card| card.pet_form == 1 && card.element == Some(pet.element))
+            .or_else(|| catalog.cards.iter().find(|card| card.pet_form == 1))
+            .or_else(|| catalog.cards.first())
             .map(|card| card.id.as_str());
         let secondary_card_id = catalog
             .cards
             .iter()
-            .find(|card| card.pet_tier == PetTier::Mega && card.element != Some(pet.element))
+            .find(|card| Some(card.id.as_str()) != primary_card_id && card.pet_form == 2)
             .or_else(|| {
                 catalog
                     .cards
@@ -614,13 +621,14 @@ pub struct LevelUpOutcome {
     pub remaining_exp: u32,
 }
 
-/// Result returned when evolving a Pet to the next tier.
+/// Result returned when evolving a Pet to the next form within its rank.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct EvolutionOutcome {
     pub from_pet_id: String,
     pub to_pet_id: String,
-    pub from_tier: PetTier,
-    pub to_tier: PetTier,
+    pub rank: PetRank,
+    pub from_form: u8,
+    pub to_form: u8,
     pub level_preserved: u8,
     pub element_stones_spent: u32,
     pub spirit_essence_spent: u32,

@@ -2,10 +2,10 @@ import {
   CATALOG_PETS,
   CATALOG_PETS_BY_ID,
   ELEMENT_LABELS,
-  TIER_LABELS,
+  PET_RANKS,
+  RANK_PROFILES,
   getDefaultRivalPetId,
   getDefaultStarterPetId,
-  type PetTier,
 } from '../combat/catalog'
 import { gems } from '../scene/constants'
 import { icon, type IconName } from '../ui/icons'
@@ -75,17 +75,18 @@ export interface AppDomRefs {
 }
 
 export function renderPetOptions(selectedId: string): string {
-  const tiers: PetTier[] = ['basic', 's', 'mega']
-  return tiers
-    .map((tier) => {
-      const options = CATALOG_PETS.filter((pet) => pet.tier === tier)
-        .map((pet) => {
-          const selected = pet.id === selectedId ? ' selected' : ''
-          return `<option value="${escapeHtml(pet.id)}"${selected}>${escapeHtml(pet.name)} (${escapeHtml(ELEMENT_LABELS[pet.element])})</option>`
-        })
-        .join('')
-      return `<optgroup label="${escapeHtml(TIER_LABELS[tier])}">${options}</optgroup>`
-    })
+  return PET_RANKS.map((rank) => {
+    const matching = CATALOG_PETS.filter((pet) => pet.rank === rank)
+    if (matching.length === 0) return ''
+    const options = matching
+      .map((pet) => {
+        const selected = pet.id === selectedId ? ' selected' : ''
+        return `<option value="${escapeHtml(pet.id)}"${selected}>${escapeHtml(pet.name)} (${escapeHtml(ELEMENT_LABELS[pet.element])} · Dạng ${pet.form})</option>`
+      })
+      .join('')
+    return `<optgroup label="${escapeHtml(RANK_PROFILES[rank].labelVi)}">${options}</optgroup>`
+  })
+    .filter(Boolean)
     .join('')
 }
 

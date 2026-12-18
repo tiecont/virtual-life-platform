@@ -100,7 +100,9 @@ export default function PetStudio({
         </div>
         {mode === 'local' && (
           <div className="pokiwar-studio-active">
-            <span>{ELEMENT_SPECS[draft.axes.element].label} · {draft.axes.tier}</span>
+            <span>
+              {ELEMENT_SPECS[draft.axes.element].label} · Bậc {draft.axes.rank ?? draft.axes.tier} · Dạng {draft.axes.form ?? 3}
+            </span>
             <strong>{petDisplayName}</strong>
           </div>
         )}
@@ -248,7 +250,13 @@ export default function PetStudio({
             petKey={blueprint?.pet.id || selectedPetKey}
             pet={{ name: petDisplayName, element: catalogPet?.element ?? draft.axes.element, description: draft.axes.seed ?? '' }}
             catalogArchetype={catalogPet?.rig_archetype}
-            tier={catalogPet?.tier ?? (draft.axes.tier === 'mega' ? 'mega' : draft.axes.tier === 'S' ? 's' : 'basic')}
+            tier={
+              (catalogPet?.form ?? draft.axes.form ?? 3) === 3
+                ? 'mega'
+                : (catalogPet?.form ?? draft.axes.form ?? 3) === 2
+                  ? 's'
+                  : 'basic'
+            }
             sourceUrl={corePreviewUrl}
             busy={busy}
             allowWings={draft.axes.silhouette_anchor === 'winged_majesty'}

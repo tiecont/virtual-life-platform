@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_aetherblade_02",
     "name": "Valkyron",
     "element": "metal",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_2",
+      "tier": "A",
       "material": "mecha",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Chiến binh cơ giáp cỡ vừa tóc vàng cầm trường thương và sáu phi kiếm lam trắng."
+      "seed": "Chiến binh cơ giáp cỡ vừa tóc vàng cầm trường thương và sáu phi kiếm lam trắng.",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -32,17 +34,21 @@
     },
     "evolution": {
       "next_pet_id": "metal_aetherblade_03",
-      "min_level": 25,
+      "min_level": 20,
       "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1460,
-      "atk": 175,
-      "def": 98,
-      "crit_rate": 0.17
+      "hp": 1507,
+      "atk": 80,
+      "def": 50,
+      "crit_rate": 0.17,
+      "speed": 114,
+      "max_shield": 535
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -136,10 +142,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_aetherblade_02_lance_array",
-      "name": "Valkyron Lance Array",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "aetherblade_rage_02",
+      "name": "Quang Thương Chuyển Trận",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_aetherblade_02/card_art_raw.png",
         "sha256": "d8447b3dc77995fe3407ffa88b0934e91b827406939c03d1cb2a034ce17ef99d",
@@ -150,7 +156,7 @@
         "rage": 70
       },
       "cooldown_turns": 2,
-      "description": "Chuyển 3 viên ngọc Mộc thành ngọc Kiếm và phóng loạt phi kiếm cộng hưởng sát thương theo số ngọc Kiếm.",
+      "description": "Vung trường thương quang năng kèm sáu phi kiếm cắt chữ X trên bàn cờ, thu gom ngọc Kiếm cực tốc.",
       "execution_sequence": [
         {
           "step": 1,

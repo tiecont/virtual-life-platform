@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_sovereigna_03",
     "name": "Sovereigna",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "A",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Cho Pet này tiến hóa lên Dạng 3 oai phong, giáp chạm sóng ánh kim, dải lụa tỏa cung rộng, thế lao tới. Giữ hiệp sĩ hai chân giáp lam bạc viền vàng, tay trái ảnh là mũi thương khổng lồ, dải lụa cong đầu nhọn qua đầu. Chuẩ"
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 oai phong, giáp chạm sóng ánh kim, dải lụa tỏa cung rộng, thế lao tới. Giữ hiệp sĩ hai chân giáp lam bạc viền vàng, tay trái ảnh là mũi thương khổng lồ, dải lụa cong đầu nhọn qua đầu. Chuẩ",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -34,14 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1823,
-      "atk": 84,
-      "def": 56,
-      "speed": 110,
-      "max_shield": 607,
+      "hp": 1742,
+      "atk": 90,
+      "def": 58,
+      "speed": 120,
+      "max_shield": 617,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -131,10 +135,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_sovereigna_03_sovereign_arc",
-      "name": "Hoàng Kim Đế Ấn",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "sovereigna_rage_03",
+      "name": "Thiên Lụa Đế Trảm",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_sovereigna_03/card_art_raw.png",
         "sha256": "b840a66694433f370259d1b32bfb651924d1d79d600c6f4c4c7666bfbdf8bebd",
@@ -145,7 +149,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Sovereigna: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Lao xuống quét dải lụa lưỡi đao tám tia ánh kim trên bàn cờ, chuyển hóa ngọc thành Kiếm và bùng nổ khí thế hoàng đế.",
       "execution_sequence": [
         {
           "step": 1,

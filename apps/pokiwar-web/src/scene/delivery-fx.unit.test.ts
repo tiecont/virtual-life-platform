@@ -229,10 +229,10 @@ describe('data-driven 38-Pet unique multi-layer texture & UV-ribbon delivery VFX
     }
   })
 
-  it('gives all 180 catalog Pets unique vfx_profile keys and merges per-bundle metadata overrides cleanly', () => {
-    expect(CATALOG_PETS).toHaveLength(180)
+  it('gives all 192 catalog Pets unique vfx_profile keys and merges per-bundle metadata overrides cleanly', () => {
+    expect(CATALOG_PETS).toHaveLength(192)
     const profiles = new Set(CATALOG_PETS.map((pet) => pet.vfx_profile))
-    expect(profiles.size).toBe(180)
+    expect(profiles.size).toBe(192)
 
     const base = resolveDeliverySignature('dragon_inferno')
     expect(base).toBeDefined()
@@ -301,6 +301,8 @@ describe('data-driven 38-Pet unique multi-layer texture & UV-ribbon delivery VFX
       const ok = paintDeliveryAttack({
         delivery: 'dragon_inferno',
         cinemaStyle: style,
+        effectiveRank: 'galaxy',
+        petForm: 3,
         actionKind: 'card_cast',
         world: new Container(),
         back,

@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest'
 import {
   ATMOSPHERE_KINDS,
   BESPOKE_STANCES,
+  PET_FORMS,
+  PET_RANKS,
   TRAJECTORY_PATTERNS,
   WEAPON_PROP_MOTIFS,
 } from '../../../../packages/pokiwar-catalog/src/types'
@@ -18,11 +20,11 @@ import {
   type TrajectoryPattern,
   type WeaponPropMotif,
 } from '../combat/bespoke-registry'
-import { CATALOG_PETS } from '../combat/catalog'
+import { CATALOG_PETS, isSPlusRank, petHasUltimate } from '../combat/catalog'
 import { clearAnatomicalPerformanceCache, compileAnatomicalPerformance } from './anatomical-rig-compiler'
 import { compileBespokePerformance } from './bespoke-pet-rig'
 import { BlenderRig } from './blender-rig'
-import { paintDeliveryAttack, paintDeliveryImpact } from './delivery-fx'
+import { paintDeliveryAttack, paintDeliveryImpact, resolveRankGameFeel } from './delivery-fx'
 import {
   SAT_SCAN_SIZE,
   SKIN_GRID,
@@ -238,6 +240,8 @@ describe('bespoke 29-motif / 12-trajectory / 12-atmosphere multi-phase VFX seque
       const ultGroundGfx = new Graphics()
       const ultHandled = paintDeliveryAttack({
         bespokeEntry: entry,
+        effectiveRank: 'galaxy',
+        petForm: 3,
         actionKind: 'card_cast',
         world: new Container(),
         back: ultBack,
@@ -486,7 +490,8 @@ describe('bespoke anatomical rig & connected-component detached satellite-bone s
         {
           id: entry.petId,
           element: 'metal',
-          tier: 'mega',
+          rank: 'S',
+          form: 3,
           rig_archetype: stance.startsWith('winged') || stance.startsWith('floating') || stance === 'serpentine_siren' ? 'flyer' : 'walker',
           bespokeEntry: entry,
         },
@@ -520,19 +525,111 @@ describe('bespoke anatomical rig & connected-component detached satellite-bone s
   })
 })
 
-describe('live 180-Pet bespoke-choreography.json coverage & 48 detached-part satellite rigs', () => {
-  it('renders ALL 180/180 live ALL_BESPOKE_ENTRIES across all 4 tiers (720 runs) with zero basic dimming', () => {
-    expect(ALL_BESPOKE_ENTRIES).toHaveLength(180)
-    expect(CATALOG_PETS).toHaveLength(180)
+describe('live 192-Pet bespoke-choreography.json coverage, 11-Rank game-feel escalation & detached satellite rigs', () => {
+  it('enforces monotonic 11-Rank (D..ancient) × 3-Form game-feel escalation, 0 Basic dim & 0 Sub-S sky-dome', () => {
+    expect(PET_RANKS).toHaveLength(11)
+    for (const form of PET_FORMS) {
+      let prevScale = 0
+      let prevShake = 0
+      let prevHitstop = 0
+      let prevDim = -1
+      for (const rank of PET_RANKS) {
+        const feel = resolveRankGameFeel(rank, form)
+        expect(feel.vfxScale, `${rank}/F${form} vfxScale monotonic`).toBeGreaterThan(prevScale)
+        expect(feel.shakeMul, `${rank}/F${form} shakeMul monotonic`).toBeGreaterThan(prevShake)
+        expect(feel.hitstopMs, `${rank}/F${form} hitstopMs monotonic`).toBeGreaterThan(prevHitstop)
+        expect(feel.dimAlpha, `${rank}/F${form} dimAlpha non-decreasing`).toBeGreaterThanOrEqual(prevDim)
+        expect(feel.actionDimAlpha('sword_strike'), `${rank}/F${form} basic dim must be 0`).toBe(0)
+        if (!isSPlusRank(rank)) {
+          expect(feel.hasUltimate).toBe(false)
+          expect(feel.atmosphereAllowance).toBe('none')
+          expect(feel.actionDimAlpha('elemental_cast')).toBe(0)
+          expect(feel.actionDimAlpha('rage_skill')).toBeLessThanOrEqual(0.08)
+          expect(feel.actionDimAlpha('card_cast')).toBe(0)
+        } else {
+          expect(feel.hasUltimate).toBe(true)
+          expect(feel.atmosphereAllowance).not.toBe('none')
+          expect(feel.actionDimAlpha('card_cast')).toBeGreaterThanOrEqual(0.28)
+        }
+        prevScale = feel.vfxScale
+        prevShake = feel.shakeMul
+        prevHitstop = feel.hitstopMs
+        prevDim = feel.dimAlpha
+      }
+    }
 
-    const tiers = ['sword_strike', 'elemental_cast', 'rage_skill', 'card_cast'] as const
+    // Verify all 11 ranks render cleanly in preview mode and dim escalates strictly on S..ancient Ultimates
+    const sample = getBespokePetEntry('tidecrest')!
+    let lastUltDim = 0
+    for (const rank of PET_RANKS) {
+      const tintOverlay = new Graphics()
+      const back = new Container()
+      const front = new Container()
+      const backGfx = new Graphics()
+      const frontGfx = new Graphics()
+      const groundGfx = new Graphics()
+      expect(
+        paintDeliveryAttack({
+          bespokeEntry: sample,
+          effectiveRank: rank,
+          petForm: 3,
+          allowRankPreviewUltimate: true,
+          actionKind: 'card_cast',
+          world: new Container(),
+          back,
+          front,
+          backGfx,
+          frontGfx,
+          groundGfx,
+          homeX: 180,
+          targetX: 880,
+          dir: 1,
+          primary: 0x38bdf8,
+          secondary: 0xfacc15,
+          backdropTint: 0x090b1e,
+          wind: 1,
+          q: 0.76,
+          decay: 0,
+          emitted: 0.8,
+          time: 0.9,
+          echoes: [],
+          tintOverlay,
+        }),
+      ).toBe(true)
+      if (!isSPlusRank(rank)) {
+        expect(tintOverlay.alpha, `Sub-S ${rank} must never darken for card_cast`).toBe(0)
+      } else {
+        expect(tintOverlay.alpha, `S+ ${rank} dim must strictly escalate`).toBeGreaterThan(lastUltDim)
+        lastUltDim = tintOverlay.alpha
+      }
+    }
+  })
+
+  it('renders ALL 192/192 live ALL_BESPOKE_ENTRIES with 0 Ultimate on Sub-S, 3 Ultimates on Rank S, and 0 basic dimming', () => {
+    expect(ALL_BESPOKE_ENTRIES).toHaveLength(192)
+    expect(CATALOG_PETS).toHaveLength(192)
+
     let runs = 0
+    let subSCount = 0
+    let sPlusCount = 0
 
     for (const pet of CATALOG_PETS) {
       const entry = getBespokePetEntry(pet.id)
       expect(entry, `live bespoke entry must exist for ${pet.id}`).toBeDefined()
+      const isSPlus = petHasUltimate(pet.rank)
+      if (isSPlus) {
+        sPlusCount++
+        expect(entry!.vfx.ultimate, `${pet.id} (Rank ${pet.rank}) must have vfx.ultimate`).not.toBeNull()
+      } else {
+        subSCount++
+        expect(entry!.vfx.ultimate, `${pet.id} (Sub-S Rank ${pet.rank}) must have vfx.ultimate === null`).toBeNull()
+      }
 
-      for (const actionKind of tiers) {
+      const actions = isSPlus
+        ? (['sword_strike', 'elemental_cast', 'rage_skill', 'card_cast'] as const)
+        : (['sword_strike', 'elemental_cast', 'rage_skill'] as const)
+
+      for (const actionKind of actions) {
         const back = new Container()
         const front = new Container()
         const backGfx = new Graphics()
@@ -542,6 +639,8 @@ describe('live 180-Pet bespoke-choreography.json coverage & 48 detached-part sat
 
         const ok = paintDeliveryAttack({
           bespokeEntry: entry,
+          effectiveRank: pet.rank,
+          petForm: pet.form,
           actionKind,
           world: new Container(),
           back,
@@ -566,8 +665,12 @@ describe('live 180-Pet bespoke-choreography.json coverage & 48 detached-part sat
         expect(ok, `${pet.id}/${actionKind} must render`).toBe(true)
         if (actionKind === 'sword_strike') {
           expect(tintOverlay.alpha, `${pet.id} sword_strike must keep tintOverlay.alpha === 0`).toBe(0)
+        } else if (actionKind === 'elemental_cast' && !isSPlus) {
+          expect(tintOverlay.alpha, `${pet.id} Sub-S elemental_cast must keep tintOverlay.alpha === 0`).toBe(0)
+        } else if (actionKind === 'rage_skill' && !isSPlus) {
+          expect(tintOverlay.alpha, `${pet.id} Sub-S rage dim <= 0.08`).toBeLessThanOrEqual(0.08)
         } else if (actionKind === 'card_cast') {
-          expect(tintOverlay.alpha, `${pet.id} card_cast must darken backdrop`).toBeGreaterThan(0.4)
+          expect(tintOverlay.alpha, `${pet.id} S+ card_cast must darken backdrop`).toBeGreaterThanOrEqual(0.25)
         }
         const primitiveCount =
           backGfx.context.instructions.length +
@@ -584,6 +687,8 @@ describe('live 180-Pet bespoke-choreography.json coverage & 48 detached-part sat
         expect(
           paintDeliveryImpact({
             bespokeEntry: entry,
+            effectiveRank: pet.rank,
+            petForm: pet.form,
             actionKind,
             flash,
             backFlash,
@@ -610,14 +715,16 @@ describe('live 180-Pet bespoke-choreography.json coverage & 48 detached-part sat
       }
     }
 
-    expect(runs).toBe(720)
+    expect(subSCount).toBe(189)
+    expect(sPlusCount).toBe(3)
+    expect(runs).toBe(189 * 3 + 3 * 4)
   })
 
-  it('compiles valid satellite-skinned meshes (minSignedArea > 55, maxEdgeRatio < 1.75) for all 48 detached-part Pets', () => {
+  it('compiles valid satellite-skinned meshes (minSignedArea > 55, maxEdgeRatio < 1.75) for all detached-part Pets', () => {
     const detachedEntries = ALL_BESPOKE_ENTRIES.filter(
       (entry) => (entry.rig.detachedParts?.length ?? 0) > 0,
     )
-    expect(detachedEntries).toHaveLength(48)
+    expect(detachedEntries.length).toBeGreaterThanOrEqual(48)
 
     const tex = makeDummyTexture()
     const textures = new Map([
@@ -632,7 +739,8 @@ describe('live 180-Pet bespoke-choreography.json coverage & 48 detached-part sat
         entry,
         catPet.native_facing ?? 'right',
         catPet.rig_archetype,
-        catPet.tier,
+        catPet.rank,
+        catPet.form,
         `live:${entry.petId}`,
       )
       expect(

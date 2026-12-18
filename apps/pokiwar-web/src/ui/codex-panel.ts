@@ -1,14 +1,21 @@
 import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import {
   CATALOG_PETS,
+  CATALOG_PROGRESSION,
   ELEMENT_LABELS,
+  PET_RANKS,
+  RANK_PROFILES,
   RIG_LABELS,
-  TIER_LABELS,
+  formatRankBadge,
+  formatRankShort,
   getEvolutionLineTrios,
   getPetPassive,
   getPetRageSkill,
   getPetUltimateCard,
+  petHasUltimate,
+  petLabel,
   type CatalogPet,
+  type PetRank,
 } from '../combat/catalog'
 import type { Element } from '../combat/wire'
 import { buildMiniBoardGrid, computePetFullSpecs } from '../combat/pet-specs'
@@ -20,6 +27,7 @@ export interface CodexPanelHandlers {
 }
 
 type ElementFilter = 'all' | Element
+type RankFilter = 'all' | PetRank
 type OwnershipFilter = 'all' | 'owned' | 'unowned'
 
 const ELEMENT_FILTERS: { id: ElementFilter; label: string }[] = [
@@ -37,10 +45,23 @@ const OWNERSHIP_FILTERS: { id: OwnershipFilter; label: string }[] = [
   { id: 'unowned', label: 'Chưa mở' },
 ]
 
+const ATMOSPHERE_LABELS_VI: Record<string, string> = {
+  none: 'Thuần cận chiến (Không vòm trời)',
+  focal: 'Huy hiệu tiêu điểm (S)',
+  horizon: 'Chân trời cổ ngữ (Huyền Thoại)',
+  field: 'Trường năng lượng (Mega)',
+  dome: 'Vòm lụa tinh tú (Mega S)',
+  cosmic: 'Tinh hà vũ trụ 1088×720 (Galaxy)',
+  seismic: 'Địa chấn lò phản ứng (Titan)',
+  sacred: 'Nhật thực Thánh Ấn Mandala (Ancient)',
+}
+
 export class CodexPanel {
   private filterElement: ElementFilter = 'all'
+  private filterRank: RankFilter = 'all'
   private ownershipFilter: OwnershipFilter = 'all'
   private searchQuery = ''
+  private pyramidOpen = false
 
   constructor(
     private readonly host: HTMLElement,
@@ -51,11 +72,88 @@ export class CodexPanel {
     return this.filterElement
   }
 
+  getFilterRank(): RankFilter {
+    return this.filterRank
+  }
+
+  private renderRankPyramidShowcase(): HTMLElement {
+    const details = document.createElement('details')
+    details.className = 'rank-pyramid-drawer'
+    details.dataset.rankPyramidShowcase = 'true'
+    details.open = this.pyramidOpen
+    details.ontoggle = () => {
+      this.pyramidOpen = details.open
+    }
+
+    const summary = document.createElement('summary')
+    const sumTitle = document.createElement('span')
+    sumTitle.textContent = '✦ Tháp Phẩm Chất 11 Bậc (D → Ancient) · Khung Hình · Chỉ Số · Cổng Ultimate S+ · Cảm Giác Chiến Đấu'
+    const sumCount = document.createElement('small')
+    sumCount.textContent = `${PET_RANKS.length} bậc chuẩn SOP v3.4`
+    summary.append(sumTitle, sumCount)
+    details.append(summary)
+
+    const grid = document.createElement('div')
+    grid.className = 'rank-pyramid-grid'
+
+    for (const rank of PET_RANKS) {
+      const profile = RANK_PROFILES[rank]
+      const countInCatalog = CATALOG_PETS.filter((p) => p.rank === rank).length
+      const card = document.createElement('article')
+      card.className = 'rank-pyramid-card rank-frame'
+      card.dataset.rank = rank
+      card.dataset.pyramidRank = rank
+
+      const head = document.createElement('div')
+      head.className = 'rank-pyramid-card-head'
+      const badge = document.createElement('span')
+      badge.className = 'rank-badge'
+      badge.dataset.rank = rank
+      badge.textContent = formatRankBadge(rank)
+      const countEl = document.createElement('small')
+      countEl.textContent = countInCatalog > 0 ? `${countInCatalog / 3} nhánh (${countInCatalog} Pet)` : 'Sẵn sàng mở rộng'
+      head.append(badge, countEl)
+
+      const frameLine = document.createElement('small')
+      frameLine.textContent = `${profile.frameStyleVi} · Phí tiến hóa ${(profile.evolutionCostPm / 10).toFixed(0)}% · Trùng +${profile.duplicateShards} mảnh`
+
+      const metrics = document.createElement('div')
+      metrics.className = 'rank-pyramid-metrics'
+      const f1 = profile.statBands[1]
+      const f3 = profile.statBands[3]
+      const items = [
+        `HP D1→D3: ${f1.hp[0]}–${f3.hp[1]}`,
+        `ATK D1→D3: ${f1.atk[0]}–${f3.atk[1]}`,
+        `VFX ${profile.vfxScale.toFixed(2)}× · Rung ${profile.shakeMul.toFixed(2)}×`,
+        `Hitstop ${profile.hitstopMs}ms · Dim ${Math.round(profile.dimAlpha * 100)}%`,
+      ]
+      for (const text of items) {
+        const span = document.createElement('span')
+        span.textContent = text
+        metrics.append(span)
+      }
+
+      const gate = document.createElement('div')
+      gate.className = 'rank-pyramid-gate'
+      gate.textContent = profile.hasUltimate && profile.ultimateBudget
+        ? `★ Mở khóa Ultimate (Dạng 1–3) · Mana ${profile.ultimateBudget.mana[0]}–${profile.ultimateBudget.mana[1]} · CD ${profile.ultimateBudget.cooldown[0]}–${profile.ultimateBudget.cooldown[1]}L · ${profile.ultimateBudget.boardGems[0]}–${profile.ultimateBudget.boardGems[1]} ô · ${ATMOSPHERE_LABELS_VI[profile.atmosphereAllowance]}`
+        : `🔒 Mở khóa thẻ Ultimate từ Bậc S trở lên · ${ATMOSPHERE_LABELS_VI[profile.atmosphereAllowance]}`
+
+      card.append(head, frameLine, metrics, gate)
+      grid.append(card)
+    }
+
+    details.append(grid)
+    return details
+  }
+
   private renderPetTile(pet: CatalogPet, owned: boolean, busy: boolean): HTMLElement {
     const card = document.createElement('article')
-    card.className = `codex-pet-card ${owned ? 'is-owned' : 'is-unowned'} ${pet.fixed_legendary ? 'is-boss' : ''}`
+    card.className = `codex-pet-card rank-frame ${owned ? 'is-owned' : 'is-unowned'}`
     card.dataset.codexPetId = pet.id
     card.dataset.element = pet.element
+    card.dataset.rank = pet.rank
+    card.dataset.form = String(pet.form)
 
     const head = document.createElement('div')
     head.className = 'pve-card-head'
@@ -78,15 +176,15 @@ export class CodexPanel {
     titleWrap.append(nameEl)
 
     const badge = document.createElement('span')
-    badge.className = 'pve-badge'
-    badge.textContent = pet.fixed_legendary
-      ? `${ELEMENT_LABELS[pet.element]} · Boss Độc Bản`
-      : `${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]}`
+    badge.className = 'rank-badge'
+    badge.dataset.rank = pet.rank
+    badge.textContent = `${petLabel(pet)} · ${ELEMENT_LABELS[pet.element]}`
     head.append(titleWrap, badge)
 
     const specs = computePetFullSpecs(pet)
     const statsEl = document.createElement('small')
-    statsEl.textContent = `[${specs.role.badge}] HP ${pet.max_hp} · Công ${pet.atk} · Thủ ${pet.def} · Bạo ${((pet.crit_rate_pm ?? 100) / 10).toFixed(0)}% · Xuyên ${((pet.armor_pierce_pm ?? 60) / 10).toFixed(0)}% · ${RIG_LABELS[pet.rig_archetype]}`
+    const evoNote = pet.form === 1 ? 'Dạng khởi đầu' : pet.form === 2 ? 'Tiến hóa Lv 10' : 'Tiến hóa Lv 20'
+    statsEl.textContent = `[${specs.role.badge}] ${evoNote} · HP ${pet.max_hp} · Công ${pet.atk} · Thủ ${pet.def} · Bạo ${((pet.crit_rate_pm ?? 100) / 10).toFixed(0)}% · ${RIG_LABELS[pet.rig_archetype]}`
 
     const passive = getPetPassive(pet.id)
     const rage = getPetRageSkill(pet.id)
@@ -96,7 +194,11 @@ export class CodexPanel {
     skillEl.textContent = [
       `Nội tại: ${passive.name}`,
       `Nộ: ${rage.name}`,
-      ultimate ? `Ultimate: ${ultimate.name}` : 'Ultimate: Mở ở bậc S+',
+      ultimate
+        ? `Ultimate: ${ultimate.name}`
+        : !petHasUltimate(pet.rank)
+          ? 'Mở khóa thẻ Ultimate từ Bậc S trở lên'
+          : 'Ultimate: Sẵn sàng',
     ].join(' · ')
     const miniBoard =
       ultimate && (ultimate.board_impact || ultimate.ultimate_rule)
@@ -134,20 +236,22 @@ export class CodexPanel {
     const ownedMap = profile?.owned_pets ?? {}
     const ownedCount = CATALOG_PETS.filter((pet) => Boolean(ownedMap[pet.id])).length
     const trios = getEvolutionLineTrios()
-    const bosses = CATALOG_PETS.filter((pet) => pet.fixed_legendary)
 
     const summaryBar = document.createElement('div')
     summaryBar.className = 'codex-summary-bar'
     const title = document.createElement('strong')
     title.textContent = `Sổ Tay Linh Thú · ${ownedCount}/${CATALOG_PETS.length} Đã Thu Phục`
     const completedTrios = trios.filter(
-      (t) => Boolean(ownedMap[t.basic.id]) && Boolean(ownedMap[t.s.id]) && Boolean(ownedMap[t.mega.id]),
+      (t) => Boolean(ownedMap[t.form1.id]) && Boolean(ownedMap[t.form2.id]) && Boolean(ownedMap[t.form3.id]),
     ).length
     const bondPct = Math.min(20, completedTrios * 2)
     const sub = document.createElement('small')
-    sub.textContent = `${trios.length} nhánh tiến hóa 3 bậc · ${bosses.length} Boss Độc Bản · Duyên Phận Codex: ${completedTrios} bộ (+${bondPct}% HP & Công toàn đội)`
+    sub.textContent = `${trios.length} nhánh tiến hóa 3 dạng (Lv 1 → Lv 10 → Lv 20, tối đa Lv ${CATALOG_PROGRESSION.max_level}) · Hệ 11 Bậc D → Ancient · Duyên Phận Codex: ${completedTrios} bộ (+${bondPct}% HP & Công toàn đội)`
     summaryBar.append(title, sub)
     wrap.append(summaryBar)
+
+    // Interactive 11-Rank Pyramid Showcase Drawer
+    wrap.append(this.renderRankPyramidShowcase())
 
     const filterBar = document.createElement('div')
     filterBar.className = 'codex-filter-bar'
@@ -171,6 +275,33 @@ export class CodexPanel {
       filterRow.append(btn)
     }
 
+    const rankRow = document.createElement('div')
+    rankRow.className = 'pve-tabs'
+    const allRankBtn = document.createElement('button')
+    allRankBtn.type = 'button'
+    allRankBtn.dataset.codexRank = 'all'
+    allRankBtn.setAttribute('aria-pressed', String(this.filterRank === 'all'))
+    allRankBtn.textContent = `Mọi bậc (${CATALOG_PETS.length})`
+    allRankBtn.onclick = () => {
+      this.filterRank = 'all'
+      this.render(profile, busy)
+    }
+    rankRow.append(allRankBtn)
+    for (const rank of PET_RANKS) {
+      const count = CATALOG_PETS.filter((p) => p.rank === rank).length
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.dataset.codexRank = rank
+      btn.dataset.rank = rank
+      btn.setAttribute('aria-pressed', String(this.filterRank === rank))
+      btn.textContent = `${formatRankShort(rank)} (${count})`
+      btn.onclick = () => {
+        this.filterRank = rank
+        this.render(profile, busy)
+      }
+      rankRow.append(btn)
+    }
+
     const ownRow = document.createElement('div')
     ownRow.className = 'pve-tabs'
     for (const ownOpt of OWNERSHIP_FILTERS) {
@@ -191,7 +322,7 @@ export class CodexPanel {
     searchInput.className = 'codex-search-input'
     searchInput.dataset.codexSearch = 'true'
     searchInput.value = this.searchQuery
-    searchInput.setAttribute('placeholder', 'Tìm theo tên Pet hoặc nhánh...')
+    searchInput.setAttribute('placeholder', 'Tìm theo tên Pet, bậc hoặc nhánh...')
     searchInput.setAttribute('aria-label', 'Tìm Pet trong Sổ Tay')
     searchInput.onchange = () => {
       this.searchQuery = searchInput.value
@@ -204,45 +335,38 @@ export class CodexPanel {
       }
     }
 
-    filterBar.append(filterRow, ownRow, searchInput)
+    filterBar.append(filterRow, rankRow, ownRow, searchInput)
     wrap.append(filterBar)
 
     const q = this.searchQuery.trim().toLowerCase()
     const matchesPet = (pet: CatalogPet): boolean => {
       if (this.filterElement !== 'all' && pet.element !== this.filterElement) return false
+      if (this.filterRank !== 'all' && pet.rank !== this.filterRank) return false
       const isOwned = Boolean(ownedMap[pet.id])
       if (this.ownershipFilter === 'owned' && !isOwned) return false
       if (this.ownershipFilter === 'unowned' && isOwned) return false
-      if (q && !pet.name.toLowerCase().includes(q) && !pet.evolution_line.toLowerCase().includes(q)) {
+      if (
+        q &&
+        !pet.name.toLowerCase().includes(q) &&
+        !pet.evolution_line.toLowerCase().includes(q) &&
+        !pet.rank.toLowerCase().includes(q)
+      ) {
         return false
       }
       return true
     }
 
-    const visibleBosses = bosses.filter(matchesPet)
-    if (visibleBosses.length > 0) {
-      const bossHeading = document.createElement('h3')
-      bossHeading.className = 'codex-section-title'
-      bossHeading.textContent = `Thủ Lĩnh Độc Bản (${visibleBosses.length})`
-      wrap.append(bossHeading)
-
-      const bossGrid = document.createElement('div')
-      bossGrid.className = 'codex-boss-grid'
-      for (const boss of visibleBosses) {
-        bossGrid.append(this.renderPetTile(boss, Boolean(ownedMap[boss.id]), busy))
-      }
-      wrap.append(bossGrid)
-    }
-
     const visibleTrios = trios
       .map((trio) => ({
         trio,
-        forms: [trio.basic, trio.s, trio.mega].filter(matchesPet),
+        forms: trio.forms.filter(matchesPet),
       }))
       .filter((entry) => entry.forms.length > 0)
+      .sort((a, b) => RANK_PROFILES[b.trio.rank].order - RANK_PROFILES[a.trio.rank].order)
+
     const linesHeading = document.createElement('h3')
     linesHeading.className = 'codex-section-title'
-    linesHeading.textContent = `Nhánh Tiến Hóa 3 Bậc (${visibleTrios.length} nhánh)`
+    linesHeading.textContent = `Nhánh Tiến Hóa 3 Dạng Đồng Nhất Bậc (${visibleTrios.length} nhánh · ${visibleTrios.reduce((s, e) => s + e.forms.length, 0)} Pet)`
     wrap.append(linesHeading)
 
     const triosWrap = document.createElement('div')
@@ -251,15 +375,25 @@ export class CodexPanel {
       const group = document.createElement('section')
       group.className = 'codex-trio-group'
       group.dataset.codexLine = trio.lineId
+      group.dataset.rank = trio.rank
 
       const groupHead = document.createElement('div')
       groupHead.className = 'codex-trio-head'
       const trioTitle = document.createElement('strong')
-      trioTitle.textContent = `${trio.basic.name} → ${trio.s.name} → ${trio.mega.name}`
-      const trioBadge = document.createElement('span')
-      trioBadge.className = 'pve-badge'
-      trioBadge.textContent = ELEMENT_LABELS[trio.element]
-      groupHead.append(trioTitle, trioBadge)
+      trioTitle.textContent = `${trio.form1.name} → ${trio.form2.name} (Lv 10) → ${trio.form3.name} (Lv 20)`
+      const trioBadges = document.createElement('div')
+      trioBadges.style.display = 'flex'
+      trioBadges.style.gap = '6px'
+      trioBadges.style.alignItems = 'center'
+      const rankBadge = document.createElement('span')
+      rankBadge.className = 'rank-badge'
+      rankBadge.dataset.rank = trio.rank
+      rankBadge.textContent = formatRankBadge(trio.rank)
+      const elemBadge = document.createElement('span')
+      elemBadge.className = 'pve-badge'
+      elemBadge.textContent = ELEMENT_LABELS[trio.element]
+      trioBadges.append(rankBadge, elemBadge)
+      groupHead.append(trioTitle, trioBadges)
 
       const row = document.createElement('div')
       row.className = 'codex-trio-grid'

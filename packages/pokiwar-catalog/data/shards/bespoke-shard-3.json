@@ -9,12 +9,30 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "left",
-        "headAnchor": [0.27, 0.34],
-        "chestCore": [0.36, 0.56],
-        "weaponGrip": [0.50, 0.52],
-        "weaponTip": [0.58, 0.21],
-        "castEmitter": [0.51, 0.52],
-        "tailTip": [0.91, 0.67],
+        "headAnchor": [
+          0.27,
+          0.34
+        ],
+        "chestCore": [
+          0.36,
+          0.56
+        ],
+        "weaponGrip": [
+          0.5,
+          0.52
+        ],
+        "weaponTip": [
+          0.58,
+          0.21
+        ],
+        "castEmitter": [
+          0.51,
+          0.52
+        ],
+        "tailTip": [
+          0.91,
+          0.67
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.82,
         "windupLeanDeg": 12,
@@ -74,12 +92,30 @@
       "rig": {
         "stance": "biped_blade",
         "facingInArt": "left",
-        "headAnchor": [0.16, 0.34],
-        "chestCore": [0.27, 0.47],
-        "weaponGrip": [0.34, 0.53],
-        "weaponTip": [0.53, 0.42],
-        "castEmitter": [0.43, 0.36],
-        "tailTip": [0.92, 0.74],
+        "headAnchor": [
+          0.16,
+          0.34
+        ],
+        "chestCore": [
+          0.27,
+          0.47
+        ],
+        "weaponGrip": [
+          0.34,
+          0.53
+        ],
+        "weaponTip": [
+          0.53,
+          0.42
+        ],
+        "castEmitter": [
+          0.43,
+          0.36
+        ],
+        "tailTip": [
+          0.92,
+          0.74
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.76,
         "windupLeanDeg": 16,
@@ -119,20 +155,7 @@
           "scaleMul": 1.34,
           "spinSpeed": 1.8
         },
-        "ultimate": {
-          "motif": "mecha_pincer_railgun",
-          "trajectory": "zigzag_phantom_blitz",
-          "primaryColor": "#EF4444",
-          "secondaryColor": "#E2E8F0",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 7,
-          "scaleMul": 1.56,
-          "spinSpeed": 2.4,
-          "skyBackdropTint": "#180A12",
-          "atmosphereKind": "cyber_orbital_grid",
-          "climaxMotif": "obsidian_crescent_blade",
-          "quakeMul": 1.55
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Cạnh Huyết Xung Kích",
@@ -141,17 +164,21 @@
         "rageDescVi": "Vung lưỡi đao đỏ cắt chéo chữ X qua tâm bàn cờ, chuyển hóa ngọc thành Kiếm để nối chuỗi chém tốc độ cao.",
         "rageBoardShape": "x_slash",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Huyết Đao Cơ Giới",
-          "descVi": "Lao chém chớp nhoáng theo mẫu chữ X tâm bàn cờ, nuốt ngọc Kiếm và dồn đòn kết liễu bằng lưỡi đao huyết sắc.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "sword",
-          "boardShape": "x_slash",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "mecha_pincer_railgun",
+        "trajectory": "zigzag_phantom_blitz",
+        "primaryColor": "#EF4444",
+        "secondaryColor": "#E2E8F0",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.56,
+        "spinSpeed": 2.4,
+        "skyBackdropTint": "#180A12",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "obsidian_crescent_blade",
+        "quakeMul": 1.55
       }
     },
     {
@@ -162,12 +189,30 @@
       "rig": {
         "stance": "biped_blade",
         "facingInArt": "left",
-        "headAnchor": [0.44, 0.21],
-        "chestCore": [0.45, 0.34],
-        "weaponGrip": [0.33, 0.56],
-        "weaponTip": [0.11, 0.88],
-        "castEmitter": [0.25, 0.92],
-        "tailTip": [0.89, 0.67],
+        "headAnchor": [
+          0.44,
+          0.21
+        ],
+        "chestCore": [
+          0.45,
+          0.34
+        ],
+        "weaponGrip": [
+          0.33,
+          0.56
+        ],
+        "weaponTip": [
+          0.11,
+          0.88
+        ],
+        "castEmitter": [
+          0.25,
+          0.92
+        ],
+        "tailTip": [
+          0.89,
+          0.67
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.64,
         "windupLeanDeg": 18,
@@ -207,20 +252,7 @@
           "scaleMul": 1.54,
           "spinSpeed": 2.4
         },
-        "ultimate": {
-          "motif": "mecha_pincer_railgun",
-          "trajectory": "escalating_cannon_barrage",
-          "primaryColor": "#EF4444",
-          "secondaryColor": "#F8FAFC",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 11,
-          "scaleMul": 1.86,
-          "spinSpeed": 3.2,
-          "skyBackdropTint": "#12080E",
-          "atmosphereKind": "cyber_orbital_grid",
-          "climaxMotif": "mecha_pincer_railgun",
-          "quakeMul": 2.15
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Đế Giáp Quá Tải",
@@ -229,13 +261,21 @@
         "rageDescVi": "Chém đôi đường chéo song song qua bàn cờ, chuyển hóa ngọc thành Kiếm và nạp toàn bộ năng lượng vào khớp vai đỏ.",
         "rageBoardShape": "slash_anti",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Hắc Đế Hủy Diệt",
-          "descVi": "Mở lĩnh vực Truy Thưởng Cổ Ngữ cơ giới: tích lũy ngọc Kiếm và ngọc Khiên để cộng dồn Khiên cùng loạt oanh tạc song đao.",
-          "ruleKind": "runic_gem_bounty",
-          "favoredGem": "sword",
-          "altGem": "shield"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "mecha_pincer_railgun",
+        "trajectory": "escalating_cannon_barrage",
+        "primaryColor": "#EF4444",
+        "secondaryColor": "#F8FAFC",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.86,
+        "spinSpeed": 3.2,
+        "skyBackdropTint": "#12080E",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "mecha_pincer_railgun",
+        "quakeMul": 2.15
       }
     },
     {
@@ -246,12 +286,30 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "left",
-        "headAnchor": [0.30, 0.30],
-        "chestCore": [0.40, 0.56],
-        "weaponGrip": [0.51, 0.65],
-        "weaponTip": [0.48, 0.72],
-        "castEmitter": [0.30, 0.29],
-        "tailTip": [0.77, 0.49],
+        "headAnchor": [
+          0.3,
+          0.3
+        ],
+        "chestCore": [
+          0.4,
+          0.56
+        ],
+        "weaponGrip": [
+          0.51,
+          0.65
+        ],
+        "weaponTip": [
+          0.48,
+          0.72
+        ],
+        "castEmitter": [
+          0.3,
+          0.29
+        ],
+        "tailTip": [
+          0.77,
+          0.49
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.84,
         "windupLeanDeg": 12,
@@ -289,7 +347,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 3,
           "scaleMul": 1.12,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "ultimate": null
       },
@@ -311,12 +369,30 @@
       "rig": {
         "stance": "rider_cavalry",
         "facingInArt": "left",
-        "headAnchor": [0.57, 0.20],
-        "chestCore": [0.56, 0.36],
-        "weaponGrip": [0.44, 0.48],
-        "weaponTip": [0.08, 0.82],
-        "castEmitter": [0.39, 0.54],
-        "tailTip": [0.92, 0.49],
+        "headAnchor": [
+          0.57,
+          0.2
+        ],
+        "chestCore": [
+          0.56,
+          0.36
+        ],
+        "weaponGrip": [
+          0.44,
+          0.48
+        ],
+        "weaponTip": [
+          0.08,
+          0.82
+        ],
+        "castEmitter": [
+          0.39,
+          0.54
+        ],
+        "tailTip": [
+          0.92,
+          0.49
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.72,
         "windupLeanDeg": 16,
@@ -356,20 +432,7 @@
           "scaleMul": 1.35,
           "spinSpeed": 1.5
         },
-        "ultimate": {
-          "motif": "twin_cavalry_lances",
-          "trajectory": "polearm_pierce_rush",
-          "primaryColor": "#A855F7",
-          "secondaryColor": "#2DD4BF",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.58,
-          "spinSpeed": 2.0,
-          "skyBackdropTint": "#120B24",
-          "atmosphereKind": "cyber_orbital_grid",
-          "climaxMotif": "twin_cavalry_lances",
-          "quakeMul": 1.6
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Vòng Nạp Tử Thương",
@@ -378,17 +441,21 @@
         "rageDescVi": "Phi nước đại đâm thương xuyên dọc cột bàn cờ, chuyển hóa ngọc thành Kiếm và tăng tốc công kích.",
         "rageBoardShape": "col_pierce",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Song Thương Liên Đột",
-          "descVi": "Chọn một cột dọc để tung cú xung phong kỵ thương xuyên thấu, ăn sạch ngọc Kiếm và đẩy mạnh uy lực xung kích.",
-          "ruleKind": "select_col",
-          "favoredGem": "sword",
-          "boardShape": "col_pierce",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 1,
-          "count": 6
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "twin_cavalry_lances",
+        "trajectory": "polearm_pierce_rush",
+        "primaryColor": "#A855F7",
+        "secondaryColor": "#2DD4BF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.58,
+        "spinSpeed": 2,
+        "skyBackdropTint": "#120B24",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "twin_cavalry_lances",
+        "quakeMul": 1.6
       }
     },
     {
@@ -399,12 +466,30 @@
       "rig": {
         "stance": "rider_cavalry",
         "facingInArt": "left",
-        "headAnchor": [0.57, 0.26],
-        "chestCore": [0.55, 0.51],
-        "weaponGrip": [0.46, 0.47],
-        "weaponTip": [0.08, 0.65],
-        "castEmitter": [0.20, 0.83],
-        "tailTip": [0.80, 0.53],
+        "headAnchor": [
+          0.57,
+          0.26
+        ],
+        "chestCore": [
+          0.55,
+          0.51
+        ],
+        "weaponGrip": [
+          0.46,
+          0.47
+        ],
+        "weaponTip": [
+          0.08,
+          0.65
+        ],
+        "castEmitter": [
+          0.2,
+          0.83
+        ],
+        "tailTip": [
+          0.8,
+          0.53
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.62,
         "windupLeanDeg": 18,
@@ -422,7 +507,7 @@
           "coreColor": "#FAF5FF",
           "salvoCount": 3,
           "scaleMul": 1.16,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "elemental": {
           "motif": "twin_cavalry_lances",
@@ -444,20 +529,7 @@
           "scaleMul": 1.55,
           "spinSpeed": 2.2
         },
-        "ultimate": {
-          "motif": "twin_cavalry_lances",
-          "trajectory": "polearm_pierce_rush",
-          "primaryColor": "#A855F7",
-          "secondaryColor": "#2DD4BF",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.88,
-          "spinSpeed": 2.8,
-          "skyBackdropTint": "#100824",
-          "atmosphereKind": "aurora_prism_firmament",
-          "climaxMotif": "twin_cavalry_lances",
-          "quakeMul": 2.2
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Song Thương Bất Khuất",
@@ -466,12 +538,21 @@
         "rageDescVi": "Phóng song thương song song tạo mũi giáo chữ V trên bàn cờ, gom ngọc Khiên và gia cố hộ thuẫn kỵ sĩ.",
         "rageBoardShape": "v_chevron",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Thánh Thương Kỵ Sĩ",
-          "descVi": "Khắc Tinh Ấn khóa chặt đối thủ bằng cặp thương song song: tích lũy ngọc Khiên để kích nổ đòn xuyên giáp hủy diệt.",
-          "ruleKind": "astral_seal",
-          "favoredGem": "shield"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "twin_cavalry_lances",
+        "trajectory": "polearm_pierce_rush",
+        "primaryColor": "#A855F7",
+        "secondaryColor": "#2DD4BF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.88,
+        "spinSpeed": 2.8,
+        "skyBackdropTint": "#100824",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "twin_cavalry_lances",
+        "quakeMul": 2.2
       }
     },
     {
@@ -482,14 +563,38 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "left",
-        "headAnchor": [0.44, 0.43],
-        "chestCore": [0.43, 0.59],
-        "weaponGrip": [0.27, 0.67],
-        "weaponTip": [0.24, 0.70],
-        "castEmitter": [0.43, 0.59],
-        "tailTip": [0.77, 0.72],
-        "wingLeftTip": [0.08, 0.34],
-        "wingRightTip": [0.92, 0.30],
+        "headAnchor": [
+          0.44,
+          0.43
+        ],
+        "chestCore": [
+          0.43,
+          0.59
+        ],
+        "weaponGrip": [
+          0.27,
+          0.67
+        ],
+        "weaponTip": [
+          0.24,
+          0.7
+        ],
+        "castEmitter": [
+          0.43,
+          0.59
+        ],
+        "tailTip": [
+          0.77,
+          0.72
+        ],
+        "wingLeftTip": [
+          0.08,
+          0.34
+        ],
+        "wingRightTip": [
+          0.92,
+          0.3
+        ],
         "idleHoverPx": 12,
         "idleBreathHz": 0.9,
         "windupLeanDeg": 12,
@@ -549,14 +654,38 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "left",
-        "headAnchor": [0.45, 0.28],
-        "chestCore": [0.45, 0.41],
-        "weaponGrip": [0.28, 0.56],
-        "weaponTip": [0.22, 0.63],
-        "castEmitter": [0.45, 0.41],
-        "tailTip": [0.78, 0.74],
-        "wingLeftTip": [0.12, 0.14],
-        "wingRightTip": [0.87, 0.10],
+        "headAnchor": [
+          0.45,
+          0.28
+        ],
+        "chestCore": [
+          0.45,
+          0.41
+        ],
+        "weaponGrip": [
+          0.28,
+          0.56
+        ],
+        "weaponTip": [
+          0.22,
+          0.63
+        ],
+        "castEmitter": [
+          0.45,
+          0.41
+        ],
+        "tailTip": [
+          0.78,
+          0.74
+        ],
+        "wingLeftTip": [
+          0.12,
+          0.14
+        ],
+        "wingRightTip": [
+          0.87,
+          0.1
+        ],
         "idleHoverPx": 15,
         "idleBreathHz": 0.78,
         "windupLeanDeg": 14,
@@ -594,22 +723,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 5,
           "scaleMul": 1.36,
-          "spinSpeed": 3.0
+          "spinSpeed": 3
         },
-        "ultimate": {
-          "motif": "void_eclipse_feathers",
-          "trajectory": "orbital_converge_beams",
-          "primaryColor": "#D946EF",
-          "secondaryColor": "#312E81",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.6,
-          "spinSpeed": 3.6,
-          "skyBackdropTint": "#12071F",
-          "atmosphereKind": "abyssal_void_eye",
-          "climaxMotif": "void_eclipse_feathers",
-          "quakeMul": 1.6
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Vòng Nhật Thực Hư Không",
@@ -618,17 +734,21 @@
         "rageDescVi": "Vẫy đôi cánh quạ đen quét viền bàn cờ, chuyển hóa ngọc thành Ngũ Hành và nạp khí tức nhật thực.",
         "rageBoardShape": "border_vortex",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Hắc Nha Thạch Vũ",
-          "descVi": "Triệu hồi mưa lông vũ hắc diện truy tìm ngọc Ngũ Hành khắp bàn cờ, hút tinh hoa nhật thực để giáng đòn xuyên thấu.",
-          "ruleKind": "auto_gem_hunt",
-          "favoredGem": "elemental",
-          "boardShape": "gem_hunt",
-          "boardAnchor": "richest_gem",
-          "boardMode": "siphon_devour",
-          "radius": 2,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "void_eclipse_feathers",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#D946EF",
+        "secondaryColor": "#312E81",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.6,
+        "spinSpeed": 3.6,
+        "skyBackdropTint": "#12071F",
+        "atmosphereKind": "abyssal_void_eye",
+        "climaxMotif": "void_eclipse_feathers",
+        "quakeMul": 1.6
       }
     },
     {
@@ -639,33 +759,81 @@
       "rig": {
         "stance": "winged_predator",
         "facingInArt": "left",
-        "headAnchor": [0.46, 0.28],
-        "chestCore": [0.45, 0.41],
-        "weaponGrip": [0.26, 0.57],
-        "weaponTip": [0.22, 0.63],
-        "castEmitter": [0.45, 0.41],
-        "tailTip": [0.84, 0.80],
-        "wingLeftTip": [0.12, 0.15],
-        "wingRightTip": [0.87, 0.11],
+        "headAnchor": [
+          0.46,
+          0.28
+        ],
+        "chestCore": [
+          0.45,
+          0.41
+        ],
+        "weaponGrip": [
+          0.26,
+          0.57
+        ],
+        "weaponTip": [
+          0.22,
+          0.63
+        ],
+        "castEmitter": [
+          0.45,
+          0.41
+        ],
+        "tailTip": [
+          0.84,
+          0.8
+        ],
+        "wingLeftTip": [
+          0.12,
+          0.15
+        ],
+        "wingRightTip": [
+          0.87,
+          0.11
+        ],
         "detachedParts": [
           {
             "id": "void_feather_left",
-            "box": [0.12, 0.42, 0.20, 0.47],
-            "anchor": [0.16, 0.44],
+            "box": [
+              0.12,
+              0.42,
+              0.2,
+              0.47
+            ],
+            "anchor": [
+              0.16,
+              0.44
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 0
           },
           {
             "id": "void_feather_top_right",
-            "box": [0.75, 0.12, 0.80, 0.20],
-            "anchor": [0.77, 0.16],
+            "box": [
+              0.75,
+              0.12,
+              0.8,
+              0.2
+            ],
+            "anchor": [
+              0.77,
+              0.16
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 2.1
           },
           {
             "id": "void_feather_mid_right",
-            "box": [0.84, 0.32, 0.90, 0.37],
-            "anchor": [0.87, 0.34],
+            "box": [
+              0.84,
+              0.32,
+              0.9,
+              0.37
+            ],
+            "anchor": [
+              0.87,
+              0.34
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 4.2
           }
@@ -697,7 +865,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 5,
           "scaleMul": 1.36,
-          "spinSpeed": 3.0
+          "spinSpeed": 3
         },
         "rage": {
           "motif": "void_eclipse_feathers",
@@ -709,20 +877,7 @@
           "scaleMul": 1.56,
           "spinSpeed": 3.8
         },
-        "ultimate": {
-          "motif": "void_eclipse_feathers",
-          "trajectory": "orbital_converge_beams",
-          "primaryColor": "#E879F9",
-          "secondaryColor": "#3B0764",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.9,
-          "spinSpeed": 4.5,
-          "skyBackdropTint": "#0C041A",
-          "atmosphereKind": "abyssal_void_eye",
-          "climaxMotif": "void_eclipse_feathers",
-          "quakeMul": 2.25
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Hút Hồn Nhật Thực",
@@ -731,17 +886,21 @@
         "rageDescVi": "Giải phóng bão lông quạ tím cuộn vòng rỗng trên bàn cờ, chuyển hóa ngọc thành Ngũ Hành và kích hoạt ấn hút hồn.",
         "rageBoardShape": "hollow_ring",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Bóng Tối Hắc Diện",
-          "descVi": "Chọn một hàng ngang để mở Con Mắt Hư Không nuốt chửng ngọc Ngũ Hành, trút bão lông nhật thực hủy diệt toàn chiến tuyến.",
-          "ruleKind": "select_row",
-          "favoredGem": "elemental",
-          "boardShape": "row_sweep",
-          "boardAnchor": "richest_gem",
-          "boardMode": "siphon_devour",
-          "radius": 1,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "void_eclipse_feathers",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#E879F9",
+        "secondaryColor": "#3B0764",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.9,
+        "spinSpeed": 4.5,
+        "skyBackdropTint": "#0C041A",
+        "atmosphereKind": "abyssal_void_eye",
+        "climaxMotif": "void_eclipse_feathers",
+        "quakeMul": 2.25
       }
     },
     {
@@ -752,12 +911,30 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.76, 0.40],
-        "chestCore": [0.68, 0.65],
-        "weaponGrip": [0.80, 0.30],
-        "weaponTip": [0.91, 0.14],
-        "castEmitter": [0.90, 0.17],
-        "tailTip": [0.08, 0.29],
+        "headAnchor": [
+          0.76,
+          0.4
+        ],
+        "chestCore": [
+          0.68,
+          0.65
+        ],
+        "weaponGrip": [
+          0.8,
+          0.3
+        ],
+        "weaponTip": [
+          0.91,
+          0.14
+        ],
+        "castEmitter": [
+          0.9,
+          0.17
+        ],
+        "tailTip": [
+          0.08,
+          0.29
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.85,
         "windupLeanDeg": 14,
@@ -817,12 +994,30 @@
       "rig": {
         "stance": "quadruped_pounce",
         "facingInArt": "right",
-        "headAnchor": [0.78, 0.45],
-        "chestCore": [0.69, 0.62],
-        "weaponGrip": [0.70, 0.55],
-        "weaponTip": [0.91, 0.58],
-        "castEmitter": [0.80, 0.40],
-        "tailTip": [0.12, 0.43],
+        "headAnchor": [
+          0.78,
+          0.45
+        ],
+        "chestCore": [
+          0.69,
+          0.62
+        ],
+        "weaponGrip": [
+          0.7,
+          0.55
+        ],
+        "weaponTip": [
+          0.91,
+          0.58
+        ],
+        "castEmitter": [
+          0.8,
+          0.4
+        ],
+        "tailTip": [
+          0.12,
+          0.43
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.72,
         "windupLeanDeg": 16,
@@ -862,20 +1057,7 @@
           "scaleMul": 1.35,
           "spinSpeed": 1.6
         },
-        "ultimate": {
-          "motif": "tectonic_horn_monolith",
-          "trajectory": "ground_erupting_wave",
-          "primaryColor": "#22D3EE",
-          "secondaryColor": "#4338CA",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.58,
-          "spinSpeed": 2.0,
-          "skyBackdropTint": "#081226",
-          "atmosphereKind": "abyssal_void_eye",
-          "climaxMotif": "tectonic_horn_monolith",
-          "quakeMul": 1.65
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Gai Lưng Huyền Lam",
@@ -884,13 +1066,21 @@
         "rageDescVi": "Lướt chém tạo đường chéo lam sắc trên bàn cờ, chuyển hóa ngọc thành Ngũ Hành và dồn xung lực địa tầng.",
         "rageBoardShape": "slash_main",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Huyền Lam Thạch Long",
-          "descVi": "Kích hoạt Nội Khí Thế Trận: thu nạp ngọc Ngũ Hành và ngọc Khiên để khuếch đại Công cùng đòn địa chấn xuyên giáp.",
-          "ruleKind": "inner_qi_stance",
-          "favoredGem": "elemental",
-          "altGem": "shield"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "ground_erupting_wave",
+        "primaryColor": "#22D3EE",
+        "secondaryColor": "#4338CA",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.58,
+        "spinSpeed": 2,
+        "skyBackdropTint": "#081226",
+        "atmosphereKind": "abyssal_void_eye",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 1.65
       }
     },
     {
@@ -901,14 +1091,38 @@
       "rig": {
         "stance": "quadruped_colossus",
         "facingInArt": "right",
-        "headAnchor": [0.84, 0.50],
-        "chestCore": [0.68, 0.62],
-        "weaponGrip": [0.69, 0.62],
-        "weaponTip": [0.89, 0.69],
-        "castEmitter": [0.87, 0.47],
-        "tailTip": [0.08, 0.31],
-        "wingLeftTip": [0.09, 0.16],
-        "wingRightTip": [0.81, 0.16],
+        "headAnchor": [
+          0.84,
+          0.5
+        ],
+        "chestCore": [
+          0.68,
+          0.62
+        ],
+        "weaponGrip": [
+          0.69,
+          0.62
+        ],
+        "weaponTip": [
+          0.89,
+          0.69
+        ],
+        "castEmitter": [
+          0.87,
+          0.47
+        ],
+        "tailTip": [
+          0.08,
+          0.31
+        ],
+        "wingLeftTip": [
+          0.09,
+          0.16
+        ],
+        "wingRightTip": [
+          0.81,
+          0.16
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.62,
         "windupLeanDeg": 18,
@@ -948,20 +1162,7 @@
           "scaleMul": 1.56,
           "spinSpeed": 2.2
         },
-        "ultimate": {
-          "motif": "tectonic_horn_monolith",
-          "trajectory": "sky_drop_colossus",
-          "primaryColor": "#22D3EE",
-          "secondaryColor": "#3730A3",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 11,
-          "scaleMul": 1.9,
-          "spinSpeed": 2.8,
-          "skyBackdropTint": "#060D24",
-          "atmosphereKind": "crystalline_spider_cathedral",
-          "climaxMotif": "tectonic_horn_monolith",
-          "quakeMul": 2.3
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Giáp Mạch Thâm Uyên",
@@ -970,17 +1171,21 @@
         "rageDescVi": "Gầm vang giải phóng chùm gai xanh đêm bùng nổ hình thoi trên bàn cờ, chuyển hóa ngọc thành Kiếm và tăng áp lực công.",
         "rageBoardShape": "diamond_burst",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Thâm Uyên Địa Liệt",
-          "descVi": "Chọn một vùng trên bàn cờ để triệu hồi rừng trụ thạch lam trồi lên nghiền nát ngọc Kiếm và giáng đòn địa liệt.",
-          "ruleKind": "select_zone",
-          "favoredGem": "sword",
-          "boardShape": "square_crater",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 9
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#22D3EE",
+        "secondaryColor": "#3730A3",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.9,
+        "spinSpeed": 2.8,
+        "skyBackdropTint": "#060D24",
+        "atmosphereKind": "crystalline_spider_cathedral",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 2.3
       }
     },
     {
@@ -991,12 +1196,30 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.61, 0.52],
-        "chestCore": [0.61, 0.72],
-        "weaponGrip": [0.62, 0.65],
-        "weaponTip": [0.47, 0.12],
-        "castEmitter": [0.63, 0.58],
-        "tailTip": [0.21, 0.94],
+        "headAnchor": [
+          0.61,
+          0.52
+        ],
+        "chestCore": [
+          0.61,
+          0.72
+        ],
+        "weaponGrip": [
+          0.62,
+          0.65
+        ],
+        "weaponTip": [
+          0.47,
+          0.12
+        ],
+        "castEmitter": [
+          0.63,
+          0.58
+        ],
+        "tailTip": [
+          0.21,
+          0.94
+        ],
         "idleHoverPx": 14,
         "idleBreathHz": 0.92,
         "windupLeanDeg": 12,
@@ -1056,17 +1279,43 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "left",
-        "headAnchor": [0.54, 0.50],
-        "chestCore": [0.55, 0.72],
-        "weaponGrip": [0.52, 0.68],
-        "weaponTip": [0.22, 0.48],
-        "castEmitter": [0.22, 0.48],
-        "tailTip": [0.91, 0.92],
+        "headAnchor": [
+          0.54,
+          0.5
+        ],
+        "chestCore": [
+          0.55,
+          0.72
+        ],
+        "weaponGrip": [
+          0.52,
+          0.68
+        ],
+        "weaponTip": [
+          0.22,
+          0.48
+        ],
+        "castEmitter": [
+          0.22,
+          0.48
+        ],
+        "tailTip": [
+          0.91,
+          0.92
+        ],
         "detachedParts": [
           {
             "id": "orbit_fireball_left",
-            "box": [0.09, 0.35, 0.35, 0.60],
-            "anchor": [0.22, 0.48],
+            "box": [
+              0.09,
+              0.35,
+              0.35,
+              0.6
+            ],
+            "anchor": [
+              0.22,
+              0.48
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 0
           }
@@ -1108,22 +1357,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 5,
           "scaleMul": 1.36,
-          "spinSpeed": 3.0
+          "spinSpeed": 3
         },
-        "ultimate": {
-          "motif": "solar_phoenix_wings",
-          "trajectory": "whirlpool_spiral_surge",
-          "primaryColor": "#EF4444",
-          "secondaryColor": "#FACC15",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.6,
-          "spinSpeed": 3.6,
-          "skyBackdropTint": "#260908",
-          "atmosphereKind": "molten_hellfire_rift",
-          "climaxMotif": "solar_phoenix_wings",
-          "quakeMul": 1.65
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Cầu Hỏa Tụ Linh",
@@ -1132,17 +1368,21 @@
         "rageDescVi": "Tung áo choàng đỏ viền vàng rải mưa sao băng lửa trên bàn cờ, chuyển hóa ngọc thành Mana và gia tăng hỏa thế.",
         "rageBoardShape": "meteor_rain",
         "rageFocusGem": "mana",
-        "ultimateCard": {
-          "nameVi": "Hỏa Linh Phượng Vũ",
-          "descVi": "Phóng quả cầu lửa xoay thành trận đồ tám tia rực sáng, nuốt ngọc Mana và thiêu rụi chiến trường bằng cánh phượng.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "mana",
-          "boardShape": "starburst8",
-          "boardAnchor": "center",
-          "boardMode": "devour_and_seed",
-          "radius": 2,
-          "count": 9
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "solar_phoenix_wings",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#EF4444",
+        "secondaryColor": "#FACC15",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.6,
+        "spinSpeed": 3.6,
+        "skyBackdropTint": "#260908",
+        "atmosphereKind": "molten_hellfire_rift",
+        "climaxMotif": "solar_phoenix_wings",
+        "quakeMul": 1.65
       }
     },
     {
@@ -1153,12 +1393,30 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.62, 0.48],
-        "chestCore": [0.58, 0.66],
-        "weaponGrip": [0.76, 0.64],
-        "weaponTip": [0.86, 0.63],
-        "castEmitter": [0.85, 0.63],
-        "tailTip": [0.09, 0.46],
+        "headAnchor": [
+          0.62,
+          0.48
+        ],
+        "chestCore": [
+          0.58,
+          0.66
+        ],
+        "weaponGrip": [
+          0.76,
+          0.64
+        ],
+        "weaponTip": [
+          0.86,
+          0.63
+        ],
+        "castEmitter": [
+          0.85,
+          0.63
+        ],
+        "tailTip": [
+          0.09,
+          0.46
+        ],
         "idleHoverPx": 18,
         "idleBreathHz": 0.72,
         "windupLeanDeg": 16,
@@ -1196,22 +1454,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 7,
           "scaleMul": 1.56,
-          "spinSpeed": 4.0
+          "spinSpeed": 4
         },
-        "ultimate": {
-          "motif": "solar_phoenix_wings",
-          "trajectory": "whirlpool_spiral_surge",
-          "primaryColor": "#EF4444",
-          "secondaryColor": "#FACC15",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.92,
-          "spinSpeed": 4.8,
-          "skyBackdropTint": "#220604",
-          "atmosphereKind": "molten_hellfire_rift",
-          "climaxMotif": "solar_phoenix_wings",
-          "quakeMul": 2.3
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Vương Miện Thái Dương",
@@ -1220,13 +1465,21 @@
         "rageDescVi": "Tung hai luồng lửa xoắn ốc quét rực khung bàn cờ, chuyển hóa ngọc thành Ngũ Hành và kích bạo hỏa khí.",
         "rageBoardShape": "spiral_coil",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Thánh Hỏa Phần Không",
-          "descVi": "Mở lĩnh vực Truy Thưởng Cổ Ngữ thái dương: gom ngọc Ngũ Hành và ngọc Nộ để tích Khiên cùng cơn bão phượng hỏa kết liễu.",
-          "ruleKind": "runic_gem_bounty",
-          "favoredGem": "elemental",
-          "altGem": "rage"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "solar_phoenix_wings",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#EF4444",
+        "secondaryColor": "#FACC15",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.92,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#220604",
+        "atmosphereKind": "molten_hellfire_rift",
+        "climaxMotif": "solar_phoenix_wings",
+        "quakeMul": 2.3
       }
     },
     {
@@ -1237,12 +1490,30 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "right",
-        "headAnchor": [0.56, 0.43],
-        "chestCore": [0.53, 0.61],
-        "weaponGrip": [0.44, 0.54],
-        "weaponTip": [0.61, 0.30],
-        "castEmitter": [0.61, 0.30],
-        "tailTip": [0.54, 0.94],
+        "headAnchor": [
+          0.56,
+          0.43
+        ],
+        "chestCore": [
+          0.53,
+          0.61
+        ],
+        "weaponGrip": [
+          0.44,
+          0.54
+        ],
+        "weaponTip": [
+          0.61,
+          0.3
+        ],
+        "castEmitter": [
+          0.61,
+          0.3
+        ],
+        "tailTip": [
+          0.54,
+          0.94
+        ],
         "idleHoverPx": 14,
         "idleBreathHz": 0.95,
         "windupLeanDeg": 12,
@@ -1270,7 +1541,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 2,
           "scaleMul": 0.96,
-          "spinSpeed": 2.0
+          "spinSpeed": 2
         },
         "rage": {
           "motif": "blazing_dragon_fist",
@@ -1302,12 +1573,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "right",
-        "headAnchor": [0.65, 0.33],
-        "chestCore": [0.66, 0.44],
-        "weaponGrip": [0.79, 0.51],
-        "weaponTip": [0.85, 0.49],
-        "castEmitter": [0.83, 0.49],
-        "tailTip": [0.29, 0.50],
+        "headAnchor": [
+          0.65,
+          0.33
+        ],
+        "chestCore": [
+          0.66,
+          0.44
+        ],
+        "weaponGrip": [
+          0.79,
+          0.51
+        ],
+        "weaponTip": [
+          0.85,
+          0.49
+        ],
+        "castEmitter": [
+          0.83,
+          0.49
+        ],
+        "tailTip": [
+          0.29,
+          0.5
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.78,
         "windupLeanDeg": 16,
@@ -1325,7 +1614,7 @@
           "coreColor": "#FFFDF0",
           "salvoCount": 2,
           "scaleMul": 1.02,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "elemental": {
           "motif": "celestial_star_lance",
@@ -1347,20 +1636,7 @@
           "scaleMul": 1.35,
           "spinSpeed": 2.2
         },
-        "ultimate": {
-          "motif": "celestial_star_lance",
-          "trajectory": "orbital_converge_beams",
-          "primaryColor": "#FACC15",
-          "secondaryColor": "#22D3EE",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.58,
-          "spinSpeed": 2.8,
-          "skyBackdropTint": "#0A142B",
-          "atmosphereKind": "heavens_cloud_palace",
-          "climaxMotif": "blazing_dragon_fist",
-          "quakeMul": 1.65
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Tinh Giáp Hộ Thân",
@@ -1369,17 +1645,21 @@
         "rageDescVi": "Tung cú đấm găng trắng dọc cột bàn cờ, chuyển hóa ngọc thành Khiên và gia tăng sức mạnh đòn kế tiếp.",
         "rageBoardShape": "col_pierce",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Tinh Thần Hộ Thuẫn",
-          "descVi": "Chọn một cột dọc để giáng cú đấm sao băng xuyên thấu ngọc Kiếm, đồng thời bùng nổ hào quang tinh thể.",
-          "ruleKind": "select_col",
-          "favoredGem": "sword",
-          "boardShape": "col_pierce",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 1,
-          "count": 6
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "celestial_star_lance",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#22D3EE",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.58,
+        "spinSpeed": 2.8,
+        "skyBackdropTint": "#0A142B",
+        "atmosphereKind": "heavens_cloud_palace",
+        "climaxMotif": "blazing_dragon_fist",
+        "quakeMul": 1.65
       }
     },
     {
@@ -1390,12 +1670,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "right",
-        "headAnchor": [0.66, 0.31],
-        "chestCore": [0.68, 0.44],
-        "weaponGrip": [0.44, 0.47],
-        "weaponTip": [0.37, 0.47],
-        "castEmitter": [0.68, 0.44],
-        "tailTip": [0.24, 0.66],
+        "headAnchor": [
+          0.66,
+          0.31
+        ],
+        "chestCore": [
+          0.68,
+          0.44
+        ],
+        "weaponGrip": [
+          0.44,
+          0.47
+        ],
+        "weaponTip": [
+          0.37,
+          0.47
+        ],
+        "castEmitter": [
+          0.68,
+          0.44
+        ],
+        "tailTip": [
+          0.24,
+          0.66
+        ],
         "idleHoverPx": 6,
         "idleBreathHz": 0.68,
         "windupLeanDeg": 20,
@@ -1433,22 +1731,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 7,
           "scaleMul": 1.56,
-          "spinSpeed": 3.0
+          "spinSpeed": 3
         },
-        "ultimate": {
-          "motif": "celestial_star_lance",
-          "trajectory": "orbital_converge_beams",
-          "primaryColor": "#FACC15",
-          "secondaryColor": "#22D3EE",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.9,
-          "spinSpeed": 3.6,
-          "skyBackdropTint": "#0C152E",
-          "atmosphereKind": "golden_imperial_throne",
-          "climaxMotif": "blazing_dragon_fist",
-          "quakeMul": 2.25
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Quyền Ấn Tân Tinh",
@@ -1457,12 +1742,21 @@
         "rageDescVi": "Nện nắm đấm giáp trắng nổ tung tám tia tinh quang trên bàn cờ, chuyển hóa ngọc thành Khiên và nâng cao thế thủ.",
         "rageBoardShape": "starburst8",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Thiên Tinh Pháp Lệnh",
-          "descVi": "Giáng Tinh Ấn tối thượng khóa địch bằng tinh cầu ngũ giác: tích lũy ngọc Kiếm để kích nổ quyền ấn xuyên giáp.",
-          "ruleKind": "astral_seal",
-          "favoredGem": "sword"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "celestial_star_lance",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#22D3EE",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.9,
+        "spinSpeed": 3.6,
+        "skyBackdropTint": "#0C152E",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "blazing_dragon_fist",
+        "quakeMul": 2.25
       }
     },
     {
@@ -1473,12 +1767,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "right",
-        "headAnchor": [0.64, 0.36],
-        "chestCore": [0.58, 0.68],
-        "weaponGrip": [0.77, 0.57],
-        "weaponTip": [0.83, 0.59],
-        "castEmitter": [0.70, 0.20],
-        "tailTip": [0.16, 0.56],
+        "headAnchor": [
+          0.64,
+          0.36
+        ],
+        "chestCore": [
+          0.58,
+          0.68
+        ],
+        "weaponGrip": [
+          0.77,
+          0.57
+        ],
+        "weaponTip": [
+          0.83,
+          0.59
+        ],
+        "castEmitter": [
+          0.7,
+          0.2
+        ],
+        "tailTip": [
+          0.16,
+          0.56
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.86,
         "windupLeanDeg": 12,
@@ -1516,7 +1828,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 3,
           "scaleMul": 1.14,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "ultimate": null
       },
@@ -1538,12 +1850,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "left",
-        "headAnchor": [0.34, 0.31],
-        "chestCore": [0.42, 0.59],
-        "weaponGrip": [0.18, 0.48],
-        "weaponTip": [0.14, 0.45],
-        "castEmitter": [0.28, 0.30],
-        "tailTip": [0.87, 0.51],
+        "headAnchor": [
+          0.34,
+          0.31
+        ],
+        "chestCore": [
+          0.42,
+          0.59
+        ],
+        "weaponGrip": [
+          0.18,
+          0.48
+        ],
+        "weaponTip": [
+          0.14,
+          0.45
+        ],
+        "castEmitter": [
+          0.28,
+          0.3
+        ],
+        "tailTip": [
+          0.87,
+          0.51
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.74,
         "windupLeanDeg": 15,
@@ -1571,7 +1901,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 3,
           "scaleMul": 1.18,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "rage": {
           "motif": "tectonic_horn_monolith",
@@ -1583,20 +1913,7 @@
           "scaleMul": 1.36,
           "spinSpeed": 1.4
         },
-        "ultimate": {
-          "motif": "tectonic_horn_monolith",
-          "trajectory": "sky_drop_colossus",
-          "primaryColor": "#38BDF8",
-          "secondaryColor": "#FDE68A",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.6,
-          "spinSpeed": 1.8,
-          "skyBackdropTint": "#0C1A24",
-          "atmosphereKind": "ancient_worldtree_canopy",
-          "climaxMotif": "tectonic_horn_monolith",
-          "quakeMul": 1.7
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Cổ Giáp Xương Nham",
@@ -1605,17 +1922,21 @@
         "rageDescVi": "Đập mạnh hai cổ tay bọc xương tạo chấn động hình thoi, chuyển hóa ngọc thành Khiên và củng cố lớp giáp bụng.",
         "rageBoardShape": "diamond_burst",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Ngọc Thổ Chấn Phá",
-          "descVi": "Giậm đất dò tìm toàn bộ ngọc Ngũ Hành trên bàn cờ, hút tinh hoa địa mạch để giáng cú đập sừng xương kinh thiên.",
-          "ruleKind": "auto_gem_hunt",
-          "favoredGem": "elemental",
-          "boardShape": "gem_hunt",
-          "boardAnchor": "bottom_earth",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#38BDF8",
+        "secondaryColor": "#FDE68A",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.6,
+        "spinSpeed": 1.8,
+        "skyBackdropTint": "#0C1A24",
+        "atmosphereKind": "ancient_worldtree_canopy",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 1.7
       }
     },
     {
@@ -1626,12 +1947,30 @@
       "rig": {
         "stance": "biped_brawler",
         "facingInArt": "left",
-        "headAnchor": [0.35, 0.31],
-        "chestCore": [0.44, 0.57],
-        "weaponGrip": [0.18, 0.62],
-        "weaponTip": [0.12, 0.65],
-        "castEmitter": [0.27, 0.38],
-        "tailTip": [0.89, 0.51],
+        "headAnchor": [
+          0.35,
+          0.31
+        ],
+        "chestCore": [
+          0.44,
+          0.57
+        ],
+        "weaponGrip": [
+          0.18,
+          0.62
+        ],
+        "weaponTip": [
+          0.12,
+          0.65
+        ],
+        "castEmitter": [
+          0.27,
+          0.38
+        ],
+        "tailTip": [
+          0.89,
+          0.51
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.58,
         "windupLeanDeg": 18,
@@ -1671,20 +2010,7 @@
           "scaleMul": 1.58,
           "spinSpeed": 1.9
         },
-        "ultimate": {
-          "motif": "tectonic_horn_monolith",
-          "trajectory": "sky_drop_colossus",
-          "primaryColor": "#38BDF8",
-          "secondaryColor": "#FDE68A",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 11,
-          "scaleMul": 1.92,
-          "spinSpeed": 2.4,
-          "skyBackdropTint": "#0B1622",
-          "atmosphereKind": "ancient_worldtree_canopy",
-          "climaxMotif": "tectonic_horn_monolith",
-          "quakeMul": 2.35
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Pháo Đài Xương Cổ",
@@ -1693,17 +2019,21 @@
         "rageDescVi": "Gầm rống đập tan một khối vuông trung tâm bàn cờ, chuyển hóa ngọc thành Khiên và khuếch đại sức tàn phá.",
         "rageBoardShape": "square_crater",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Đại Địa Pháo Đài",
-          "descVi": "Chọn một hàng ngang để kích nổ cơn sóng nham thạch xương cổ, nuốt trọn ngọc Khiên và nghiền nát phòng tuyến địch.",
-          "ruleKind": "select_row",
-          "favoredGem": "shield",
-          "boardShape": "row_sweep",
-          "boardAnchor": "bottom_earth",
-          "boardMode": "devour_focus",
-          "radius": 1,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#38BDF8",
+        "secondaryColor": "#FDE68A",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.92,
+        "spinSpeed": 2.4,
+        "skyBackdropTint": "#0B1622",
+        "atmosphereKind": "ancient_worldtree_canopy",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 2.35
       }
     },
     {
@@ -1714,12 +2044,30 @@
       "rig": {
         "stance": "biped_staff_mage",
         "facingInArt": "front",
-        "headAnchor": [0.52, 0.34],
-        "chestCore": [0.51, 0.57],
-        "weaponGrip": [0.42, 0.59],
-        "weaponTip": [0.23, 0.35],
-        "castEmitter": [0.27, 0.41],
-        "tailTip": [0.74, 0.65],
+        "headAnchor": [
+          0.52,
+          0.34
+        ],
+        "chestCore": [
+          0.51,
+          0.57
+        ],
+        "weaponGrip": [
+          0.42,
+          0.59
+        ],
+        "weaponTip": [
+          0.23,
+          0.35
+        ],
+        "castEmitter": [
+          0.27,
+          0.41
+        ],
+        "tailTip": [
+          0.74,
+          0.65
+        ],
         "idleHoverPx": 6,
         "idleBreathHz": 0.88,
         "windupLeanDeg": 10,
@@ -1779,12 +2127,30 @@
       "rig": {
         "stance": "biped_staff_mage",
         "facingInArt": "right",
-        "headAnchor": [0.56, 0.24],
-        "chestCore": [0.57, 0.40],
-        "weaponGrip": [0.34, 0.42],
-        "weaponTip": [0.24, 0.21],
-        "castEmitter": [0.78, 0.41],
-        "tailTip": [0.34, 0.81],
+        "headAnchor": [
+          0.56,
+          0.24
+        ],
+        "chestCore": [
+          0.57,
+          0.4
+        ],
+        "weaponGrip": [
+          0.34,
+          0.42
+        ],
+        "weaponTip": [
+          0.24,
+          0.21
+        ],
+        "castEmitter": [
+          0.78,
+          0.41
+        ],
+        "tailTip": [
+          0.34,
+          0.81
+        ],
         "idleHoverPx": 14,
         "idleBreathHz": 0.78,
         "windupLeanDeg": 12,
@@ -1824,20 +2190,7 @@
           "scaleMul": 1.36,
           "spinSpeed": 2.8
         },
-        "ultimate": {
-          "motif": "starlight_ice_scepter",
-          "trajectory": "refracting_lens_matrix",
-          "primaryColor": "#38BDF8",
-          "secondaryColor": "#FBBF24",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.6,
-          "spinSpeed": 3.4,
-          "skyBackdropTint": "#07182E",
-          "atmosphereKind": "nine_tail_blizzard_moon",
-          "climaxMotif": "starlight_ice_scepter",
-          "quakeMul": 1.55
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Hàn Tâm Bất Khuất",
@@ -1846,13 +2199,21 @@
         "rageDescVi": "Xoay trượng sao tám cánh kết vòng rỗng băng giá trên bàn cờ, chuyển hóa ngọc thành Mana để duy trì thế trận.",
         "rageBoardShape": "hollow_ring",
         "rageFocusGem": "mana",
-        "ultimateCard": {
-          "nameVi": "Băng Hậu Tuyết Trượng",
-          "descVi": "Mở Nội Khí Thế Trận băng tinh: gom ngọc Mana và ngọc Khiên để tăng mạnh phép lực cùng đòn xuyên giáp tuyết sao.",
-          "ruleKind": "inner_qi_stance",
-          "favoredGem": "mana",
-          "altGem": "shield"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "starlight_ice_scepter",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#38BDF8",
+        "secondaryColor": "#FBBF24",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.6,
+        "spinSpeed": 3.4,
+        "skyBackdropTint": "#07182E",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "starlight_ice_scepter",
+        "quakeMul": 1.55
       }
     },
     {
@@ -1863,12 +2224,30 @@
       "rig": {
         "stance": "biped_staff_mage",
         "facingInArt": "front",
-        "headAnchor": [0.57, 0.30],
-        "chestCore": [0.56, 0.41],
-        "weaponGrip": [0.44, 0.33],
-        "weaponTip": [0.71, 0.09],
-        "castEmitter": [0.52, 0.25],
-        "tailTip": [0.38, 0.83],
+        "headAnchor": [
+          0.57,
+          0.3
+        ],
+        "chestCore": [
+          0.56,
+          0.41
+        ],
+        "weaponGrip": [
+          0.44,
+          0.33
+        ],
+        "weaponTip": [
+          0.71,
+          0.09
+        ],
+        "castEmitter": [
+          0.52,
+          0.25
+        ],
+        "tailTip": [
+          0.38,
+          0.83
+        ],
         "idleHoverPx": 18,
         "idleBreathHz": 0.66,
         "windupLeanDeg": 14,
@@ -1886,7 +2265,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 3,
           "scaleMul": 1.16,
-          "spinSpeed": 2.0
+          "spinSpeed": 2
         },
         "elemental": {
           "motif": "starlight_ice_scepter",
@@ -1908,20 +2287,7 @@
           "scaleMul": 1.56,
           "spinSpeed": 3.4
         },
-        "ultimate": {
-          "motif": "starlight_ice_scepter",
-          "trajectory": "refracting_lens_matrix",
-          "primaryColor": "#38BDF8",
-          "secondaryColor": "#FACC15",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.9,
-          "spinSpeed": 4.2,
-          "skyBackdropTint": "#05142B",
-          "atmosphereKind": "aurora_prism_firmament",
-          "climaxMotif": "celestial_star_lance",
-          "quakeMul": 2.2
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Khúc Xạ Linh Băng",
@@ -1930,17 +2296,21 @@
         "rageDescVi": "Giương thương sao vạch trận hình tám tia cực quang trên bàn cờ, chuyển hóa ngọc thành Mana và khóa nhịp đối thủ.",
         "rageBoardShape": "starburst8",
         "rageFocusGem": "mana",
-        "ultimateCard": {
-          "nameVi": "Tuyệt Đối Linh Độ",
-          "descVi": "Chọn một vùng trên bàn cờ để giáng thương sao băng kết đông ngọc Mana, bùng nổ kết giới tuyệt đối linh độ.",
-          "ruleKind": "select_zone",
-          "favoredGem": "mana",
-          "boardShape": "diamond_burst",
-          "boardAnchor": "richest_gem",
-          "boardMode": "siphon_devour",
-          "radius": 2,
-          "count": 9
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "starlight_ice_scepter",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#38BDF8",
+        "secondaryColor": "#FACC15",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.9,
+        "spinSpeed": 4.2,
+        "skyBackdropTint": "#05142B",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "celestial_star_lance",
+        "quakeMul": 2.2
       }
     },
     {
@@ -1951,24 +2321,58 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "front",
-        "headAnchor": [0.47, 0.38],
-        "chestCore": [0.48, 0.54],
-        "weaponGrip": [0.48, 0.55],
-        "weaponTip": [0.78, 0.39],
-        "castEmitter": [0.21, 0.38],
-        "tailTip": [0.49, 0.92],
+        "headAnchor": [
+          0.47,
+          0.38
+        ],
+        "chestCore": [
+          0.48,
+          0.54
+        ],
+        "weaponGrip": [
+          0.48,
+          0.55
+        ],
+        "weaponTip": [
+          0.78,
+          0.39
+        ],
+        "castEmitter": [
+          0.21,
+          0.38
+        ],
+        "tailTip": [
+          0.49,
+          0.92
+        ],
         "detachedParts": [
           {
             "id": "soul_orb_left",
-            "box": [0.11, 0.30, 0.31, 0.46],
-            "anchor": [0.21, 0.38],
+            "box": [
+              0.11,
+              0.3,
+              0.31,
+              0.46
+            ],
+            "anchor": [
+              0.21,
+              0.38
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 0
           },
           {
             "id": "soul_orb_right",
-            "box": [0.68, 0.31, 0.89, 0.48],
-            "anchor": [0.78, 0.39],
+            "box": [
+              0.68,
+              0.31,
+              0.89,
+              0.48
+            ],
+            "anchor": [
+              0.78,
+              0.39
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 3.14
           }
@@ -2032,24 +2436,58 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "left",
-        "headAnchor": [0.26, 0.40],
-        "chestCore": [0.26, 0.50],
-        "weaponGrip": [0.46, 0.37],
-        "weaponTip": [0.78, 0.24],
-        "castEmitter": [0.78, 0.24],
-        "tailTip": [0.21, 0.93],
+        "headAnchor": [
+          0.26,
+          0.4
+        ],
+        "chestCore": [
+          0.26,
+          0.5
+        ],
+        "weaponGrip": [
+          0.46,
+          0.37
+        ],
+        "weaponTip": [
+          0.78,
+          0.24
+        ],
+        "castEmitter": [
+          0.78,
+          0.24
+        ],
+        "tailTip": [
+          0.21,
+          0.93
+        ],
         "detachedParts": [
           {
             "id": "soul_orb_upper_left",
-            "box": [0.19, 0.08, 0.40, 0.27],
-            "anchor": [0.29, 0.17],
+            "box": [
+              0.19,
+              0.08,
+              0.4,
+              0.27
+            ],
+            "anchor": [
+              0.29,
+              0.17
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 0
           },
           {
             "id": "soul_orb_major_right",
-            "box": [0.63, 0.10, 0.94, 0.38],
-            "anchor": [0.78, 0.24],
+            "box": [
+              0.63,
+              0.1,
+              0.94,
+              0.38
+            ],
+            "anchor": [
+              0.78,
+              0.24
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 3.14
           }
@@ -2091,22 +2529,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 5,
           "scaleMul": 1.36,
-          "spinSpeed": 3.0
+          "spinSpeed": 3
         },
-        "ultimate": {
-          "motif": "golden_soul_chains",
-          "trajectory": "chain_bind_detonation",
-          "primaryColor": "#EC4899",
-          "secondaryColor": "#EAB308",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.6,
-          "spinSpeed": 3.6,
-          "skyBackdropTint": "#1B0920",
-          "atmosphereKind": "yin_yang_eclipse",
-          "climaxMotif": "golden_soul_chains",
-          "quakeMul": 1.65
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Ấn Xích Tỏa Hồn",
@@ -2115,17 +2540,21 @@
         "rageDescVi": "Quăng vòng xích vàng đan lưới ô bàn cờ, chuyển hóa ngọc thành Ngũ Hành và khóa chặt mục tiêu.",
         "rageBoardShape": "checker_web",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "U Minh Thạch Xích",
-          "descVi": "Giăng xiềng xích vàng hình lưới đan chéo nuốt ngọc Ngũ Hành, kích nổ song cầu hồn hồng giam cầm kẻ địch.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "elemental",
-          "boardShape": "checker_web",
-          "boardAnchor": "center",
-          "boardMode": "siphon_devour",
-          "radius": 2,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "golden_soul_chains",
+        "trajectory": "chain_bind_detonation",
+        "primaryColor": "#EC4899",
+        "secondaryColor": "#EAB308",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.6,
+        "spinSpeed": 3.6,
+        "skyBackdropTint": "#1B0920",
+        "atmosphereKind": "yin_yang_eclipse",
+        "climaxMotif": "golden_soul_chains",
+        "quakeMul": 1.65
       }
     },
     {
@@ -2136,24 +2565,58 @@
       "rig": {
         "stance": "floating_spirit",
         "facingInArt": "left",
-        "headAnchor": [0.44, 0.30],
-        "chestCore": [0.45, 0.43],
-        "weaponGrip": [0.34, 0.39],
-        "weaponTip": [0.19, 0.36],
-        "castEmitter": [0.78, 0.48],
-        "tailTip": [0.64, 0.91],
+        "headAnchor": [
+          0.44,
+          0.3
+        ],
+        "chestCore": [
+          0.45,
+          0.43
+        ],
+        "weaponGrip": [
+          0.34,
+          0.39
+        ],
+        "weaponTip": [
+          0.19,
+          0.36
+        ],
+        "castEmitter": [
+          0.78,
+          0.48
+        ],
+        "tailTip": [
+          0.64,
+          0.91
+        ],
         "detachedParts": [
           {
             "id": "gyro_soul_orb_left",
-            "box": [0.08, 0.27, 0.30, 0.45],
-            "anchor": [0.19, 0.36],
+            "box": [
+              0.08,
+              0.27,
+              0.3,
+              0.45
+            ],
+            "anchor": [
+              0.19,
+              0.36
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 0
           },
           {
             "id": "gyro_soul_orb_right",
-            "box": [0.64, 0.37, 0.92, 0.60],
-            "anchor": [0.78, 0.48],
+            "box": [
+              0.64,
+              0.37,
+              0.92,
+              0.6
+            ],
+            "anchor": [
+              0.78,
+              0.48
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 3.14
           }
@@ -2195,22 +2658,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 7,
           "scaleMul": 1.56,
-          "spinSpeed": 4.0
+          "spinSpeed": 4
         },
-        "ultimate": {
-          "motif": "golden_soul_chains",
-          "trajectory": "chain_bind_detonation",
-          "primaryColor": "#EC4899",
-          "secondaryColor": "#FACC15",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.9,
-          "spinSpeed": 4.8,
-          "skyBackdropTint": "#15051D",
-          "atmosphereKind": "abyssal_void_eye",
-          "climaxMotif": "golden_soul_chains",
-          "quakeMul": 2.25
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Vòng Xích Hộ Linh",
@@ -2219,13 +2669,21 @@
         "rageDescVi": "Siết chặt đôi vòng cầu vàng theo hình xoáy ốc trên bàn cờ, chuyển hóa ngọc thành Khiên và rút cạn sinh khí địch.",
         "rageBoardShape": "spiral_coil",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Hư Không Vĩnh Trói",
-          "descVi": "Mở lĩnh vực Truy Thưởng Cổ Ngữ xiềng hồn: tích lũy ngọc Ngũ Hành và ngọc Khiên để cộng dồn Khiên cùng vụ nổ xích vàng.",
-          "ruleKind": "runic_gem_bounty",
-          "favoredGem": "elemental",
-          "altGem": "shield"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "golden_soul_chains",
+        "trajectory": "chain_bind_detonation",
+        "primaryColor": "#EC4899",
+        "secondaryColor": "#FACC15",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.9,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#15051D",
+        "atmosphereKind": "abyssal_void_eye",
+        "climaxMotif": "golden_soul_chains",
+        "quakeMul": 2.25
       }
     },
     {
@@ -2236,12 +2694,30 @@
       "rig": {
         "stance": "rider_cavalry",
         "facingInArt": "front",
-        "headAnchor": [0.60, 0.55],
-        "chestCore": [0.58, 0.67],
-        "weaponGrip": [0.69, 0.84],
-        "weaponTip": [0.64, 0.91],
-        "castEmitter": [0.36, 0.19],
-        "tailTip": [0.16, 0.56],
+        "headAnchor": [
+          0.6,
+          0.55
+        ],
+        "chestCore": [
+          0.58,
+          0.67
+        ],
+        "weaponGrip": [
+          0.69,
+          0.84
+        ],
+        "weaponTip": [
+          0.64,
+          0.91
+        ],
+        "castEmitter": [
+          0.36,
+          0.19
+        ],
+        "tailTip": [
+          0.16,
+          0.56
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.78,
         "windupLeanDeg": 14,
@@ -2279,7 +2755,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 3,
           "scaleMul": 1.14,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "ultimate": null
       },
@@ -2301,12 +2777,30 @@
       "rig": {
         "stance": "rider_cavalry",
         "facingInArt": "front",
-        "headAnchor": [0.60, 0.50],
-        "chestCore": [0.54, 0.65],
-        "weaponGrip": [0.65, 0.85],
-        "weaponTip": [0.63, 0.92],
-        "castEmitter": [0.37, 0.24],
-        "tailTip": [0.21, 0.47],
+        "headAnchor": [
+          0.6,
+          0.5
+        ],
+        "chestCore": [
+          0.54,
+          0.65
+        ],
+        "weaponGrip": [
+          0.65,
+          0.85
+        ],
+        "weaponTip": [
+          0.63,
+          0.92
+        ],
+        "castEmitter": [
+          0.37,
+          0.24
+        ],
+        "tailTip": [
+          0.21,
+          0.47
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.66,
         "windupLeanDeg": 16,
@@ -2334,7 +2828,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 3,
           "scaleMul": 1.2,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "rage": {
           "motif": "yeti_chained_glacier",
@@ -2346,20 +2840,7 @@
           "scaleMul": 1.38,
           "spinSpeed": 1.4
         },
-        "ultimate": {
-          "motif": "yeti_chained_glacier",
-          "trajectory": "sky_drop_colossus",
-          "primaryColor": "#38BDF8",
-          "secondaryColor": "#F97316",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.62,
-          "spinSpeed": 1.8,
-          "skyBackdropTint": "#06192C",
-          "atmosphereKind": "nine_tail_blizzard_moon",
-          "climaxMotif": "yeti_chained_glacier",
-          "quakeMul": 1.75
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Xích Sắt Phản Công",
@@ -2368,17 +2849,21 @@
         "rageDescVi": "Kỵ sĩ râu cam giật xích bổ búa lôi băng dọc cột bàn cờ, chuyển hóa ngọc thành Khiên và đập nát phòng tuyến.",
         "rageBoardShape": "col_pierce",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Hoàng Giác Tuyết Quái",
-          "descVi": "Chọn một cột dọc để kỵ sĩ búa sấm và tuyết quái xích sắt lao nghiền ngọc Khiên, dội lốc tuyết chấn động.",
-          "ruleKind": "select_col",
-          "favoredGem": "shield",
-          "boardShape": "col_pierce",
-          "boardAnchor": "richest_gem",
-          "boardMode": "devour_focus",
-          "radius": 1,
-          "count": 6
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "yeti_chained_glacier",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#38BDF8",
+        "secondaryColor": "#F97316",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.62,
+        "spinSpeed": 1.8,
+        "skyBackdropTint": "#06192C",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "yeti_chained_glacier",
+        "quakeMul": 1.75
       }
     },
     {
@@ -2389,12 +2874,30 @@
       "rig": {
         "stance": "rider_cavalry",
         "facingInArt": "front",
-        "headAnchor": [0.60, 0.49],
-        "chestCore": [0.55, 0.65],
-        "weaponGrip": [0.65, 0.85],
-        "weaponTip": [0.63, 0.92],
-        "castEmitter": [0.40, 0.19],
-        "tailTip": [0.16, 0.54],
+        "headAnchor": [
+          0.6,
+          0.49
+        ],
+        "chestCore": [
+          0.55,
+          0.65
+        ],
+        "weaponGrip": [
+          0.65,
+          0.85
+        ],
+        "weaponTip": [
+          0.63,
+          0.92
+        ],
+        "castEmitter": [
+          0.4,
+          0.19
+        ],
+        "tailTip": [
+          0.16,
+          0.54
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.56,
         "windupLeanDeg": 18,
@@ -2434,20 +2937,7 @@
           "scaleMul": 1.58,
           "spinSpeed": 1.9
         },
-        "ultimate": {
-          "motif": "yeti_chained_glacier",
-          "trajectory": "sky_drop_colossus",
-          "primaryColor": "#38BDF8",
-          "secondaryColor": "#F97316",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.94,
-          "spinSpeed": 2.4,
-          "skyBackdropTint": "#041428",
-          "atmosphereKind": "nine_tail_blizzard_moon",
-          "climaxMotif": "yeti_chained_glacier",
-          "quakeMul": 2.4
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Thành Lũy Băng Hà",
@@ -2456,12 +2946,21 @@
         "rageDescVi": "Giáng song quyền tuyết sơn kết hợp tia sét búa lùn đánh nứt viền bàn cờ, chuyển hóa ngọc thành Khiên hộ thể.",
         "rageBoardShape": "border_vortex",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Băng Hà Lở Tuyết",
-          "descVi": "Giáng Tinh Ấn lở tuyết đóng băng kẻ địch: tích lũy ngọc Khiên để kích nổ cú giáng búa sấm và tuyết lở xuyên giáp.",
-          "ruleKind": "astral_seal",
-          "favoredGem": "shield"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "yeti_chained_glacier",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#38BDF8",
+        "secondaryColor": "#F97316",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.94,
+        "spinSpeed": 2.4,
+        "skyBackdropTint": "#041428",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "yeti_chained_glacier",
+        "quakeMul": 2.4
       }
     },
     {
@@ -2472,16 +2971,39 @@
       "rig": {
         "stance": "companion_summoner",
         "facingInArt": "front",
-        "headAnchor": [0.52, 0.43],
-        "chestCore": [0.54, 0.63],
-        "weaponGrip": [0.22, 0.64],
-        "weaponTip": [0.17, 0.78],
-        "castEmitter": [0.80, 0.29],
+        "headAnchor": [
+          0.52,
+          0.43
+        ],
+        "chestCore": [
+          0.54,
+          0.63
+        ],
+        "weaponGrip": [
+          0.22,
+          0.64
+        ],
+        "weaponTip": [
+          0.17,
+          0.78
+        ],
+        "castEmitter": [
+          0.8,
+          0.29
+        ],
         "detachedParts": [
           {
             "id": "orange_phantom_companion",
-            "box": [0.71, 0.16, 0.90, 0.44],
-            "anchor": [0.80, 0.29],
+            "box": [
+              0.71,
+              0.16,
+              0.9,
+              0.44
+            ],
+            "anchor": [
+              0.8,
+              0.29
+            ],
             "behavior": "hover_companion",
             "phaseOffset": 0
           }
@@ -2545,16 +3067,39 @@
       "rig": {
         "stance": "companion_summoner",
         "facingInArt": "right",
-        "headAnchor": [0.64, 0.57],
-        "chestCore": [0.65, 0.72],
-        "weaponGrip": [0.28, 0.46],
-        "weaponTip": [0.23, 0.24],
-        "castEmitter": [0.80, 0.66],
+        "headAnchor": [
+          0.64,
+          0.57
+        ],
+        "chestCore": [
+          0.65,
+          0.72
+        ],
+        "weaponGrip": [
+          0.28,
+          0.46
+        ],
+        "weaponTip": [
+          0.23,
+          0.24
+        ],
+        "castEmitter": [
+          0.8,
+          0.66
+        ],
         "detachedParts": [
           {
             "id": "orange_phantom_companion",
-            "box": [0.71, 0.56, 0.90, 0.77],
-            "anchor": [0.80, 0.66],
+            "box": [
+              0.71,
+              0.56,
+              0.9,
+              0.77
+            ],
+            "anchor": [
+              0.8,
+              0.66
+            ],
             "behavior": "hover_companion",
             "phaseOffset": 0
           }
@@ -2596,22 +3141,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 5,
           "scaleMul": 1.36,
-          "spinSpeed": 3.0
+          "spinSpeed": 3
         },
-        "ultimate": {
-          "motif": "gothic_ribbon_phantom",
-          "trajectory": "clockwork_card_arena",
-          "primaryColor": "#E11D48",
-          "secondaryColor": "#FB923C",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.6,
-          "spinSpeed": 3.6,
-          "skyBackdropTint": "#1B0714",
-          "atmosphereKind": "clockwork_chronosphere",
-          "climaxMotif": "gothic_ribbon_phantom",
-          "quakeMul": 1.6
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Ruy Băng Ảo Ảnh",
@@ -2620,17 +3152,21 @@
         "rageDescVi": "Thả chú ma nhỏ màu cam lướt theo bốn góc bàn cờ, chuyển hóa ngọc thành Ngũ Hành và dẫn dụ linh khí.",
         "rageBoardShape": "corner_sigils",
         "rageFocusGem": "elemental",
-        "ultimateCard": {
-          "nameVi": "Ám Thạch Dải Ruy Băng",
-          "descVi": "Phóng dải ruy băng hắc ám cùng u linh cam truy săn ngọc Ngũ Hành khắp bàn cờ, rút năng lượng giáng đòn xuyên thấu.",
-          "ruleKind": "auto_gem_hunt",
-          "favoredGem": "elemental",
-          "boardShape": "gem_hunt",
-          "boardAnchor": "richest_gem",
-          "boardMode": "siphon_devour",
-          "radius": 2,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "gothic_ribbon_phantom",
+        "trajectory": "clockwork_card_arena",
+        "primaryColor": "#E11D48",
+        "secondaryColor": "#FB923C",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.6,
+        "spinSpeed": 3.6,
+        "skyBackdropTint": "#1B0714",
+        "atmosphereKind": "clockwork_chronosphere",
+        "climaxMotif": "gothic_ribbon_phantom",
+        "quakeMul": 1.6
       }
     },
     {
@@ -2641,16 +3177,39 @@
       "rig": {
         "stance": "companion_summoner",
         "facingInArt": "front",
-        "headAnchor": [0.53, 0.40],
-        "chestCore": [0.53, 0.58],
-        "weaponGrip": [0.22, 0.34],
-        "weaponTip": [0.29, 0.22],
-        "castEmitter": [0.35, 0.53],
+        "headAnchor": [
+          0.53,
+          0.4
+        ],
+        "chestCore": [
+          0.53,
+          0.58
+        ],
+        "weaponGrip": [
+          0.22,
+          0.34
+        ],
+        "weaponTip": [
+          0.29,
+          0.22
+        ],
+        "castEmitter": [
+          0.35,
+          0.53
+        ],
         "detachedParts": [
           {
             "id": "grinning_orange_phantom",
-            "box": [0.66, 0.15, 0.87, 0.38],
-            "anchor": [0.76, 0.28],
+            "box": [
+              0.66,
+              0.15,
+              0.87,
+              0.38
+            ],
+            "anchor": [
+              0.76,
+              0.28
+            ],
             "behavior": "hover_companion",
             "phaseOffset": 0
           }
@@ -2692,22 +3251,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 7,
           "scaleMul": 1.56,
-          "spinSpeed": 4.0
+          "spinSpeed": 4
         },
-        "ultimate": {
-          "motif": "gothic_ribbon_phantom",
-          "trajectory": "zigzag_phantom_blitz",
-          "primaryColor": "#E11D48",
-          "secondaryColor": "#FB923C",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.92,
-          "spinSpeed": 4.8,
-          "skyBackdropTint": "#160412",
-          "atmosphereKind": "abyssal_void_eye",
-          "climaxMotif": "gothic_ribbon_phantom",
-          "quakeMul": 2.25
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Song Trận U Linh",
@@ -2716,17 +3262,21 @@
         "rageDescVi": "Vung đôi bàn tay quái thú khổng lồ ở chóp tai quét ngang tâm bàn cờ, chuyển hóa ngọc thành Kiếm và dồn áp lực ma trận.",
         "rageBoardShape": "cross_plus",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Vô Sắc Đoạn Hồn",
-          "descVi": "Chọn một hàng ngang để kích hoạt song pháp trận cùng u linh cam nuốt ngọc Kiếm và nghiền nát linh hồn đối thủ.",
-          "ruleKind": "select_row",
-          "favoredGem": "sword",
-          "boardShape": "row_sweep",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 1,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "gothic_ribbon_phantom",
+        "trajectory": "zigzag_phantom_blitz",
+        "primaryColor": "#E11D48",
+        "secondaryColor": "#FB923C",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.92,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#160412",
+        "atmosphereKind": "abyssal_void_eye",
+        "climaxMotif": "gothic_ribbon_phantom",
+        "quakeMul": 2.25
       }
     },
     {
@@ -2737,11 +3287,26 @@
       "rig": {
         "stance": "biped_polearm",
         "facingInArt": "right",
-        "headAnchor": [0.60, 0.39],
-        "chestCore": [0.54, 0.60],
-        "weaponGrip": [0.31, 0.54],
-        "weaponTip": [0.09, 0.74],
-        "castEmitter": [0.83, 0.61],
+        "headAnchor": [
+          0.6,
+          0.39
+        ],
+        "chestCore": [
+          0.54,
+          0.6
+        ],
+        "weaponGrip": [
+          0.31,
+          0.54
+        ],
+        "weaponTip": [
+          0.09,
+          0.74
+        ],
+        "castEmitter": [
+          0.83,
+          0.61
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.84,
         "windupLeanDeg": 14,
@@ -2769,7 +3334,7 @@
           "coreColor": "#FFFBEB",
           "salvoCount": 2,
           "scaleMul": 0.98,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "rage": {
           "motif": "imperial_tassel_spear",
@@ -2801,11 +3366,26 @@
       "rig": {
         "stance": "biped_polearm",
         "facingInArt": "right",
-        "headAnchor": [0.63, 0.44],
-        "chestCore": [0.55, 0.56],
-        "weaponGrip": [0.36, 0.48],
-        "weaponTip": [0.09, 0.72],
-        "castEmitter": [0.84, 0.65],
+        "headAnchor": [
+          0.63,
+          0.44
+        ],
+        "chestCore": [
+          0.55,
+          0.56
+        ],
+        "weaponGrip": [
+          0.36,
+          0.48
+        ],
+        "weaponTip": [
+          0.09,
+          0.72
+        ],
+        "castEmitter": [
+          0.84,
+          0.65
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.72,
         "windupLeanDeg": 16,
@@ -2823,7 +3403,7 @@
           "coreColor": "#FEFCE8",
           "salvoCount": 2,
           "scaleMul": 1.02,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "elemental": {
           "motif": "blazing_dragon_fist",
@@ -2843,22 +3423,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 5,
           "scaleMul": 1.36,
-          "spinSpeed": 2.0
+          "spinSpeed": 2
         },
-        "ultimate": {
-          "motif": "imperial_tassel_spear",
-          "trajectory": "polearm_pierce_rush",
-          "primaryColor": "#F59E0B",
-          "secondaryColor": "#F97316",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.6,
-          "spinSpeed": 2.6,
-          "skyBackdropTint": "#241305",
-          "atmosphereKind": "golden_imperial_throne",
-          "climaxMotif": "blazing_dragon_fist",
-          "quakeMul": 1.7
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Tê Giác Xung Phong",
@@ -2867,13 +3434,21 @@
         "rageDescVi": "Lao thương tua nâu vạch đường chéo rực lửa qua bàn cờ, chuyển hóa ngọc thành Kiếm và tăng áp lực áp sát.",
         "rageBoardShape": "slash_anti",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Thánh Thương Phá Trận",
-          "descVi": "Vào Nội Khí Thế Trận hoàng kim: thu nạp ngọc Kiếm và ngọc Nộ để khuếch đại Công cùng cú đâm thương lửa xuyên giáp.",
-          "ruleKind": "inner_qi_stance",
-          "favoredGem": "sword",
-          "altGem": "rage"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "imperial_tassel_spear",
+        "trajectory": "polearm_pierce_rush",
+        "primaryColor": "#F59E0B",
+        "secondaryColor": "#F97316",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.6,
+        "spinSpeed": 2.6,
+        "skyBackdropTint": "#241305",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "blazing_dragon_fist",
+        "quakeMul": 1.7
       }
     },
     {
@@ -2884,11 +3459,26 @@
       "rig": {
         "stance": "biped_polearm",
         "facingInArt": "right",
-        "headAnchor": [0.68, 0.41],
-        "chestCore": [0.59, 0.52],
-        "weaponGrip": [0.31, 0.56],
-        "weaponTip": [0.08, 0.82],
-        "castEmitter": [0.83, 0.57],
+        "headAnchor": [
+          0.68,
+          0.41
+        ],
+        "chestCore": [
+          0.59,
+          0.52
+        ],
+        "weaponGrip": [
+          0.31,
+          0.56
+        ],
+        "weaponTip": [
+          0.08,
+          0.82
+        ],
+        "castEmitter": [
+          0.83,
+          0.57
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.62,
         "windupLeanDeg": 20,
@@ -2916,7 +3506,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 5,
           "scaleMul": 1.38,
-          "spinSpeed": 2.0
+          "spinSpeed": 2
         },
         "rage": {
           "motif": "imperial_tassel_spear",
@@ -2928,20 +3518,7 @@
           "scaleMul": 1.58,
           "spinSpeed": 2.6
         },
-        "ultimate": {
-          "motif": "imperial_tassel_spear",
-          "trajectory": "polearm_pierce_rush",
-          "primaryColor": "#F59E0B",
-          "secondaryColor": "#F97316",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.92,
-          "spinSpeed": 3.4,
-          "skyBackdropTint": "#201003",
-          "atmosphereKind": "golden_imperial_throne",
-          "climaxMotif": "imperial_tassel_spear",
-          "quakeMul": 2.3
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Chiến Hồn Hoàng Đế",
@@ -2950,17 +3527,21 @@
         "rageDescVi": "Quét trường thương hoàng kim theo hình chữ thập rực cháy trên bàn cờ, chuyển hóa ngọc thành Kiếm và tăng bạo kích.",
         "rageBoardShape": "cross_plus",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Kim Vệ Bất Bại",
-          "descVi": "Chọn một vùng trên bàn cờ để giáng trường thương tua vàng kết hợp nắm đấm lửa nuốt ngọc Kiếm và nghiền nát trận địa.",
-          "ruleKind": "select_zone",
-          "favoredGem": "sword",
-          "boardShape": "diamond_burst",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 9
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "imperial_tassel_spear",
+        "trajectory": "polearm_pierce_rush",
+        "primaryColor": "#F59E0B",
+        "secondaryColor": "#F97316",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.92,
+        "spinSpeed": 3.4,
+        "skyBackdropTint": "#201003",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "imperial_tassel_spear",
+        "quakeMul": 2.3
       }
     },
     {
@@ -2971,12 +3552,30 @@
       "rig": {
         "stance": "biped_blade",
         "facingInArt": "right",
-        "headAnchor": [0.57, 0.39],
-        "chestCore": [0.47, 0.68],
-        "weaponGrip": [0.71, 0.58],
-        "weaponTip": [0.84, 0.45],
-        "castEmitter": [0.84, 0.45],
-        "tailTip": [0.73, 0.74],
+        "headAnchor": [
+          0.57,
+          0.39
+        ],
+        "chestCore": [
+          0.47,
+          0.68
+        ],
+        "weaponGrip": [
+          0.71,
+          0.58
+        ],
+        "weaponTip": [
+          0.84,
+          0.45
+        ],
+        "castEmitter": [
+          0.84,
+          0.45
+        ],
+        "tailTip": [
+          0.73,
+          0.74
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.88,
         "windupLeanDeg": 14,
@@ -3036,12 +3635,30 @@
       "rig": {
         "stance": "biped_blade",
         "facingInArt": "right",
-        "headAnchor": [0.60, 0.31],
-        "chestCore": [0.53, 0.54],
-        "weaponGrip": [0.79, 0.48],
-        "weaponTip": [0.91, 0.34],
-        "castEmitter": [0.91, 0.34],
-        "tailTip": [0.75, 0.56],
+        "headAnchor": [
+          0.6,
+          0.31
+        ],
+        "chestCore": [
+          0.53,
+          0.54
+        ],
+        "weaponGrip": [
+          0.79,
+          0.48
+        ],
+        "weaponTip": [
+          0.91,
+          0.34
+        ],
+        "castEmitter": [
+          0.91,
+          0.34
+        ],
+        "tailTip": [
+          0.75,
+          0.56
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.76,
         "windupLeanDeg": 16,
@@ -3079,22 +3696,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 5,
           "scaleMul": 1.36,
-          "spinSpeed": 3.0
+          "spinSpeed": 3
         },
-        "ultimate": {
-          "motif": "jade_tonfa_blades",
-          "trajectory": "zigzag_phantom_blitz",
-          "primaryColor": "#14B8A6",
-          "secondaryColor": "#F59E0B",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.6,
-          "spinSpeed": 3.8,
-          "skyBackdropTint": "#061D1E",
-          "atmosphereKind": "heavens_cloud_palace",
-          "climaxMotif": "jade_tonfa_blades",
-          "quakeMul": 1.65
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Huyết Khí Võ Hồn",
@@ -3103,17 +3707,21 @@
         "rageDescVi": "Vung đôi lưỡi bạc cẳng tay chém chữ X sắc lẹm trên bàn cờ, chuyển hóa ngọc thành Kiếm để nối nhịp tấn công.",
         "rageBoardShape": "x_slash",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Kim Ngọc Lôi Quyền",
-          "descVi": "Lao chém liên hoàn song đao theo mẫu chữ X sắc bén, nuốt ngọc Kiếm và dồn đòn lôi quyền cự đao.",
-          "ruleKind": "auto_pattern",
-          "favoredGem": "sword",
-          "boardShape": "x_slash",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "jade_tonfa_blades",
+        "trajectory": "zigzag_phantom_blitz",
+        "primaryColor": "#14B8A6",
+        "secondaryColor": "#F59E0B",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.6,
+        "spinSpeed": 3.8,
+        "skyBackdropTint": "#061D1E",
+        "atmosphereKind": "heavens_cloud_palace",
+        "climaxMotif": "jade_tonfa_blades",
+        "quakeMul": 1.65
       }
     },
     {
@@ -3124,12 +3732,30 @@
       "rig": {
         "stance": "biped_blade",
         "facingInArt": "right",
-        "headAnchor": [0.57, 0.30],
-        "chestCore": [0.47, 0.53],
-        "weaponGrip": [0.83, 0.45],
-        "weaponTip": [0.88, 0.38],
-        "castEmitter": [0.86, 0.44],
-        "tailTip": [0.92, 0.61],
+        "headAnchor": [
+          0.57,
+          0.3
+        ],
+        "chestCore": [
+          0.47,
+          0.53
+        ],
+        "weaponGrip": [
+          0.83,
+          0.45
+        ],
+        "weaponTip": [
+          0.88,
+          0.38
+        ],
+        "castEmitter": [
+          0.86,
+          0.44
+        ],
+        "tailTip": [
+          0.92,
+          0.61
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.66,
         "windupLeanDeg": 20,
@@ -3157,7 +3783,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 5,
           "scaleMul": 1.38,
-          "spinSpeed": 3.0
+          "spinSpeed": 3
         },
         "rage": {
           "motif": "jade_tonfa_blades",
@@ -3169,20 +3795,7 @@
           "scaleMul": 1.58,
           "spinSpeed": 3.8
         },
-        "ultimate": {
-          "motif": "jade_tonfa_blades",
-          "trajectory": "zigzag_phantom_blitz",
-          "primaryColor": "#14B8A6",
-          "secondaryColor": "#F59E0B",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.92,
-          "spinSpeed": 4.6,
-          "skyBackdropTint": "#04191B",
-          "atmosphereKind": "yin_yang_eclipse",
-          "climaxMotif": "jade_tonfa_blades",
-          "quakeMul": 2.25
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Long Nguyệt Võ Ý",
@@ -3191,13 +3804,21 @@
         "rageDescVi": "Tung cú đấm thẳng càn quét hàng ngang bàn cờ bằng lưỡi đao cẳng tay, chuyển hóa ngọc thành Kiếm và tăng khí thế.",
         "rageBoardShape": "row_sweep",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Long Nguyệt Phá Sơn",
-          "descVi": "Mở lĩnh vực Truy Thưởng Cổ Ngữ võ đạo: thu thập ngọc Kiếm và ngọc Ngũ Hành để cộng dồn Khiên cùng chưởng đao phá sơn.",
-          "ruleKind": "runic_gem_bounty",
-          "favoredGem": "sword",
-          "altGem": "elemental"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "jade_tonfa_blades",
+        "trajectory": "zigzag_phantom_blitz",
+        "primaryColor": "#14B8A6",
+        "secondaryColor": "#F59E0B",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.92,
+        "spinSpeed": 4.6,
+        "skyBackdropTint": "#04191B",
+        "atmosphereKind": "yin_yang_eclipse",
+        "climaxMotif": "jade_tonfa_blades",
+        "quakeMul": 2.25
       }
     },
     {
@@ -3208,14 +3829,38 @@
       "rig": {
         "stance": "quadruped_gallop",
         "facingInArt": "left",
-        "headAnchor": [0.35, 0.37],
-        "chestCore": [0.36, 0.66],
-        "weaponGrip": [0.30, 0.25],
-        "weaponTip": [0.25, 0.13],
-        "castEmitter": [0.26, 0.14],
-        "tailTip": [0.89, 0.67],
-        "wingLeftTip": [0.12, 0.25],
-        "wingRightTip": [0.85, 0.20],
+        "headAnchor": [
+          0.35,
+          0.37
+        ],
+        "chestCore": [
+          0.36,
+          0.66
+        ],
+        "weaponGrip": [
+          0.3,
+          0.25
+        ],
+        "weaponTip": [
+          0.25,
+          0.13
+        ],
+        "castEmitter": [
+          0.26,
+          0.14
+        ],
+        "tailTip": [
+          0.89,
+          0.67
+        ],
+        "wingLeftTip": [
+          0.12,
+          0.25
+        ],
+        "wingRightTip": [
+          0.85,
+          0.2
+        ],
         "idleHoverPx": 10,
         "idleBreathHz": 0.9,
         "windupLeanDeg": 12,
@@ -3233,7 +3878,7 @@
           "coreColor": "#F8FAFC",
           "salvoCount": 1,
           "scaleMul": 0.85,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "elemental": {
           "motif": "prismatic_unicorn_horn",
@@ -3275,14 +3920,38 @@
       "rig": {
         "stance": "quadruped_gallop",
         "facingInArt": "right",
-        "headAnchor": [0.71, 0.43],
-        "chestCore": [0.73, 0.61],
-        "weaponGrip": [0.74, 0.40],
-        "weaponTip": [0.87, 0.30],
-        "castEmitter": [0.87, 0.30],
-        "tailTip": [0.14, 0.75],
-        "wingLeftTip": [0.28, 0.10],
-        "wingRightTip": [0.56, 0.10],
+        "headAnchor": [
+          0.71,
+          0.43
+        ],
+        "chestCore": [
+          0.73,
+          0.61
+        ],
+        "weaponGrip": [
+          0.74,
+          0.4
+        ],
+        "weaponTip": [
+          0.87,
+          0.3
+        ],
+        "castEmitter": [
+          0.87,
+          0.3
+        ],
+        "tailTip": [
+          0.14,
+          0.75
+        ],
+        "wingLeftTip": [
+          0.28,
+          0.1
+        ],
+        "wingRightTip": [
+          0.56,
+          0.1
+        ],
         "idleHoverPx": 14,
         "idleBreathHz": 0.76,
         "windupLeanDeg": 16,
@@ -3322,20 +3991,7 @@
           "scaleMul": 1.36,
           "spinSpeed": 2.8
         },
-        "ultimate": {
-          "motif": "prismatic_unicorn_horn",
-          "trajectory": "refracting_lens_matrix",
-          "primaryColor": "#38BDF8",
-          "secondaryColor": "#E11D48",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.6,
-          "spinSpeed": 3.4,
-          "skyBackdropTint": "#0B162C",
-          "atmosphereKind": "aurora_prism_firmament",
-          "climaxMotif": "prismatic_unicorn_horn",
-          "quakeMul": 1.6
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Hồng Ngọc Khúc Xạ",
@@ -3344,17 +4000,21 @@
         "rageDescVi": "Giương sừng lăng kính rạch một cột sáng dọc bàn cờ, chuyển hóa ngọc thành Mana và gia tốc khí lưu.",
         "rageBoardShape": "col_pierce",
         "rageFocusGem": "mana",
-        "ultimateCard": {
-          "nameVi": "Hồng Ngọc Lưu Tinh",
-          "descVi": "Chọn một cột dọc để phóng tia lăng kính từ sừng kỳ lân nuốt ngọc Mana và giáng chùm lưu tinh hồng ngọc.",
-          "ruleKind": "select_col",
-          "favoredGem": "mana",
-          "boardShape": "col_pierce",
-          "boardAnchor": "top_sky",
-          "boardMode": "siphon_devour",
-          "radius": 1,
-          "count": 6
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "prismatic_unicorn_horn",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#38BDF8",
+        "secondaryColor": "#E11D48",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.6,
+        "spinSpeed": 3.4,
+        "skyBackdropTint": "#0B162C",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "prismatic_unicorn_horn",
+        "quakeMul": 1.6
       }
     },
     {
@@ -3365,14 +4025,38 @@
       "rig": {
         "stance": "quadruped_gallop",
         "facingInArt": "right",
-        "headAnchor": [0.74, 0.56],
-        "chestCore": [0.65, 0.66],
-        "weaponGrip": [0.78, 0.55],
-        "weaponTip": [0.92, 0.48],
-        "castEmitter": [0.92, 0.48],
-        "tailTip": [0.09, 0.61],
-        "wingLeftTip": [0.25, 0.19],
-        "wingRightTip": [0.60, 0.21],
+        "headAnchor": [
+          0.74,
+          0.56
+        ],
+        "chestCore": [
+          0.65,
+          0.66
+        ],
+        "weaponGrip": [
+          0.78,
+          0.55
+        ],
+        "weaponTip": [
+          0.92,
+          0.48
+        ],
+        "castEmitter": [
+          0.92,
+          0.48
+        ],
+        "tailTip": [
+          0.09,
+          0.61
+        ],
+        "wingLeftTip": [
+          0.25,
+          0.19
+        ],
+        "wingRightTip": [
+          0.6,
+          0.21
+        ],
         "idleHoverPx": 18,
         "idleBreathHz": 0.68,
         "windupLeanDeg": 20,
@@ -3390,7 +4074,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 3,
           "scaleMul": 1.18,
-          "spinSpeed": 2.0
+          "spinSpeed": 2
         },
         "elemental": {
           "motif": "prismatic_unicorn_horn",
@@ -3412,20 +4096,7 @@
           "scaleMul": 1.58,
           "spinSpeed": 3.4
         },
-        "ultimate": {
-          "motif": "prismatic_unicorn_horn",
-          "trajectory": "refracting_lens_matrix",
-          "primaryColor": "#38BDF8",
-          "secondaryColor": "#E11D48",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.94,
-          "spinSpeed": 4.2,
-          "skyBackdropTint": "#08142C",
-          "atmosphereKind": "heavens_cloud_palace",
-          "climaxMotif": "prismatic_unicorn_horn",
-          "quakeMul": 2.25
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Thiên Dực Thánh Quang",
@@ -3434,12 +4105,21 @@
         "rageDescVi": "Phi thân hạ sừng lăng kính rải mưa lưu tinh khắp bàn cờ, chuyển hóa ngọc thành Mana và tăng tốc thiên mã.",
         "rageBoardShape": "meteor_rain",
         "rageFocusGem": "mana",
-        "ultimateCard": {
-          "nameVi": "Thiên Mã Giáng Thế",
-          "descVi": "Khắc Tinh Ấn thiên mã bằng sừng pha lê hồng ngọc: tích lũy ngọc Mana để kích nổ cú xung kích cầu vồng xuyên giáp.",
-          "ruleKind": "astral_seal",
-          "favoredGem": "mana"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "prismatic_unicorn_horn",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#38BDF8",
+        "secondaryColor": "#E11D48",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.94,
+        "spinSpeed": 4.2,
+        "skyBackdropTint": "#08142C",
+        "atmosphereKind": "heavens_cloud_palace",
+        "climaxMotif": "prismatic_unicorn_horn",
+        "quakeMul": 2.25
       }
     },
     {
@@ -3450,30 +4130,69 @@
       "rig": {
         "stance": "quadruped_colossus",
         "facingInArt": "right",
-        "headAnchor": [0.68, 0.43],
-        "chestCore": [0.63, 0.63],
-        "weaponGrip": [0.34, 0.60],
-        "weaponTip": [0.16, 0.56],
-        "castEmitter": [0.32, 0.27],
+        "headAnchor": [
+          0.68,
+          0.43
+        ],
+        "chestCore": [
+          0.63,
+          0.63
+        ],
+        "weaponGrip": [
+          0.34,
+          0.6
+        ],
+        "weaponTip": [
+          0.16,
+          0.56
+        ],
+        "castEmitter": [
+          0.32,
+          0.27
+        ],
         "detachedParts": [
           {
             "id": "rock_shard_upper_left",
-            "box": [0.13, 0.17, 0.24, 0.29],
-            "anchor": [0.18, 0.23],
+            "box": [
+              0.13,
+              0.17,
+              0.24,
+              0.29
+            ],
+            "anchor": [
+              0.18,
+              0.23
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 0
           },
           {
             "id": "rock_shard_lower_left",
-            "box": [0.09, 0.64, 0.20, 0.73],
-            "anchor": [0.14, 0.68],
+            "box": [
+              0.09,
+              0.64,
+              0.2,
+              0.73
+            ],
+            "anchor": [
+              0.14,
+              0.68
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 2.1
           },
           {
             "id": "rock_shard_right",
-            "box": [0.85, 0.52, 0.94, 0.61],
-            "anchor": [0.89, 0.56],
+            "box": [
+              0.85,
+              0.52,
+              0.94,
+              0.61
+            ],
+            "anchor": [
+              0.89,
+              0.56
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 4.2
           }
@@ -3537,37 +4256,84 @@
       "rig": {
         "stance": "quadruped_colossus",
         "facingInArt": "right",
-        "headAnchor": [0.63, 0.47],
-        "chestCore": [0.62, 0.59],
-        "weaponGrip": [0.35, 0.58],
-        "weaponTip": [0.19, 0.40],
-        "castEmitter": [0.50, 0.26],
+        "headAnchor": [
+          0.63,
+          0.47
+        ],
+        "chestCore": [
+          0.62,
+          0.59
+        ],
+        "weaponGrip": [
+          0.35,
+          0.58
+        ],
+        "weaponTip": [
+          0.19,
+          0.4
+        ],
+        "castEmitter": [
+          0.5,
+          0.26
+        ],
         "detachedParts": [
           {
             "id": "citrine_shard_top",
-            "box": [0.39, 0.12, 0.46, 0.22],
-            "anchor": [0.42, 0.17],
+            "box": [
+              0.39,
+              0.12,
+              0.46,
+              0.22
+            ],
+            "anchor": [
+              0.42,
+              0.17
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 0
           },
           {
             "id": "citrine_shard_top_right",
-            "box": [0.67, 0.20, 0.75, 0.31],
-            "anchor": [0.71, 0.25],
+            "box": [
+              0.67,
+              0.2,
+              0.75,
+              0.31
+            ],
+            "anchor": [
+              0.71,
+              0.25
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 1.57
           },
           {
             "id": "citrine_rock_mid_right",
-            "box": [0.81, 0.54, 0.94, 0.65],
-            "anchor": [0.87, 0.60],
+            "box": [
+              0.81,
+              0.54,
+              0.94,
+              0.65
+            ],
+            "anchor": [
+              0.87,
+              0.6
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 3.14
           },
           {
             "id": "citrine_rock_mid_left",
-            "box": [0.06, 0.55, 0.21, 0.67],
-            "anchor": [0.13, 0.61],
+            "box": [
+              0.06,
+              0.55,
+              0.21,
+              0.67
+            ],
+            "anchor": [
+              0.13,
+              0.61
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 4.71
           }
@@ -3611,20 +4377,7 @@
           "scaleMul": 1.38,
           "spinSpeed": 1.5
         },
-        "ultimate": {
-          "motif": "tectonic_horn_monolith",
-          "trajectory": "sky_drop_colossus",
-          "primaryColor": "#F59E0B",
-          "secondaryColor": "#B45309",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.62,
-          "spinSpeed": 2.0,
-          "skyBackdropTint": "#221404",
-          "atmosphereKind": "golden_imperial_throne",
-          "climaxMotif": "tectonic_horn_monolith",
-          "quakeMul": 1.75
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Hoàng Tinh Phản Giáp",
@@ -3633,17 +4386,21 @@
         "rageDescVi": "Điều khiển các mảnh nham thạch bay quanh thân quét rìa bàn cờ, chuyển hóa ngọc thành Khiên hộ vệ.",
         "rageBoardShape": "border_vortex",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Hoàng Sa Bạo Trảo",
-          "descVi": "Phóng mảnh đá tinh thể hoàng kim truy săn toàn bộ ngọc Khiên trên bàn cờ, hút tinh hoa địa mạch để giáng bạo trảo.",
-          "ruleKind": "auto_gem_hunt",
-          "favoredGem": "shield",
-          "boardShape": "gem_hunt",
-          "boardAnchor": "bottom_earth",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#F59E0B",
+        "secondaryColor": "#B45309",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.62,
+        "spinSpeed": 2,
+        "skyBackdropTint": "#221404",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 1.75
       }
     },
     {
@@ -3654,37 +4411,84 @@
       "rig": {
         "stance": "quadruped_colossus",
         "facingInArt": "right",
-        "headAnchor": [0.61, 0.54],
-        "chestCore": [0.60, 0.63],
-        "weaponGrip": [0.36, 0.63],
-        "weaponTip": [0.85, 0.50],
-        "castEmitter": [0.56, 0.27],
+        "headAnchor": [
+          0.61,
+          0.54
+        ],
+        "chestCore": [
+          0.6,
+          0.63
+        ],
+        "weaponGrip": [
+          0.36,
+          0.63
+        ],
+        "weaponTip": [
+          0.85,
+          0.5
+        ],
+        "castEmitter": [
+          0.56,
+          0.27
+        ],
         "detachedParts": [
           {
             "id": "golden_boulder_top_left",
-            "box": [0.34, 0.09, 0.46, 0.28],
-            "anchor": [0.40, 0.18],
+            "box": [
+              0.34,
+              0.09,
+              0.46,
+              0.28
+            ],
+            "anchor": [
+              0.4,
+              0.18
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 0
           },
           {
             "id": "golden_shard_top_right",
-            "box": [0.66, 0.26, 0.74, 0.37],
-            "anchor": [0.70, 0.31],
+            "box": [
+              0.66,
+              0.26,
+              0.74,
+              0.37
+            ],
+            "anchor": [
+              0.7,
+              0.31
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 1.57
           },
           {
             "id": "golden_boulder_bottom_right",
-            "box": [0.84, 0.76, 0.94, 0.86],
-            "anchor": [0.89, 0.81],
+            "box": [
+              0.84,
+              0.76,
+              0.94,
+              0.86
+            ],
+            "anchor": [
+              0.89,
+              0.81
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 3.14
           },
           {
             "id": "golden_boulder_mid_left",
-            "box": [0.06, 0.60, 0.21, 0.72],
-            "anchor": [0.13, 0.66],
+            "box": [
+              0.06,
+              0.6,
+              0.21,
+              0.72
+            ],
+            "anchor": [
+              0.13,
+              0.66
+            ],
             "behavior": "orbit_sigils",
             "phaseOffset": 4.71
           }
@@ -3706,7 +4510,7 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 3,
           "scaleMul": 1.18,
-          "spinSpeed": 1.0
+          "spinSpeed": 1
         },
         "elemental": {
           "motif": "tectonic_horn_monolith",
@@ -3726,22 +4530,9 @@
           "coreColor": "#FFFFFF",
           "salvoCount": 7,
           "scaleMul": 1.58,
-          "spinSpeed": 2.0
+          "spinSpeed": 2
         },
-        "ultimate": {
-          "motif": "tectonic_horn_monolith",
-          "trajectory": "sky_drop_colossus",
-          "primaryColor": "#F59E0B",
-          "secondaryColor": "#FACC15",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.94,
-          "spinSpeed": 2.6,
-          "skyBackdropTint": "#1E1103",
-          "atmosphereKind": "golden_imperial_throne",
-          "climaxMotif": "tectonic_horn_monolith",
-          "quakeMul": 2.4
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Pháp Thân Hoàng Thạch",
@@ -3750,17 +4541,21 @@
         "rageDescVi": "Triệu hồi bàn tay pha lê hoàng kim đập sụp khối vuông giữa bàn cờ, chuyển hóa ngọc thành Khiên và dồn chấn lực.",
         "rageBoardShape": "square_crater",
         "rageFocusGem": "shield",
-        "ultimateCard": {
-          "nameVi": "Cự Thạch Thần Thú",
-          "descVi": "Chọn một hàng ngang để pháp thân cự long tinh thạch hoàng kim giáng chưởng nuốt ngọc Khiên và nghiền nát cả chiến tuyến.",
-          "ruleKind": "select_row",
-          "favoredGem": "shield",
-          "boardShape": "row_sweep",
-          "boardAnchor": "bottom_earth",
-          "boardMode": "devour_focus",
-          "radius": 1,
-          "count": 8
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#F59E0B",
+        "secondaryColor": "#FACC15",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.94,
+        "spinSpeed": 2.6,
+        "skyBackdropTint": "#1E1103",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 2.4
       }
     },
     {
@@ -3771,12 +4566,30 @@
       "rig": {
         "stance": "biped_blade",
         "facingInArt": "front",
-        "headAnchor": [0.54, 0.38],
-        "chestCore": [0.53, 0.62],
-        "weaponGrip": [0.34, 0.62],
-        "weaponTip": [0.18, 0.25],
-        "castEmitter": [0.22, 0.34],
-        "tailTip": [0.81, 0.47],
+        "headAnchor": [
+          0.54,
+          0.38
+        ],
+        "chestCore": [
+          0.53,
+          0.62
+        ],
+        "weaponGrip": [
+          0.34,
+          0.62
+        ],
+        "weaponTip": [
+          0.18,
+          0.25
+        ],
+        "castEmitter": [
+          0.22,
+          0.34
+        ],
+        "tailTip": [
+          0.81,
+          0.47
+        ],
         "idleHoverPx": 0,
         "idleBreathHz": 0.86,
         "windupLeanDeg": 12,
@@ -3836,12 +4649,30 @@
       "rig": {
         "stance": "biped_polearm",
         "facingInArt": "front",
-        "headAnchor": [0.55, 0.35],
-        "chestCore": [0.52, 0.48],
-        "weaponGrip": [0.36, 0.39],
-        "weaponTip": [0.08, 0.79],
-        "castEmitter": [0.73, 0.50],
-        "tailTip": [0.85, 0.72],
+        "headAnchor": [
+          0.55,
+          0.35
+        ],
+        "chestCore": [
+          0.52,
+          0.48
+        ],
+        "weaponGrip": [
+          0.36,
+          0.39
+        ],
+        "weaponTip": [
+          0.08,
+          0.79
+        ],
+        "castEmitter": [
+          0.73,
+          0.5
+        ],
+        "tailTip": [
+          0.85,
+          0.72
+        ],
         "idleHoverPx": 6,
         "idleBreathHz": 0.74,
         "windupLeanDeg": 16,
@@ -3881,20 +4712,7 @@
           "scaleMul": 1.38,
           "spinSpeed": 2.4
         },
-        "ultimate": {
-          "motif": "imperial_tassel_spear",
-          "trajectory": "polearm_pierce_rush",
-          "primaryColor": "#0EA5E9",
-          "secondaryColor": "#FACC15",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 8,
-          "scaleMul": 1.62,
-          "spinSpeed": 3.0,
-          "skyBackdropTint": "#06162A",
-          "atmosphereKind": "heavens_cloud_palace",
-          "climaxMotif": "imperial_tassel_spear",
-          "quakeMul": 1.7
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Thiên Lụa Hộ Giáp",
@@ -3903,13 +4721,21 @@
         "rageDescVi": "Phóng dải lụa đầu nhọn kết hợp mũi đại thương vẽ chữ V trên bàn cờ, chuyển hóa ngọc thành Kiếm và tăng thế công.",
         "rageBoardShape": "v_chevron",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Hiệp Sĩ Thiên Lụa",
-          "descVi": "Vào Nội Khí Thế Trận thiên lụa: tích lũy ngọc Kiếm và ngọc Khiên để khuếch đại Công cùng mũi đại thương xuyên giáp.",
-          "ruleKind": "inner_qi_stance",
-          "favoredGem": "sword",
-          "altGem": "shield"
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "imperial_tassel_spear",
+        "trajectory": "polearm_pierce_rush",
+        "primaryColor": "#0EA5E9",
+        "secondaryColor": "#FACC15",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.62,
+        "spinSpeed": 3,
+        "skyBackdropTint": "#06162A",
+        "atmosphereKind": "heavens_cloud_palace",
+        "climaxMotif": "imperial_tassel_spear",
+        "quakeMul": 1.7
       }
     },
     {
@@ -3920,12 +4746,30 @@
       "rig": {
         "stance": "biped_polearm",
         "facingInArt": "left",
-        "headAnchor": [0.64, 0.39],
-        "chestCore": [0.61, 0.50],
-        "weaponGrip": [0.44, 0.41],
-        "weaponTip": [0.08, 0.76],
-        "castEmitter": [0.31, 0.49],
-        "tailTip": [0.83, 0.74],
+        "headAnchor": [
+          0.64,
+          0.39
+        ],
+        "chestCore": [
+          0.61,
+          0.5
+        ],
+        "weaponGrip": [
+          0.44,
+          0.41
+        ],
+        "weaponTip": [
+          0.08,
+          0.76
+        ],
+        "castEmitter": [
+          0.31,
+          0.49
+        ],
+        "tailTip": [
+          0.83,
+          0.74
+        ],
         "idleHoverPx": 14,
         "idleBreathHz": 0.66,
         "windupLeanDeg": 20,
@@ -3965,20 +4809,7 @@
           "scaleMul": 1.58,
           "spinSpeed": 3.4
         },
-        "ultimate": {
-          "motif": "imperial_tassel_spear",
-          "trajectory": "polearm_pierce_rush",
-          "primaryColor": "#0EA5E9",
-          "secondaryColor": "#FACC15",
-          "coreColor": "#FFFFFF",
-          "salvoCount": 12,
-          "scaleMul": 1.94,
-          "spinSpeed": 4.2,
-          "skyBackdropTint": "#051228",
-          "atmosphereKind": "golden_imperial_throne",
-          "climaxMotif": "celestial_star_lance",
-          "quakeMul": 2.35
-        }
+        "ultimate": null
       },
       "gameplay": {
         "passiveNameVi": "Đế Thương Đoạt Mệnh",
@@ -3987,17 +4818,21 @@
         "rageDescVi": "Lao xuống quét dải lụa lưỡi đao tám tia ánh kim trên bàn cờ, chuyển hóa ngọc thành Kiếm và bùng nổ khí thế hoàng đế.",
         "rageBoardShape": "starburst8",
         "rageFocusGem": "sword",
-        "ultimateCard": {
-          "nameVi": "Hoàng Kim Đế Ấn",
-          "descVi": "Chọn một vùng trên bàn cờ để giáng mũi đại thương hoàng kim cùng dải lụa đao nuốt ngọc Kiếm và đóng ấn đế vương.",
-          "ruleKind": "select_zone",
-          "favoredGem": "sword",
-          "boardShape": "diamond_burst",
-          "boardAnchor": "richest_attack",
-          "boardMode": "devour_focus",
-          "radius": 2,
-          "count": 9
-        }
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "imperial_tassel_spear",
+        "trajectory": "polearm_pierce_rush",
+        "primaryColor": "#0EA5E9",
+        "secondaryColor": "#FACC15",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.94,
+        "spinSpeed": 4.2,
+        "skyBackdropTint": "#051228",
+        "atmosphereKind": "golden_imperial_throne",
+        "climaxMotif": "celestial_star_lance",
+        "quakeMul": 2.35
       }
     }
   ]

@@ -1,4 +1,5 @@
 import {
+  ALL_PET_TIERS,
   ASSET_TYPES,
   COMPOSITION_GEOMETRIES,
   CULTURAL_MOTIFS,
@@ -7,11 +8,19 @@ import {
   FIXED_LEGENDARY_TIERS,
   MOTION_RIGS,
   PET_ELEMENTS,
+  PET_FORMS,
+  PET_RANKS,
+  isPetForm,
+  isPetRank,
+  isSPlusRank,
   type AssetManifestV32,
   type AssetType,
   type PetBlueprintV32,
+  type PetBlueprintV34,
   type PetConceptBrief,
   type PetElement,
+  type PetForm,
+  type PetRank,
   type PetTier,
 } from './types';
 import { parseAssetVersion, parseMinVersion } from './version';
@@ -56,16 +65,20 @@ export interface SchemaValidationResult {
   errors: string[];
 }
 
-/** Strictly validates an SOP v3.2 or v3.3 immutable bundle `manifest.json`. */
+/** Strictly validates an SOP v3.2, v3.3, or v3.4 immutable bundle `manifest.json`. */
 export function validateAssetManifest(input: unknown): SchemaValidationResult {
   const errors: string[] = [];
   if (!isRecord(input)) {
     return { valid: false, errors: ['manifest must be a JSON object'] };
   }
 
-  if (input.manifest_version !== '3.2.0' && input.manifest_version !== '3.3.0') {
+  if (
+    input.manifest_version !== '3.2.0' &&
+    input.manifest_version !== '3.3.0' &&
+    input.manifest_version !== '3.4.0'
+  ) {
     errors.push(
-      `manifest_version must be "3.2.0" or "3.3.0", got "${String(input.manifest_version)}"`,
+      `manifest_version must be "3.2.0", "3.3.0", or "3.4.0", got "${String(input.manifest_version)}"`,
     );
   }
 
@@ -259,15 +272,244 @@ function findSpawnReferences(value: unknown, path: string, hits: string[]): void
   }
 }
 
+function validateDesignAxesV33Plus(
+  axes: unknown,
+  schemaVersion: '3.3.0' | '3.4.0',
+  errors: string[],
+  expectedRank?: PetRank,
+  expectedForm?: PetForm,
+): void {
+  if (!isRecord(axes)) {
+    errors.push(`pet.design_axes must be an object in schema_version ${schemaVersion}`);
+    return;
+  }
+  if (
+    axes.concept_brief !== undefined &&
+    (!isPetConceptBrief(axes.concept_brief) || axes.concept_brief.motion_rig !== axes.motion_rig)
+  ) {
+    errors.push('pet.design_axes.concept_brief must be complete and match pet.design_axes.motion_rig');
+  }
+  if (
+    typeof axes.entity_archetype !== 'string' ||
+    !(ENTITY_ARCHETYPES as readonly string[]).includes(axes.entity_archetype)
+  ) {
+    errors.push(`pet.design_axes.entity_archetype must be one of ${ENTITY_ARCHETYPES.join(', ')}`);
+  }
+  if (
+    typeof axes.motion_rig !== 'string' ||
+    !(MOTION_RIGS as readonly string[]).includes(axes.motion_rig)
+  ) {
+    errors.push(`pet.design_axes.motion_rig must be one of ${MOTION_RIGS.join(', ')}`);
+  }
+  if (!Array.isArray(axes.cultural_motif)) {
+    errors.push('pet.design_axes.cultural_motif must be an array of 1 to 2 motifs');
+  } else {
+    const validMotifs = new Set<string>(CULTURAL_MOTIFS);
+    const unique = new Set<string>();
+    for (const item of axes.cultural_motif) {
+      if (typeof item !== 'string' || !validMotifs.has(item)) {
+        errors.push(`pet.design_axes.cultural_motif contains invalid motif: "${String(item)}"`);
+      } else {
+        unique.add(item);
+      }
+    }
+    if (axes.cultural_motif.length < 1 || axes.cultural_motif.length > 2) {
+      errors.push('pet.design_axes.cultural_motif must contain 1 or 2 motifs');
+    } else if (unique.size !== axes.cultural_motif.length) {
+      errors.push('pet.design_axes.cultural_motif cannot contain duplicate motifs');
+    }
+  }
+  if (
+    typeof axes.composition_geometry !== 'string' ||
+    !(COMPOSITION_GEOMETRIES as readonly string[]).includes(axes.composition_geometry)
+  ) {
+    errors.push(
+      `pet.design_axes.composition_geometry must be one of ${COMPOSITION_GEOMETRIES.join(', ')}`,
+    );
+  }
+  if (schemaVersion === '3.4.0') {
+    if (axes.rank !== undefined) {
+      if (!isPetRank(axes.rank)) {
+        errors.push(`pet.design_axes.rank must be one of ${PET_RANKS.join(', ')}`);
+      } else if (expectedRank && axes.rank !== expectedRank) {
+        errors.push(
+          `pet.design_axes.rank "${axes.rank}" must match pet.rank "${expectedRank}"`,
+        );
+      }
+    }
+    if (axes.form !== undefined) {
+      if (!isPetForm(axes.form)) {
+        errors.push(`pet.design_axes.form must be one of ${PET_FORMS.join(', ')}`);
+      } else if (expectedForm && axes.form !== expectedForm) {
+        errors.push(
+          `pet.design_axes.form "${axes.form}" must match pet.form "${expectedForm}"`,
+        );
+      }
+    }
+  }
+}
+
 /**
- * Validates a Pet `blueprint.json` against SOP v3.2 / v3.3 Pokiwar hard rules:
- * - `schema_version === "3.2.0" | "3.3.0"`
- * - `S+` tiers MUST use `fixed_legendary` with `evolution === null`
- * - `common_1/2/3` MUST use `evolvable`
+ * Strictly validates an SOP v3.4 Pet `blueprint.json` (`schema_version === "3.4.0"`):
+ * - Unified 11-Rank ladder (`D`..`ancient`) across ALL 3 evolutionary forms (`form: 1 | 2 | 3`)
+ * - Abolishes `fixed_legendary`: ALL 11 ranks MUST use `progression_type === "evolvable"`
+ * - Form 1 & Form 2 MUST define a non-null `evolution` object; Form 3 MUST have `evolution === null`
+ * - Ultimate Gate: Sub-S (`D..A`) forbids `type === "ultimate"` skill cards (may have empty `skill_cards`);
+ *   S+ (`S..ancient`) requires at least one signature skill card
  * - `choreography.battle_entry === "simultaneous_idle"` (forbidden to define `spawn`)
- * - In `3.3.0`, validates `entity_archetype`, `motion_rig`, `cultural_motif` (1-2 unique), and `composition_geometry`
+ * - Validates SOP v3.3+ decoupled `design_axes` (`entity_archetype`, `motion_rig`, `cultural_motif`, `composition_geometry`)
+ */
+export function validatePetBlueprintV34(input: unknown): SchemaValidationResult {
+  const errors: string[] = [];
+  if (!isRecord(input)) {
+    return { valid: false, errors: ['blueprint.json must be a JSON object'] };
+  }
+
+  if (input.schema_version !== '3.4.0') {
+    errors.push(`schema_version must be "3.4.0", got "${String(input.schema_version)}"`);
+  }
+
+  let validatedRank: PetRank | undefined;
+  let validatedForm: PetForm | undefined;
+
+  if (!isRecord(input.pet)) {
+    errors.push('pet block is required');
+  } else {
+    const pet = input.pet;
+    if (typeof pet.id !== 'string' || !ASSET_KEY_RE.test(pet.id)) {
+      errors.push('pet.id must match /^[a-z0-9][a-z0-9_-]{1,95}$/');
+    }
+    if (!isNonEmptyString(pet.name)) {
+      errors.push('pet.name must be a non-empty string');
+    }
+    if (
+      typeof pet.element !== 'string' ||
+      !(PET_ELEMENTS as readonly string[]).includes(pet.element as PetElement)
+    ) {
+      errors.push(`pet.element must be one of ${PET_ELEMENTS.join(', ')}`);
+    }
+
+    if (!isPetRank(pet.rank)) {
+      errors.push(`pet.rank must be one of ${PET_RANKS.join(', ')}`);
+    } else {
+      validatedRank = pet.rank;
+    }
+
+    if (!isPetForm(pet.form)) {
+      errors.push(`pet.form must be one of ${PET_FORMS.join(', ')}`);
+    } else {
+      validatedForm = pet.form;
+    }
+
+    if (
+      pet.tier !== undefined &&
+      (typeof pet.tier !== 'string' || !(ALL_PET_TIERS as readonly string[]).includes(pet.tier))
+    ) {
+      errors.push(`pet.tier is invalid: "${String(pet.tier)}"`);
+    }
+
+    if (pet.progression_type !== 'evolvable') {
+      errors.push(
+        `SOP v3.4 Law 3 violation: all 11 ranks (D..ancient) must use progression_type === "evolvable", got "${String(pet.progression_type)}"`,
+      );
+    }
+
+    if (validatedForm === 1 || validatedForm === 2) {
+      if (!isRecord(pet.evolution)) {
+        errors.push(
+          `SOP v3.4 Law 3 violation: Form ${validatedForm} must define a non-null evolution object`,
+        );
+      } else if (
+        pet.evolution.next_pet_id !== undefined &&
+        !isNonEmptyString(pet.evolution.next_pet_id)
+      ) {
+        errors.push('pet.evolution.next_pet_id must be a non-empty string');
+      }
+    } else if (validatedForm === 3) {
+      if (pet.evolution !== null) {
+        errors.push('SOP v3.4 Law 3 violation: Form 3 must have evolution === null');
+      }
+    }
+
+    validateDesignAxesV33Plus(pet.design_axes, '3.4.0', errors, validatedRank, validatedForm);
+
+    if (!isRecord(pet.base_stats)) {
+      errors.push('pet.base_stats must be an object');
+    } else {
+      for (const field of ['hp', 'atk', 'def'] as const) {
+        const val = pet.base_stats[field];
+        if (typeof val !== 'number' || !Number.isFinite(val) || val <= 0) {
+          errors.push(`pet.base_stats.${field} must be a positive number`);
+        }
+      }
+    }
+  }
+
+  if (!isRecord(input.choreography)) {
+    errors.push('choreography block is required');
+  } else {
+    if (input.choreography.battle_entry !== 'simultaneous_idle') {
+      errors.push(
+        `SOP Law 2 violation: choreography.battle_entry must be "simultaneous_idle", got "${String(input.choreography.battle_entry)}"`,
+      );
+    }
+    if (!isNonEmptyString(input.choreography.motion_preset)) {
+      errors.push('choreography.motion_preset must be a non-empty string');
+    }
+    if (
+      typeof input.choreography.motion_rig !== 'string' ||
+      !(MOTION_RIGS as readonly string[]).includes(input.choreography.motion_rig)
+    ) {
+      errors.push(
+        `choreography.motion_rig must be one of ${MOTION_RIGS.join(', ')} in schema_version 3.4.0`,
+      );
+    }
+  }
+
+  const spawnHits: string[] = [];
+  findSpawnReferences(input.choreography, 'choreography', spawnHits);
+  findSpawnReferences(input.audio, 'audio', spawnHits);
+  findSpawnReferences(input.skill_cards, 'skill_cards', spawnHits);
+  if (spawnHits.length > 0) {
+    errors.push(
+      `SOP Law 2 violation: Spawn state/animation/audio is forbidden (${spawnHits.join(', ')})`,
+    );
+  }
+
+  if (!Array.isArray(input.skill_cards)) {
+    errors.push('skill_cards must be an array');
+  } else if (validatedRank) {
+    if (isSPlusRank(validatedRank)) {
+      if (input.skill_cards.length === 0) {
+        errors.push(
+          `SOP v3.4 Ultimate Gate: S+ rank "${validatedRank}" must contain at least one signature skill card`,
+        );
+      }
+    } else {
+      for (const [idx, card] of input.skill_cards.entries()) {
+        if (isRecord(card) && card.type === 'ultimate') {
+          errors.push(
+            `SOP v3.4 Ultimate Gate: Sub-S rank "${validatedRank}" must not define an ultimate skill card (skill_cards[${idx}])`,
+          );
+        }
+      }
+    }
+  }
+
+  return { valid: errors.length === 0, errors };
+}
+
+/**
+ * Validates a Pet `blueprint.json` across SOP v3.2, v3.3, and v3.4:
+ * - For `schema_version === "3.4.0"`: enforces SOP v3.4 unified 11-Rank × 3-Form `evolvable` rules via `validatePetBlueprintV34`
+ * - For legacy `schema_version === "3.2.0" | "3.3.0"`: retains backward-compatible parsing for historical R2 bundles (`fixed_legendary` S+ / `evolvable` common_1..3)
+ * - Always enforces `choreography.battle_entry === "simultaneous_idle"` (forbidden to define `spawn`)
  */
 export function validatePetBlueprintV33(input: unknown): SchemaValidationResult {
+  if (isRecord(input) && input.schema_version === '3.4.0') {
+    return validatePetBlueprintV34(input);
+  }
+
   const errors: string[] = [];
   if (!isRecord(input)) {
     return { valid: false, errors: ['blueprint.json must be a JSON object'] };
@@ -276,7 +518,7 @@ export function validatePetBlueprintV33(input: unknown): SchemaValidationResult 
   const schemaVersion = input.schema_version;
   if (schemaVersion !== '3.2.0' && schemaVersion !== '3.3.0') {
     errors.push(
-      `schema_version must be "3.2.0" or "3.3.0", got "${String(schemaVersion)}"`,
+      `schema_version must be "3.2.0", "3.3.0", or "3.4.0", got "${String(schemaVersion)}"`,
     );
   }
 
@@ -317,55 +559,7 @@ export function validatePetBlueprintV33(input: unknown): SchemaValidationResult 
     }
 
     if (schemaVersion === '3.3.0') {
-      if (!isRecord(pet.design_axes)) {
-        errors.push('pet.design_axes must be an object in schema_version 3.3.0');
-      } else {
-        const axes = pet.design_axes;
-        if (axes.concept_brief !== undefined &&
-          (!isPetConceptBrief(axes.concept_brief) || axes.concept_brief.motion_rig !== axes.motion_rig)) {
-          errors.push('pet.design_axes.concept_brief must be complete and match pet.design_axes.motion_rig');
-        }
-        if (
-          typeof axes.entity_archetype !== 'string' ||
-          !(ENTITY_ARCHETYPES as readonly string[]).includes(axes.entity_archetype)
-        ) {
-          errors.push(
-            `pet.design_axes.entity_archetype must be one of ${ENTITY_ARCHETYPES.join(', ')}`,
-          );
-        }
-        if (
-          typeof axes.motion_rig !== 'string' ||
-          !(MOTION_RIGS as readonly string[]).includes(axes.motion_rig)
-        ) {
-          errors.push(`pet.design_axes.motion_rig must be one of ${MOTION_RIGS.join(', ')}`);
-        }
-        if (!Array.isArray(axes.cultural_motif)) {
-          errors.push('pet.design_axes.cultural_motif must be an array of 1 to 2 motifs');
-        } else {
-          const validMotifs = new Set<string>(CULTURAL_MOTIFS);
-          const unique = new Set<string>();
-          for (const item of axes.cultural_motif) {
-            if (typeof item !== 'string' || !validMotifs.has(item)) {
-              errors.push(`pet.design_axes.cultural_motif contains invalid motif: "${String(item)}"`);
-            } else {
-              unique.add(item);
-            }
-          }
-          if (axes.cultural_motif.length < 1 || axes.cultural_motif.length > 2) {
-            errors.push('pet.design_axes.cultural_motif must contain 1 or 2 motifs');
-          } else if (unique.size !== axes.cultural_motif.length) {
-            errors.push('pet.design_axes.cultural_motif cannot contain duplicate motifs');
-          }
-        }
-        if (
-          typeof axes.composition_geometry !== 'string' ||
-          !(COMPOSITION_GEOMETRIES as readonly string[]).includes(axes.composition_geometry)
-        ) {
-          errors.push(
-            `pet.design_axes.composition_geometry must be one of ${COMPOSITION_GEOMETRIES.join(', ')}`,
-          );
-        }
-      }
+      validateDesignAxesV33Plus(pet.design_axes, '3.3.0', errors);
     }
 
     if (!isRecord(pet.base_stats)) {
@@ -430,5 +624,5 @@ export function validatePetBlueprintV32(input: unknown): SchemaValidationResult 
   return validatePetBlueprintV33(input);
 }
 
-export type ValidatedPetBlueprint = PetBlueprintV32;
+export type ValidatedPetBlueprint = PetBlueprintV32 | PetBlueprintV34;
 export type ValidatedAssetManifest = AssetManifestV32;

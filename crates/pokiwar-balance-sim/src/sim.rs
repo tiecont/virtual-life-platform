@@ -6,7 +6,7 @@ use pokiwar_combat_core::{
 };
 use serde::{Deserialize, Serialize};
 
-use crate::catalog::{Catalog, PetTier};
+use crate::catalog::{Catalog, PetRank};
 
 pub const ELEMENTS_ORDER: [Element; 5] = [
     Element::Metal,
@@ -18,29 +18,45 @@ pub const ELEMENTS_ORDER: [Element; 5] = [
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum TierFilter {
+pub enum RankFilter {
     All,
-    Basic,
-    S,
-    Mega,
+    Rank(PetRank),
 }
 
-impl TierFilter {
-    pub fn tiers(self) -> Vec<PetTier> {
+impl RankFilter {
+    #[must_use]
+    pub fn ranks(self) -> Vec<PetRank> {
         match self {
-            Self::All => PetTier::ALL.to_vec(),
-            Self::Basic => vec![PetTier::Basic],
-            Self::S => vec![PetTier::S],
-            Self::Mega => vec![PetTier::Mega],
+            Self::All => PetRank::ALL.to_vec(),
+            Self::Rank(rank) => vec![rank],
+        }
+    }
+
+    #[must_use]
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::All => "all",
+            Self::Rank(rank) => rank.as_str(),
         }
     }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct SimOptions {
-    pub tier: TierFilter,
+    pub rank: RankFilter,
+    pub form: Option<u8>,
     pub games_per_pair: u32,
     pub seed: u64,
+}
+
+impl SimOptions {
+    #[must_use]
+    pub fn forms(self) -> Vec<u8> {
+        match self.form {
+            Some(f) if (1..=3).contains(&f) => vec![f],
+            _ => vec![1, 2, 3],
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -48,7 +64,8 @@ pub struct PetStatsReport {
     pub pet_id: String,
     pub name: String,
     pub element: Element,
-    pub tier: PetTier,
+    pub rank: PetRank,
+    pub form: u8,
     pub wins: u32,
     pub losses: u32,
     pub draws: u32,
@@ -57,8 +74,9 @@ pub struct PetStatsReport {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct TierStatsReport {
-    pub tier: PetTier,
+pub struct CohortStatsReport {
+    pub rank: PetRank,
+    pub form: u8,
     pub pets: Vec<PetStatsReport>,
 }
 
@@ -94,7 +112,8 @@ pub struct CardStatsReport {
     pub card_id: String,
     pub name: String,
     pub element: Option<Element>,
-    pub pet_tier: PetTier,
+    pub pet_rank: PetRank,
+    pub pet_form: u8,
     pub activations: u32,
     pub matches_used: u32,
     pub wins_when_used: u32,
@@ -106,7 +125,8 @@ pub struct RageSkillStatsReport {
     pub skill_id: String,
     pub name: String,
     pub element: Element,
-    pub pet_tier: PetTier,
+    pub pet_rank: PetRank,
+    pub pet_form: u8,
     pub activations: u32,
     pub matches_used: u32,
     pub wins_when_used: u32,
@@ -149,9 +169,10 @@ pub struct BalanceFlag {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SimulationReport {
     pub seed: u64,
-    pub tier_filter: TierFilter,
+    pub rank_filter: RankFilter,
+    pub form_filter: Option<u8>,
     pub games_per_pair: u32,
-    pub tiers: Vec<TierStatsReport>,
+    pub cohorts: Vec<CohortStatsReport>,
     pub element_matrix: ElementMatrixReport,
     pub cards: Vec<CardStatsReport>,
     pub rage_skills: Vec<RageSkillStatsReport>,
@@ -195,8 +216,8 @@ fn mix64(mut x: u64) -> u64 {
     x ^ (x >> 31)
 }
 
-fn match_seed(base_seed: u64, tier_ord: u64, pair_ord: u64, game_idx: u64) -> u64 {
-    let a = mix64(base_seed ^ tier_ord.wrapping_mul(0x517C_C1B7_2722_0A95));
+fn match_seed(base_seed: u64, cohort_ord: u64, pair_ord: u64, game_idx: u64) -> u64 {
+    let a = mix64(base_seed ^ cohort_ord.wrapping_mul(0x517C_C1B7_2722_0A95));
     let b = mix64(a ^ pair_ord.wrapping_mul(0x9E37_79B9_7F4A_7C15));
     mix64(b ^ game_idx.wrapping_mul(0xBF58_476D_1CE4_E5B9))
 }
@@ -240,194 +261,220 @@ pub fn run_simulation(
     let mut turn_limit_matches: u32 = 0;
     let mut draw_matches: u32 = 0;
 
-    for (tier_ord, tier) in options.tier.tiers().into_iter().enumerate() {
-        let tier_pets = catalog.pets_in_tier(tier);
-        let mut pair_ord: u64 = 0;
-        for i in 0..tier_pets.len() {
-            for j in (i + 1)..tier_pets.len() {
-                let pet_a = tier_pets[i];
-                let pet_b = tier_pets[j];
-                for game in 0..options.games_per_pair {
-                    // Alternate seats and always grant first move to Side::Player so
-                    // each pet goes first exactly 50% of the time in each matchup.
-                    let (left_pet, right_pet) = if game % 2 == 0 {
-                        (pet_a, pet_b)
-                    } else {
-                        (pet_b, pet_a)
-                    };
-                    let config = catalog
-                        .build_duel_config(&left_pet.id, &right_pet.id, Side::Player)
-                        .map_err(|_| CombatError::InvalidConfig)?;
+    let active_ranks = options.rank.ranks();
+    let active_forms = options.forms();
 
-                    let seed = match_seed(options.seed, tier_ord as u64, pair_ord, u64::from(game));
-                    let opened = start_match(seed, &config)?;
-                    let first_actor = opened
-                        .events
-                        .iter()
-                        .find_map(|env| match env.event {
-                            BattleEvent::MatchStarted { first_actor, .. } => Some(first_actor),
-                            _ => None,
-                        })
-                        .unwrap_or(Side::Player);
-
-                    let mut state = opened.next_state;
-                    let mut player_used = HashSet::<String>::new();
-                    let mut opponent_used = HashSet::<String>::new();
-                    let mut player_rage_used = HashSet::<String>::new();
-                    let mut opponent_rage_used = HashSet::<String>::new();
-                    let mut ended: Option<(Option<Side>, MatchEndReason, u16)> = None;
-
-                    let action_limit = usize::from(config.max_turns_per_match) * 6;
-                    for _ in 0..action_limit {
-                        let action = choose_ai_action(&state, &config);
-                        let res = apply_action(&state, &config, action)?;
-                        for env in &res.events {
-                            match &env.event {
-                                BattleEvent::CardCutInTriggered { actor, card_id, .. } => {
-                                    if let Some(counter) = card_counters.get_mut(card_id) {
-                                        counter.activations += 1;
-                                    }
-                                    match actor {
-                                        Side::Player => {
-                                            player_used.insert(card_id.clone());
-                                        }
-                                        Side::Opponent => {
-                                            opponent_used.insert(card_id.clone());
-                                        }
-                                    }
-                                }
-                                BattleEvent::RageSkillTriggered {
-                                    actor, skill_id, ..
-                                } => {
-                                    if let Some(counter) = rage_counters.get_mut(skill_id) {
-                                        counter.activations += 1;
-                                    }
-                                    match actor {
-                                        Side::Player => {
-                                            player_rage_used.insert(skill_id.clone());
-                                        }
-                                        Side::Opponent => {
-                                            opponent_rage_used.insert(skill_id.clone());
-                                        }
-                                    }
-                                }
-                                BattleEvent::MatchEnded {
-                                    winner,
-                                    reason,
-                                    turn_number,
-                                } => {
-                                    ended = Some((*winner, *reason, *turn_number));
-                                }
-                                _ => {}
-                            }
-                        }
-                        state = res.next_state;
-                        if ended.is_some() {
-                            break;
-                        }
-                    }
-
-                    let (winner, reason, turn_number) = ended.ok_or(CombatError::InvalidState)?;
-
-                    total_matches += 1;
-                    total_turns += u64::from(turn_number);
-                    match reason {
-                        MatchEndReason::Knockout => knockout_matches += 1,
-                        MatchEndReason::TurnLimit => turn_limit_matches += 1,
-                    }
-
-                    let left_el = element_index(left_pet.element);
-                    let right_el = element_index(right_pet.element);
-                    match winner {
-                        Some(Side::Player) => {
-                            pet_counters.get_mut(&left_pet.id).unwrap().wins += 1;
-                            pet_counters.get_mut(&right_pet.id).unwrap().losses += 1;
-                            matrix[left_el][right_el].wins += 1;
-                            matrix[right_el][left_el].losses += 1;
-                            if first_actor == Side::Player {
-                                first_actor_wins += 1;
+    let mut cohort_ord: u64 = 0;
+    for &rank in &active_ranks {
+        for &form in &active_forms {
+            let cohort_pets = catalog.pets_in_cohort(rank, form);
+            if cohort_pets.is_empty() {
+                continue;
+            }
+            // Cohorts with n < 2 (e.g. single-line D or S right now) produce 0 pairs and 0 flags.
+            if cohort_pets.len() >= 2 {
+                let mut pair_ord: u64 = 0;
+                for i in 0..cohort_pets.len() {
+                    for j in (i + 1)..cohort_pets.len() {
+                        let pet_a = cohort_pets[i];
+                        let pet_b = cohort_pets[j];
+                        for game in 0..options.games_per_pair {
+                            // Alternate seats and always grant first move to Side::Player so
+                            // each pet goes first exactly 50% of the time in each matchup.
+                            let (left_pet, right_pet) = if game % 2 == 0 {
+                                (pet_a, pet_b)
                             } else {
-                                first_actor_losses += 1;
-                            }
-                        }
-                        Some(Side::Opponent) => {
-                            pet_counters.get_mut(&left_pet.id).unwrap().losses += 1;
-                            pet_counters.get_mut(&right_pet.id).unwrap().wins += 1;
-                            matrix[left_el][right_el].losses += 1;
-                            matrix[right_el][left_el].wins += 1;
-                            if first_actor == Side::Opponent {
-                                first_actor_wins += 1;
-                            } else {
-                                first_actor_losses += 1;
-                            }
-                        }
-                        None => {
-                            draw_matches += 1;
-                            first_actor_draws += 1;
-                            pet_counters.get_mut(&left_pet.id).unwrap().draws += 1;
-                            pet_counters.get_mut(&right_pet.id).unwrap().draws += 1;
-                            matrix[left_el][right_el].draws += 1;
-                            matrix[right_el][left_el].draws += 1;
-                        }
-                    }
+                                (pet_b, pet_a)
+                            };
+                            let config = catalog
+                                .build_duel_config(&left_pet.id, &right_pet.id, Side::Player)
+                                .map_err(|_| CombatError::InvalidConfig)?;
 
-                    for card_id in player_used {
-                        if let Some(counter) = card_counters.get_mut(&card_id) {
-                            counter.matches_used += 1;
-                            if winner == Some(Side::Player) {
-                                counter.wins_when_used += 1;
+                            let seed =
+                                match_seed(options.seed, cohort_ord, pair_ord, u64::from(game));
+                            let opened = start_match(seed, &config)?;
+                            let first_actor = opened
+                                .events
+                                .iter()
+                                .find_map(|env| match env.event {
+                                    BattleEvent::MatchStarted { first_actor, .. } => {
+                                        Some(first_actor)
+                                    }
+                                    _ => None,
+                                })
+                                .unwrap_or(Side::Player);
+
+                            let mut state = opened.next_state;
+                            let mut player_used = HashSet::<String>::new();
+                            let mut opponent_used = HashSet::<String>::new();
+                            let mut player_rage_used = HashSet::<String>::new();
+                            let mut opponent_rage_used = HashSet::<String>::new();
+                            let mut ended: Option<(Option<Side>, MatchEndReason, u16)> = None;
+
+                            let action_limit = usize::from(config.max_turns_per_match) * 6;
+                            for _ in 0..action_limit {
+                                let action = choose_ai_action(&state, &config);
+                                let res = apply_action(&state, &config, action)?;
+                                for env in &res.events {
+                                    match &env.event {
+                                        BattleEvent::CardCutInTriggered {
+                                            actor, card_id, ..
+                                        } => {
+                                            if let Some(counter) = card_counters.get_mut(card_id) {
+                                                counter.activations += 1;
+                                            }
+                                            match actor {
+                                                Side::Player => {
+                                                    player_used.insert(card_id.clone());
+                                                }
+                                                Side::Opponent => {
+                                                    opponent_used.insert(card_id.clone());
+                                                }
+                                            }
+                                        }
+                                        BattleEvent::RageSkillTriggered {
+                                            actor, skill_id, ..
+                                        } => {
+                                            if let Some(counter) = rage_counters.get_mut(skill_id) {
+                                                counter.activations += 1;
+                                            }
+                                            match actor {
+                                                Side::Player => {
+                                                    player_rage_used.insert(skill_id.clone());
+                                                }
+                                                Side::Opponent => {
+                                                    opponent_rage_used.insert(skill_id.clone());
+                                                }
+                                            }
+                                        }
+                                        BattleEvent::MatchEnded {
+                                            winner,
+                                            reason,
+                                            turn_number,
+                                        } => {
+                                            ended = Some((*winner, *reason, *turn_number));
+                                        }
+                                        _ => {}
+                                    }
+                                }
+                                state = res.next_state;
+                                if ended.is_some() {
+                                    break;
+                                }
+                            }
+
+                            let (winner, reason, turn_number) =
+                                ended.ok_or(CombatError::InvalidState)?;
+
+                            total_matches += 1;
+                            total_turns += u64::from(turn_number);
+                            match reason {
+                                MatchEndReason::Knockout => knockout_matches += 1,
+                                MatchEndReason::TurnLimit => turn_limit_matches += 1,
+                            }
+
+                            let left_el = element_index(left_pet.element);
+                            let right_el = element_index(right_pet.element);
+                            match winner {
+                                Some(Side::Player) => {
+                                    pet_counters.get_mut(&left_pet.id).unwrap().wins += 1;
+                                    pet_counters.get_mut(&right_pet.id).unwrap().losses += 1;
+                                    matrix[left_el][right_el].wins += 1;
+                                    matrix[right_el][left_el].losses += 1;
+                                    if first_actor == Side::Player {
+                                        first_actor_wins += 1;
+                                    } else {
+                                        first_actor_losses += 1;
+                                    }
+                                }
+                                Some(Side::Opponent) => {
+                                    pet_counters.get_mut(&left_pet.id).unwrap().losses += 1;
+                                    pet_counters.get_mut(&right_pet.id).unwrap().wins += 1;
+                                    matrix[left_el][right_el].losses += 1;
+                                    matrix[right_el][left_el].wins += 1;
+                                    if first_actor == Side::Opponent {
+                                        first_actor_wins += 1;
+                                    } else {
+                                        first_actor_losses += 1;
+                                    }
+                                }
+                                None => {
+                                    draw_matches += 1;
+                                    first_actor_draws += 1;
+                                    pet_counters.get_mut(&left_pet.id).unwrap().draws += 1;
+                                    pet_counters.get_mut(&right_pet.id).unwrap().draws += 1;
+                                    matrix[left_el][right_el].draws += 1;
+                                    matrix[right_el][left_el].draws += 1;
+                                }
+                            }
+
+                            for card_id in player_used {
+                                if let Some(counter) = card_counters.get_mut(&card_id) {
+                                    counter.matches_used += 1;
+                                    if winner == Some(Side::Player) {
+                                        counter.wins_when_used += 1;
+                                    }
+                                }
+                            }
+                            for card_id in opponent_used {
+                                if let Some(counter) = card_counters.get_mut(&card_id) {
+                                    counter.matches_used += 1;
+                                    if winner == Some(Side::Opponent) {
+                                        counter.wins_when_used += 1;
+                                    }
+                                }
+                            }
+                            for skill_id in player_rage_used {
+                                if let Some(counter) = rage_counters.get_mut(&skill_id) {
+                                    counter.matches_used += 1;
+                                    if winner == Some(Side::Player) {
+                                        counter.wins_when_used += 1;
+                                    }
+                                }
+                            }
+                            for skill_id in opponent_rage_used {
+                                if let Some(counter) = rage_counters.get_mut(&skill_id) {
+                                    counter.matches_used += 1;
+                                    if winner == Some(Side::Opponent) {
+                                        counter.wins_when_used += 1;
+                                    }
+                                }
                             }
                         }
-                    }
-                    for card_id in opponent_used {
-                        if let Some(counter) = card_counters.get_mut(&card_id) {
-                            counter.matches_used += 1;
-                            if winner == Some(Side::Opponent) {
-                                counter.wins_when_used += 1;
-                            }
-                        }
-                    }
-                    for skill_id in player_rage_used {
-                        if let Some(counter) = rage_counters.get_mut(&skill_id) {
-                            counter.matches_used += 1;
-                            if winner == Some(Side::Player) {
-                                counter.wins_when_used += 1;
-                            }
-                        }
-                    }
-                    for skill_id in opponent_rage_used {
-                        if let Some(counter) = rage_counters.get_mut(&skill_id) {
-                            counter.matches_used += 1;
-                            if winner == Some(Side::Opponent) {
-                                counter.wins_when_used += 1;
-                            }
-                        }
+                        pair_ord += 1;
                     }
                 }
-                pair_ord += 1;
             }
+            cohort_ord += 1;
         }
     }
 
-    let mut tier_reports = Vec::new();
-    for tier in options.tier.tiers() {
-        let mut pets = Vec::new();
-        for pet in catalog.pets_in_tier(tier) {
-            let c = &pet_counters[&pet.id];
-            let games = c.wins + c.losses + c.draws;
-            pets.push(PetStatsReport {
-                pet_id: pet.id.clone(),
-                name: pet.name.clone(),
-                element: pet.element,
-                tier: pet.tier,
-                wins: c.wins,
-                losses: c.losses,
-                draws: c.draws,
-                games,
-                winrate_pct: pct(u64::from(c.wins), u64::from(games)),
-            });
+    let mut cohorts = Vec::new();
+    for &rank in &active_ranks {
+        for &form in &active_forms {
+            let cohort_pets = catalog.pets_in_cohort(rank, form);
+            if cohort_pets.is_empty() {
+                continue;
+            }
+            let mut pets = Vec::with_capacity(cohort_pets.len());
+            for pet in cohort_pets {
+                let c = &pet_counters[&pet.id];
+                let games = c.wins + c.losses + c.draws;
+                pets.push(PetStatsReport {
+                    pet_id: pet.id.clone(),
+                    name: pet.name.clone(),
+                    element: pet.element,
+                    rank: pet.rank,
+                    form: pet.form,
+                    wins: c.wins,
+                    losses: c.losses,
+                    draws: c.draws,
+                    games,
+                    winrate_pct: pct(u64::from(c.wins), u64::from(games)),
+                });
+            }
+            cohorts.push(CohortStatsReport { rank, form, pets });
         }
-        tier_reports.push(TierStatsReport { tier, pets });
     }
 
     let mut cells = Vec::with_capacity(25);
@@ -472,7 +519,8 @@ pub fn run_simulation(
                 card_id: card.id.clone(),
                 name: card.name.clone(),
                 element: card.element,
-                pet_tier: card.pet_tier,
+                pet_rank: card.pet_rank,
+                pet_form: card.pet_form,
                 activations: c.activations,
                 matches_used: c.matches_used,
                 wins_when_used: c.wins_when_used,
@@ -486,14 +534,15 @@ pub fn run_simulation(
         .iter()
         .map(|skill| {
             let c = &rage_counters[&skill.id];
-            let pet_tier = catalog
-                .tier_for_rage_skill(&skill.id)
-                .unwrap_or(PetTier::Basic);
+            let (pet_rank, pet_form) = catalog
+                .rank_form_for_rage_skill(&skill.id)
+                .unwrap_or((PetRank::C, 1));
             RageSkillStatsReport {
                 skill_id: skill.id.clone(),
                 name: skill.name.clone(),
                 element: skill.element,
-                pet_tier,
+                pet_rank,
+                pet_form,
                 activations: c.activations,
                 matches_used: c.matches_used,
                 wins_when_used: c.wins_when_used,
@@ -524,9 +573,10 @@ pub fn run_simulation(
 
     let mut report = SimulationReport {
         seed: options.seed,
-        tier_filter: options.tier,
+        rank_filter: options.rank,
+        form_filter: options.form,
         games_per_pair: options.games_per_pair,
-        tiers: tier_reports,
+        cohorts,
         element_matrix: ElementMatrixReport { cells, totals },
         cards,
         rage_skills,
@@ -539,9 +589,13 @@ pub fn run_simulation(
 
 pub fn compute_balance_flags(report: &SimulationReport) -> Vec<BalanceFlag> {
     let mut flags = Vec::new();
-    let active_tiers = report.tier_filter.tiers();
-    for tier in &report.tiers {
-        for pet in &tier.pets {
+    let mut played_cohorts: HashSet<(PetRank, u8)> = HashSet::new();
+
+    for cohort in &report.cohorts {
+        if cohort.pets.len() >= 2 && cohort.pets.iter().any(|p| p.games > 0) {
+            played_cohorts.insert((cohort.rank, cohort.form));
+        }
+        for pet in &cohort.pets {
             if pet.games == 0 {
                 continue;
             }
@@ -550,10 +604,11 @@ pub fn compute_balance_flags(report: &SimulationReport) -> Vec<BalanceFlag> {
                     kind: BalanceFlagKind::PetWinrateHigh,
                     subject: pet.pet_id.clone(),
                     message: format!(
-                        "Pet {} ({}, tier {}) winrate {:.1}% > 62.0%",
+                        "Pet {} ({}, rank {} F{}) winrate {:.1}% > 62.0%",
                         pet.pet_id,
                         pet.name,
-                        pet.tier.as_str(),
+                        pet.rank.as_str(),
+                        pet.form,
                         pet.winrate_pct
                     ),
                 });
@@ -562,10 +617,11 @@ pub fn compute_balance_flags(report: &SimulationReport) -> Vec<BalanceFlag> {
                     kind: BalanceFlagKind::PetWinrateLow,
                     subject: pet.pet_id.clone(),
                     message: format!(
-                        "Pet {} ({}, tier {}) winrate {:.1}% < 38.0%",
+                        "Pet {} ({}, rank {} F{}) winrate {:.1}% < 38.0%",
                         pet.pet_id,
                         pet.name,
-                        pet.tier.as_str(),
+                        pet.rank.as_str(),
+                        pet.form,
                         pet.winrate_pct
                     ),
                 });
@@ -585,7 +641,7 @@ pub fn compute_balance_flags(report: &SimulationReport) -> Vec<BalanceFlag> {
         });
     }
     for card in &report.cards {
-        if active_tiers.contains(&card.pet_tier) && card.activations == 0 {
+        if played_cohorts.contains(&(card.pet_rank, card.pet_form)) && card.activations == 0 {
             flags.push(BalanceFlag {
                 kind: BalanceFlagKind::UnusedCard,
                 subject: card.card_id.clone(),
@@ -597,7 +653,7 @@ pub fn compute_balance_flags(report: &SimulationReport) -> Vec<BalanceFlag> {
         }
     }
     for skill in &report.rage_skills {
-        if active_tiers.contains(&skill.pet_tier) && skill.activations == 0 {
+        if played_cohorts.contains(&(skill.pet_rank, skill.pet_form)) && skill.activations == 0 {
             flags.push(BalanceFlag {
                 kind: BalanceFlagKind::UnusedRageSkill,
                 subject: skill.skill_id.clone(),

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_aegis_knight_01",
     "name": "Ferrik",
     "element": "metal",
-    "tier": "common_1",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_1",
+      "tier": "B",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Tiểu kỵ sĩ cơ giáp mắt đỏ với mũ lam thẫm hai sừng bạc nhọn, ngọc trán vàng cam, áo choàng trắng viền vàng và thanh đoản kiếm bạc tỏa luồng khí lam."
+      "seed": "Tiểu kỵ sĩ cơ giáp mắt đỏ với mũ lam thẫm hai sừng bạc nhọn, ngọc trán vàng cam, áo choàng trắng viền vàng và thanh đoản kiếm bạc tỏa luồng khí lam.",
+      "rank": "B",
+      "form": 1
     },
     "attack_style": "melee",
     "scale_ratio": 0.78,
@@ -32,18 +34,21 @@
     },
     "evolution": {
       "next_pet_id": "metal_aegis_knight_02",
-      "min_level": 15,
+      "min_level": 10,
       "stone_cost": 25
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1230,
-      "atk": 62,
-      "def": 38,
-      "speed": 102,
-      "max_shield": 430,
+      "hp": 1188,
+      "atk": 59,
+      "def": 40,
+      "speed": 99,
+      "max_shield": 423,
       "crit_rate": 0.14
-    }
+    },
+    "rank": "B",
+    "form": 1,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -136,7 +141,7 @@
       "id": "ferrik_rage_01",
       "name": "Ngân Kiếm Đoản Trảm",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_aegis_knight_01/cards/ferrik_rage_01_art.png",
         "sha256": "8fae9e77053db0f876d6d0e0850d144f54b8602e1c3c5fc662f985ac9c938bcd",
@@ -147,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ phóng ngân kiếm trảm và tăng 14% Công trong 2 lượt.",
+      "description": "Tiêu 100 Nộ phóng ngân kiếm chém chéo ngược qua bàn cờ, gom ngọc Kiếm và tăng Công ngắn hạn.",
       "execution_sequence": [
         {
           "step": 1,

@@ -2,6 +2,7 @@ import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { WasmCombatAdapter } from '../combat/adapter'
 import {
   CATALOG_CARDS_BY_ID,
+  CATALOG_PETS_BY_ID,
   CATALOG_RAGE_SKILLS_BY_ID,
   CATALOG_STAGES,
   buildCatalogMatchConfig,
@@ -10,6 +11,7 @@ import {
   getDefaultStarterPetId,
   getPet,
   getStage,
+  petHasUltimate,
   toPetVisualSpec,
   type BoardImpact,
 } from '../combat/catalog'
@@ -1237,13 +1239,15 @@ export class BattleRuntime {
       nodes.push(button)
     }
 
+    const actorPetId =
+      state.battleKind === 'pvp' && state.activePvpMatch
+        ? state.activePvpMatch.localBattle.rosters[0][
+            state.activePvpMatch.localBattle.active_indices[0]
+          ]?.pet_id
+        : this.duel.view?.pets[0]?.stats.id
+    const actorPet = actorPetId ? CATALOG_PETS_BY_ID.get(actorPetId) : undefined
+
     if (current.length > 0) {
-      const actorPetId =
-        state.battleKind === 'pvp' && state.activePvpMatch
-          ? state.activePvpMatch.localBattle.rosters[0][
-              state.activePvpMatch.localBattle.active_indices[0]
-            ]?.pet_id
-          : this.duel.view?.pets[0]?.stats.id
       current.forEach((card, index) => {
         const entry = getCardPresentation(card)
         const baseName = entry.name
@@ -1253,9 +1257,11 @@ export class BattleRuntime {
         button.className = 'card ultimate-card-btn'
         button.dataset.card = card.id
         if (entry.element) button.dataset.element = entry.element
+        const catalogCard = CATALOG_CARDS_BY_ID.get(card.id)
+        const cardRank = catalogCard?.pet_rank ?? actorPet?.rank
+        if (cardRank) button.dataset.rank = cardRank
         button.dataset.slot = String(index)
         button.disabled = !inputAllowed || !card.available
-        const catalogCard = CATALOG_CARDS_BY_ID.get(card.id)
         const ultImpact = catalogCard?.board_impact
         const ultRule = catalogCard?.ultimate_rule
         const interactiveKind =
@@ -1335,13 +1341,15 @@ export class BattleRuntime {
         this.cardButtons.push(button)
         nodes.push(button)
       })
-    } else {
+    } else if (!actorPet || petHasUltimate(actorPet.rank)) {
+      // SOP v3.4 Ultimate Unlock Gate: Sub-S (D..A) Pets hide the Ultimate card slot completely in Arena.
+      // Only S+ Pets without an equipped card show an unequipped Ultimate hint.
       const locked = document.createElement('div')
       locked.className = 'card ultimate-locked'
       locked.dataset.ultimateLocked = 'true'
       locked.setAttribute('aria-disabled', 'true')
       locked.innerHTML =
-        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong>Thẻ Bài Ultimate</strong><small>Mở khóa khi Pet tiến hóa lên bậc S trở lên hoặc lắp thẻ</small><span class="cost">Chưa có thẻ Ultimate</span></span>'
+        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong>Thẻ Bài Ultimate</strong><small>Lắp Thẻ Ultimate trong Kho Thẻ để kích hoạt</small><span class="cost">Chưa lắp thẻ</span></span>'
       locked.querySelector('.card-icon')!.innerHTML = icon('shield')
       nodes.push(locked)
     }

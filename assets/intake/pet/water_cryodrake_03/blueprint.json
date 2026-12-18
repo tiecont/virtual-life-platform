@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_cryodrake_03",
     "name": "Cryodrake",
     "element": "water",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "B",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Long thú bốn chân với chỏm xanh, cặp giáp vây chữ V xanh ngọc mở dài, dấu X vàng nổi giữa ngực, vuốt trước như hai lưỡi băng, đuôi lá xanh. Giữ thế chồm thấp của ảnh và đủ chóp cánh. Vẽ lại sắc nét đúng Pet trong ảnh tha"
+      "seed": "Long thú bốn chân với chỏm xanh, cặp giáp vây chữ V xanh ngọc mở dài, dấu X vàng nổi giữa ngực, vuốt trước như hai lưỡi băng, đuôi lá xanh. Giữ thế chồm thấp của ảnh và đủ chóp cánh. Vẽ lại sắc nét đúng Pet trong ảnh tha",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1780,
-      "atk": 87,
-      "def": 54,
-      "speed": 113,
-      "max_shield": 590,
+      "hp": 1526,
+      "atk": 80,
+      "def": 50,
+      "speed": 115,
+      "max_shield": 537,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_cryodrake_03_cryo_fangs",
-      "name": "Cực Hàn Long Phá",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "cryodrake_rage_03",
+      "name": "Băng Kiếm Tứ Phương",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/water_cryodrake_03/card_art_raw.png",
         "sha256": "b5e2b69032eda856c22772f24ce78a00f11e8fa16b7218cb12f58f1363c1648f",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Cryodrake: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Cryodrake lao vuốt băng mở luồng sóng chữ thập khổng lồ nghiền nát bàn ngọc và tích trữ ngọc Kiếm.",
       "execution_sequence": [
         {
           "step": 1,

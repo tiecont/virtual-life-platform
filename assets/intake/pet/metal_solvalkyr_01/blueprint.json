@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_solvalkyr_01",
     "name": "Lumina",
     "element": "metal",
-    "tier": "common_1",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_1",
+      "tier": "B",
       "material": "crystal",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Pet vàng tí hon đầu chóp tinh thể lam vàng, mắt xanh, khăn choàng đỏ dài vắt sang phải, hai vòng tròn vàng ở hai bên. Giữ thân tròn nhỏ và tư thế bay. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ nguyên dáng, tỉ lệ,"
+      "seed": "Pet vàng tí hon đầu chóp tinh thể lam vàng, mắt xanh, khăn choàng đỏ dài vắt sang phải, hai vòng tròn vàng ở hai bên. Giữ thân tròn nhỏ và tư thế bay. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ nguyên dáng, tỉ lệ,",
+      "rank": "B",
+      "form": 1
     },
     "attack_style": "ranged",
     "scale_ratio": 0.78,
@@ -38,14 +40,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1225,
-      "atk": 62,
-      "def": 37,
-      "speed": 105,
-      "max_shield": 430,
+      "hp": 1163,
+      "atk": 60,
+      "def": 38,
+      "speed": 100,
+      "max_shield": 415,
       "crit_rate": 0.12
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 1
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -136,9 +140,9 @@
   "skill_cards": [
     {
       "id": "solvalkyr_rage_01",
-      "name": "Quang Hoàn Xuyên Tâm · Sơ Kích",
+      "name": "Quang Hoàn Tỏa Sáng · Sơ Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_solvalkyr_01/card_art_raw.png",
         "sha256": "fc0db24a3881ea2095ddc9b4b3cd8cdcc3132ff08c813ffb210596d29dbf7e81",
@@ -149,7 +153,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ nhận +78 Khiên và tăng 15% Công trong 2 lượt, giữ lượt.",
+      "description": "Lumina phóng luồng quang cầu từ vòng đồng tâm tỏa tám tia khúc xạ khắp bàn ngọc, gom Năng Lượng.",
       "execution_sequence": [
         {
           "step": 1,

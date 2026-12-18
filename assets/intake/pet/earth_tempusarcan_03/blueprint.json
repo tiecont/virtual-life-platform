@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_tempusarcan_03",
     "name": "Tempusarcan",
     "element": "earth",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_3",
+      "tier": "A",
       "material": "crystal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "mischievous_dark",
       "has_wings": false,
-      "seed": "Cho Pet này tiến hóa lên Dạng 3 oai phong, vương miện đồng hồ tí hon trên mũ, cổ áo xếp tầng, hai tay tung bài pha lê. Giữ tiểu hề ma mắt đỏ lơ lửng, mũ rủ sọc tím vàng xanh, găng tay chuông, thân dưới xoáy khói tím khôn"
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 oai phong, vương miện đồng hồ tí hon trên mũ, cổ áo xếp tầng, hai tay tung bài pha lê. Giữ tiểu hề ma mắt đỏ lơ lửng, mũ rủ sọc tím vàng xanh, găng tay chuông, thân dưới xoáy khói tím khôn",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -34,14 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1722,
-      "atk": 86,
-      "def": 53,
-      "speed": 114,
-      "max_shield": 564,
+      "hp": 1751,
+      "atk": 88,
+      "def": 59,
+      "speed": 120,
+      "max_shield": 619,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -131,10 +135,10 @@
   },
   "skill_cards": [
     {
-      "id": "earth_tempusarcan_03_chrono_grand",
-      "name": "Đại Ảo Thuật Thời Không",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "tempusarcan_rage_03",
+      "name": "Bát Quái Pha Lê Bài Trận",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/earth_tempusarcan_03/card_art_raw.png",
         "sha256": "e364e9cab30cbea1d5e8aa6ce0e916427abeed3711f50e6458e33faf811cafb7",
@@ -145,7 +149,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Tempusarcan: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Tempusarcan vung hai tay trải vòng tám lá bài Tarot pha lê khóa chặt bốn góc bàn cờ, khuếch đại sức đánh theo lượng ngọc Mana.",
       "execution_sequence": [
         {
           "step": 1,

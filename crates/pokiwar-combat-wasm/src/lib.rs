@@ -1170,7 +1170,8 @@ mod tests {
         assert_eq!(opened["passives"][0]["id"], "hac_viem_passive_01");
         assert_eq!(opened["passives"][1]["id"], "thach_long_passive_01");
 
-        // Verify an S-tier Pet exposes exactly 1 Ultimate Card + Rage Skill + Passive.
+        // Verify Sub-S Form 2 pet (Rank B) has 0 Ultimate Cards (SOP v3.4 Ultimate Unlock Gate),
+        // while Rank S pet (water_tidecrest_01) exposes 1 Ultimate Card + Rage Skill + Passive.
         let mut s_profile: PlayerProfile = decode(&profile_json).unwrap();
         s_profile.owned_pets.insert(
             "fire_hac_viem_dao_02".into(),
@@ -1183,17 +1184,40 @@ mod tests {
                 equipped_runes: std::collections::BTreeMap::new(),
             },
         );
-        let s_match_json = progression_build_pve_match(
+        s_profile.owned_pets.insert(
+            "water_tidecrest_01".into(),
+            pokiwar_progression::OwnedPet {
+                pet_id: "water_tidecrest_01".into(),
+                level: 10,
+                exp: 0,
+                equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: std::collections::BTreeMap::new(),
+            },
+        );
+        let sub_s_match_json = progression_build_pve_match(
             &catalog_json,
             &serde_json::to_string(&s_profile).unwrap(),
             "r1_s1",
             "fire_hac_viem_dao_02",
         )
         .unwrap();
+        let sub_s_opened: serde_json::Value =
+            decode(&start(42, Some(&sub_s_match_json)).unwrap()).unwrap();
+        assert_eq!(sub_s_opened["cards"].as_array().unwrap().len(), 0);
+        assert_eq!(sub_s_opened["rage_skill"]["id"], "hac_viem_rage_02");
+
+        let s_match_json = progression_build_pve_match(
+            &catalog_json,
+            &serde_json::to_string(&s_profile).unwrap(),
+            "r1_s1",
+            "water_tidecrest_01",
+        )
+        .unwrap();
         let s_opened: serde_json::Value = decode(&start(42, Some(&s_match_json)).unwrap()).unwrap();
         assert_eq!(s_opened["cards"].as_array().unwrap().len(), 1);
-        assert_eq!(s_opened["cards"][0]["id"], "obsidian_crescent_rend");
-        assert_eq!(s_opened["rage_skill"]["id"], "hac_viem_rage_02");
+        assert_eq!(s_opened["cards"][0]["id"], "tide_ripple_guard");
+        assert_eq!(s_opened["rage_skill"]["id"], "tidecrest_rage_01");
 
         // Clear r1_s1 three times to earn Beri, EXP, tier-1 orbs, and unlock earth_thach_long_01.
         let mut current_profile = profile_json;
@@ -1231,64 +1255,68 @@ mod tests {
                 .is_err()
         );
 
-        // Single-source blueprint synthesis inside WASM cleanly expands 6 -> 9 pets and skips 1-form drafts.
+        // Single-source SOP v3.4 blueprint synthesis inside WASM cleanly expands +3 pets and +3 S+ cards while skipping 1-form drafts.
         let blueprints_json = serde_json::json!([
             {
-                "schema_version": "3.3.0",
+                "schema_version": "3.4.0",
                 "pet": {
                     "id": "metal_aegis_01",
                     "name": "Ferron",
                     "element": "metal",
-                    "tier": "common_1",
+                    "rank": "S",
+                    "form": 1,
                     "progression_type": "evolvable",
-                    "design_axes": { "motion_rig": "grounded_agile" },
+                    "design_axes": { "motion_rig": "grounded_agile", "rank": "S", "form": 1 },
                     "evolution": { "next_pet_id": "metal_aegis_02", "min_level": 10 },
-                    "base_stats": { "hp": 1210, "atk": 60, "def": 36, "speed": 100, "max_shield": 430 }
+                    "base_stats": { "hp": 1480, "atk": 76, "def": 50, "speed": 108, "max_shield": 530 }
                 },
                 "choreography": { "motion_rig": "grounded_agile", "normal_attack": { "impact_vfx": "vfx_metal_01" } },
-                "skill_cards": [{ "id": "ferron_rage_01", "name": "Ferron Rage", "cost": { "mana": 0, "rage": 90 }, "cooldown_turns": 1, "description": "Rage" }]
+                "skill_cards": [{ "id": "ferron_ult_01", "name": "Ferron Edge", "cost": { "mana": 36, "rage": 0, "elemental_charge": 10 }, "cooldown_turns": 3, "description": "S Form 1 Ultimate" }]
             },
             {
-                "schema_version": "3.3.0",
+                "schema_version": "3.4.0",
                 "pet": {
                     "id": "metal_aegis_02",
                     "name": "Aegiron",
                     "element": "metal",
-                    "tier": "common_2",
+                    "rank": "S",
+                    "form": 2,
                     "progression_type": "evolvable",
-                    "design_axes": { "motion_rig": "grounded_agile" },
+                    "design_axes": { "motion_rig": "grounded_agile", "rank": "S", "form": 2 },
                     "evolution": { "next_pet_id": "metal_aegis_03", "min_level": 20 },
-                    "base_stats": { "hp": 1580, "atk": 75, "def": 46, "speed": 106, "max_shield": 520 }
+                    "base_stats": { "hp": 1730, "atk": 88, "def": 58, "speed": 116, "max_shield": 620 }
                 },
                 "choreography": { "motion_rig": "grounded_agile", "normal_attack": { "impact_vfx": "vfx_metal_02" } },
-                "skill_cards": [{ "id": "aegis_steel_flash", "name": "Steel Flash", "cost": { "mana": 34, "rage": 0, "elemental_charge": 10 }, "cooldown_turns": 3, "description": "Ultimate" }]
+                "skill_cards": [{ "id": "aegis_steel_flash", "name": "Steel Flash", "cost": { "mana": 38, "rage": 0, "elemental_charge": 10 }, "cooldown_turns": 3, "description": "S Form 2 Ultimate" }]
             },
             {
-                "schema_version": "3.3.0",
+                "schema_version": "3.4.0",
                 "pet": {
                     "id": "metal_aegis_03",
                     "name": "Chronometal",
                     "element": "metal",
-                    "tier": "common_3",
+                    "rank": "S",
+                    "form": 3,
                     "progression_type": "evolvable",
-                    "design_axes": { "motion_rig": "grounded_heavy" },
+                    "design_axes": { "motion_rig": "grounded_heavy", "rank": "S", "form": 3 },
                     "evolution": null,
-                    "base_stats": { "hp": 1990, "atk": 94, "def": 58, "speed": 114, "max_shield": 620 }
+                    "base_stats": { "hp": 2010, "atk": 102, "def": 67, "speed": 124, "max_shield": 715 }
                 },
                 "choreography": { "motion_rig": "grounded_heavy", "normal_attack": { "impact_vfx": "vfx_metal_03" } },
-                "skill_cards": [{ "id": "chrono_blade_storm", "name": "Chrono Storm", "cost": { "mana": 38, "rage": 0, "elemental_charge": 10 }, "cooldown_turns": 3, "description": "Mega" }]
+                "skill_cards": [{ "id": "chrono_blade_storm", "name": "Chrono Storm", "cost": { "mana": 40, "rage": 0, "elemental_charge": 12 }, "cooldown_turns": 3, "description": "S Form 3 Ultimate" }]
             },
             {
-                "schema_version": "3.3.0",
+                "schema_version": "3.4.0",
                 "pet": {
                     "id": "water_draft_01",
                     "name": "Drafty",
                     "element": "water",
-                    "tier": "common_1",
+                    "rank": "C",
+                    "form": 1,
                     "progression_type": "evolvable",
-                    "design_axes": { "motion_rig": "grounded_small" },
+                    "design_axes": { "motion_rig": "grounded_small", "rank": "C", "form": 1 },
                     "evolution": null,
-                    "base_stats": { "hp": 1200, "atk": 55, "def": 35 }
+                    "base_stats": { "hp": 1020, "atk": 52, "def": 33 }
                 }
             }
         ])
@@ -1305,7 +1333,7 @@ mod tests {
         );
         assert_eq!(
             merged_val["cards_file"]["cards"].as_array().unwrap().len(),
-            base_cards_len + 2
+            base_cards_len + 3
         );
 
         // Verify WASM quest listing & claiming on unlocked 3-pet profile.

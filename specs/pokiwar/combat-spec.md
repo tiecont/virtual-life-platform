@@ -1,7 +1,7 @@
 # Đặc Tả Lõi Chiến Đấu Pokiwar (`combat-spec.md`)
 
-Trạng thái: **CHỜ DUYỆT CỔNG GIAI ĐOẠN 0**  
-Phiên bản đặc tả: `1.0.0-phase0`  
+Trạng thái: **ĐÃ TRIỂN KHAI & CHUẨN HÓA THEO SOP v3.4 (11 BẬC `D` → `ancient` × 3 DẠNG TIẾN HÓA)**  
+Phiên bản đặc tả: `1.4.0-sop-v3.4`  
 Áp dụng cho: `crates/pokiwar-combat-core` (Rust native & `wasm32-unknown-unknown`)
 
 Tài liệu này định nghĩa toàn bộ luật chơi, toán học số nguyên, trạng thái bàn cờ 8×8, hệ Ngũ Hành, công thức sát thương, thứ tự kích hoạt Thẻ Bài và điều kiện thắng/thua của lõi mô phỏng thuần (`pokiwar-combat-core`).
@@ -180,11 +180,14 @@ Khi có ít nhất 1 cụm khớp trên bàn cờ, mỗi làn sóng `wave = 1, 2
 - **Lượt đầu tiên**: Pet có `speed` cao hơn đi trước; nếu bằng nhau, `Side::Player` đi trước (trừ khi cấu hình chỉ định `first_actor_override`).
 - **Bù tài nguyên cho người đi sau (Second-Actor Compensation)**: Trong `CombatConfig`, các trường `second_actor_bonus_mana`, `second_actor_bonus_shield`, `second_actor_bonus_rage` (mặc định `0` ở fixture GĐ1; mặc định **`20 Mana`, `110 Khiên`, `20 Nộ`** ở catalog chuẩn 4 lớp) được cộng trực tiếp cho `first_actor.other()` ngay khi khởi tạo trận (chặn trần theo `max_*`).
 - **Đầu lượt (`TurnStarted`)**: Giảm `cooldown` của thẻ bài đang hồi của `active_side` đi 1 (tối thiểu 0); áp dụng **Kỹ năng Bị động đầu lượt** (`TurnStartShield` / `TurnStartResource` kèm sự kiện `PassiveTriggered`); sau đó tick các trạng thái đầu lượt.
-- **Chuẩn 4 lớp kỹ năng Pokiwar (`side_ultimate_cards` + `side_rage_skills` + `side_passives`):**
+- **Chuẩn 4 lớp kỹ năng Pokiwar (`side_ultimate_cards` + `side_rage_skills` + `side_passives`) theo SOP v3.4 (11 Bậc × 3 Dạng):**
   1. **Đánh thường (`Swap`):** Ăn ngọc `Sword` / `Elemental` trên bàn 8×8.
-  2. **Đánh Nộ tự động** áp dụng cho mọi Pet, kể cả `Basic`. Khi đầy thanh và hiệu ứng hợp lệ, engine phát `RageSkillTriggered`, trừ Nộ và thực hiện đòn riêng theo §7.3.
-  3. **Bị động (`PassiveEffect`):** Nội tại gắn theo Pet (`TurnStartShield`, `TurnStartResource`, `ElementalMastery`, `DamageMitigation`, `LowHpFury`, `OnElementalHitStatus`), phát `PassiveTriggered` khi kích hoạt sự kiện/hiệu ứng rõ rệt.
-  4. **Thẻ Bài Ultimate (`UseCard { actor, slot_index }`):** Chỉ Pet bậc **`S` trở lên** mới có **đúng 1 Thẻ Bài Ultimate** tại `slot_index = 0` (`cost.rage = 0`, tiêu `Mana` / `ElementalCharge`), phát `CardCutInTriggered`. Pet bậc `Basic` có `0` thẻ (`UnknownCard` nếu gọi `UseCard`). *(Cấu hình cũ `side_loadouts` 4 thẻ và `phase1_fixture()` vẫn được giữ tương thích ngược cho fixture GĐ1, nhưng không được phép cấu hình đồng thời với `side_ultimate_cards`.)*
+  2. **Đánh Nộ tự động (`Auto-Rage`):** Áp dụng cho **tất cả 11 bậc (`D` → `ancient`) × cả 3 dạng (`form: 1, 2, 3`)**. Khi đầy thanh và hiệu ứng hợp lệ, engine phát `RageSkillTriggered`, trừ Nộ và thực hiện đòn riêng theo §7.3.
+  3. **Bị động (`PassiveEffect`):** Nội tại gắn theo từng Pet (`TurnStartShield`, `TurnStartResource`, `ElementalMastery`, `DamageMitigation`, `LowHpFury`, `OnElementalHitStatus`...), phát `PassiveTriggered` khi kích hoạt.
+  4. **Cổng Mở Khóa Thẻ Bài Ultimate (`UseCard { actor, slot_index }`):**
+     - **Nhóm Sub-S (`D`, `C`, `B`, `A`) — cả 3 dạng `form: 1, 2, 3`:** **KHÔNG có Ultimate** (`ultimate_card_id: null`, `0` thẻ; gọi `UseCard` trả `UnknownCard`). Bộ kỹ năng chuẩn chỉ gồm `Passive + Basic + Elemental + Auto-Rage`.
+     - **Nhóm S+ (`S`, `legendary`, `mega`, `mega_s`, `galaxy`, `titan`, `ancient`) — cả 3 dạng `form: 1, 2, 3`:** Mỗi dạng đều sở hữu **đúng 1 Thẻ Bài Ultimate độc quyền** tại `slot_index = 0` (`cost.rage = 0`, tiêu `Mana` / `ElementalCharge`), phát `CardCutInTriggered`, và tăng tiến sức mạnh theo cả `Form 1 < Form 2 < Form 3` lẫn 7 bậc S+ `S < legendary < mega < mega_s < galaxy < titan < ancient`.
+     - *Tuyệt đối không đánh đồng Dạng 2/3 với Bậc `S`/`Mega`*: một Pet Hạng `A` Dạng 3 vẫn thuộc nhóm Sub-S (không có Ultimate); một Pet Hạng `S` Dạng 1 đã thuộc nhóm S+ (có Ultimate Dạng 1). *(Cấu hình cũ `side_loadouts` 4 thẻ và `phase1_fixture()` vẫn được giữ tương thích ngược cho fixture GĐ1, nhưng không được phép cấu hình đồng thời với `side_ultimate_cards`.)*
 - **Trong lượt, người chơi có thể chọn**:
   1. `UseCard { actor, slot_index }`:
      - Kiểm tra thẻ tồn tại, `cooldown_remaining == 0`, đủ `mana` / `rage` / `elemental_charge`. Lệnh không hợp lệ trả lỗi và giữ nguyên trạng thái.
@@ -272,11 +275,29 @@ Cả 2 Pet trong GĐ1 dùng chung bộ 4 Thẻ Bài chuẩn này:
 
 *Ghi chú về `prism_shift` nếu trên bàn không có viên `Shield` nào*: Lệnh trả lỗi và giữ nguyên tài nguyên, cooldown và bàn cờ.
 
-### 7.3. Trận dùng catalog hiện hành
+### 7.3. Trận dùng catalog hiện hành (SOP v3.4 — 11 Bậc × 3 Dạng)
 
 Web, PvE và mô phỏng bật `auto_rage`. Engine xét thanh Nộ của bên đang hành động sau toàn bộ chuỗi ngọc hoặc sau hiệu ứng thẻ. Đầu lượt, engine xét lại sau nội tại và trạng thái. Nếu trận còn tiếp tục, Nộ đã đầy và hiệu ứng hợp lệ, engine phát `RageSkillTriggered`, trừ Nộ rồi thực hiện hiệu ứng đã cấu hình. Mỗi lần xét chỉ kích hoạt một lần. Lượt thưởng và quyền giữ lượt do hành động ban đầu quyết định. AI và người chơi không gửi `UseRageSkill`. Cấu hình lịch sử thiếu `auto_rage` giữ hành vi cũ để đọc lại replay.
 
-Dạng thường không có thẻ. Mỗi Pet S trở lên có một thẻ Ultimate riêng tại ô 0. Chỉ Ultimate dùng thẻ dọc có hình. Nộ được báo trên thanh tài nguyên. Việc đếm ngọc, đổi ngọc, gây sát thương hay tạo khiên phụ thuộc vào hiệu ứng đã khai báo cho từng thẻ.
+Nhóm Sub-S (`D`, `C`, `B`, `A`) không có thẻ Ultimate ở cả 3 dạng (`form: 1, 2, 3`). Mỗi Pet nhóm S+ (`S`, `legendary`, `mega`, `mega_s`, `galaxy`, `titan`, `ancient`) có một thẻ Ultimate riêng cho từng dạng `form: 1, 2, 3` tại ô `0`. Chỉ Ultimate dùng thẻ dọc có hình (không in chữ lên mặt thẻ). Nộ được báo trên thanh tài nguyên. Việc đếm ngọc, đổi ngọc, gây sát thương hay tạo khiên phụ thuộc vào hiệu ứng đã khai báo cho từng thẻ.
+
+### 7.4. Kim Tự Tháp 11 Bậc (`D` → `ancient`): Cân Bằng Ultimate, UI Frame & Game-Feel
+
+| Bậc (`rank`) | Ultimate (3 dạng) | Mana Ultimate | Cooldown | Ngân sách ngọc bàn cờ | Khung UI / Chân dung | VFX · Shake · Hitstop · Atmosphere (`BattleDirector`) |
+|---|---|---|---|---|---|---|
+| `D` | Không | — | — | — | Matte Slate Stone | `0.72×` · `0.25×` · `40ms` · `none` (`dim 0`, cấm sky-dome) |
+| `C` | Không | — | — | — | Tempered Bronze | `0.80×` · `0.35×` · `48ms` · `none` (`dim 0`, cấm sky-dome) |
+| `B` | Không | — | — | — | Brushed Cobalt Steel | `0.88×` · `0.50×` · `56ms` · `none` (`dim 0`, cấm sky-dome) |
+| `A` | Không | — | — | — | Royal Amethyst Crest | `0.96×` · `0.65×` · `66ms` · `none` (`dim 0.08`, cấm sky-dome) |
+| `S` | Có (`F1 < F2 < F3`) | `40` | `3 lượt` | `4–6` ô | **Gold Crest** | `1.05×` · `0.82×` · `80ms` · `focal` (`dim 0.28`, ấn tiêu điểm, không chiếm bầu trời) |
+| `legendary` | Có (`F1 < F2 < F3`) | `44` | `3 lượt` | `6–8` ô | **Mythic Amber** | `1.12×` · `0.94×` · `92ms` · `horizon` (`dim 0.40`, ánh chân trời huyền thoại) |
+| `mega` | Có (`F1 < F2 < F3`) | `48` | `3 lượt` | `8–10` ô | **Platinum Blade** | `1.18×` · `1.05×` · `102ms` · `field` (`dim 0.50`, trường năng lượng bạch kim) |
+| `mega_s` | Có (`F1 < F2 < F3`) | `52` | `3 lượt` | `10–12` ô | **Astral Silk** | `1.24×` · `1.15×` · `112ms` · `dome` (`dim 0.58`, mái vòm tinh quang) |
+| `galaxy` | Có (`F1 < F2 < F3`) | `56` | `4 lượt` | `12–14` ô | **Cosmic Nebula** | `1.32×` · `1.26×` · `122ms` · `cosmic` (`dim 0.68`, tinh vân vũ trụ) |
+| `titan` | Có (`F1 < F2 < F3`) | `60` | `4 lượt` | `14–15` ô | **Reactor Titan** | `1.38×` · `1.38×` · `132ms` · `seismic` (`dim 0.74`, địa chấn lò phản ứng) |
+| `ancient` | Có (`F1 < F2 < F3`) | `65` | `4 lượt` | `16` ô | **Sacred Ancient Mandala** | `1.46×` · `1.50×` · `145ms` · `sacred` (`dim 0.82`, nhật thực Mandala toàn màn hình) |
+
+- **Bất biến cân bằng nội tuyến:** Trong cùng một `evolution_line`, mọi chỉ số gốc và tác động kỹ năng phải tăng nghiêm ngặt `Form 1 < Form 2 < Form 3`, và dải chỉ số tăng nghiêm ngặt theo thứ tự `D < C < B < A < S < legendary < mega < mega_s < galaxy < titan < ancient`.
 
 ---
 

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import {
   DEFAULT_DATA_DIR,
+  PET_RANKS,
   loadCatalogBundle,
   validateBespokeChoreography,
   validateCatalog,
@@ -38,8 +39,15 @@ async function main(): Promise<void> {
     return;
   }
 
+  const rankCounts = PET_RANKS.map((rank) => {
+    const count = bundle.petsFile.pets.filter((p) => p.rank === rank).length;
+    return count > 0 ? `${rank}:${count}` : null;
+  })
+    .filter(Boolean)
+    .join(', ');
+
   console.log(
-    `Pokiwar catalog valid: ${bundle.petsFile.pets.length} pets, ${bundle.skillsFile.passives.length} passives/${bundle.skillsFile.rage_skills.length} rage skills, ${bundle.cardsFile.cards.length} ultimate cards, ${bundle.loadoutsFile.loadouts.length} loadouts, ${bundle.campaignsFile.regions.length} regions/${bundle.campaignsFile.stages.length} stages, ${bundle.progressionFile.levels.length} levels, ${bundle.progressionFile.capture_orbs.length} capture orbs, ${bespokeCount} bespoke choreographies.`,
+    `Pokiwar catalog valid: ${bundle.petsFile.pets.length} pets (${rankCounts}), ${bundle.skillsFile.passives.length} passives/${bundle.skillsFile.rage_skills.length} rage skills, ${bundle.cardsFile.cards.length} ultimate cards, ${bundle.loadoutsFile.loadouts.length} loadouts, ${bundle.campaignsFile.regions.length} regions/${bundle.campaignsFile.stages.length} stages, ${bundle.progressionFile.levels.length} levels, ${bundle.progressionFile.capture_orbs.length} capture orbs, ${bespokeCount} bespoke choreographies.`,
   );
 }
 

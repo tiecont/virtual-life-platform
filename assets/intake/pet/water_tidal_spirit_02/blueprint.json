@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_tidal_spirit_02",
     "name": "Suiryu",
     "element": "water",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_2",
+      "tier": "A",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Thủy thú chiến binh đứng hai chân mắt tím sắc bén, mào lam và vây tai uốn như dòng thủy triều ngược ra sau, cổ bèo trắng xếp lớp, hai tay vây nước linh hoạt và đuôi cá lam nhiều thùy cùng giọt nước lơ lửng."
+      "seed": "Thủy thú chiến binh đứng hai chân mắt tím sắc bén, mào lam và vây tai uốn như dòng thủy triều ngược ra sau, cổ bèo trắng xếp lớp, hai tay vây nước linh hoạt và đuôi cá lam nhiều thùy cùng giọt nước lơ lửng.",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.92,
@@ -33,18 +35,21 @@
     },
     "evolution": {
       "next_pet_id": "water_tidal_spirit_03",
-      "min_level": 35,
-      "stone_cost": 50
+      "min_level": 20,
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1470,
-      "atk": 70,
-      "def": 44,
-      "speed": 107,
-      "max_shield": 505,
+      "hp": 1523,
+      "atk": 77,
+      "def": 51,
+      "speed": 112,
+      "max_shield": 542,
       "crit_rate": 0.14
-    }
+    },
+    "rank": "A",
+    "form": 2,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +143,10 @@
   },
   "skill_cards": [
     {
-      "id": "suiryu_maelstrom_veil",
-      "name": "Bích Hải Toàn Lưu",
-      "type": "active_card",
-      "rarity": "S",
+      "id": "tidal_spirit_rage_02",
+      "name": "Thủy Lưu Hoàn Chuyển",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/water_tidal_spirit_02/cards/suiryu_maelstrom_veil_art.png",
         "sha256": "99d91237dee010bb2d0e5bba5b84ea0c0027b86d7c7956e567e13a3242f26e24",
@@ -153,7 +158,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Suiryu: cuộn xoáy thủy triều công kích và tái tạo 110‰ Khiên mỗi lượt trong 2 lượt.",
+      "description": "Cuộn xoắn ốc thủy triều quanh bàn cờ, hút ngọc Mana và tái tạo lá chắn sóng nước.",
       "execution_sequence": [
         {
           "step": 1,

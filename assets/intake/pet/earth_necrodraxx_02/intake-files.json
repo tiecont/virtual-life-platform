@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/earth_necrodraxx_02/concept_raw.jpg",
+    "sha256": "a97239210811ef1de4a6d7276b8591df71314f859a331a139f6364e5c71216b1",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/earth_necrodraxx_02/core_body_raw.png",
+    "sha256": "2139fdb1230f8c17c8c3e21ff9666c7ad3e28fbe45fdd71fe3708142a2b44b97",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/earth_necrodraxx_02/card_art_raw.png",
+    "sha256": "fb2d5883c51737217e2598305fb7bdd1f9281943a5e7a4e3a9f2567857d4f12f",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

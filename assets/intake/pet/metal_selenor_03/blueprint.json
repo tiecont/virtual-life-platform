@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_selenor_03",
     "name": "Selenor",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "B",
       "material": "pure_energy",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Tinh linh mặt trăng trắng vàng, mắt lục, sừng cam nhô từ vành trăng ngọc trên trán, tai dài vàng rủ thành "
+      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Tinh linh mặt trăng trắng vàng, mắt lục, sừng cam nhô từ vành trăng ngọc trên trán, tai dài vàng rủ thành ",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1748,
-      "atk": 87,
-      "def": 53,
+      "hp": 1555,
+      "atk": 79,
+      "def": 51,
       "speed": 114,
-      "max_shield": 577,
+      "max_shield": 540,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_selenor_03_eclipse_seal",
-      "name": "Ngân Nguyệt Thiên Luân",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "selenor_rage_03",
+      "name": "Song Cầu Nguyệt Săn",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_selenor_03/card_art_raw.png",
         "sha256": "1de909e6f61e1fcb4bfd179ce1181b0f6c3c78382e32056f091d041161c80ea5",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Selenor: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Selenor thả đồng thời cầu hỏa và xoáy ngọc săn lùng toàn bộ ngọc Nộ trên bàn cờ.",
       "execution_sequence": [
         {
           "step": 1,

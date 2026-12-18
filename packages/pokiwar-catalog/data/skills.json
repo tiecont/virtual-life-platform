@@ -2016,6 +2016,130 @@
         "start_shield": 21,
         "thorns_pm": 92
       }
+    },
+    {
+      "id": "boss_raijin_passive_01",
+      "name": "Lõi Sét Khởi Nguyên",
+      "element": "metal",
+      "description": "Lõi hồng ngọc và cầu vai tinh lam tích điện mỗi lượt, tăng uy lực đòn đánh hệ Kim của Raikid.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 165
+      }
+    },
+    {
+      "id": "boss_raijin_passive_02",
+      "name": "Hồ Quang Kỵ Sĩ",
+      "element": "metal",
+      "description": "Hồ quang điện vàng tách rời xoay quanh vai giáp, gia tăng sát thương hệ Kim và tốc độ tụ áp.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 205
+      }
+    },
+    {
+      "id": "boss_glacivern_passive_01",
+      "name": "Tinh Quang Sương Sớm",
+      "element": "water",
+      "description": "Quỹ đạo sao băng tí hon xoay quanh giúp Glacikit hấp thụ Mana dồi dào và hồi phục nhẹ khi nổ liên hoàn.",
+      "effect": {
+        "type": "arcane_harvest",
+        "mana_bonus": 5,
+        "heal_on_cascade": 12
+      }
+    },
+    {
+      "id": "boss_glacivern_passive_02",
+      "name": "Quỹ Đạo Chòm Sao",
+      "element": "water",
+      "description": "Quỹ đạo sao băng mở rộng xoay quanh bờm băng, gia tăng lượng Mana thu nhận và hồi phục khi ghép liên hoàn.",
+      "effect": {
+        "type": "arcane_harvest",
+        "mana_bonus": 7,
+        "heal_on_cascade": 16
+      }
+    },
+    {
+      "id": "boss_solarius_passive_01",
+      "name": "Mầm Lửa Thái Dương",
+      "element": "fire",
+      "description": "Mào lửa non trên trán bùng cháy mỗi khi ghép ngọc hệ Hỏa, gia tăng uy lực công kích nguyên tố.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 140
+      }
+    },
+    {
+      "id": "boss_solarius_passive_02",
+      "name": "Thanh Mào Liệt Diệm",
+      "element": "fire",
+      "description": "Đôi lông mào lam và dải đuôi công rực lửa cường hóa sát thương Ngũ Hành, thiêu đốt mọi phòng tuyến.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 185
+      }
+    },
+    {
+      "id": "boss_sylvarion_passive_01",
+      "name": "Kim Giác Mầm Lâm",
+      "element": "wood",
+      "description": "Ấn ngọc lục bảo trên hông nuôi dưỡng sinh lực rừng thiêng, tạo lớp Khiên mộc đầu mỗi lượt.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 14
+      }
+    },
+    {
+      "id": "boss_sylvarion_passive_02",
+      "name": "Ngọc Bích Hộ Lâm",
+      "element": "wood",
+      "description": "Giáp vai ngọc bích và vòng cổ ruby hộ mệnh tạo Khiên rừng già mỗi lượt và tăng sức bền trước đòn chí mạng.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 18
+      }
+    },
+    {
+      "id": "boss_necrodraxx_passive_01",
+      "name": "Mặt Nạ Cốt Nham",
+      "element": "earth",
+      "description": "Mặt nạ xương cổ đại che chắn đầu rồng giúp Boneling giảm sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 75
+      }
+    },
+    {
+      "id": "boss_necrodraxx_passive_02",
+      "name": "Hắc Cốt Dung Nham",
+      "element": "earth",
+      "description": "Giáp xương cổ và vây vai dung nham hấp thu chấn động, giảm mạnh sát thương nhận vào mỗi lượt.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 95
+      }
+    },
+    {
+      "id": "tidecrest_passive_01",
+      "name": "Lưu Ly Mầm Giáp",
+      "element": "water",
+      "description": "Bốn cánh pha lê lưu ly nhỏ tỏa lớp Khiên hộ mệnh đầu mỗi lượt và phản lại một phần sát thương.",
+      "effect": {
+        "type": "bastion_reflect",
+        "start_shield": 15,
+        "thorns_pm": 68
+      }
+    },
+    {
+      "id": "tidecrest_passive_02",
+      "name": "Lưu Ly Tinh Giáp",
+      "element": "water",
+      "description": "Lớp vảy lưu ly và bốn cánh băng khúc xạ đòn đánh, tạo Khiên đầu lượt và phản chấn sắc bén.",
+      "effect": {
+        "type": "bastion_reflect",
+        "start_shield": 18,
+        "thorns_pm": 80
+      }
     }
   ],
   "rage_skills": [
@@ -2242,7 +2366,7 @@
       "board_impact": {
         "shape": "col_pierce",
         "anchor": "richest_gem",
-        "mode": "transmute",
+        "mode": "devour_focus",
         "focus_gem": "sword",
         "radius": 1,
         "count": 1,
@@ -2292,7 +2416,7 @@
       "board_impact": {
         "shape": "spiral_coil",
         "anchor": "richest_attack",
-        "mode": "transmute",
+        "mode": "devour",
         "focus_gem": "mana",
         "radius": 1,
         "count": 6,
@@ -2401,7 +2525,7 @@
       "element": "metal",
       "description": "Phóng lôi điện chữ thập giáng xuống bàn cờ, hút ngọc Kiếm và khuếch đại điện áp cho đòn kế tiếp.",
       "rage_cost": 90,
-      "ends_turn": true,
+      "ends_turn": false,
       "effect": {
         "type": "power_strike",
         "base": 155,
@@ -2438,7 +2562,7 @@
       "board_impact": {
         "shape": "starburst8",
         "anchor": "richest_gem",
-        "mode": "transmute",
+        "mode": "devour",
         "focus_gem": "mana",
         "radius": 2,
         "count": 7,
@@ -2451,7 +2575,7 @@
       "element": "fire",
       "description": "Xòe đôi cánh kiếm hoàng kim tạo vụ nổ tám hướng trên bàn cờ, thu gom ngọc Ngũ Hành và thiêu rụi chiến trường.",
       "rage_cost": 90,
-      "ends_turn": true,
+      "ends_turn": false,
       "effect": {
         "type": "power_strike",
         "base": 132,
@@ -2618,7 +2742,7 @@
       "board_impact": {
         "shape": "border_vortex",
         "anchor": "richest_gem",
-        "mode": "transmute",
+        "mode": "devour",
         "focus_gem": "mana",
         "radius": 1,
         "count": 7,
@@ -2853,7 +2977,7 @@
       "element": "wood",
       "description": "Húc sừng xoắn vàng kim mở vết nứt hình răng nanh trên bàn cờ, gom ngọc Ngũ Hành và xuyên thủng phòng ngự.",
       "rage_cost": 90,
-      "ends_turn": true,
+      "ends_turn": false,
       "effect": {
         "type": "power_strike",
         "base": 146,
@@ -3168,7 +3292,7 @@
       "board_impact": {
         "shape": "diamond_burst",
         "anchor": "caster_flank",
-        "mode": "transmute",
+        "mode": "devour",
         "focus_gem": "mana",
         "radius": 1,
         "count": 6,
@@ -3774,7 +3898,7 @@
       "board_impact": {
         "shape": "corner_sigils",
         "anchor": "enemy_flank",
-        "mode": "transmute",
+        "mode": "devour",
         "focus_gem": "mana",
         "radius": 2,
         "count": 10,
@@ -4474,7 +4598,7 @@
       "board_impact": {
         "shape": "meteor_rain",
         "anchor": "center",
-        "mode": "transmute",
+        "mode": "devour",
         "focus_gem": "mana",
         "radius": 2,
         "count": 7,
@@ -5145,7 +5269,7 @@
       "board_impact": {
         "shape": "meteor_rain",
         "anchor": "caster_flank",
-        "mode": "transmute",
+        "mode": "devour",
         "focus_gem": "mana",
         "radius": 1,
         "count": 9,
@@ -5415,7 +5539,7 @@
       "board_impact": {
         "shape": "checker_web",
         "anchor": "richest_attack",
-        "mode": "transmute",
+        "mode": "devour",
         "focus_gem": "mana",
         "radius": 2,
         "count": 9,
@@ -5854,7 +5978,7 @@
       "board_impact": {
         "shape": "slash_main",
         "anchor": "richest_attack",
-        "mode": "transmute",
+        "mode": "devour",
         "focus_gem": "mana",
         "radius": 1,
         "count": 6,
@@ -6237,7 +6361,7 @@
       "board_impact": {
         "shape": "col_pierce",
         "anchor": "center",
-        "mode": "transmute",
+        "mode": "devour_focus",
         "focus_gem": "sword",
         "radius": 1,
         "count": 1,
@@ -6415,6 +6539,341 @@
       },
       "atk_scale_pm": 176,
       "heal_max_hp_pm": 56
+    },
+    {
+      "id": "boss_raijin_rage_01",
+      "name": "Tia Sét Khoanh Tay",
+      "element": "metal",
+      "description": "Phóng luồng điện hình thoi từ lõi ngực xuống bàn cờ, hút ngọc Kiếm và tăng Công cho đòn kế tiếp.",
+      "rage_cost": 90,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      },
+      "board_impact": {
+        "shape": "diamond_burst",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 5,
+        "bonus_per_gem": 2
+      },
+      "atk_scale_pm": 170
+    },
+    {
+      "id": "boss_raijin_rage_02",
+      "name": "Song Sét Trảm Phá",
+      "element": "metal",
+      "description": "Kích hoạt lưới điện chữ thập giáng xuống bàn cờ, hút ngọc Kiếm và khuếch đại 18% Công trong 2 lượt.",
+      "rage_cost": 90,
+      "ends_turn": false,
+      "effect": {
+        "type": "power_strike",
+        "base": 140,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 185,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "top_sky",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 6,
+        "bonus_per_gem": 3
+      },
+      "atk_scale_pm": 185
+    },
+    {
+      "id": "boss_glacivern_rage_01",
+      "name": "Vòng Sao Sương Băng",
+      "element": "water",
+      "description": "Xoay vòng sao băng tạo vòng tròn rỗng trên bàn cờ, gom ngọc Mana và làm chậm nhịp công kích địch.",
+      "rage_cost": 95,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 112,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "richest_gem",
+        "mode": "devour",
+        "focus_gem": "mana",
+        "radius": 1,
+        "count": 5,
+        "bonus_per_gem": 2
+      },
+      "atk_scale_pm": 165
+    },
+    {
+      "id": "boss_glacivern_rage_02",
+      "name": "Sao Chổi Hàn Lưu",
+      "element": "water",
+      "description": "Vung đuôi sao chổi khai mở trận bát giác sao băng trên bàn cờ, gom ngọc Mana và củng cố Khiên băng.",
+      "rage_cost": 95,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "richest_gem",
+        "mode": "devour",
+        "focus_gem": "mana",
+        "radius": 1,
+        "count": 6,
+        "bonus_per_gem": 3
+      }
+    },
+    {
+      "id": "boss_solarius_rage_01",
+      "name": "Vũ Dực Hỏa Non",
+      "element": "fire",
+      "description": "Vỗ đôi cánh lửa nhỏ rải tàn dương theo chữ V lên bàn cờ, thu gom ngọc Ngũ Hành và gây Thiêu Đốt nhẹ.",
+      "rage_cost": 95,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 108,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "v_chevron",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 5,
+        "bonus_per_gem": 2
+      },
+      "atk_scale_pm": 165
+    },
+    {
+      "id": "boss_solarius_rage_02",
+      "name": "Hồng Dực Xé Mây",
+      "element": "fire",
+      "description": "Sải cánh đỏ vàng tung chém chéo chữ X khắp bàn cờ, thiêu hủy ngọc Ngũ Hành và kích bộc Thiêu Đốt.",
+      "rage_cost": 95,
+      "ends_turn": false,
+      "effect": {
+        "type": "power_strike",
+        "base": 132,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        },
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "center",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 6,
+        "bonus_per_gem": 3
+      },
+      "atk_scale_pm": 185
+    },
+    {
+      "id": "boss_sylvarion_rage_01",
+      "name": "Sừng Vàng Xung Kích",
+      "element": "wood",
+      "description": "Húc sừng vàng phóng luồng sáng mũi nhọn gom ngọc Ngũ Hành và gây Trúng Độc nhẹ lên đối thủ.",
+      "rage_cost": 95,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 115,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 5,
+        "bonus_per_gem": 2
+      },
+      "atk_scale_pm": 165
+    },
+    {
+      "id": "boss_sylvarion_rage_02",
+      "name": "Bích Giác Toàn Phong",
+      "element": "wood",
+      "description": "Vồ tới phóng luồng gai ngọc bích chém chéo qua bàn cờ, gom ngọc Ngũ Hành và gây Trúng Độc sâu.",
+      "rage_cost": 95,
+      "ends_turn": false,
+      "effect": {
+        "type": "power_strike",
+        "base": 138,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        },
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "slash_main",
+        "anchor": "center",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 6,
+        "bonus_per_gem": 3
+      },
+      "atk_scale_pm": 185
+    },
+    {
+      "id": "boss_necrodraxx_rage_01",
+      "name": "Cốt Trảo Nứt Đất",
+      "element": "earth",
+      "description": "Dậm mạnh bốn chân làm nứt hố địa chấn nhỏ trên bàn cờ, gom ngọc Nộ và phá vỡ giáp địch.",
+      "rage_cost": 90,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 116,
+        "self_status": null,
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "square_crater",
+        "anchor": "bottom_earth",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 1,
+        "count": 5,
+        "bonus_per_gem": 2
+      },
+      "atk_scale_pm": 165
+    },
+    {
+      "id": "boss_necrodraxx_rage_02",
+      "name": "Nham Cốt Chấn Động",
+      "element": "earth",
+      "description": "Nện móng hắc nham mở hố vuông địa chấn trên bàn cờ, gom ngọc Nộ và xuyên thủng phòng thủ đối thủ.",
+      "rage_cost": 90,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      },
+      "board_impact": {
+        "shape": "square_crater",
+        "anchor": "caster_flank",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 1,
+        "count": 6,
+        "bonus_per_gem": 4
+      },
+      "armor_pierce_pm": 90
+    },
+    {
+      "id": "tidecrest_rage_01",
+      "name": "Sóng Lưu Ly Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ phóng tia lưu ly chéo nghịch qua bàn cờ, chuyển hóa ngọc Khiên và tăng Công cho Tidelet.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 124,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      },
+      "board_impact": {
+        "shape": "slash_anti",
+        "anchor": "richest_attack",
+        "mode": "transmute",
+        "focus_gem": "shield",
+        "radius": 1,
+        "count": 6,
+        "bonus_per_gem": 2
+      },
+      "atk_scale_pm": 155,
+      "heal_max_hp_pm": 42
+    },
+    {
+      "id": "tidecrest_rage_02",
+      "name": "Lăng Kính Lưu Ly Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ phóng chuỗi tia băng lăng kính chéo nghịch qua bàn cờ, chuyển hóa ngọc Khiên và tăng Công.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 144,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 170,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      },
+      "board_impact": {
+        "shape": "slash_anti",
+        "anchor": "richest_attack",
+        "mode": "transmute",
+        "focus_gem": "shield",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 3
+      },
+      "atk_scale_pm": 166,
+      "heal_max_hp_pm": 48
     }
   ]
 }

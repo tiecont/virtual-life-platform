@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_astralhare_03",
     "name": "Astralhare",
     "element": "fire",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_3",
+      "tier": "B",
       "material": "pure_energy",
       "entity_archetype": "duo_swarm",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Vẽ mới Dạng 3 trưởng thành của Pet thỏ cam cưỡi trăng trong mẫu, phong cách game Pokiwar anime fantasy 2D Flash vector trau chuốt. Giữ đúng cơ thể thỏ chibi tròn, lưng trơn chỉ có lông cam, hai tai dài với ngôi sao xanh "
+      "seed": "Vẽ mới Dạng 3 trưởng thành của Pet thỏ cam cưỡi trăng trong mẫu, phong cách game Pokiwar anime fantasy 2D Flash vector trau chuốt. Giữ đúng cơ thể thỏ chibi tròn, lưng trơn chỉ có lông cam, hai tai dài với ngôi sao xanh ",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1685,
-      "atk": 83,
-      "def": 51,
-      "speed": 119,
-      "max_shield": 551,
+      "hp": 1535,
+      "atk": 79,
+      "def": 50,
+      "speed": 115,
+      "max_shield": 541,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "fire_astralhare_03_celestial_burst",
-      "name": "Thiên Hà Hỏa Thố",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "astralhare_rage_03",
+      "name": "Tứ Tinh Hội Nguyệt",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/fire_astralhare_03/card_art_raw.png",
         "sha256": "c253576537605cc7b85f3ab47f17b05a7a784804b63afe02101dc9f84f8dc27a",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Astralhare: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Astralhare phóng bốn ngôi sao pha lê trấn giữ bốn góc bàn ngọc, gom trọn Năng Lượng cho tuyệt kỹ.",
       "execution_sequence": [
         {
           "step": 1,

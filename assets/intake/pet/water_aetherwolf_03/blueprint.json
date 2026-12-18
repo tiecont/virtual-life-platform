@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_aetherwolf_03",
     "name": "Aetherwolf",
     "element": "water",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "B",
       "material": "pure_energy",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Linh thú trắng cao lanh lẹ, tai xanh đen sắc, mắt lam sâu, ngọn lửa trán bùng thành nhiều lớp xanh băng. Xoay mình phóng tới với một chân trước vươn ra dẫn lửa, "
+      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Linh thú trắng cao lanh lẹ, tai xanh đen sắc, mắt lam sâu, ngọn lửa trán bùng thành nhiều lớp xanh băng. Xoay mình phóng tới với một chân trước vươn ra dẫn lửa, ",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1720,
-      "atk": 85,
-      "def": 52,
-      "speed": 118,
-      "max_shield": 565,
+      "hp": 1540,
+      "atk": 79,
+      "def": 51,
+      "speed": 115,
+      "max_shield": 544,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_aetherwolf_03_aether_howl",
-      "name": "Thương Lang Thủy Phách",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "aetherwolf_rage_03",
+      "name": "Huyền Lang Xé Trận",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/water_aetherwolf_03/card_art_raw.png",
         "sha256": "cfd18abe079d1dbb2ea552c4fefdd5ea7dc9620f8860b09202ad9dadd7d526ae",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Aetherwolf: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Aetherwolf tung cú vồ lam hỏa tạo vết chém chữ X xé đôi bàn ngọc, gom Nộ khí cho chuỗi đòn sát thủ.",
       "execution_sequence": [
         {
           "step": 1,

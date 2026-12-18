@@ -171,6 +171,9 @@ function resolveFileUrl(
   if (r2PublicBaseUrl) {
     return withRevision(`${r2PublicBaseUrl}/${entry.r2_key}`, revision)
   }
+  if (entry.r2_key.startsWith('bundles/')) {
+    return withRevision(`/api/catalog/media/${entry.r2_key}`, revision)
+  }
   return withRevision(`/${entry.r2_key}`, revision)
 }
 
@@ -534,9 +537,44 @@ export class AssetManifestResolver {
 
     const active = record as unknown as ActiveAssetRecord
     const canonical = `${active.asset_type}:${active.asset_key.toLowerCase()}`
-    this.records.set(canonical, active)
-    for (const alias of extractAliases(active)) {
-      this.aliases.set(`${active.asset_type}:${alias}`, canonical)
+    const previous = this.records.get(canonical)
+    let stored = active
+    if (previous) {
+      const prevLocalUrls = isRecord(previous.active_manifest.payload?.local_urls)
+        ? previous.active_manifest.payload.local_urls
+        : null
+      const nextLocalUrls = isRecord(active.active_manifest.payload?.local_urls)
+        ? active.active_manifest.payload.local_urls
+        : null
+      if (
+        prevLocalUrls &&
+        !nextLocalUrls &&
+        (!this.r2PublicBaseUrl || previous.active_version === active.active_version)
+      ) {
+        const mergedLocalUrls: Record<string, string> = {}
+        for (const file of active.active_manifest.files) {
+          const url = prevLocalUrls[file.path]
+          if (typeof url === 'string' && url.length > 0) {
+            mergedLocalUrls[file.path] = url
+          }
+        }
+        if (Object.keys(mergedLocalUrls).length > 0) {
+          stored = {
+            ...active,
+            active_manifest: {
+              ...active.active_manifest,
+              payload: {
+                ...(isRecord(active.active_manifest.payload) ? active.active_manifest.payload : {}),
+                local_urls: mergedLocalUrls,
+              },
+            },
+          }
+        }
+      }
+    }
+    this.records.set(canonical, stored)
+    for (const alias of extractAliases(stored)) {
+      this.aliases.set(`${stored.asset_type}:${alias}`, canonical)
     }
   }
 

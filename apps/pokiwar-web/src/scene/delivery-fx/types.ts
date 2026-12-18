@@ -1,5 +1,11 @@
 import type { Container, Graphics, Sprite, Texture } from 'pixi.js'
 import type { BespokePetEntry } from '../../combat/bespoke-registry'
+import {
+  RANK_PROFILES,
+  type AtmosphereAllowance,
+  type PetForm,
+  type PetRank,
+} from '../../combat/catalog'
 import type { EventOf } from '../../combat/wire'
 import type { BlenderRig } from '../blender-rig'
 import type { DeliveryStage, SocketSample } from '../vfx-textures'
@@ -12,6 +18,81 @@ export const smooth = (v: number) => {
 export const easeOut = (v: number) => 1 - (1 - clamp(v)) ** 3
 
 export type StrikeKind = EventOf<'pet_action_started'>['action_kind']
+
+export interface RankGameFeelMetrics {
+  readonly rank: PetRank
+  readonly form: PetForm
+  readonly order: number
+  readonly hasUltimate: boolean
+  readonly vfxScale: number
+  readonly shakeMul: number
+  readonly dimAlpha: number
+  readonly hitstopMs: number
+  readonly atmosphereAllowance: AtmosphereAllowance
+  readonly maxEchoes: number
+  readonly moteScale: number
+  actionDimAlpha(actionKind: StrikeKind): number
+}
+
+const FORM_SCALE_MUL: Record<PetForm, number> = { 1: 0.94, 2: 1.0, 3: 1.06 }
+const FORM_SHAKE_MUL: Record<PetForm, number> = { 1: 0.95, 2: 1.0, 3: 1.06 }
+const FORM_HITSTOP_MUL: Record<PetForm, number> = { 1: 0.94, 2: 1.0, 3: 1.06 }
+
+/**
+ * Resolves monotonic 11-Rank × 3-Form VFX, camera, hit-stop, dim, and atmosphere budgets
+ * purely from canonical `RANK_PROFILES` (100% data-driven, zero Pet-ID branching).
+ */
+export function resolveRankGameFeel(
+  rank: PetRank = 'B',
+  form: PetForm = 2,
+): RankGameFeelMetrics {
+  const safeRank: PetRank = rank in RANK_PROFILES ? rank : 'B'
+  const safeForm: PetForm = form === 1 || form === 3 ? form : 2
+  const profile = RANK_PROFILES[safeRank]
+  const vfxScale = Number((profile.vfxScale * FORM_SCALE_MUL[safeForm]).toFixed(3))
+  const shakeMul = Number((profile.shakeMul * FORM_SHAKE_MUL[safeForm]).toFixed(3))
+  const hitstopMs = Math.round(profile.hitstopMs * FORM_HITSTOP_MUL[safeForm])
+  const dimAlpha = profile.dimAlpha
+  const maxEchoes =
+    profile.order <= 1
+      ? 0
+      : profile.order === 2
+        ? 1
+        : profile.order <= 4
+          ? 2
+          : profile.order <= 6
+            ? 3
+            : 4
+  const moteScale = Number((0.55 + (profile.order / 10) * 0.8 + (safeForm - 1) * 0.05).toFixed(3))
+
+  return {
+    rank: safeRank,
+    form: safeForm,
+    order: profile.order,
+    hasUltimate: profile.hasUltimate,
+    vfxScale,
+    shakeMul,
+    dimAlpha,
+    hitstopMs,
+    atmosphereAllowance: profile.atmosphereAllowance,
+    maxEchoes,
+    moteScale,
+    actionDimAlpha(actionKind: StrikeKind): number {
+      if (actionKind === 'sword_strike') return 0
+      if (actionKind === 'elemental_cast') {
+        return profile.hasUltimate ? Number(Math.min(0.18, dimAlpha * 0.24).toFixed(3)) : 0
+      }
+      if (actionKind === 'rage_skill') {
+        if (!profile.hasUltimate) return dimAlpha
+        return Number(Math.min(0.42, dimAlpha * 0.5).toFixed(3))
+      }
+      if (actionKind === 'card_cast') {
+        return profile.hasUltimate ? dimAlpha : 0
+      }
+      return 0
+    },
+  }
+}
 
 export type DeliveryFormation =
   | 'greatsword_arc'
@@ -82,6 +163,9 @@ export interface DeliverySignature {
 export interface DeliveryAttackContext {
   delivery?: string
   bespokeEntry?: BespokePetEntry
+  effectiveRank?: PetRank
+  petForm?: PetForm
+  allowRankPreviewUltimate?: boolean
   vfxOverrides?: DeliverySignatureOverrides
   boardStyle?: string
   cinemaStyle?: string
@@ -118,6 +202,9 @@ export interface DeliveryAttackContext {
 export interface DeliveryImpactContext {
   delivery?: string
   bespokeEntry?: BespokePetEntry
+  effectiveRank?: PetRank
+  petForm?: PetForm
+  allowRankPreviewUltimate?: boolean
   vfxOverrides?: DeliverySignatureOverrides
   cinemaStyle?: string
   actionKind: StrikeKind

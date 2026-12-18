@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_ignisera_02",
     "name": "Pyrabelle",
     "element": "fire",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_2",
+      "tier": "A",
       "material": "pure_energy",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Tinh linh thân trắng lơ lửng, mũ giáp vàng chóp đỏ trắng cao, mắt tím, cổ áo đỏ dựng cao, áo choàng đỏ viền vàng mở rộng hai bên và quả cầu lửa cam nhỏ phía tay trái như mẫu. Bỏ hoàn toàn nền cảnh hồng. Hãy minh họa mới "
+      "seed": "Tinh linh thân trắng lơ lửng, mũ giáp vàng chóp đỏ trắng cao, mắt tím, cổ áo đỏ dựng cao, áo choàng đỏ viền vàng mở rộng hai bên và quả cầu lửa cam nhỏ phía tay trái như mẫu. Bỏ hoàn toàn nền cảnh hồng. Hãy minh họa mới ",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1425,
-      "atk": 72,
-      "def": 44,
-      "speed": 111,
-      "max_shield": 478,
+      "hp": 1507,
+      "atk": 78,
+      "def": 51,
+      "speed": 112,
+      "max_shield": 535,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "fire_ignisera_02_violet_flare",
-      "name": "Hỏa Linh Phượng Vũ",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "ignisera_rage_02",
+      "name": "Áo Choàng Xích Viêm",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/fire_ignisera_02/card_art_raw.png",
         "sha256": "ac8e5eefdcebbdea34e6838dd84e827a7c038c1d2f23559b23bc5c16525e0655",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Pyrabelle: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "description": "Tung áo choàng đỏ viền vàng rải mưa sao băng lửa trên bàn cờ, chuyển hóa ngọc thành Mana và gia tăng hỏa thế.",
       "execution_sequence": [
         {
           "step": 1,

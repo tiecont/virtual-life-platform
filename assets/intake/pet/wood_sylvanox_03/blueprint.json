@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_sylvanox_03",
     "name": "Sylvanox",
     "element": "wood",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_3",
+      "tier": "B",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "low_predator_coil",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Thú bốn chân trắng xanh đang bật mạnh, sừng vàng hình nón dài, ba lớp vây lá xanh trên má và vai ôm sát th"
+      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Thú bốn chân trắng xanh đang bật mạnh, sừng vàng hình nón dài, ba lớp vây lá xanh trên má và vai ôm sát th",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1816,
-      "atk": 89,
-      "def": 55,
-      "speed": 112,
-      "max_shield": 605,
+      "hp": 1558,
+      "atk": 79,
+      "def": 51,
+      "speed": 114,
+      "max_shield": 555,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "wood_sylvanox_03_verdant_antler",
-      "name": "Thần Lộc Sâm Lâm",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "sylvanox_rage_03",
+      "name": "Thần Giác Xuyên Lâm",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/wood_sylvanox_03/card_art_raw.png",
         "sha256": "863ccae0c7bddeb024897c9431b896d78848c6c38f2bb15bd8053d23ee12b74f",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Sylvanox: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Sylvanox bật phóng tạo sóng lá chữ V quét qua bàn ngọc, gom trọn tinh hoa Hệ Mộc.",
       "execution_sequence": [
         {
           "step": 1,

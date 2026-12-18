@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_gokuro_02",
     "name": "Kinkong",
     "element": "fire",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_2",
+      "tier": "A",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Vẽ mới khỉ thần Dạng 2 Pokiwar đang lớn, giáp vàng chạm hoa văn, đai xanh ngọc, quần đỏ. Giữ dáng đứng thủ hai chân, lông trắng tách lọn, mặt khỉ đỏ hơi nghiêng, đôi mắt vàng sắc tự tin, hai dải ngọc mềm bay cong không c"
+      "seed": "Vẽ mới khỉ thần Dạng 2 Pokiwar đang lớn, giáp vàng chạm hoa văn, đai xanh ngọc, quần đỏ. Giữ dáng đứng thủ hai chân, lông trắng tách lọn, mặt khỉ đỏ hơi nghiêng, đôi mắt vàng sắc tự tin, hai dải ngọc mềm bay cong không c",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1385,
-      "atk": 73,
-      "def": 42,
-      "speed": 111,
-      "max_shield": 458,
+      "hp": 1521,
+      "atk": 79,
+      "def": 51,
+      "speed": 112,
+      "max_shield": 529,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "fire_gokuro_02_golden_staff",
-      "name": "Hỏa Hầu Toàn Phong",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "gokuro_rage_02",
+      "name": "Hỏa Hầu Toàn Phong Côn",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/fire_gokuro_02/card_art_raw.png",
         "sha256": "8084921d24c0511c7f37a36603f19b4d053f33b04e18d03e631e412f0550b8d1",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Kinkong: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Kinkong vung gậy Như Ý cuốn bão lửa tạo dấu thập rực cháy trên bàn cờ, gom mạnh ngọc Nộ và gia tăng chí mạng.",
       "execution_sequence": [
         {
           "step": 1,

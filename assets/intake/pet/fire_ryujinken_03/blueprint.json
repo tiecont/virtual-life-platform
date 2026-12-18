@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_ryujinken_03",
     "name": "Ryujinken",
     "element": "fire",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_3",
+      "tier": "A",
       "material": "blazing_plasma",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "heavy_mantle",
       "vibe": "ancient_divine",
       "has_wings": false,
-      "seed": "Long quyền tông sư khoác chiến bào hỏa long vàng đỏ hội tụ xoáy lửa mặt trời vào cú đấm hủy diệt."
+      "seed": "Long quyền tông sư khoác chiến bào hỏa long vàng đỏ hội tụ xoáy lửa mặt trời vào cú đấm hủy diệt.",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1.04,
@@ -33,13 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1685,
-      "atk": 93,
-      "def": 48,
-      "speed": 117,
-      "max_shield": 530,
+      "hp": 1775,
+      "atk": 91,
+      "def": 58,
+      "speed": 119,
+      "max_shield": 617,
       "crit_rate": 0.21
-    }
+    },
+    "rank": "A",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -133,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "ryujinken_dragon_fist",
-      "name": "Thăng Long Bá Quyền",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "blazing_monk_rage_03",
+      "name": "Viêm Long Phá Thuẫn",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/fire_ryujinken_03/cards/ryujinken_dragon_fist_art.png",
         "sha256": "53f21005d66603788d7e9bf85ed265210a87e79afff8f91b58bb4db98a02c12f",
@@ -148,7 +153,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Ryujinken: Thăng Long Bá Quyền.",
+      "description": "Giáng cước long phong đập vỡ hố vuông giữa bàn cờ, thu gom ngọc Nộ và đánh tan phòng tuyến.",
       "execution_sequence": [
         {
           "step": 1,

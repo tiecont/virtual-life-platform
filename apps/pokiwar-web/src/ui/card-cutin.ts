@@ -13,6 +13,7 @@ export function skillFace(cardId: string, art?: string) {
   const face = document.createElement('span')
   const card = CATALOG_CARDS_BY_ID.get(cardId)
   if (card?.element) bindFrame(face, card.element)
+  if (card?.pet_rank) face.dataset.rank = card.pet_rank
   face.className = 'skill-face ultimate-face'
   face.setAttribute('aria-hidden', 'true')
   if (art) {

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_midoriel_02",
     "name": "Midoriel",
     "element": "wood",
-    "tier": "common_2",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_2",
+      "tier": "B",
       "material": "living_flora",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "elemental_crown",
       "vibe": "mystic_ethereal",
       "has_wings": false,
-      "seed": "Hoa linh tiên giả kim áo choàng ngọc lục bảo viền vàng kim dẫn dắt dòng cánh hoa chữa lành."
+      "seed": "Hoa linh tiên giả kim áo choàng ngọc lục bảo viền vàng kim dẫn dắt dòng cánh hoa chữa lành.",
+      "rank": "B",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -33,17 +35,20 @@
     "evolution": {
       "next_pet_id": "wood_eldrosia_03",
       "min_level": 20,
-      "stone_cost": 35
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1465,
-      "atk": 71,
+      "hp": 1342,
+      "atk": 69,
       "def": 44,
-      "speed": 111,
-      "max_shield": 495,
+      "speed": 108,
+      "max_shield": 475,
       "crit_rate": 0.15
-    }
+    },
+    "rank": "B",
+    "form": 2,
+    "rig_archetype": "flyer"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -137,10 +142,10 @@
   },
   "skill_cards": [
     {
-      "id": "midoriel_bloom_alchemy",
-      "name": "Luyện Kim Hoa Trận",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "sylvan_spirit_rage_02",
+      "name": "Sinh Mộc Hoán Ngọc",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/wood_midoriel_02/cards/midoriel_bloom_alchemy_art.png",
         "sha256": "c1fc7698c75868576d4fe41b8718bdbf053d86eacdbad638defb1410ea575758",
@@ -152,7 +157,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Midoriel: Luyện Kim Hoa Trận.",
+      "description": "Vẽ vòng hoa rỗng tâm quanh trung tâm bàn cờ, điều hòa ngọc Ngũ Hành và dệt màn lá vàng hộ vệ.",
       "execution_sequence": [
         {
           "step": 1,

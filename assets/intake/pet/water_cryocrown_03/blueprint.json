@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_cryocrown_03",
     "name": "Cryocrown",
     "element": "water",
-    "tier": "common_3",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "C",
       "material": "crystal",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, lao tới, vương miện băng cao, hai bàn tay băng kết tinh thành móng lớn, đuôi xoáy dài. Giữ linh hồn tuyết tròn trắng xanh bay lơ lửng, mắt xanh sẫm xếch, miệng hồng hai nanh,"
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, lao tới, vương miện băng cao, hai bàn tay băng kết tinh thành móng lớn, đuôi xoáy dài. Giữ linh hồn tuyết tròn trắng xanh bay lơ lửng, mắt xanh sẫm xếch, miệng hồng hai nanh,",
+      "rank": "C",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1700,
-      "atk": 88,
-      "def": 51,
-      "speed": 115,
-      "max_shield": 550,
+      "hp": 1382,
+      "atk": 70,
+      "def": 45,
+      "speed": 110,
+      "max_shield": 479,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_cryocrown_03_cryo_vortex",
-      "name": "Vương Miện Cực Băng",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "cryocrown_rage_03",
+      "name": "Băng Tinh Tinh Tú Bạo",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_cryocrown_03/card_art_raw.png",
         "sha256": "93fa8546cd4f72c0913e050cd3d563cdc0e63f4637ea1c265eba0c222835e3a7",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Cryocrown: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Cryocrown giải phóng bão tuyết từ đuôi sương mù và đôi đại trảo băng, kích nổ tám hướng sao băng phá nát ngọc Ngũ Hành.",
       "execution_sequence": [
         {
           "step": 1,

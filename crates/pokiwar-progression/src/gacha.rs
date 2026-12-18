@@ -2,7 +2,7 @@ use pokiwar_combat_core::Element;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    catalog::{ALL_ELEMENTS, PetTier, ProgressionCatalog, element_name},
+    catalog::{ALL_ELEMENTS, PetCatalogEntry, PetRank, ProgressionCatalog, element_name},
     engine::grant_pet_or_shards,
     error::ProgressionError,
     model::{BannerPityState, PetGrantOutcome, PlayerProfile, PullHistoryEntry},
@@ -38,7 +38,8 @@ pub struct BannerInfo {
     pub featured_pet_id: String,
     pub featured_pet_name: String,
     pub featured_pet_element: Element,
-    pub featured_pet_tier: PetTier,
+    pub featured_pet_rank: PetRank,
+    pub featured_pet_form: u8,
     pub exclusive_featured: bool,
     pub rate_up_s_pet_ids: Vec<String>,
     pub soft_pity_start: u32,
@@ -57,7 +58,8 @@ pub struct BannerPullItem {
     pub pet_id: String,
     pub pet_name: String,
     pub element: Element,
-    pub tier: PetTier,
+    pub rank: PetRank,
+    pub form: u8,
     pub was_featured: bool,
     pub was_pity: bool,
     pub grant: PetGrantOutcome,
@@ -97,42 +99,68 @@ fn ssr_rate_for_pity(pulls_since_ssr: u32, soft_start: u32, hard_pity: u32, base
     base_pm
 }
 
+/// Returns all Form 1 Pets ordered by highest rank first (`ancient -> ... -> S -> A -> ... -> D`),
+/// then deterministically by `id`.
+fn form1_pets_by_rank_desc(catalog: &ProgressionCatalog) -> Vec<&PetCatalogEntry> {
+    let mut form1: Vec<&PetCatalogEntry> = catalog.pets.iter().filter(|p| p.form == 1).collect();
+    form1.sort_by(|a, b| b.rank.cmp(&a.rank).then_with(|| a.id.cmp(&b.id)));
+    form1
+}
+
 fn pick_banner_featured_pets(
     catalog: &ProgressionCatalog,
     day_bucket: u64,
-) -> (String, String, String) {
-    let mega_pets: Vec<&str> = catalog
-        .pets
-        .iter()
-        .filter(|p| p.tier == PetTier::Mega)
-        .map(|p| p.id.as_str())
-        .collect();
-    let exclusive_featured = catalog
-        .pets
-        .iter()
-        .find(|p| p.fixed_legendary && p.tier == PetTier::Mega)
-        .or_else(|| catalog.pets.iter().find(|p| p.tier == PetTier::Mega))
+) -> (String, String, String, String) {
+    let form1_desc = form1_pets_by_rank_desc(catalog);
+    let fallback_id = form1_desc
+        .first()
+        .copied()
+        .or_else(|| catalog.pets.first())
         .map(|p| p.id.clone())
-        .unwrap_or_else(|| catalog.pets[0].id.clone());
+        .unwrap_or_default();
 
+    // Exclusive banner headliner: highest available S+ Form 1 Pet (gracefully falls back to Rank A F1).
+    let exclusive_featured = form1_desc
+        .iter()
+        .find(|p| p.rank.is_s_plus())
+        .or_else(|| form1_desc.first())
+        .map(|p| p.id.clone())
+        .unwrap_or_else(|| fallback_id.clone());
+
+    // Elemental rotation headliner: highest-rank Form 1 Pet of today's rotating element (S+ -> A -> any).
     let rot_elem = ALL_ELEMENTS[(day_bucket as usize) % ALL_ELEMENTS.len()];
-    let elem_featured = catalog
-        .pets
+    let elem_featured = form1_desc
         .iter()
-        .find(|p| p.tier == PetTier::Mega && p.element == rot_elem && p.id != exclusive_featured)
-        .or_else(|| mega_pets.get(1).and_then(|id| catalog.pet(id)))
+        .find(|p| p.element == rot_elem && p.id != exclusive_featured)
+        .or_else(|| form1_desc.iter().find(|p| p.element == rot_elem))
+        .or_else(|| form1_desc.get(1))
         .map(|p| p.id.clone())
         .unwrap_or_else(|| exclusive_featured.clone());
 
-    let standard_headliner = catalog
-        .pets
+    // Standard headliner: distinct highest-rank Form 1 Pet (S+ if >=2 exist, else Rank A F1).
+    let standard_headliner = form1_desc
         .iter()
-        .find(|p| p.tier == PetTier::Mega && !p.fixed_legendary && p.id != elem_featured)
-        .or_else(|| catalog.pets.iter().find(|p| p.tier == PetTier::Mega))
+        .find(|p| p.id != exclusive_featured && p.id != elem_featured)
+        .or_else(|| form1_desc.iter().find(|p| p.id != exclusive_featured))
+        .or_else(|| form1_desc.first())
         .map(|p| p.id.clone())
         .unwrap_or_else(|| exclusive_featured.clone());
 
-    (exclusive_featured, elem_featured, standard_headliner)
+    // Friendship altar featured: Rank A Form 1 (or highest Sub-S Form 1).
+    let friendship_featured = form1_desc
+        .iter()
+        .find(|p| !p.rank.is_s_plus() && p.rank >= PetRank::A)
+        .or_else(|| form1_desc.iter().find(|p| !p.rank.is_s_plus()))
+        .or_else(|| form1_desc.first())
+        .map(|p| p.id.clone())
+        .unwrap_or(fallback_id);
+
+    (
+        exclusive_featured,
+        elem_featured,
+        standard_headliner,
+        friendship_featured,
+    )
 }
 
 #[must_use]
@@ -142,17 +170,26 @@ pub fn list_banners(
     now_epoch_secs: u64,
 ) -> Vec<BannerInfo> {
     let day = daily_bucket(now_epoch_secs);
-    let (exclusive_id, elem_id, std_id) = pick_banner_featured_pets(catalog, day);
+    let (exclusive_id, elem_id, std_id, friendship_id) = pick_banner_featured_pets(catalog, day);
     let rot_elem = ALL_ELEMENTS[(day as usize) % ALL_ELEMENTS.len()];
+    let form1_desc = form1_pets_by_rank_desc(catalog);
 
-    let s_pool = |elem: Option<Element>| -> Vec<String> {
-        catalog
-            .pets
+    let rate_up_pool = |elem: Option<Element>| -> Vec<String> {
+        let mut selected: Vec<String> = form1_desc
             .iter()
-            .filter(|p| p.tier == PetTier::S && elem.is_none_or(|e| p.element == e))
+            .filter(|p| p.rank >= PetRank::A && elem.is_none_or(|e| p.element == e))
             .take(3)
             .map(|p| p.id.clone())
-            .collect()
+            .collect();
+        if selected.is_empty() {
+            selected = form1_desc
+                .iter()
+                .filter(|p| elem.is_none_or(|e| p.element == e))
+                .take(3)
+                .map(|p| p.id.clone())
+                .collect();
+        }
+        selected
     };
 
     let make = |id: &str,
@@ -199,7 +236,8 @@ pub fn list_banners(
             featured_pet_id: pet.id.clone(),
             featured_pet_name: pet.name.clone(),
             featured_pet_element: pet.element,
-            featured_pet_tier: pet.tier,
+            featured_pet_rank: pet.rank,
+            featured_pet_form: pet.form,
             exclusive_featured,
             rate_up_s_pet_ids: rate_up_s,
             soft_pity_start,
@@ -214,18 +252,11 @@ pub fn list_banners(
         }
     };
 
-    let elem_s_featured = catalog
-        .pets
-        .iter()
-        .find(|p| p.tier == PetTier::S)
-        .map(|p| p.id.clone())
-        .unwrap_or_else(|| catalog.pets[0].id.clone());
-
     vec![
         make(
             "limited_astral_sovereign",
             "Thánh Ấn Tinh Tú · Độc Quyền",
-            "Pet Mega Độc Quyền chỉ xuất hiện tại Banner Giới Hạn! Soft Pity từ lượt 55, Hard Pity 75, Bảo Hiểm 50/50 kế thừa.",
+            "Pet Hạng S+ Dạng 1 chủ lực sở hữu Thẻ Ultimate độc quyền! Soft Pity từ lượt 55, Hard Pity 75, Bảo Hiểm 50/50 kế thừa.",
             "ĐỘC QUYỀN",
             "limited",
             BannerCurrency::AstralOrBeri,
@@ -234,7 +265,7 @@ pub fn list_banners(
             0,
             &exclusive_id,
             true,
-            s_pool(None),
+            rate_up_pool(None),
             SOFT_PITY_START,
             HARD_PITY_LIMIT,
             None,
@@ -249,7 +280,7 @@ pub fn list_banners(
                 "Luân Hồi Ngũ Hành · Hệ {}",
                 element_name(rot_elem).to_uppercase()
             ),
-            "Tăng tỷ lệ Pet Mega & S hệ luân phiên hôm nay. Dùng chung bộ đếm Pity & Bảo Hiểm 50/50 với Banner Giới Hạn.",
+            "Tăng tỷ lệ Pet Dạng 1 Hạng A/S+ hệ luân phiên hôm nay. Dùng chung bộ đếm Pity & Bảo Hiểm 50/50 với Banner Giới Hạn.",
             "LUÂN PHIÊN",
             "limited",
             BannerCurrency::AstralOrBeri,
@@ -258,7 +289,7 @@ pub fn list_banners(
             0,
             &elem_id,
             false,
-            s_pool(Some(rot_elem)),
+            rate_up_pool(Some(rot_elem)),
             SOFT_PITY_START,
             HARD_PITY_LIMIT,
             None,
@@ -270,7 +301,7 @@ pub fn list_banners(
         make(
             "standard_wish_altar",
             "Triệu Hồi Vĩnh Viễn · Tâm Nguyện",
-            "Chọn tối đa 3 Pet Tâm Nguyện (Wishlist) tăng 75% xác suất nổ khi ra Mega/S. Tích lũy Spark đổi thẳng Pet.",
+            "Chọn tối đa 3 Pet Dạng 1 Tâm Nguyện (Hạng A trở lên) tăng 75% xác suất nổ. Tích lũy Spark đổi thẳng Pet.",
             "TÂM NGUYỆN",
             "standard",
             BannerCurrency::AstralOrBeri,
@@ -279,7 +310,7 @@ pub fn list_banners(
             0,
             &std_id,
             false,
-            s_pool(None),
+            rate_up_pool(None),
             SOFT_PITY_START,
             HARD_PITY_LIMIT,
             None,
@@ -290,8 +321,8 @@ pub fn list_banners(
         ),
         make(
             "newbie_blessing_20",
-            "Khởi Nguyên Tân Thủ (20 Lượt Chắc Chắn Mega)",
-            "Ưu đãi 1 lần cho tài khoản mới: giảm giá 40%, chắc chắn nhận 1 Pet Mega trong vòng 20 lượt đầu!",
+            "Khởi Nguyên Tân Thủ (20 Lượt Chắc Chắn Hạng Cao)",
+            "Ưu đãi 1 lần cho tài khoản mới: giảm giá 40%, chắc chắn nhận 1 Pet Dạng 1 Hạng cao trong vòng 20 lượt đầu!",
             "TÂN THỦ",
             "newbie",
             BannerCurrency::AstralOrBeri,
@@ -300,7 +331,7 @@ pub fn list_banners(
             0,
             &std_id,
             false,
-            s_pool(None),
+            rate_up_pool(None),
             15,
             NEWBIE_HARD_PITY,
             Some(20),
@@ -312,16 +343,16 @@ pub fn list_banners(
         make(
             "friendship_altar",
             "Triệu Hồi Tình Bạn",
-            "Sử dụng Điểm Tình Bạn từ tặng quà & đi Boss Co-op cùng đồng đội. Bảo hiểm bậc S mỗi 40 lượt.",
+            "Sử dụng Điểm Tình Bạn từ tặng quà & đi Boss Co-op cùng đồng đội. Bảo hiểm Hạng A+ mỗi 40 lượt.",
             "MIỄN PHÍ",
             "friendship",
             BannerCurrency::FriendshipPoints,
             0,
             0,
             100,
-            &elem_s_featured,
+            &friendship_id,
             false,
-            s_pool(None),
+            rate_up_pool(None),
             30,
             FRIENDSHIP_HARD_PITY,
             None,
@@ -360,9 +391,9 @@ pub fn set_banner_wishlist(
         let pet = catalog
             .pet(&id)
             .ok_or_else(|| ProgressionError::PetNotFound(id.clone()))?;
-        if pet.tier == PetTier::Basic {
+        if pet.form != 1 || pet.rank < PetRank::A {
             return Err(ProgressionError::InvalidOperation(
-                "Tâm Nguyện chỉ áp dụng cho Pet bậc S hoặc Mega".to_string(),
+                "Tâm Nguyện chỉ áp dụng cho Pet Dạng 1 từ Hạng A trở lên".to_string(),
             ));
         }
         if !dedup.contains(&id) {
@@ -372,6 +403,14 @@ pub fn set_banner_wishlist(
     let pity = profile.banner_pity.entry(banner.pity_pool).or_default();
     pity.wishlist_pet_ids = dedup.clone();
     Ok(dedup)
+}
+
+fn pick_from_pool<'a>(pool: &'a [String], roll: u64, fallback: &'a str) -> String {
+    if pool.is_empty() {
+        fallback.to_string()
+    } else {
+        pool[(roll as usize) % pool.len()].clone()
+    }
 }
 
 pub fn pull_banner(
@@ -440,34 +479,63 @@ pub fn pull_banner(
     profile.beri -= beri_needed;
     profile.friendship_points -= friendship_needed;
 
-    // Exclusive Mega Pet never appears outside its limited exclusive banner
-    let exclusive_pet_id = catalog
-        .pets
-        .iter()
-        .find(|p| p.fixed_legendary && p.tier == PetTier::Mega)
-        .map(|p| p.id.as_str());
+    let form1_desc = form1_pets_by_rank_desc(catalog);
+    let fallback_id = banner.featured_pet_id.clone();
 
-    let standard_megas: Vec<String> = catalog
-        .pets
+    // Exclusive headliner is the top S+ Form 1 Pet; isolate it from non-exclusive pools when other S+ exist.
+    let s_plus_form1: Vec<String> = form1_desc
         .iter()
-        .filter(|p| {
-            p.tier == PetTier::Mega
-                && (banner.exclusive_featured || Some(p.id.as_str()) != exclusive_pet_id)
-        })
+        .filter(|p| p.rank.is_s_plus())
         .map(|p| p.id.clone())
         .collect();
-    let s_pets: Vec<String> = catalog
-        .pets
+    let exclusive_pet_id = s_plus_form1.first().map(String::as_str);
+
+    let rank_a_form1: Vec<String> = form1_desc
         .iter()
-        .filter(|p| p.tier == PetTier::S)
+        .filter(|p| p.rank == PetRank::A)
         .map(|p| p.id.clone())
         .collect();
-    let basic_pets: Vec<String> = catalog
-        .pets
+
+    // High-tier SSR pool: prefers S+ Form 1 Pets; gracefully expands to Rank A Form 1 when <= 1 S+ line exists.
+    let mut ssr_pool: Vec<String> = s_plus_form1
         .iter()
-        .filter(|p| p.tier == PetTier::Basic)
-        .map(|p| p.id.clone())
+        .filter(|id| banner.exclusive_featured || Some(id.as_str()) != exclusive_pet_id)
+        .cloned()
         .collect();
+    if ssr_pool.is_empty() {
+        if !rank_a_form1.is_empty() {
+            ssr_pool.clone_from(&rank_a_form1);
+        } else if !s_plus_form1.is_empty() {
+            ssr_pool.clone_from(&s_plus_form1);
+        } else {
+            ssr_pool.push(fallback_id.clone());
+        }
+    }
+
+    // Mid-high pool for 10-pull guarantee and SR hits: Rank A (or S+ if no A exists).
+    let sr_pool: Vec<String> = if !rank_a_form1.is_empty() {
+        rank_a_form1
+    } else {
+        form1_desc
+            .iter()
+            .filter(|p| p.rank >= PetRank::B)
+            .map(|p| p.id.clone())
+            .collect()
+    };
+
+    // Standard common Form 1 pool: D / C / B (falling back to any Form 1 if empty).
+    let common_pool: Vec<String> = {
+        let low: Vec<String> = form1_desc
+            .iter()
+            .filter(|p| p.rank <= PetRank::B)
+            .map(|p| p.id.clone())
+            .collect();
+        if low.is_empty() {
+            form1_desc.iter().map(|p| p.id.clone()).collect()
+        } else {
+            low
+        }
+    };
 
     let mut pity = existing_pity;
     let mut items = Vec::with_capacity(usize::from(count));
@@ -499,8 +567,9 @@ pub fn pull_banner(
         let (chosen_pet_id, was_featured) = if is_ssr_hit {
             pity.pulls_since_ssr = 0;
             if banner.currency == BannerCurrency::FriendshipPoints {
-                let pick = &s_pets[(rng.next_u64() as usize) % s_pets.len().max(1)];
-                (pick.clone(), *pick == banner.featured_pet_id)
+                let pick = pick_from_pool(&sr_pool, rng.next_u64(), &fallback_id);
+                let featured = pick == banner.featured_pet_id;
+                (pick, featured)
             } else if banner.has_50_50_guarantee {
                 let won_featured = pity.guaranteed_featured || (rng.next_u64() % 1000) < 500;
                 if won_featured {
@@ -508,55 +577,44 @@ pub fn pull_banner(
                     (banner.featured_pet_id.clone(), true)
                 } else {
                     pity.guaranteed_featured = true;
-                    let off_pool: Vec<&String> = standard_megas
+                    let off_pool: Vec<String> = ssr_pool
                         .iter()
                         .filter(|id| **id != banner.featured_pet_id)
+                        .cloned()
                         .collect();
-                    let pick = if off_pool.is_empty() {
-                        banner.featured_pet_id.clone()
-                    } else {
-                        off_pool[(rng.next_u64() as usize) % off_pool.len()].clone()
-                    };
+                    let pick = pick_from_pool(&off_pool, rng.next_u64(), &banner.featured_pet_id);
                     (pick, false)
                 }
             } else if banner.supports_wishlist
                 && !pity.wishlist_pet_ids.is_empty()
                 && (rng.next_u64() % 1000) < 750
             {
-                let pick =
-                    &pity.wishlist_pet_ids[(rng.next_u64() as usize) % pity.wishlist_pet_ids.len()];
-                (pick.clone(), true)
-            } else if standard_megas.is_empty() {
-                (banner.featured_pet_id.clone(), true)
+                let pick = pick_from_pool(&pity.wishlist_pet_ids, rng.next_u64(), &fallback_id);
+                (pick, true)
             } else {
-                let pick = &standard_megas[(rng.next_u64() as usize) % standard_megas.len()];
-                (pick.clone(), *pick == banner.featured_pet_id)
+                let pick = pick_from_pool(&ssr_pool, rng.next_u64(), &banner.featured_pet_id);
+                let featured = pick == banner.featured_pet_id;
+                (pick, featured)
             }
         } else {
             pity.pulls_since_ssr = pity.pulls_since_ssr.saturating_add(1);
-            // 10-pull guarantees at least one S pet on the 10th slot if none rolled yet
-            let force_s = count == 10
+            // 10-pull guarantees at least one Rank A+ Form 1 Pet on the 10th slot if none rolled yet.
+            let force_high = count == 10
                 && i == 9
                 && !items
                     .iter()
-                    .any(|it: &BannerPullItem| it.tier == PetTier::S || it.tier == PetTier::Mega);
-            let is_s_hit = force_s || roll < rate_pm.saturating_add(140);
-            if is_s_hit && !s_pets.is_empty() {
+                    .any(|it: &BannerPullItem| it.rank >= PetRank::A);
+            let is_sr_hit = force_high || roll < rate_pm.saturating_add(140);
+            if is_sr_hit && !sr_pool.is_empty() {
                 let pick = if !banner.rate_up_s_pet_ids.is_empty() && (rng.next_u64() % 1000) < 500
                 {
-                    banner.rate_up_s_pet_ids
-                        [(rng.next_u64() as usize) % banner.rate_up_s_pet_ids.len()]
-                    .clone()
+                    pick_from_pool(&banner.rate_up_s_pet_ids, rng.next_u64(), &fallback_id)
                 } else {
-                    s_pets[(rng.next_u64() as usize) % s_pets.len()].clone()
+                    pick_from_pool(&sr_pool, rng.next_u64(), &fallback_id)
                 };
                 (pick, false)
             } else {
-                let pick = if basic_pets.is_empty() {
-                    catalog.pets[0].id.clone()
-                } else {
-                    basic_pets[(rng.next_u64() as usize) % basic_pets.len()].clone()
-                };
+                let pick = pick_from_pool(&common_pool, rng.next_u64(), &fallback_id);
                 (pick, false)
             }
         };
@@ -576,7 +634,8 @@ pub fn pull_banner(
                 banner_id: banner.id.clone(),
                 pet_id: pet_meta.id.clone(),
                 pet_name: pet_meta.name.clone(),
-                tier: pet_meta.tier,
+                rank: pet_meta.rank,
+                form: pet_meta.form,
                 was_featured,
                 was_pity: is_pity,
                 converted_shards,
@@ -591,7 +650,8 @@ pub fn pull_banner(
             pet_id: pet_meta.id.clone(),
             pet_name: pet_meta.name.clone(),
             element: pet_meta.element,
-            tier: pet_meta.tier,
+            rank: pet_meta.rank,
+            form: pet_meta.form,
             was_featured,
             was_pity: is_pity,
             grant,

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_corvobsidian_02",
     "name": "Ashwing",
     "element": "earth",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_2",
+      "tier": "A",
       "material": "shadow_cloth",
       "entity_archetype": "beast_mythic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "winged_majesty",
       "vibe": "mischievous_dark",
       "has_wings": true,
-      "seed": "Linh thú bóng đêm lơ lửng, đầu có mào xám nhọn, mắt hồng tím, vòng lông cổ trắng, ngọc tròn tím ở ngực, hai cánh lông đen dang hai bên, tay dài có móng và hai chân điểu. Hãy minh họa mới từ đầu một Pet Dạng 2 của game Po"
+      "seed": "Linh thú bóng đêm lơ lửng, đầu có mào xám nhọn, mắt hồng tím, vòng lông cổ trắng, ngọc tròn tím ở ngực, hai cánh lông đen dang hai bên, tay dài có móng và hai chân điểu. Hãy minh họa mới từ đầu một Pet Dạng 2 của game Po",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1424,
-      "atk": 72,
-      "def": 44,
-      "speed": 113,
-      "max_shield": 474,
+      "hp": 1530,
+      "atk": 76,
+      "def": 52,
+      "speed": 112,
+      "max_shield": 547,
       "crit_rate": 0.15
     },
-    "rig_archetype": "flyer"
+    "rig_archetype": "flyer",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -142,10 +146,10 @@
   },
   "skill_cards": [
     {
-      "id": "earth_corvobsidian_02_obsidian_plume",
-      "name": "Hắc Nha Thạch Vũ",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "corvobsidian_rage_02",
+      "name": "Hắc Vũ Quét Trời",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/earth_corvobsidian_02/card_art_raw.png",
         "sha256": "50fb1569ea673edc47e219836fd2b78ad245feaee49b47c523d9a78d0bde39fb",
@@ -156,7 +160,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Ashwing: giáng đòn mạnh gây 108 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Vẫy đôi cánh quạ đen quét viền bàn cờ, chuyển hóa ngọc thành Ngũ Hành và nạp khí tức nhật thực.",
       "execution_sequence": [
         {
           "step": 1,

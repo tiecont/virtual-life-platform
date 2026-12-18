@@ -5,22 +5,30 @@ import {studio} from '../studio-config'
 import type { Timing } from '../combat/timing'
 import { GemResponse } from './gem-response'
 import type { Element, Side } from '../combat/wire'
-import type { CombatRole, PetTier, RigArchetype } from '../combat/catalog'
+import type { CombatRole, PetForm, PetRank, RigArchetype } from '../combat/catalog'
+import { getRankIndex } from '../combat/catalog'
 
 export type RigState = 'idle' | 'attack' | 'cast' | 'hit' | 'faint' | 'victory'
 
 export interface PetVisualSpec {
   id: string
   element: Element
-  tier: PetTier
+  rank: PetRank
+  form: PetForm
+  effectiveRank?: PetRank
   speed?: number
   rig_archetype: RigArchetype
   nativeFacing?: 'left' | 'right'
   motionRig?: string
   combatRole?: CombatRole
-  form?: number | null
   vfxProfile?: string
   delivery?: string
+}
+
+function formToArenaScale(form: PetForm, rank: PetRank): number {
+  const baseKey = form === 3 ? 'mega' : form === 2 ? 's' : 'basic'
+  const rankBoost = 1 + Math.max(0, getRankIndex(rank) - 2) * 0.008
+  return Number((TIER_SCALE[baseKey] * rankBoost).toFixed(4))
 }
 
 export interface PetRigTextures {
@@ -126,7 +134,8 @@ export class PetRig {
     this.root.angle = 0
     this.pivot.position.set(0, 0)
     this.pivot.angle = 0
-    this.pivot.scale.set(this.facingSign * TIER_SCALE[spec.tier], TIER_SCALE[spec.tier])
+    const scale = formToArenaScale(spec.form, spec.rank)
+    this.pivot.scale.set(this.facingSign * scale, scale)
 
     const palette = PALETTES[spec.element]
     this.shadow.clear()
@@ -190,18 +199,18 @@ export class PetRig {
     }
 
     if (spec.rig_archetype === 'flyer') {
-      this.buildFlyer(palette, spec.tier, spec.element)
+      this.buildFlyer(palette, spec.form, spec.element)
     } else {
-      this.buildWalker(palette, spec.tier, spec.element)
+      this.buildWalker(palette, spec.form, spec.element)
     }
   }
 
-  private drawTierAura(_palette: ElementPalette, _tier: PetTier) {
+  private drawTierAura(_palette: ElementPalette, _form: PetForm) {
     // Back aura rings behind Pets are intentionally disabled per owner direction.
   }
 
-  private drawElementCrest(g: Graphics, palette: ElementPalette, element: Element, tier: PetTier, ox: number, oy: number) {
-    const size = tier === 'mega' ? 1.28 : tier === 's' ? 1.12 : 1.0
+  private drawElementCrest(g: Graphics, palette: ElementPalette, element: Element, form: PetForm, ox: number, oy: number) {
+    const size = form === 3 ? 1.28 : form === 2 ? 1.12 : 1.0
     switch (element) {
       case 'fire':
         g.moveTo(ox - 10, oy)
@@ -238,15 +247,15 @@ export class PetRig {
           .stroke({ color: palette.bright, width: 1.8 })
         break
     }
-    if (tier === 'mega') {
+    if (form === 3) {
       g.poly([ox + 2, oy - 32 * size, ox + 7, oy - 25 * size, ox + 2, oy - 18 * size, ox - 3, oy - 25 * size])
         .fill(0xffffff)
     }
   }
 
-  private buildWalker(palette: ElementPalette, tier: PetTier, element: Element) {
+  private buildWalker(palette: ElementPalette, form: PetForm, element: Element) {
     this.shadow.ellipse(0, 44, 62, 11).fill({ color: 0x060b16, alpha: 0.52 })
-    this.drawTierAura(palette, tier)
+    this.drawTierAura(palette, form)
 
     // Tail anchored near rear hip (-42, 10)
     this.tail.position.set(-42, 10)
@@ -294,7 +303,7 @@ export class PetRig {
 
     // Head + jaw + eye + element crest
     this.head.position.set(20, -22)
-    this.drawElementCrest(this.head, palette, element, tier, 2, -14)
+    this.drawElementCrest(this.head, palette, element, form, 2, -14)
     this.head
       .moveTo(-24, -4)
       .quadraticCurveTo(-16, -28, 16, -22)
@@ -316,9 +325,9 @@ export class PetRig {
       .fill(0xffffff)
   }
 
-  private buildFlyer(palette: ElementPalette, tier: PetTier, element: Element) {
+  private buildFlyer(palette: ElementPalette, form: PetForm, element: Element) {
     this.shadow.ellipse(0, 56, 44, 9).fill({ color: 0x060b16, alpha: 0.36 })
-    this.drawTierAura(palette, tier)
+    this.drawTierAura(palette, form)
 
     // Back wing
     this.wingBack.position.set(-8, -14)
@@ -356,7 +365,7 @@ export class PetRig {
 
     // Head
     this.head.position.set(24, -18)
-    this.drawElementCrest(this.head, palette, element, tier, 0, -14)
+    this.drawElementCrest(this.head, palette, element, form, 0, -14)
     this.head
       .moveTo(-18, 0)
       .quadraticCurveTo(-10, -24, 16, -20)
@@ -423,7 +432,7 @@ export class PetRig {
     const phaseOffset = this.side === 'player' ? 0 : 1.35
     const breathWave = Math.sin((nowMs * Math.PI * 2) / Math.max(1, idle.breath_cycle_ms) + phaseOffset)
     const floatWave = Math.sin((nowMs * Math.PI * 2) / Math.max(1, idle.float_cycle_ms) + phaseOffset)
-    const baseScale = TIER_SCALE[this.spec.tier]
+    const baseScale = formToArenaScale(this.spec.form, this.spec.rank)
     const facing = this.facingSign
     const motion = this.resolveMotionRig()
 
@@ -500,7 +509,7 @@ export class PetRig {
     this.state = state
     this.layered?.setPose(state === 'victory' ? 'cast' : state, q)
     // Position and angle come from the same windup / release clock.
-    const baseScale = TIER_SCALE[this.spec.tier]
+    const baseScale = formToArenaScale(this.spec.form, this.spec.rank)
     const facing = this.facingSign
     const motion = this.resolveMotionRig()
     const flyer = motion === 'floating_hover'

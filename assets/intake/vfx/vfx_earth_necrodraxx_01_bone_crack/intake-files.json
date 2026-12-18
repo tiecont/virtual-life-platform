@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_necrodraxx_01_bone_crack/primary.png",
+    "sha256": "4237add42f70de73dc83cf85ba622983bb3fac5a777585469258a92ed48179d7",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_necrodraxx_01_bone_crack/impact.png",
+    "sha256": "f3c8e6972789e7373ccfff4893f4b2e6ac0575ff23fd7c4d4fc00bb2987f2acc",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_necrodraxx_01_bone_crack/board_rune.png",
+    "sha256": "642e52e06e4ac805077a31ed064889d44623e3ae63778cecd5308c75d0ed065d",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

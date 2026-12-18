@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_floracrown_03",
     "name": "Floracrown",
     "element": "wood",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_3",
+      "tier": "B",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Thú tím nhỏ trưởng thành lướt chéo trong không trung, lông cổ trắng xếp tầng, tai dài ngọn lông trắng, mắt"
+      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Thú tím nhỏ trưởng thành lướt chéo trong không trung, lông cổ trắng xếp tầng, tai dài ngọn lông trắng, mắt",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1781,
-      "atk": 89,
-      "def": 54,
+      "hp": 1544,
+      "atk": 80,
+      "def": 51,
       "speed": 114,
-      "max_shield": 590,
+      "max_shield": 548,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "wood_floracrown_03_royal_bloom",
-      "name": "Thánh Hoa Vĩnh Lạc",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "floracrown_rage_03",
+      "name": "Ngũ Bảo Hoa Ấn",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/wood_floracrown_03/card_art_raw.png",
         "sha256": "242ae72560e847118594f0963f7f73383a2aa7f68e3d35b8a016e60a61e6c795",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Floracrown: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Floracrown trải mạn đà la hoa hoàng kim kết tinh bốn góc bàn ngọc, hội tụ toàn bộ ngọc Hệ Mộc.",
       "execution_sequence": [
         {
           "step": 1,

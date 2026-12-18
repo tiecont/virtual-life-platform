@@ -88,6 +88,9 @@ pub fn compute_pet_merit(
     profile: &PlayerProfile,
     pet_id: &str,
 ) -> Result<PetMeritBreakdown, ProgressionError> {
+    let pet_entry = catalog
+        .pet(pet_id)
+        .ok_or_else(|| ProgressionError::PetNotFound(pet_id.to_string()))?;
     let owned = profile
         .owned_pets
         .get(pet_id)
@@ -111,9 +114,12 @@ pub fn compute_pet_merit(
         + u64::from(cfg.lifesteal_pm) * 2
         + u64::from(cfg.thorns_pm) * 2;
     let multiplier_score = (base_stat_score * mult_weight) / 10_000;
+    let rank_bonus = (pet_entry.rank.rank_index() as u64) * 180;
+    let form_bonus = u64::from(pet_entry.form.saturating_sub(1)) * 140;
     let card_bonus = if card.is_some() { 260 } else { 0 };
     let star_bonus = u64::from(owned.star_rank.saturating_sub(1)) * 220;
-    let total_merit = base_stat_score + multiplier_score + card_bonus + star_bonus;
+    let total_merit =
+        base_stat_score + multiplier_score + rank_bonus + form_bonus + card_bonus + star_bonus;
 
     Ok(PetMeritBreakdown {
         pet_id: cfg.id,
@@ -135,9 +141,6 @@ pub fn count_completed_evolution_lines(
     let mut lines: std::collections::BTreeMap<&str, (usize, usize)> =
         std::collections::BTreeMap::new();
     for pet in &catalog.pets {
-        if pet.fixed_legendary {
-            continue;
-        }
         let entry = lines.entry(pet.evolution_line.as_str()).or_insert((0, 0));
         entry.0 += 1;
         if profile.owned_pets.contains_key(&pet.id) {

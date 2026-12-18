@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_cryosaphira_02",
     "name": "Frostia",
     "element": "water",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_2",
+      "tier": "A",
       "material": "crystal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Cho Pet này ở Dạng 2, vóc dáng trung gian, biết chiến đấu. Giữ nữ hộ vệ băng tóc bạc, giáp trắng kín toàn thân, trượng băng và đuôi lông trắng, lơ lửng. Tỉ lệ chibi ba đầu rưỡi, tóc bạc ngang vai, trượng sao băng xanh, g"
+      "seed": "Cho Pet này ở Dạng 2, vóc dáng trung gian, biết chiến đấu. Giữ nữ hộ vệ băng tóc bạc, giáp trắng kín toàn thân, trượng băng và đuôi lông trắng, lơ lửng. Tỉ lệ chibi ba đầu rưỡi, tóc bạc ngang vai, trượng sao băng xanh, g",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1465,
-      "atk": 74,
-      "def": 45,
-      "speed": 111,
-      "max_shield": 495,
+      "hp": 1535,
+      "atk": 78,
+      "def": 52,
+      "speed": 113,
+      "max_shield": 547,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_cryosaphira_02_glacial_staff",
-      "name": "Băng Hậu Tuyết Trượng",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "cryosaphira_rage_02",
+      "name": "Tinh Băng Lưu Chuyển",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/water_cryosaphira_02/card_art_raw.png",
         "sha256": "12833fe579a20b1fa26faada7fa89a93ff51c10bec498ee9ab75e800e0980a74",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Frostia: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "description": "Xoay trượng sao tám cánh kết vòng rỗng băng giá trên bàn cờ, chuyển hóa ngọc thành Mana để duy trì thế trận.",
       "execution_sequence": [
         {
           "step": 1,

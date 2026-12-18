@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_gokuro_03",
     "name": "Gokuro",
     "element": "fire",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_3",
+      "tier": "A",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, bật nhảy xoay gậy, hai dải trán uốn vòng, giáp vàng chạm mây, lửa cuộn quanh cổ tay. Giữ khỉ thần lông trắng mặt đỏ mắt vàng đứng hai chân, giáp vàng xanh, quần đỏ, vòng trán"
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, bật nhảy xoay gậy, hai dải trán uốn vòng, giáp vàng chạm mây, lửa cuộn quanh cổ tay. Giữ khỉ thần lông trắng mặt đỏ mắt vàng đứng hai chân, giáp vàng xanh, quần đỏ, vòng trán",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1665,
-      "atk": 86,
-      "def": 50,
-      "speed": 116,
-      "max_shield": 536,
+      "hp": 1751,
+      "atk": 89,
+      "def": 58,
+      "speed": 120,
+      "max_shield": 616,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "fire_gokuro_03_gokuro_tempest",
-      "name": "Đấu Chiến Thắng Hỏa",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "gokuro_rage_03",
+      "name": "Như Ý Kinh Thiên Côn",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/fire_gokuro_03/card_art_raw.png",
         "sha256": "927d657eb91e9231595eef8a079376afbe97734fce2e6e5db5c61a0c7ec4b02c",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Gokuro: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Gokuro bật nhảy xoay tròn thiết bảng kéo theo mưa thiên thạch lửa giáng khắp bàn cờ, bùng nổ ngọc Nộ và công kích chí mạng.",
       "execution_sequence": [
         {
           "step": 1,

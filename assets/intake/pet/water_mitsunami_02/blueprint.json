@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_mitsunami_02",
     "name": "Twinwave",
     "element": "water",
-    "tier": "common_2",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_2",
+      "tier": "C",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Bản mẫu đã duyệt. Xem prompt gốc trên Flow."
+      "seed": "Bản mẫu đã duyệt. Xem prompt gốc trên Flow.",
+      "rank": "C",
+      "form": 2
     },
     "attack_style": "ranged",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1455,
-      "atk": 73,
-      "def": 45,
-      "speed": 110,
-      "max_shield": 490,
+      "hp": 1200,
+      "atk": 61,
+      "def": 39,
+      "speed": 103,
+      "max_shield": 417,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_mitsunami_02_twin_tide",
-      "name": "Băng Miện Thủy Hoa",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "mitsunami_rage_02",
+      "name": "Song Triều Băng Hoa",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_mitsunami_02/card_art_raw.png",
         "sha256": "0531d00864fa9951411aaff6ff50e6308d56178035198e9723de165fca85b964",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Twinwave: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Twinwave vẽ luồng sóng băng từ móng trước quét theo hình chữ V qua bàn cờ, gom ngọc Mana và dội sóng hàn băng.",
       "execution_sequence": [
         {
           "step": 1,

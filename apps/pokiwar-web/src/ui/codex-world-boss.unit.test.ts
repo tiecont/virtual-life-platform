@@ -102,7 +102,7 @@ function stubDom(): { host: MockEl; nonEmptyInnerHtmlCalls: string[] } {
 }
 
 function makeProfile(): PlayerProfile {
-  const starter = CATALOG_PETS.find((p) => p.tier === 'basic')!
+  const starter = CATALOG_PETS.find((p) => p.form === 1)!
   return {
     beri: 1000,
     spirit_essence: 5,
@@ -132,7 +132,7 @@ afterEach(() => {
 })
 
 describe('CodexPanel', () => {
-  it('renders all 180 pets (58 trios + 6 fixed_legendary) and filters cleanly by element', () => {
+  it('renders all 192 pets (64 3-form lines) + 11-Rank Pyramid Showcase and filters cleanly by element & rank', () => {
     const { host, nonEmptyInnerHtmlCalls } = stubDom()
     const panel = new CodexPanel(host as unknown as HTMLElement)
     const profile = makeProfile()
@@ -140,8 +140,9 @@ describe('CodexPanel', () => {
     panel.render(profile, false)
     expect(nonEmptyInnerHtmlCalls).toEqual([])
     const allCards = collectByDataset(host, 'codexPetId')
-    expect(allCards).toHaveLength(180)
-    expect(collectByDataset(host, 'codexLine')).toHaveLength(58)
+    expect(allCards).toHaveLength(192)
+    expect(collectByDataset(host, 'codexLine')).toHaveLength(64)
+    expect(collectByDataset(host, 'pyramidRank')).toHaveLength(11)
 
     const waterBtn = collectByDataset(host, 'codexElement', 'water')[0]
     expect(waterBtn).toBeTruthy()
@@ -150,12 +151,19 @@ describe('CodexPanel', () => {
     const waterCards = collectByDataset(host, 'codexPetId')
     expect(waterCards.length).toBeGreaterThan(0)
     expect(waterCards.every((c) => c.dataset.element === 'water')).toBe(true)
+
+    const rankSBtn = collectByDataset(host, 'codexRank', 'S')[0]
+    expect(rankSBtn).toBeTruthy()
+    rankSBtn.onclick?.()
+    const rankSCards = collectByDataset(host, 'codexPetId')
+    expect(rankSCards).toHaveLength(3)
+    expect(rankSCards.every((c) => c.dataset.rank === 'S')).toBe(true)
   })
 
   it('escapes pet names via textContent without innerHTML interpolation', () => {
     const { host, nonEmptyInnerHtmlCalls } = stubDom()
     const panel = new CodexPanel(host as unknown as HTMLElement)
-    const targetPet = CATALOG_PETS.find((p) => !p.fixed_legendary && p.tier === 'basic')!
+    const targetPet = CATALOG_PETS.find((p) => p.form === 1)!
     const originalName = targetPet.name
     const xssPayload = '<img src=x onerror="window.__codexXss=1">'
     targetPet.name = xssPayload
@@ -174,8 +182,8 @@ describe('CodexPanel', () => {
 describe('WorldBossPanel', () => {
   it('renders daily World Boss info, starts raid, claims milestone, and opens replay', () => {
     const { host, nonEmptyInnerHtmlCalls } = stubDom()
-    const starter = CATALOG_PETS.find((p) => p.tier === 'basic')!
-    const boss = CATALOG_PETS.find((p) => p.fixed_legendary)!
+    const starter = CATALOG_PETS.find((p) => p.form === 1)!
+    const boss = CATALOG_PETS.find((p) => p.form === 3 && p.id.startsWith('boss_')) ?? CATALOG_PETS.find((p) => p.form === 3)!
     const onStartRaid = vi.fn()
     const onClaimMilestone = vi.fn()
     const onWatchReplay = vi.fn()
@@ -265,7 +273,7 @@ describe('WorldBossPanel', () => {
 
   it('prevents stored XSS in boss_name and leaderboard display_name by using textContent', () => {
     const { host, nonEmptyInnerHtmlCalls } = stubDom()
-    const boss = CATALOG_PETS.find((p) => p.fixed_legendary)!
+    const boss = CATALOG_PETS.find((p) => p.form === 3 && p.id.startsWith('boss_')) ?? CATALOG_PETS.find((p) => p.form === 3)!
     const panel = new WorldBossPanel(host as unknown as HTMLElement, {
       onRefresh: () => {},
       onStartRaid: () => {},

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_tidecrest_01_ripple_guard/primary.png",
+    "sha256": "dee132aba853eaae6d2669775aed51aa1b92a888b3a167f443cc0620571c192b",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_tidecrest_01_ripple_guard/impact.png",
+    "sha256": "12c22e36cfa1fdc531e4d45ac02045ff33fba93964a303b9fb62dafbb13acff6",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_tidecrest_01_ripple_guard/board_rune.png",
+    "sha256": "d2c910fdae403c4dcfff4e69f96ea2ca1d188591fe6ce7c05f0a86e7c6d6fab5",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

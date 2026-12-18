@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_nereidia_03",
     "name": "Nereidia",
     "element": "water",
-    "tier": "common_3",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "C",
       "material": "pure_energy",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "serpentine_coil",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_ribbons_tails",
       "vibe": "ethereal_dreamy",
       "has_wings": false,
-      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, lượn nghiêng, vây tai xòe lớn, đuôi voan nước ba lớp cuộn xoắn, vương miện sóng xanh. Giữ bé cá tiên xanh da trời lơ lửng không chân, mắt đỏ ruby, tóc lượn như sóng xanh, vây"
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, lượn nghiêng, vây tai xòe lớn, đuôi voan nước ba lớp cuộn xoắn, vương miện sóng xanh. Giữ bé cá tiên xanh da trời lơ lửng không chân, mắt đỏ ruby, tóc lượn như sóng xanh, vây",
+      "rank": "C",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1755,
-      "atk": 88,
-      "def": 53,
-      "speed": 116,
-      "max_shield": 580,
+      "hp": 1379,
+      "atk": 71,
+      "def": 44,
+      "speed": 110,
+      "max_shield": 482,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_nereidia_03_nereid_abyss",
-      "name": "Thủy Thần Hải Xoáy",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "nereidia_rage_03",
+      "name": "Hải Thần Vĩ Sóng Cuồng",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/water_nereidia_03/card_art_raw.png",
         "sha256": "c813af4eced20b048060be195edcfbd7d8ef682d93c82092bb987e9aacf439d4",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Nereidia: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Nereidia vung đuôi sóng ba tầng phủ bọt trắng quét vòng cung qua trung tâm bàn cờ, hội tụ ngọc Mana và dội sóng thủy lực.",
       "execution_sequence": [
         {
           "step": 1,

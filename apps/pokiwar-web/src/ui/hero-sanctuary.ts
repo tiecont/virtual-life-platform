@@ -4,11 +4,12 @@ import {
   CATALOG_PROGRESSION,
   CATALOG_STAGES,
   ELEMENT_LABELS,
-  TIER_LABELS,
   getDefaultStarterPetId,
   getPet,
   getPetPassive,
   getPetUltimateCard,
+  petHasUltimate,
+  petLabel,
 } from '../combat/catalog'
 import { computePetFullSpecs } from '../combat/pet-specs'
 import { isStageUnlocked, type PlayerProfile } from '../progression/adapter'
@@ -62,9 +63,11 @@ export function buildHeroSanctuary(options: HeroSanctuaryOptions): HTMLElement {
   const checkinDay = profile.sanctuary?.checkin_day ?? 0
 
   const banner = document.createElement('section')
-  banner.className = `hero-sanctuary ${immersive ? 'is-immersive' : ''}`
+  banner.className = `hero-sanctuary rank-frame ${immersive ? 'is-immersive' : ''}`
   banner.dataset.heroSanctuary = 'true'
   banner.dataset.element = pet.element
+  banner.dataset.rank = pet.rank
+  banner.dataset.form = String(pet.form)
 
   const visual = document.createElement('div')
   visual.className = 'hero-sanctuary-stage'
@@ -79,9 +82,10 @@ export function buildHeroSanctuary(options: HeroSanctuaryOptions): HTMLElement {
     visual.append(img)
   }
   const crest = document.createElement('span')
-  crest.className = 'hero-element-crest'
+  crest.className = 'hero-element-crest rank-badge'
   crest.dataset.element = pet.element
-  crest.textContent = `${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]} · ${specs.role.badge}`
+  crest.dataset.rank = pet.rank
+  crest.textContent = `${petLabel(pet)} · ${ELEMENT_LABELS[pet.element]} · ${specs.role.badge}`
   visual.append(crest)
 
   const info = document.createElement('div')
@@ -124,7 +128,13 @@ export function buildHeroSanctuary(options: HeroSanctuaryOptions): HTMLElement {
 
   const skillSummary = document.createElement('p')
   skillSummary.className = 'hero-skill-line'
-  skillSummary.textContent = `Vai trò: ${specs.role.title} · Nội tại: ${passive.name} · Ultimate: ${ultCard ? ultCard.name : 'Chưa lắp (mở bậc S+)'}`
+  skillSummary.textContent = `Vai trò: ${specs.role.title} · Nội tại: ${passive.name} · Ultimate: ${
+    ultCard
+      ? ultCard.name
+      : !petHasUltimate(pet.rank)
+        ? 'Mở khóa từ Bậc S trở lên'
+        : 'Chưa lắp thẻ'
+  }`
 
   const progressNote = document.createElement('small')
   progressNote.className = 'hero-next-objective'

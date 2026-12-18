@@ -1,0 +1,1 @@
+BiRefNet alpha matting + edge defringe from approved lo-06/2025-D2 (e5f38df8d82a36bc717301d9f1b3a1edf603f0b6a93421ad902c1fd6d75bb9dd).

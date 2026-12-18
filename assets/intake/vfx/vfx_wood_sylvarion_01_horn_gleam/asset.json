@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Sylpup — Sừng Vàng Xung Kích VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "living_flora",
+    "delivery": "leaf_dart",
+    "board_style": "sylva_horn",
+    "primary_color": "#34D399",
+    "secondary_color": "#FACC15",
+    "backdrop_tint": "#0B2014",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 226,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylvarion_01_horn_gleam/primary.png",
+      "sha256": "4a2ed1422257ba3c5055f2a4b1cdf64a62a7538135e3f6638ffd375af33d0405",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylvarion_01_horn_gleam/impact.png",
+      "sha256": "ab0935ed52f403d3a8f0d33d495756335bc5cce2638b04618b16b0bdf905e04a",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylvarion_01_horn_gleam/board_rune.png",
+      "sha256": "2aab199542b10840989efe21c7ffcf65e33496afd647806935c25ad1a9222e77",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-42231c71",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_sylvarion_01_horn_gleam/v1.0.0-42231c71/",
+    "last_published_at": "2026-12-18T05:10:57.031Z"
+  }
+}

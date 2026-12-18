@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_solarcrescent_03",
     "name": "Solarcrescent",
     "element": "fire",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_3",
+      "tier": "B",
       "material": "pure_energy",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Tinh linh hỏa nguyệt trắng lơ lửng, thân thanh thoát hơn, đôi mắt hổ phách tập trung. Vành vàng hình trăng mở lớn, ngọc xanh sắc, lửa vàng cam cuộn hai bên thành"
+      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Tinh linh hỏa nguyệt trắng lơ lửng, thân thanh thoát hơn, đôi mắt hổ phách tập trung. Vành vàng hình trăng mở lớn, ngọc xanh sắc, lửa vàng cam cuộn hai bên thành",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1710,
-      "atk": 85,
-      "def": 52,
+      "hp": 1527,
+      "atk": 80,
+      "def": 50,
       "speed": 116,
-      "max_shield": 561,
+      "max_shield": 535,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "fire_solarcrescent_03_corona_sickle",
-      "name": "Nhật Nguyệt Phần Thiên",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "solarcrescent_rage_03",
+      "name": "Nhật Nguyệt Giao Hỏa",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/fire_solarcrescent_03/card_art_raw.png",
         "sha256": "04dc6a44528ca82c1e2367e0fed98a8bcfc536e04cb2d198700b41c5962bc845",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Solarcrescent: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Solarcrescent cuộn đôi dải lửa mặt trời càn quét hình thoi lớn tại bàn cờ, hút cạn tinh hoa Hệ Hỏa.",
       "execution_sequence": [
         {
           "step": 1,

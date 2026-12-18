@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_kurokaiser_03",
     "name": "Kurokaiser",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "A",
       "material": "mecha",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Thú máy trưởng thành dáng đứng giáp đen, đầu sừng bạc sắc, mắt đỏ, đuôi phân đốt dài, hai phiến đao đỏ đen gắn dọc cẳng tay hướng chéo xuống và cụm tròn ở vai. Hãy minh họa mới từ đầu một Pet Dạng 3 của game Pokiwar, chấ"
+      "seed": "Thú máy trưởng thành dáng đứng giáp đen, đầu sừng bạc sắc, mắt đỏ, đuôi phân đốt dài, hai phiến đao đỏ đen gắn dọc cẳng tay hướng chéo xuống và cụm tròn ở vai. Hãy minh họa mới từ đầu một Pet Dạng 3 của game Pokiwar, chấ",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1723,
-      "atk": 90,
-      "def": 51,
-      "speed": 116,
-      "max_shield": 562,
+      "hp": 1780,
+      "atk": 89,
+      "def": 59,
+      "speed": 119,
+      "max_shield": 631,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_kurokaiser_03_kaiser_overdrive",
-      "name": "Hắc Đế Hủy Diệt",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "kurokaiser_rage_03",
+      "name": "Song Đao Cắt Không",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_kurokaiser_03/card_art_raw.png",
         "sha256": "81b2652c3ec4ec07f1c088f5fe64955c3c0d1ee55e255de88732e59132bd5851",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Kurokaiser: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "description": "Chém đôi đường chéo song song qua bàn cờ, chuyển hóa ngọc thành Kiếm và nạp toàn bộ năng lượng vào khớp vai đỏ.",
       "execution_sequence": [
         {
           "step": 1,

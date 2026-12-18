@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_novawarden_03",
     "name": "Novawarden",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "A",
       "material": "crystal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Vẽ thiết kế tiến hóa cấp cuối hoàn toàn mới của hiệp sĩ tinh linh sao. Mẫu là cấp 2, tuyệt đối KHÔNG lặp lại dáng đứng hay bộ giáp cũ. Hành động tung cú đấm chéo hướng phải, một tay nắm đấm giáp lớn vươn ra phía trước, t"
+      "seed": "Vẽ thiết kế tiến hóa cấp cuối hoàn toàn mới của hiệp sĩ tinh linh sao. Mẫu là cấp 2, tuyệt đối KHÔNG lặp lại dáng đứng hay bộ giáp cũ. Hành động tung cú đấm chéo hướng phải, một tay nắm đấm giáp lớn vươn ra phía trước, t",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1813,
-      "atk": 83,
-      "def": 56,
-      "speed": 109,
-      "max_shield": 602,
+      "hp": 1800,
+      "atk": 88,
+      "def": 61,
+      "speed": 118,
+      "max_shield": 645,
       "crit_rate": 0.18
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -130,10 +134,10 @@
   },
   "skill_cards": [
     {
-      "id": "metal_novawarden_03_supernova_edict",
-      "name": "Thiên Tinh Pháp Lệnh",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "novawarden_rage_03",
+      "name": "Siêu Tân Tinh Quyền",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_novawarden_03/card_art_raw.png",
         "sha256": "c4402759e6f74dcc7fad2f999bbe09a03fc456e5abc5bfd35f23d8adf86fd7c0",
@@ -144,7 +148,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Novawarden: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Nện nắm đấm giáp trắng nổ tung tám tia tinh quang trên bàn cờ, chuyển hóa ngọc thành Khiên và nâng cao thế thủ.",
       "execution_sequence": [
         {
           "step": 1,

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_monolithox_02",
     "name": "Cragpaw",
     "element": "earth",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_2",
+      "tier": "A",
       "material": "ancient_stone",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Cho Pet này về Dạng 2 vóc dáng trung gian, vai kết tinh thêm tầng, vuốt đá vát cạnh, thế thủ vững. Giữ thú đá nâu bốn chân trụ thấp, vuốt trước đồ sộ, giáp sừng trắng vàng, tinh thạch hoàng kim sau lưng. Chuẩn Pokiwar 2D"
+      "seed": "Cho Pet này về Dạng 2 vóc dáng trung gian, vai kết tinh thêm tầng, vuốt đá vát cạnh, thế thủ vững. Giữ thú đá nâu bốn chân trụ thấp, vuốt trước đồ sộ, giáp sừng trắng vàng, tinh thạch hoàng kim sau lưng. Chuẩn Pokiwar 2D",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -37,14 +39,16 @@
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1479,
-      "atk": 70,
-      "def": 48,
-      "speed": 103,
-      "max_shield": 504,
+      "hp": 1542,
+      "atk": 76,
+      "def": 53,
+      "speed": 110,
+      "max_shield": 555,
       "crit_rate": 0.15
     },
-    "rig_archetype": "walker"
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +138,10 @@
   },
   "skill_cards": [
     {
-      "id": "earth_monolithox_02_seismic_paw",
-      "name": "Hoàng Sa Bạo Trảo",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "monolithox_rage_02",
+      "name": "Đá Bay Quét Cạnh",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/earth_monolithox_02/card_art_raw.png",
         "sha256": "9fbfe97340c7572af4e58746f11c4da123ef77b7dbaa5056105ac20b80cab834",
@@ -148,7 +152,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Cragpaw: giáng đòn mạnh gây 108 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Điều khiển các mảnh nham thạch bay quanh thân quét rìa bàn cờ, chuyển hóa ngọc thành Khiên hộ vệ.",
       "execution_sequence": [
         {
           "step": 1,

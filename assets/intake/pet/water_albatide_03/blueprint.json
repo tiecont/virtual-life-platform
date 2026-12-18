@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_albatide_03",
     "name": "Albatide",
     "element": "water",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "B",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "floating_hover",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "winged_majesty",
       "vibe": "fierce_agile",
       "has_wings": true,
-      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Thân dài khỏe đang nghiêng cánh tăng tốc. Mào cam ngả ra sau, mặt nạ xanh sắc, bộ cánh cam dài mở thành nhiều tầng lông có ngọc lam sắc cạnh. Chân co tự nhiên, c"
+      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Thân dài khỏe đang nghiêng cánh tăng tốc. Mào cam ngả ra sau, mặt nạ xanh sắc, bộ cánh cam dài mở thành nhiều tầng lông có ngọc lam sắc cạnh. Chân co tự nhiên, c",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1,
@@ -33,14 +35,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1730,
-      "atk": 86,
-      "def": 52,
-      "speed": 119,
-      "max_shield": 570,
+      "hp": 1548,
+      "atk": 78,
+      "def": 51,
+      "speed": 115,
+      "max_shield": 548,
       "crit_rate": 0.18
     },
-    "rig_archetype": "flyer"
+    "rig_archetype": "flyer",
+    "rank": "B",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +142,10 @@
   },
   "skill_cards": [
     {
-      "id": "water_albatide_03_typhoon_wing",
-      "name": "Hải Vương Bão Táp",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "albatide_rage_03",
+      "name": "Vũ Bão Hải Lưu",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/water_albatide_03/card_art_raw.png",
         "sha256": "d39275e473929ba2032a0c7a8b1e127545381b62f07e65de8cd354da7648a0e4",
@@ -152,7 +156,7 @@
         "rage": 0
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Albatide: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "description": "Albatide sải cánh triệu hồi cơn lốc viền ngoài cuốn sạch biên bàn cờ, tích tụ năng lượng và Nộ khí.",
       "execution_sequence": [
         {
           "step": 1,

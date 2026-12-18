@@ -2,8 +2,8 @@ import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import {
   CATALOG_PROGRESSION,
   ELEMENT_LABELS,
-  TIER_LABELS,
   getPet,
+  petLabel,
 } from '../combat/catalog'
 import type { OrbOpenOutcome, PlayerProfile } from '../progression/adapter'
 
@@ -51,7 +51,7 @@ export class OrbsPanel {
     const intro = document.createElement('p')
     intro.className = 'pve-region-desc'
     intro.textContent =
-      'Tinh cầu mở ngoài trận theo bảng xác suất 1000‰ minh bạch. Khi nhận Pet đã sở hữu, hệ thống tự động quy đổi sang Mảnh Pet tiến hóa (Cơ Bản +10 · S +25 · Mega +60).'
+      'Tinh cầu mở ngoài trận theo bảng xác suất 1000‰ minh bạch (luôn rơi Dạng 1 theo bậc). Khi nhận Pet đã sở hữu, hệ thống tự động quy đổi sang Mảnh Pet theo 11 bậc (D +8 · C +10 · B +12 · A +15 · S +25 · Ancient +100).'
     banner.append(bannerTitle, intro)
     wrap.append(banner)
 
@@ -176,7 +176,9 @@ export class OrbsPanel {
       const art = this.handlers.resolvePetAssets?.(pet.id)
       const isDuplicate = reward.grant.kind === 'converted_duplicate_to_shards'
       card.dataset.element = pet.element
-      card.classList.add(isDuplicate ? 'is-duplicate' : 'is-new-pet')
+      card.dataset.rank = pet.rank
+      card.dataset.form = String(pet.form)
+      card.classList.add('rank-frame', isDuplicate ? 'is-duplicate' : 'is-new-pet')
 
       const stamp = document.createElement('span')
       stamp.className = `summon-stamp ${isDuplicate ? 'is-shard' : 'is-new'}`
@@ -199,7 +201,7 @@ export class OrbsPanel {
       const title = document.createElement('strong')
       title.textContent = art?.displayName ?? pet.name
       const sub = document.createElement('small')
-      sub.textContent = `${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]}`
+      sub.textContent = `${petLabel(pet)} · ${ELEMENT_LABELS[pet.element]}`
       card.append(title, sub)
       return card
     }
@@ -240,10 +242,10 @@ export class OrbsPanel {
       sub.textContent = 'Nguyên liệu tiến hóa & chế tạo thẻ'
     } else if (reward.kind === 'spirit_essence') {
       title.textContent = `+${reward.amount} Linh Thể`
-      sub.textContent = 'Nguyên liệu tiến hóa bậc S & Mega'
+      sub.textContent = 'Nguyên liệu tiến hóa Dạng 2 & Dạng 3'
     } else if (reward.kind === 'guardian_soul') {
       title.textContent = `+${reward.amount} Hồn Hộ Vệ`
-      sub.textContent = 'Nguyên liệu tiến hóa bậc Mega'
+      sub.textContent = 'Nguyên liệu tiến hóa Dạng 3 & Chế tạo thẻ S+'
     } else {
       title.textContent = `+${reward.amount} Beri`
       sub.textContent = 'Tiền tệ nâng cấp & mở Tinh Cầu'

@@ -133,13 +133,9 @@ impl SocialCoopHub {
 
 fn build_coop_bosses(catalog: &pokiwar_progression::ProgressionCatalog) -> Vec<CoopBossDef> {
     let pick = |idx: usize| {
-        let megas: Vec<_> = catalog
-            .pets
-            .iter()
-            .filter(|p| p.tier == pokiwar_progression::PetTier::Mega)
-            .collect();
-        megas
-            .get(idx % megas.len().max(1))
+        let mut apex: Vec<_> = catalog.pets.iter().filter(|p| p.form == 3).collect();
+        apex.sort_by(|a, b| b.rank.cmp(&a.rank).then_with(|| a.id.cmp(&b.id)));
+        apex.get(idx % apex.len().max(1))
             .copied()
             .unwrap_or(&catalog.pets[0])
     };
@@ -987,9 +983,13 @@ fn default_guild_allies(catalog: &pokiwar_progression::ProgressionCatalog) -> Ve
         catalog
             .pets
             .iter()
-            .find(|p| {
-                p.tier == pokiwar_progression::PetTier::Mega
-                    && p.combat_role.as_deref() == Some(role)
+            .filter(|p| p.form == 3 && p.combat_role.as_deref() == Some(role))
+            .max_by(|a, b| a.rank.cmp(&b.rank).then_with(|| b.id.cmp(&a.id)))
+            .or_else(|| {
+                catalog
+                    .pets
+                    .iter()
+                    .find(|p| p.combat_role.as_deref() == Some(role))
             })
             .unwrap_or(&catalog.pets[fallback_idx % catalog.pets.len()])
     };

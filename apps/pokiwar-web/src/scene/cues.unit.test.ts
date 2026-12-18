@@ -85,6 +85,19 @@ describe('cue filters', () => {
     const settings = freshTiming()
     const p = playback(settings, 1)
 
+    // Sub-S Rank B stays grounded (no sky-dome dramaticOverlay, gentle board focus alpha 0.25)
+    const subSWindup = cues.play(
+      { type: 'pet_action_started', actor: 'player', target: 'opponent', action_kind: 'rage_skill', element: 'fire', vfx_key: 'vfx_hac_viem_03_dragon_inferno' },
+      [],
+      p,
+    )
+    await vi.runAllTimersAsync()
+    await subSWindup
+    expect(arena.pieces.alpha).toBeCloseTo(0.25, 2)
+    expect(arena.dramaticOverlay.context.instructions.length).toBe(0)
+
+    // S+ Rank engages dramatic sky backdrop & deep board dim (0.08)
+    cues.setRankFeelPreview('S')
     const windup = cues.play(
       { type: 'pet_action_started', actor: 'player', target: 'opponent', action_kind: 'rage_skill', element: 'fire', vfx_key: 'vfx_hac_viem_03_dragon_inferno' },
       [],
@@ -126,17 +139,17 @@ describe('cue filters', () => {
 
 describe('PetRig facing and motion_rig behavior', () => {
   it('mirrors left-facing and right-facing source sprites properly on both sides and differentiates motion_rig poses', () => {
-    const rightOnPlayer = new PetRig('player', { id: 'earth_thach_long_01', element: 'earth', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
-    const rightOnOpponent = new PetRig('opponent', { id: 'earth_thach_long_01', element: 'earth', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
-    const leftOnPlayer = new PetRig('player', { id: 'fire_hac_viem_dao_02', element: 'fire', tier: 's', rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
-    const leftOnOpponent = new PetRig('opponent', { id: 'fire_hac_viem_dao_02', element: 'fire', tier: 's', rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
+    const rightOnPlayer = new PetRig('player', { id: 'earth_thach_long_01', element: 'earth', rank: 'C', form: 1, rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
+    const rightOnOpponent = new PetRig('opponent', { id: 'earth_thach_long_01', element: 'earth', rank: 'C', form: 1, rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
+    const leftOnPlayer = new PetRig('player', { id: 'fire_hac_viem_dao_02', element: 'fire', rank: 'C', form: 2, rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
+    const leftOnOpponent = new PetRig('opponent', { id: 'fire_hac_viem_dao_02', element: 'fire', rank: 'C', form: 2, rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
 
     expect(rightOnPlayer.pivot.scale.x).toBeGreaterThan(0)
     expect(rightOnOpponent.pivot.scale.x).toBeLessThan(0)
     expect(leftOnPlayer.pivot.scale.x).toBeLessThan(0)
     expect(leftOnOpponent.pivot.scale.x).toBeGreaterThan(0)
 
-    const heavy = new PetRig('player', { id: 'earth_thach_long_03', element: 'earth', tier: 'mega', rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_heavy' })
+    const heavy = new PetRig('player', { id: 'earth_thach_long_03', element: 'earth', rank: 'C', form: 3, rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_heavy' })
     const timing = freshTiming()
     rightOnPlayer.updateIdle(240, timing.pet_idle)
     heavy.updateIdle(240, timing.pet_idle)
@@ -396,8 +409,9 @@ describe('board timing and skill previews', () => {
     CATALOG_CARDS_BY_ID.set(legacyId, {
       id: legacyId,
       name: 'Cộng Hưởng Thử Nghiệm',
-      owner_pet_id: 'earth_thach_long_03',
-      pet_tier: 'mega',
+      owner_pet_id: 'tidecrest',
+      pet_rank: 'S',
+      pet_form: 3,
       element: 'earth',
       cost: { mana: 30, rage: 0, elemental_charge: 10 },
       cooldown: 3,

@@ -1,4 +1,5 @@
 import type { MotionClip, MotionCue, MotionPiece, Performance } from '@aetheria/pet-layer-rig'
+import { getRankIndex, type PetForm, type PetRank } from '../combat/catalog'
 import type {
   BespokePetEntry,
   BespokeStance,
@@ -400,7 +401,8 @@ export function compileBespokePerformance(
   entry: BespokePetEntry,
   nativeFacing: 'left' | 'right' = 'right',
   rigArchetype: 'walker' | 'flyer' = 'walker',
-  tier: 'basic' | 's' | 'mega' = 's',
+  rank: PetRank = 'B',
+  form: PetForm = entry.formIndex ?? 2,
   texKey = 'headless',
 ): Performance {
   const rig = entry.rig
@@ -414,7 +416,9 @@ export function compileBespokePerformance(
           ? -1
           : 1
   const grounded = !stanceProfile.airborne && rigArchetype !== 'flyer'
-  const tierAmp = tier === 'mega' ? 1.12 : tier === 's' ? 1.03 : 0.92
+  const formAmp = form === 3 ? 1.08 : form === 2 ? 1.0 : 0.91
+  const rankAmp = 0.94 + (getRankIndex(rank) / 10) * 0.16
+  const tierAmp = clamp(formAmp * rankAmp, 0.86, 1.18)
 
   // Convert normalized [0..1] anchors to 512x512 rig canvas coordinates.
   const px = (pt: [number, number]): [number, number] => [

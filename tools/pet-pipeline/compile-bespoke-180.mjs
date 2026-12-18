@@ -2,15 +2,15 @@
 /**
  * Compiles the 4 visually-audited Pokiwar bespoke shards
  * (`packages/pokiwar-catalog/data/shards/bespoke-shard-{1,2,3,4}.json`) into:
- *   1. `packages/pokiwar-catalog/data/bespoke-choreography.json` (all 180 Pets)
+ *   1. `packages/pokiwar-catalog/data/bespoke-choreography.json` (all 192 Pets across 64 × 3-form lines)
  *   2. Updated `packages/pokiwar-catalog/data/skills.json` (bespoke Vietnamese passive & rage names/descs + silhouette-matched board_impact)
- *   3. Updated `packages/pokiwar-catalog/data/cards.json` (bespoke Vietnamese ultimate names/descs + board_impact / ultimate_rule)
+ *   3. Updated `packages/pokiwar-catalog/data/cards.json` (signature S+ Ultimate cards only; Sub-S Pets have ultimate_card_id: null)
  *
  * Guarantees:
- * - Zero Pet-ID hardcoding (SOP v3.3 Rule 7)
- * - Fail-fast validation via `validateBespokeChoreography` & `validateCatalog` (SOP v3.3 Rule 8)
- * - Preserves Studio-owned defensive cards (`studio_key` / `guard_buff` without `ultimate_rule`, e.g. `tide_sanctuary`) byte-identical
- * - Preserves balanced numeric combat budgets (`cost`, `cooldown`, `atk_scale_pm`, `bonus_per_gem`) so `pokiwar-balance-sim` stays at 0 flags
+ * - Zero Pet-ID hardcoding (SOP v3.4 Rule 7)
+ * - Fail-fast validation via `validateBespokeChoreography` & `validateCatalog` (SOP v3.4 Rule 8)
+ * - Preserves Studio-owned defensive cards (`studio_key` / `guard_buff` without `ultimate_rule`, e.g. `tidecrest_line`) byte-identical
+ * - Sub-S (`D, C, B, A`): `vfx.ultimate === null`, `gameplay.ultimateCard === null` (optional `rankPreviewUltimate` kept for Combat Studio only)
  * - Zero `<` characters across all serialized JSON files
  */
 import { execFileSync } from 'node:child_process';
@@ -18,6 +18,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  isSPlusRank,
+  isSubSRank,
   validateBespokeChoreography,
   validateCatalog,
 } from '../../packages/pokiwar-catalog/dist/index.js';
@@ -176,7 +178,6 @@ function main() {
     );
   }
 
-  // Index existing skills, cards, and loadouts for surgical, balance-preserving updates.
   const loadoutByPetId = new Map(loadoutsFile.loadouts.map((l) => [l.pet_id, l]));
   const passiveById = new Map(skillsFile.passives.map((p) => [p.id, p]));
   const rageById = new Map(skillsFile.rage_skills.map((r) => [r.id, r]));
@@ -201,7 +202,6 @@ function main() {
     }
 
     // 2. Update Rage Skill name, description, and silhouette-matched board_impact shape/focus_gem
-    //    while preserving balanced rage_cost, effect, atk_scale_pm, radius, count, bonus_per_gem!
     const rage = rageById.get(loadout.rage_skill_id);
     if (rage) {
       rage.name = entry.gameplay.rageNameVi.trim();
@@ -212,17 +212,15 @@ function main() {
         mode: 'devour',
         focus_gem: entry.gameplay.rageFocusGem,
         radius: 1,
-        count: pet.tier === 'basic' ? 5 : pet.tier === 's' ? 6 : 7,
-        bonus_per_gem: pet.tier === 'basic' ? 2 : pet.tier === 's' ? 3 : 4,
+        count: pet.form === 1 ? 5 : pet.form === 2 ? 6 : 7,
+        bonus_per_gem: pet.form === 1 ? 2 : pet.form === 2 ? 3 : 4,
       };
       const nextShape = entry.gameplay.rageBoardShape;
       const nextGem = entry.gameplay.rageFocusGem;
       let nextMode = prev.mode;
-      // Avoid structural balance traps: gem_hunt+transmute is a no-op; Basic pets have no Mana card;
-      // contiguous line transmute to elemental/sword triggers runaway 5-match loops.
       if (nextShape === 'gem_hunt' && nextMode === 'transmute') {
         nextMode = 'devour_focus';
-      } else if (pet.tier === 'basic' && nextMode === 'transmute') {
+      } else if (isSubSRank(pet.rank) && nextMode === 'transmute') {
         if (nextGem === 'mana') nextMode = 'devour';
         else if (
           ['row_sweep', 'col_pierce', 'slash_main', 'slash_anti'].includes(nextShape) &&
@@ -248,15 +246,14 @@ function main() {
       ragesUpdated++;
     }
 
-    // 3. Update Ultimate Card (for S/Mega Pets) while preserving Studio-owned defensive cards
-    //    (e.g. `studio_key` / pure `guard_buff` without `ultimate_rule` such as `tide_sanctuary`) untouched!
-    if (loadout.ultimate_card_id && entry.gameplay.ultimateCard) {
+    // 3. Update Ultimate Card (for S+ Pets only) while preserving Studio-owned defensive cards untouched!
+    if (isSPlusRank(pet.rank) && loadout.ultimate_card_id) {
       const card = cardById.get(loadout.ultimate_card_id);
       if (!card) continue;
 
       const isStudioOwnedCard = Boolean(pet.studio_key);
       const isPureDefensiveCard = card.effect?.type === 'guard_buff' && !card.ultimate_rule;
-      if (isStudioOwnedCard || isPureDefensiveCard) {
+      if (isStudioOwnedCard || isPureDefensiveCard || !entry.gameplay.ultimateCard) {
         cardsPreserved++;
         continue;
       }
@@ -272,7 +269,6 @@ function main() {
       }
 
       if (DOMAIN_RULE_KINDS.has(u.ruleKind)) {
-        // Domain-rule Ultimate: keep balanced opening guard_buff & preserve existing domain numbers when kind matches
         delete card.board_impact;
         delete card.atk_scale_pm;
         delete card.armor_pierce_pm;
@@ -317,7 +313,7 @@ function main() {
               stacks_needed: 6 + (h % 3),
               atk_per_gem_pm: 50 + ((h >>> 2) % 3) * 15,
               charge_boost_pm: 1280 + ((h >>> 4) % 4) * 50,
-              finisher_atk_pm: (pet.tier === 'mega' ? 1850 : 1620) + (h % 180),
+              finisher_atk_pm: (pet.form === 3 ? 1850 : pet.form === 2 ? 1680 : 1520) + (h % 160),
               finisher_pierce_pm: 150 + (h % 100),
               finisher_status: defaultFinStatus,
               duration_turns: 4,
@@ -335,12 +331,11 @@ function main() {
               atk_per_gem_pm: 45 + ((h >>> 2) % 3) * 15,
               shield_per_gem: 14 + (h % 12),
               follow_up_atk_pm: 340 + (h % 140),
-              finisher_atk_pm: (pet.tier === 'mega' ? 1720 : 1520) + (h % 180),
+              finisher_atk_pm: (pet.form === 3 ? 1720 : pet.form === 2 ? 1560 : 1420) + (h % 160),
               duration_turns: 4,
             };
           }
         } else {
-          // astral_seal
           if (existingRule?.kind === 'astral_seal') {
             card.ultimate_rule = { ...existingRule, favored_gem: favored };
           } else {
@@ -349,7 +344,7 @@ function main() {
               favored_gem: favored,
               stacks_needed: 7 + (h % 3),
               amplify_per_gem_pm: 75 + ((h >>> 2) % 3) * 18,
-              base_finisher_atk_pm: (pet.tier === 'mega' ? 1420 : 1260) + (h % 160),
+              base_finisher_atk_pm: (pet.form === 3 ? 1420 : pet.form === 2 ? 1280 : 1160) + (h % 140),
               finisher_pierce_pm: 140 + (h % 95),
               finisher_status: defaultFinStatus,
               countdown_turns: 2 + (h % 2),
@@ -357,14 +352,13 @@ function main() {
           }
         }
       } else {
-        // Board-pattern / Interactive targeting Ultimate
         card.ends_turn = true;
         card.ultimate_rule = { kind: u.ruleKind };
 
         if (card.effect?.type === 'guard_buff') {
           card.effect = {
             type: 'power_strike',
-            base: pet.tier === 'mega' ? 142 + (h % 18) : 120 + (h % 16),
+            base: pet.form === 3 ? 142 + (h % 18) : pet.form === 2 ? 124 + (h % 16) : 108 + (h % 14),
             self_status: null,
             target_status:
               role === 'juggernaut'
@@ -373,7 +367,7 @@ function main() {
                   ? { kind: 'weaken', magnitude_pm: 160, remaining_turns: 2 }
                   : null,
           };
-          card.atk_scale_pm = 220 + (pet.tier === 'mega' ? 90 : 40) + (h % 70);
+          card.atk_scale_pm = 220 + pet.form * 35 + (h % 60);
         }
 
         const prevImpact = card.board_impact ?? {
@@ -382,8 +376,8 @@ function main() {
           mode: 'devour',
           focus_gem: u.favoredGem,
           radius: 1,
-          count: pet.tier === 'mega' ? 8 : 6,
-          bonus_per_gem: pet.tier === 'mega' ? 6 : 5,
+          count: pet.form === 3 ? 6 : pet.form === 2 ? 5 : 4,
+          bonus_per_gem: pet.form === 3 ? 6 : 5,
         };
 
         const resolvedShape =
@@ -407,7 +401,7 @@ function main() {
             ? resolvedMode === 'transmute'
               ? 1
               : clampInt(u.count ?? prevImpact.count ?? 1, 1, 2)
-            : clampInt(u.count ?? prevImpact.count ?? (pet.tier === 'mega' ? 8 : 6), 4, 11);
+            : clampInt(u.count ?? prevImpact.count ?? (pet.form === 3 ? 6 : 5), 4, 11);
 
         card.board_impact = {
           shape: resolvedShape,
@@ -463,7 +457,7 @@ function main() {
 
   const petById = new Map(petsFile.pets.map((p) => [p.id, p]));
   for (let pass = 1; pass <= opts.maxCalibratePasses; pass++) {
-    const raw = execFileSync(simBin, ['--tier', 'all', '--games-per-pair', '20', '--seed', '2026', '--format', 'json'], {
+    const raw = execFileSync(simBin, ['--rank', 'all', '--games-per-pair', '20', '--seed', '2026', '--format', 'json'], {
       cwd: REPO_ROOT,
       maxBuffer: 64 * 1024 * 1024,
       encoding: 'utf8',
@@ -485,19 +479,17 @@ function main() {
         if (wr >= 41.5 && wr <= 58.5) continue;
         const pet = petById.get(ps.pet_id);
         if (!pet) continue;
-        const err = 50 - wr; // positive => needs buff, negative => needs nerf
+        const err = 50 - wr;
         const gain = Math.abs(err) > 18 ? 4.4 : Math.abs(err) > 10 ? 3.2 : 2.1;
         const delta = Math.round(err * gain);
         if (delta === 0) continue;
 
-        // Adjust permille combat multipliers (never mutating base max_hp/atk/def checked by Studio!)
         pet.normal_atk_pm = clampInt((pet.normal_atk_pm ?? 1000) + delta, 560, 1750);
         pet.elemental_atk_pm = clampInt((pet.elemental_atk_pm ?? 1000) + delta, 560, 1750);
         pet.skill_power_pm = clampInt((pet.skill_power_pm ?? 1000) + delta, 560, 1800);
         pet.def_efficiency_pm = clampInt((pet.def_efficiency_pm ?? 1000) + Math.round(delta * 0.72), 560, 1700);
         pet.heal_shield_pm = clampInt((pet.heal_shield_pm ?? 1000) + Math.round(delta * 0.45), 620, 1600);
 
-        // Also gently calibrate non-Studio card atk_scale_pm / bonus_per_gem when far outside band
         const loadout = loadoutByPetId.get(pet.id);
         const card = loadout?.ultimate_card_id ? cardById.get(loadout.ultimate_card_id) : null;
         if (card && !pet.studio_key && !(card.effect?.type === 'guard_buff' && !card.ultimate_rule)) {

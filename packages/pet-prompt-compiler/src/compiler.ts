@@ -4,14 +4,22 @@ import {
   ENTITY_ARCHETYPES,
   MOTION_RIGS,
   PET_ELEMENTS,
-  ALL_PET_TIERS,
+  PET_FORMS,
+  PET_RANKS,
+  RANK_VISUAL_TIERS,
+  getRankIndex,
   isPetConceptBrief,
-  isFixedLegendaryTier,
+  isPetForm,
+  isPetRank,
+  isSPlusRank,
+  normalizePetRank,
   type CompositionGeometry,
   type CulturalMotif,
   type EntityArchetype,
   type MotionRig,
-  type PetBlueprintV33,
+  type PetBlueprintV34,
+  type PetForm,
+  type PetRank,
 } from '@aetheria/asset-manifest-core';
 import {
   ANCHOR_FORMS_BY_SILHOUETTE,
@@ -21,10 +29,12 @@ import {
   ELEMENT_SPECS,
   ENTITY_ARCHETYPE_SPECS,
   EXPRESSION_SPECS,
+  FORM_PROGRESSION_SPECS,
   LEGACY_BODY_PLAN_MAP,
   MATERIAL_SPECS,
   MOTION_RIG_SPECS,
   POSE_ARCHETYPE_SPECS,
+  RANK_BUDGET_SPECS,
   SILHOUETTE_ANCHOR_SPECS,
   TIER_BUDGET_SPECS,
   VIBE_SPECS,
@@ -87,12 +97,50 @@ export function mapLegacyBodyPlanToV33(bodyPlan: BodyPlan): {
   };
 }
 
+export function resolvePetRankAndForm(
+  input: Pick<PetDesignAxesInput, 'tier' | 'rank' | 'form'>,
+  overrides?: Pick<CompilePetOptions, 'rank' | 'form'>,
+): { rank: PetRank; form: PetForm } {
+  const rawRank = overrides?.rank ?? input.rank;
+  let rank: PetRank;
+  if (rawRank !== undefined) {
+    if (!isPetRank(rawRank)) {
+      throw new Error(`Invalid rank "${String(rawRank)}" (expected one of ${PET_RANKS.join(', ')})`);
+    }
+    rank = rawRank;
+  } else {
+    const derived = normalizePetRank(input.tier);
+    if (!derived) {
+      throw new Error(`Unable to derive PetRank from tier "${String(input.tier)}"`);
+    }
+    rank = derived;
+  }
+
+  const rawForm = overrides?.form ?? input.form;
+  let form: PetForm;
+  if (rawForm !== undefined) {
+    if (!isPetForm(rawForm)) {
+      throw new Error(`Invalid form "${String(rawForm)}" (expected 1, 2, or 3)`);
+    }
+    form = rawForm;
+  } else if (input.tier === 'common_1') {
+    form = 1;
+  } else if (input.tier === 'common_2') {
+    form = 2;
+  } else {
+    form = 3;
+  }
+
+  return { rank, form };
+}
+
 /**
- * Normalizes SOP v3.3 axes and seamlessly migrates legacy SOP v3.2 `body_plan`
- * inputs to the decoupled `(entity_archetype, motion_rig)` pair + creative axes.
+ * Normalizes SOP v3.4 axes (11-Rank × 3-Form evolvable + SOP v3.3 decoupled combinatorial axes)
+ * and seamlessly migrates legacy SOP v3.2 `body_plan` / `common_1..3` inputs.
  */
 export function normalizePetDesignAxes(input: PetDesignAxesInput): PetDesignAxes {
   const mappedLegacy = input.body_plan ? mapLegacyBodyPlanToV33(input.body_plan) : null;
+  const { rank, form } = resolvePetRankAndForm(input);
 
   const entity_archetype: EntityArchetype =
     input.entity_archetype ?? mappedLegacy?.entity_archetype ?? 'beast_mythic';
@@ -183,6 +231,8 @@ export function normalizePetDesignAxes(input: PetDesignAxesInput): PetDesignAxes
   return {
     element: input.element,
     tier: input.tier,
+    rank,
+    form,
     material: input.material,
     entity_archetype,
     motion_rig,
@@ -271,29 +321,34 @@ export function resolvePoseArchetype(axes: PetDesignAxes): PoseArchetype {
 }
 
 /**
- * Builds SOP v3.3 Dynamic Negative Prompt:
+ * Builds SOP v3.4 Dynamic Negative Prompt:
  * - Always injects `NO WINGS` when `silhouette_anchor !== 'winged_majesty'`
- * - Injects `no chibi` when `tier !== 'common_1'`
- * - Restricts giant galaxy halo rings for `common_1..3` and `S`
+ * - Injects `no chibi` when not starter Form 1 / compact SD scale
+ * - Restricts giant galaxy halo rings for Sub-S (`D..A`) and `S`, and blocks cosmic sky-domes for Sub-S (`D..A`)
  */
 export function buildDynamicNegative(
   input: PetDesignAxesInput,
   traitRegistry: PetTraitRegistry = DEFAULT_TRAIT_REGISTRY,
 ): string {
   const axes = normalizePetDesignAxes(input);
+  const { rank, form } = resolvePetRankAndForm(axes);
   const parts = [...BASE_NEGATIVE];
   const hasWings = traitHasWings(traitRegistry, axes.traits, axes.silhouette_anchor);
   const bodyPropTrait = findTrait(traitRegistry, 'body_proportion', axes.traits?.body_proportion);
   const isCompactScale = bodyPropTrait?.compactScale === true;
+  const isSubS = !isSPlusRank(rank);
 
   if (!hasWings) {
     parts.push('NO WINGS', 'no feathered wings', 'no insect wings', 'no energy wings');
   }
-  if (axes.tier !== 'common_1' && !isCompactScale) {
+  if (axes.tier !== 'common_1' && !(isSubS && form === 1) && !isCompactScale) {
     parts.push('no chibi', 'no baby proportions', 'no oversized cute head', 'no cute round cartoon eyes');
   }
-  if (['common_1', 'common_2', 'common_3', 'S'].includes(axes.tier)) {
+  if (isSubS || rank === 'S' || ['common_1', 'common_2', 'common_3', 'S'].includes(axes.tier)) {
     parts.push('no giant galaxy halo ring behind back', 'no excessive visual clutter');
+  }
+  if (isSubS) {
+    parts.push('no cosmic sky-dome backdrop');
   }
   if (axes.traits) {
     for (const category of TRAIT_CATEGORIES) {
@@ -335,22 +390,67 @@ function trimTrailingDots(value: string): string {
   return value.trim().replace(/\.+$/, '');
 }
 
-function defaultPetId(axes: PetDesignAxes): string {
-  return `${axes.element}_${axes.entity_archetype}_${axes.tier.toLowerCase()}`
+function defaultPetId(axes: PetDesignAxes, rank: PetRank, form: PetForm): string {
+  return `${axes.element}_${axes.entity_archetype}_${rank.toLowerCase()}_0${form}`
     .replace(/[^a-z0-9_]+/g, '_')
     .slice(0, 64);
 }
 
+function nextEvolutionPetId(petId: string, form: 1 | 2): string {
+  if (form === 1) {
+    return /_0?1$/.test(petId) ? petId.replace(/_0?1$/, '_02') : `${petId}_02`;
+  }
+  return /_0?2$/.test(petId) ? petId.replace(/_0?2$/, '_03') : `${petId}_03`;
+}
+
+function computeDraftBaseStats(rank: PetRank, form: PetForm): {
+  hp: number;
+  atk: number;
+  def: number;
+  crit_rate: number;
+} {
+  const rankIdx = Math.max(0, getRankIndex(rank));
+  const formMul = form === 1 ? 0.84 : form === 2 ? 0.95 : 1.08;
+  return {
+    hp: Math.round((860 + rankIdx * 140) * formMul),
+    atk: Math.round((52 + rankIdx * 14) * formMul),
+    def: Math.round((32 + rankIdx * 9) * formMul),
+    crit_rate: Math.round((0.1 + rankIdx * 0.01 + (form - 1) * 0.01) * 1000) / 1000,
+  };
+}
+
+function computeUltimateSpec(rank: PetRank, form: PetForm): {
+  mana: number;
+  cooldownTurns: number;
+  boardGemCount: number;
+  atkMultiplier: number;
+} {
+  const sIdx = Math.max(0, getRankIndex(rank) - 4); // 0 (S) .. 6 (ancient)
+  const manaCurve = [40, 44, 48, 52, 56, 60, 65] as const;
+  const gemCurve = [5, 7, 9, 11, 13, 15, 16] as const;
+  const formScale = form === 1 ? 0.85 : form === 2 ? 0.95 : 1.08;
+  return {
+    mana: manaCurve[Math.min(sIdx, manaCurve.length - 1)] ?? 40,
+    cooldownTurns: sIdx >= 4 ? 4 : 3,
+    boardGemCount: Math.max(
+      4,
+      Math.min(16, Math.round((gemCurve[Math.min(sIdx, gemCurve.length - 1)] ?? 5) - (3 - form))),
+    ),
+    atkMultiplier: Math.round((1.35 + sIdx * 0.14) * formScale * 100) / 100,
+  };
+}
+
 /**
- * Deterministic Tier-1 Rule Engine (0ms): compiles SOP v3.3 decoupled combinatorial axes
- * into all 5 prompt files plus a valid `blueprint.json` v3.3 draft.
+ * Deterministic Tier-1 Rule Engine (0ms): compiles SOP v3.4 unified 11-Rank × 3-Form
+ * decoupled combinatorial axes into all prompt files plus a valid `blueprint.json` v3.4 draft.
  */
 export function compilePetPrompts(
   input: PetDesignAxesInput,
   options: CompilePetOptions = {},
 ): CompiledPromptBundle {
-  const axes = normalizePetDesignAxes(input);
-  const petId = (options.petId?.trim() || defaultPetId(axes)).toLowerCase();
+  const { rank, form } = resolvePetRankAndForm(input, options);
+  const axes = normalizePetDesignAxes({ ...input, rank, form });
+  const petId = (options.petId?.trim() || defaultPetId(axes, rank, form)).toLowerCase();
   const elementSpec = ELEMENT_SPECS[axes.element];
   const materialSpec = MATERIAL_SPECS[axes.material];
   const archetypeSpec = ENTITY_ARCHETYPE_SPECS[axes.entity_archetype];
@@ -359,6 +459,8 @@ export function compilePetPrompts(
   const compositionSpec = COMPOSITION_GEOMETRY_SPECS[axes.composition_geometry];
   const anchorSpec = SILHOUETTE_ANCHOR_SPECS[axes.silhouette_anchor];
   const vibeSpec = VIBE_SPECS[axes.vibe];
+  const formSpec = FORM_PROGRESSION_SPECS[form];
+  const visualTier = RANK_VISUAL_TIERS[rank];
 
   const registry = options.traitRegistry ?? DEFAULT_TRAIT_REGISTRY;
   const traitSel = axes.traits;
@@ -376,9 +478,12 @@ export function compilePetPrompts(
   const subthemeTrait = findTrait(registry, 'style_subtheme', traitSel?.style_subtheme);
   const hasWings = traitHasWings(registry, traitSel, axes.silhouette_anchor);
 
-  const progressionType = isFixedLegendaryTier(axes.tier) ? 'fixed_legendary' : 'evolvable';
+  // SOP v3.4: ALL 11 ranks (D..ancient) are 3-form evolvable (`form: 1 -> 2 -> 3`).
+  const progressionType = 'evolvable' as const;
+  const hasUltimate = isSPlusRank(rank);
+  const isStarterForm = axes.tier === 'common_1' || (!hasUltimate && form === 1);
   const worldLock = axes.tier === 'common_1' ? WORLD_LOCK_V33_COMMON_1_DARK : WORLD_LOCK_V33_DARK;
-  const tierBudgetSummary = TIER_BUDGET_SPECS[axes.tier];
+  const tierBudgetSummary = TIER_BUDGET_SPECS[axes.tier] ?? RANK_BUDGET_SPECS[rank];
   const elementMaterialBlend = lookupElementMaterialBlend(axes.element, axes.material);
   const negativePrompt = buildDynamicNegative(axes, registry);
   const petName = options.petName?.trim() || `${petId}`;
@@ -405,6 +510,7 @@ export function compilePetPrompts(
   const isZoomedHumanoid =
     axes.entity_archetype === 'humanoid_avatar' &&
     axes.tier !== 'common_1' &&
+    !isStarterForm &&
     bodyPropTrait?.compactScale !== true &&
     isSlenderHumanoidProportion;
   const isExplicitlyArmed = Boolean(weaponTrait && weaponTrait.id !== 'unarmed_arcane');
@@ -420,15 +526,7 @@ export function compilePetPrompts(
       ? `${negativePrompt}, no big round anime head, no close-up portrait, no giant human figure filling the frame`
       : negativePrompt;
 
-  const needsBackAura = [
-    'legendary',
-    'mega_s',
-    'galaxy',
-    'galaxy_awakened',
-    'titan',
-    'ancient',
-    'special_fantasy',
-  ].includes(axes.tier);
+  const needsBackAura = visualTier.backAuraRecommended && form >= 2;
 
   const silhouetteFocusLine = backTrait
     ? `Silhouette Focus (${backTrait.id}): ${backTrait.prompt} (crisp Big-Medium-Small contrast, balanced readable outer shape).`
@@ -438,7 +536,7 @@ export function compilePetPrompts(
 
   const expressionLine = exprTrait
     ? `Face & Expression (${exprTrait.id}): ${exprTrait.prompt}.`
-    : axes.tier === 'common_1' && !axes.expression
+    : isStarterForm && !axes.expression
       ? `Face & Expression: expressive bright starter creature charm (${vibeSpec.prompt}).`
       : `Face & Expression (${resolvedExpression}): ${expressionSpec.prompt}.`;
 
@@ -461,7 +559,7 @@ export function compilePetPrompts(
   const brief = axes.concept_brief;
   const conceptParts = brief ? [
     `Draw one original ${elementSpec.label}-element fantasy creature for a 2D game. ${seedSubject}.`,
-    ...(axes.tier === 'common_1' ? [
+    ...(axes.tier === 'common_1' || (!hasUltimate && form === 1) ? [
       'Art direction: a lovable collectible creature drawn as a hand-inked 2010s Flash RPG sprite. Give its face room to act at gameplay scale. Use an oversized expressive head or face area, a compact body, short springy limbs where applicable, and a clear tilt or weight shift.',
     ] : []),
     `Signature silhouette: ${brief.signature}`,
@@ -471,6 +569,7 @@ export function compilePetPrompts(
     'Use tapered dark colored contours, sharp-edged cel shadows, and short luminous color gradients inside the main shapes. Keep the face and the elemental feature clear at 128 pixels. Place the brightest highlights selectively around the face and the defining feature.',
     axes.composition_geometry === 'asymmetric_dynamic' ? 'Full-body three-quarter view facing right.' : 'Full-body composition with a clear central axis.',
     'Center the complete silhouette with a 15% clear margin on every side against flat midnight navy (#0B0A18). No lettering, floor, cast shadow, or UI.',
+    `Rank & Form (${rank} · Form ${form}/3): ${formSpec.prompt}.`,
     `Tier budget: ${tierBudgetSummary}.`,
     `Avoid: ${effectiveNegativePrompt}.`,
   ] : [
@@ -516,7 +615,8 @@ export function compilePetPrompts(
       : compactFighterFramingLine
         ? [compactFighterFramingLine]
         : []),
-    `Tier Design Budget (${axes.tier}): ${tierBudgetSummary}.`,
+    `Evolutionary Form (${formSpec.label} · Unified Rank ${rank} · ${visualTier.frameStyle}): ${formSpec.prompt}.`,
+    `Tier Design Budget (${axes.tier} · Rank ${rank}): ${tierBudgetSummary}.`,
     `Vibe & Atmosphere: ${vibeSpec.prompt}.`,
     `Negative constraints: ${effectiveNegativePrompt}.`,
   ];
@@ -536,19 +636,26 @@ export function compilePetPrompts(
   ].join('\n');
 
   const evolutionPrompt =
-    progressionType === 'evolvable'
+    form === 1
       ? [
-          `Image-to-Image evolution pass from ${petId} (${axes.tier}) to next common evolution tier.`,
-          `Preserve exact facial identity, eyes, and core color palette (${elementSpec.palette}).`,
-          'Sharpen armor/crest plates, expand silhouette confidence slightly while maintaining Flash vector gradient DNA.',
+          `Image-to-Image evolution pass from ${petId} (Rank ${rank}, Form 1 -> Form 2 at Lv 10).`,
+          `Preserve exact facial identity, eyes, unified Rank ${rank} frame language (${visualTier.frameStyle}), and core color palette (${elementSpec.palette}).`,
+          `Sharpen armor/crest plates and expand silhouette confidence cleanly into Form 2 while keeping room for Form 3 apex escalation and maintaining Flash vector gradient DNA.`,
           `Negative constraints: ${negativePrompt}.`,
         ].join('\n\n')
-      : null;
+      : form === 2
+        ? [
+            `Image-to-Image evolution pass from ${petId} (Rank ${rank}, Form 2 -> Form 3 apex form at Lv 20).`,
+            `Preserve exact facial identity, eyes, unified Rank ${rank} frame language (${visualTier.frameStyle}), and core color palette (${elementSpec.palette}).`,
+            `Elevate silhouette to full Form 3 mastery expressing the complete ${rank} visual budget (${RANK_BUDGET_SPECS[rank]}) while maintaining Flash vector gradient DNA.`,
+            `Negative constraints: ${negativePrompt}.`,
+          ].join('\n\n')
+        : null;
 
   const skillCardPrompt = [
-    `2010s Asian Flash anime RPG skill card illustration (16:9 / 4:3) featuring the attached ${petName}, preserving exact proportions, color-matched tapered ink lineart, and crisp cel/vector shading of the attached sprite.`,
+    `2010s Asian Flash anime RPG ${hasUltimate ? `Rank ${rank} Ultimate` : `Rank ${rank} Elemental/Rage`} skill illustration (16:9 / 4:3) featuring the attached ${petName} (Form ${form}/3), preserving exact proportions, color-matched tapered ink lineart, and crisp cel/vector shading of the attached sprite.`,
     `Dynamic action close-up shot unleashing: ${skillDescription}.`,
-    `Dramatic angular speed lines and stylized hard-edged ${elementMaterialBlend} energy burst background matching ${axes.cultural_motif.join(' + ')} aesthetics.`,
+    `Dramatic angular speed lines and stylized hard-edged ${elementMaterialBlend} energy burst background matching ${axes.cultural_motif.join(' + ')} aesthetics${hasUltimate ? ` (${visualTier.frameStyle} · ${visualTier.atmosphereAllowance} atmosphere)` : ' (restrained grounded impact, zero cosmic sky-dome)'}.`,
     'High contrast focal point centered in frame, readable at small UI scale.',
     'Negative constraints: no text, no numbers, no card frame border, no 3D render.',
   ].join('\n\n');
@@ -560,7 +667,7 @@ export function compilePetPrompts(
       : materialSpec.sfx;
 
   const audioPrompt = [
-    `=== 05_audio_sfx.txt for ${petName} (${petId}) ===`,
+    `=== 05_audio_sfx.txt for ${petName} (${petId} · Rank ${rank} · Form ${form}/3) ===`,
     `Element fallback: ${elementSpec.fallbackAudioVfx} | Material timbre: ${audioTimbre} | Rig: ${axes.motion_rig}`,
     `4A. attack_normal.wav (0.4s-0.8s): Punchy ${attackStyle} strike with ${audioTimbre} and crisp ${axes.element} impact burst, clean -14 LUFS target.`,
     `4B. skill_${skillId}.wav (1.0s-1.8s): Dramatic charge-up chime + unleashed ${skillName} burst combining ${audioTimbre} + ${vibeSpec.label} resonance.`,
@@ -572,26 +679,33 @@ export function compilePetPrompts(
   const backAuraPrompt = needsBackAura
     ? [
         '2010s Asian Flash webgame RPG additive back-aura VFX sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), 2D graphic cel-vector glow geometry isolated completely on a pure pitch-black background (#000000) for additive screen blending behind the pet.',
-        `Aura Identity (${petName} · ${axes.tier}): concentric geometric sacred rings, curling baroque neon filigree rays, and radiant starlight/rune sigils matching (${elementSpec.palette}; motifs: ${elementSpec.motifs}) and (${axes.cultural_motif.join(' + ')}) motif geometry.`,
+        `Aura Identity (${petName} · Rank ${rank} · Form ${form}/3 · ${visualTier.frameStyle}): concentric geometric sacred rings, curling baroque neon filigree rays, and radiant starlight/rune sigils matching (${elementSpec.palette}; motifs: ${elementSpec.motifs}) and (${axes.cultural_motif.join(' + ')}) motif geometry.`,
         'Centered symmetrically with at least 15% empty margin on all four sides, crisp luminous white-core arcs fading cleanly to pure #000000 black before frame edges so rotation animation loops cleanly.',
         'Negative constraints: no character, no person, no creature, no face, no body, no text, no UI border, no 3D render.',
       ].join('\n\n')
     : null;
   const vfxImpact = `vfx_${axes.element}_${axes.material}_slash`;
   const vfxCardImpact = `vfx_${axes.element}_${axes.material}_burst`;
-  const uiFrame = `card_frame_${axes.element}`;
+  const uiFrame = visualTier.frameKey;
+  const ultSpec = hasUltimate ? computeUltimateSpec(rank, form) : null;
+  const baseScale = rank === 'titan' ? 0.98 : rank === 'ancient' ? 1.0 : 0.88;
+  const scaleRatio = Math.round((baseScale + formSpec.scaleOffset) * 100) / 100;
 
-  const blueprintDraft: PetBlueprintV33 = {
-    schema_version: '3.3.0',
+  const blueprintDraft: PetBlueprintV34 = {
+    schema_version: '3.4.0',
     pet: {
       id: petId,
       name: petName,
       element: axes.element,
       tier: axes.tier,
+      rank,
+      form,
       progression_type: progressionType,
       design_axes: {
         element: axes.element,
         tier: axes.tier,
+        rank,
+        form,
         material: axes.material,
         entity_archetype: axes.entity_archetype,
         motion_rig: axes.motion_rig,
@@ -605,32 +719,28 @@ export function compilePetPrompts(
         ...(axes.traits ? { traits: axes.traits } : {}),
       },
       attack_style: attackStyle,
-      scale_ratio: axes.tier === 'common_1' ? 0.78 : axes.tier === 'titan' ? 1.05 : 0.9,
+      scale_ratio: scaleRatio,
       acquisition: {
-        methods: ['stage_boss_drop', 'shard_exchange'],
-        album_hint: `Thu thập ${petName} qua ải Chiến Dịch hoặc ghép Mảnh.`,
+        methods: hasUltimate ? ['stage_boss_drop', 'shard_exchange'] : ['capture_orb', 'shard_exchange'],
+        album_hint: `Thu thập ${petName} (Hạng ${rank} · Dạng ${form}/3) và tiến hóa theo lộ trình Lv 10 / Lv 20.`,
       },
       evolution:
-        progressionType === 'evolvable'
-          ? { next_pet_id: `${petId}_next`, min_level: 10, stone_cost: 25 }
-          : null,
-      fixed_upgrade:
-        progressionType === 'fixed_legendary'
-          ? {
-              max_stars: 5,
-              breakthrough_levels: [25, 45, 65],
-              aura_vfx_by_star: {
-                '3': `vfx_aura_${axes.element}_t1`,
-                '5': `vfx_aura_${axes.element}_t2`,
-              },
-            }
-          : null,
-      base_stats: {
-        hp: progressionType === 'fixed_legendary' ? 1580 : 1220,
-        atk: progressionType === 'fixed_legendary' ? 195 : 140,
-        def: progressionType === 'fixed_legendary' ? 110 : 80,
-        crit_rate: 0.15,
-      },
+        form === 1
+          ? { next_pet_id: nextEvolutionPetId(petId, 1), min_level: 10, stone_cost: 25 }
+          : form === 2
+            ? { next_pet_id: nextEvolutionPetId(petId, 2), min_level: 20, stone_cost: 50 }
+            : null,
+      fixed_upgrade: hasUltimate
+        ? {
+            max_stars: 5,
+            breakthrough_levels: [10, 20, 30],
+            aura_vfx_by_star: {
+              '3': `vfx_aura_${axes.element}_t1`,
+              '5': `vfx_aura_${axes.element}_t2`,
+            },
+          }
+        : null,
+      base_stats: computeDraftBaseStats(rank, form),
     },
     rendering: {
       animation_mode: needsBackAura ? 'layered_parts' : 'procedural_single',
@@ -667,8 +777,8 @@ export function compilePetPrompts(
         trigger: 'sword_match',
         motion: attackStyle === 'melee' ? 'melee_dash_strike' : 'ranged_cast_bolt',
         impact_vfx: vfxImpact,
-        hit_stop_ms: 70,
-        camera_shake: 'medium',
+        hit_stop_ms: visualTier.hitstopMs,
+        camera_shake: hasUltimate ? 'medium' : 'light',
       },
       resource_absorb: { flash_color: elementSpec.absorbColor, vfx: 'vfx_absorb_spark' },
       hit_reaction: { motion: 'recoil_flash_white' },
@@ -699,55 +809,62 @@ export function compilePetPrompts(
       fallback_element: elementSpec.fallbackAudioVfx,
       fallback_material: axes.material,
     },
-    skill_cards: [
-      {
-        id: skillId,
-        name: skillName,
-        type: 'active_card',
-        rarity: axes.tier,
-        card_art: {
-          r2_key: `intake/pet/${petId}/cards/${skillId}_art.png`,
-          sha256: '',
-          updated_at: nowIso,
-        },
-        sfx: {
-          r2_key: `intake/pet/${petId}/audio/skill_${skillId}.wav`,
-          sha256: '',
-          updated_at: nowIso,
-        },
-        cost: { mana: 100, rage: 60 },
-        cooldown_turns: 2,
-        description: skillDescription,
-        execution_sequence: [
-          {
-            step: 1,
-            action: 'PLAY_CARD_CUTIN',
-            dim_backdrop: 0.65,
-            pet_motion: 'skill_cast_raise',
-            duration_ms: 650,
-          },
-          {
-            step: 2,
-            action: 'BOARD_MUTATE',
-            operation: 'CONVERT_GEMS',
-            params: { from: 'earth', to: 'sword', max_count: 3 },
-            board_vfx: 'vfx_board_wood_crystal_bloom',
-            duration_ms: 380,
-          },
-          {
-            step: 3,
-            action: 'DEAL_DAMAGE',
-            formula: "atk * 1.45 + COUNT_GEMS('sword') * 55",
-            vfx: vfxCardImpact,
-            hit_stop_ms: 110,
-            camera_shake: 'heavy',
-          },
-        ],
-      },
-    ],
+    skill_cards:
+      hasUltimate && ultSpec
+        ? [
+            {
+              id: skillId,
+              name: skillName,
+              type: 'ultimate',
+              rarity: rank,
+              pet_rank: rank,
+              pet_form: form,
+              card_art: {
+                r2_key: `intake/pet/${petId}/cards/${skillId}_art.png`,
+                sha256: '',
+                updated_at: nowIso,
+              },
+              sfx: {
+                r2_key: `intake/pet/${petId}/audio/skill_${skillId}.wav`,
+                sha256: '',
+                updated_at: nowIso,
+              },
+              cost: { mana: ultSpec.mana, rage: 0 },
+              cooldown_turns: ultSpec.cooldownTurns,
+              description: skillDescription,
+              execution_sequence: [
+                {
+                  step: 1,
+                  action: 'PLAY_CARD_CUTIN',
+                  dim_backdrop: visualTier.dimAlpha,
+                  pet_motion: 'skill_cast_raise',
+                  duration_ms: 650,
+                },
+                {
+                  step: 2,
+                  action: 'BOARD_MUTATE',
+                  operation: 'CONVERT_GEMS',
+                  params: { from: 'earth', to: 'sword', max_count: ultSpec.boardGemCount },
+                  board_vfx: 'vfx_board_wood_crystal_bloom',
+                  duration_ms: 380,
+                },
+                {
+                  step: 3,
+                  action: 'DEAL_DAMAGE',
+                  formula: `atk * ${ultSpec.atkMultiplier} + COUNT_GEMS('sword') * 55`,
+                  vfx: vfxCardImpact,
+                  hit_stop_ms: visualTier.hitstopMs,
+                  camera_shake: 'heavy',
+                },
+              ],
+            },
+          ]
+        : [],
     asset_dependencies: [
       { asset_type: 'vfx', asset_key: vfxCardImpact, min_version: 'v1.0.0' },
-      { asset_type: 'vfx', asset_key: 'vfx_board_wood_crystal_bloom', min_version: 'v1.0.0' },
+      ...(hasUltimate
+        ? [{ asset_type: 'vfx' as const, asset_key: 'vfx_board_wood_crystal_bloom', min_version: 'v1.0.0' }]
+        : []),
       { asset_type: 'ui', asset_key: uiFrame, min_version: 'v1.0.0' },
     ],
     publishing: {
@@ -760,6 +877,9 @@ export function compilePetPrompts(
 
   return {
     petId,
+    rank,
+    form,
+    hasUltimate,
     progressionType,
     hasWings,
     entityArchetype: axes.entity_archetype,
@@ -840,20 +960,21 @@ export function generateRandomMutation(
     ? SILHOUETTE_ANCHORS
     : SILHOUETTE_ANCHORS.filter((a) => a !== 'winged_majesty');
 
-  const highTiers = ALL_PET_TIERS.filter((t) => t !== 'common_2' && t !== 'common_3');
   const pair = pick(CONTRASTING_ELEMENT_MATERIAL, rng);
-  const tier = pick(highTiers, rng);
+  const rank = pick(PET_RANKS, rng);
+  const form = pick(PET_FORMS, rng);
+  const tier = rank;
   const entity_archetype = pick(ENTITY_ARCHETYPES, rng);
   const rigPool = ARCHETYPE_COMPATIBLE_RIGS[entity_archetype];
   const motion_rig = pick(rigPool, rng);
   const motifPair = pick(CONTRASTING_MOTIF_PAIRS, rng);
   const composition_geometry: CompositionGeometry =
-    entity_archetype === 'living_relic' || tier === 'ancient'
+    entity_archetype === 'living_relic' || rank === 'ancient'
       ? pick(['sacred_symmetry', 'spiral_vortex', 'dominant_monolith'] as const, rng)
       : pick(COMPOSITION_GEOMETRIES, rng);
   const silhouette_anchor = pick(anchorPool, rng);
   const vibe =
-    tier === 'common_1'
+    !isSPlusRank(rank) && form === 1
       ? 'playful_bright'
       : pick(VIBE_TONES.filter((v) => v !== 'playful_bright'), rng);
 
@@ -883,7 +1004,7 @@ export function generateRandomMutation(
   const pose_archetype = pick(compatiblePosePool, rng);
   const anchor_form = pick(ANCHOR_FORMS_BY_SILHOUETTE[silhouette_anchor], rng);
   const expressionPool: readonly ExpressionStyle[] =
-    tier === 'common_1'
+    !isSPlusRank(rank) && form === 1
       ? ['gentle_dreamy', 'mischievous_smirk', 'fierce_battle']
       : EXPRESSION_STYLES;
   const expression = pick(expressionPool, rng);
@@ -972,6 +1093,8 @@ export function generateRandomMutation(
   const axes: PetDesignAxes = {
     element: pair.element,
     tier,
+    rank,
+    form,
     material: pair.material,
     entity_archetype,
     motion_rig,
