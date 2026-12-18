@@ -1526,11 +1526,7 @@ fn combinatorial_board_impact_shapes_and_rpg_multipliers_execute_deterministical
 fn rage_skill_deals_empowered_damage_without_mutating_board_cells() {
     let mut cfg = four_layer_fixture();
     // Even if a legacy config attaches a board_impact to Rage, the engine must ignore it and preserve every board gem.
-    if let Some(rage) = cfg
-        .side_rage_skills
-        .as_mut()
-        .and_then(|s| s[0].as_mut())
-    {
+    if let Some(rage) = cfg.side_rage_skills.as_mut().and_then(|s| s[0].as_mut()) {
         rage.board_impact = Some(BoardImpact {
             shape: BoardPatternShape::CrossPlus,
             anchor: BoardPatternAnchor::Center,
@@ -1543,7 +1539,7 @@ fn rage_skill_deals_empowered_damage_without_mutating_board_cells() {
     }
     let mut st = start(2026, &cfg);
     st.pets[0].rage = st.pets[0].stats.max_rage;
-    let board_before = st.board.clone();
+    let board_before = st.board;
     let hp_before = st.pets[1].hp;
 
     let res = apply_action(
