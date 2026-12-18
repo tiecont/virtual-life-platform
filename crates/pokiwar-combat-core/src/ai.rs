@@ -1,6 +1,6 @@
 use crate::{
-    CombatAction, CombatConfig, Cost, GemKind, LoadoutCardEffect, MatchCluster, MatchPhase,
-    MatchShape, MatchState, PetState, Side,
+    BoardImpact, CombatAction, CombatConfig, Cost, GemKind, LoadoutCardEffect, MatchCluster,
+    MatchPhase, MatchShape, MatchState, PetState, Side, TileHazard, UltimateRule,
     damage::{
         apply_attack_passives, cluster_damage, mitigated_damage, nova_damage, power_strike_damage,
         to_u32,
@@ -16,11 +16,24 @@ pub fn choose_ai_action(state: &MatchState, config: &CombatConfig) -> CombatActi
         for index in 0..config.card_slot_count(actor) {
             if let Some(card) = config.card_for(actor, index)
                 && check_card(state, index, &card).is_ok()
-                && effect_is_useful(state, config, card.cost, &card.effect)
+                && effect_is_useful(
+                    state,
+                    config,
+                    card.cost,
+                    &card.effect,
+                    card.modifiers.board_impact,
+                    card.ultimate_rule,
+                )
             {
+                let target_cell = card
+                    .ultimate_rule
+                    .filter(|rule| rule.is_targeted_board())
+                    .and(card.modifiers.board_impact)
+                    .map(|impact| state.board.best_target_cell(impact));
                 return CombatAction::UseCard {
                     actor,
                     slot_index: index as u8,
+                    target_cell,
                 };
             }
         }
@@ -35,6 +48,8 @@ pub fn choose_ai_action(state: &MatchState, config: &CombatConfig) -> CombatActi
                     ..Cost::default()
                 },
                 &rage_skill.effect,
+                rage_skill.board_impact,
+                None,
             )
         {
             return CombatAction::UseRageSkill { actor };
@@ -43,6 +58,11 @@ pub fn choose_ai_action(state: &MatchState, config: &CombatConfig) -> CombatActi
         let caster = state.pet(actor);
         let target = state.pet(actor.other());
         for (from, to) in state.board.legal_moves() {
+            if matches!(state.hazard_at(from), Some(TileHazard::Frozen { .. }))
+                || matches!(state.hazard_at(to), Some(TileHazard::Frozen { .. }))
+            {
+                continue;
+            }
             let board = state.board.try_swap(from, to).expect("the swap is legal");
             let score = score_swap(&board.find_matches(), actor, caster, target, config);
             if best.is_none_or(|(previous, _, _)| score > previous) {
@@ -65,11 +85,27 @@ fn effect_is_useful(
     config: &CombatConfig,
     cost: Cost,
     effect: &LoadoutCardEffect,
+    board_impact: Option<BoardImpact>,
+    ultimate_rule: Option<UltimateRule>,
 ) -> bool {
     let actor = state.active_side;
     let target_side = actor.other();
     let caster = state.pet(actor);
     let target = state.pet(target_side);
+    if let Some(rule) = ultimate_rule
+        && rule.is_domain_rule()
+    {
+        return caster.active_domain.is_none();
+    }
+    if board_impact.is_some()
+        && matches!(
+            effect,
+            LoadoutCardEffect::BoardSurge { .. } | LoadoutCardEffect::PowerStrike { .. }
+        )
+        && (caster.mana >= cost.mana || cost.rage >= 80)
+    {
+        return true;
+    }
     match *effect {
         LoadoutCardEffect::BoardSurge {
             base,
@@ -208,7 +244,27 @@ fn score_swap(
     let mut mana = 0;
     let mut rage = 0;
     let mut elemental = 0;
+    let mut domain_bonus = 0;
     for cluster in clusters {
+        if let Some(domain) = &caster.active_domain {
+            let matches_fav = match domain.rule {
+                UltimateRule::InnerQiStance {
+                    favored_gem,
+                    alt_gem,
+                    ..
+                }
+                | UltimateRule::RunicGemBounty {
+                    favored_gem,
+                    alt_gem,
+                    ..
+                } => cluster.gem == favored_gem || cluster.gem == alt_gem,
+                UltimateRule::AstralSeal { favored_gem, .. } => cluster.gem == favored_gem,
+                _ => false,
+            };
+            if matches_fav {
+                domain_bonus += (cluster.cells.len() as u64) * 55;
+            }
+        }
         shape = shape.max(match cluster.shape {
             MatchShape::Line3 => 0,
             MatchShape::Line4 => 380,
@@ -231,7 +287,7 @@ fn score_swap(
     }
     [
         shape,
-        damage,
+        damage + domain_bonus,
         shield.min(u64::from(caster.stats.max_shield - caster.shield)) * shield_weight,
         mana.min(u64::from(caster.stats.max_mana - caster.mana)) * mana_weight
             + rage.min(u64::from(caster.stats.max_rage - caster.rage)) * rage_weight

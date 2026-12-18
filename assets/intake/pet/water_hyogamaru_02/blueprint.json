@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_hyogamaru_02",
     "name": "Hyogamaru",
     "element": "water",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_2",
+      "tier": "A",
       "material": "crystalline",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "flowing_tail",
       "vibe": "mystic_ethereal",
       "has_wings": false,
-      "seed": "Sói băng giáp lam tinh thể với gai băng vĩnh cửu trên vai và đòn trảm hàn khí sắc lẹm."
+      "seed": "Sói băng giáp lam tinh thể với gai băng vĩnh cửu trên vai và đòn trảm hàn khí sắc lẹm.",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.92,
@@ -33,17 +35,20 @@
     "evolution": {
       "next_pet_id": "water_fubukirex_03",
       "min_level": 20,
-      "stone_cost": 35
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1450,
-      "atk": 74,
-      "def": 43,
-      "speed": 113,
-      "max_shield": 485,
+      "hp": 1493,
+      "atk": 79,
+      "def": 50,
+      "speed": 114,
+      "max_shield": 525,
       "crit_rate": 0.17
-    }
+    },
+    "rank": "A",
+    "form": 2,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -137,10 +142,10 @@
   },
   "skill_cards": [
     {
-      "id": "hyogamaru_glacier_rend",
-      "name": "Băng Hà Song Trảm",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "frost_fang_rage_02",
+      "name": "Hàn Khí Hoán Ngọc",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/water_hyogamaru_02/cards/hyogamaru_glacier_rend_art.png",
         "sha256": "11d2303b1a7329ab6df73af88b734ca310e3620ff1a229a0bc4818ad5b8dbf88",
@@ -152,7 +157,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Hyogamaru: Băng Hà Song Trảm.",
+      "description": "Lướt chéo qua bàn cờ để lại vết trảm hàn băng, thu gom ngọc Kiếm và đẩy cao tốc độ dứt điểm.",
       "execution_sequence": [
         {
           "step": 1,

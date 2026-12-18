@@ -17,7 +17,7 @@ export function useReferenceDeconstructor({
     attackStyle?: 'melee' | 'ranged';
   }) => void;
 }) {
-  const { session, setNotice } = useAdminSession();
+  const { session, adminFetch, setNotice } = useAdminSession();
 
   const [showDeconstructor, setShowDeconstructor] = useState(false);
   const [deconstructing, setDeconstructing] = useState(false);
@@ -56,12 +56,10 @@ export function useReferenceDeconstructor({
     setRefAnalysisMessage('');
     setSuggestedNewTraits([]);
     try {
-      const res = await fetch('/api/admin/pet-studio/deconstruct-reference', {
+      const res = await adminFetch('/api/admin/pet-studio/deconstruct-reference', {
         method: 'POST',
-        credentials: 'same-origin',
         headers: {
           'content-type': 'application/json',
-          'x-csrf-token': session.csrfToken,
         },
         body: JSON.stringify({
           imageBase64: refImageDataUrl,

@@ -10,6 +10,7 @@ import {
 import { checkMotionSources, performanceError, type Performance, RIG_JSON_PATH, validatePetLayerRig, type PetLayerRig, type RigRole } from '@aetheria/pet-layer-rig'
 import { CATALOG_PETS } from '../combat/catalog'
 import type { Element, Gem } from '../combat/wire'
+import type { DeliveryRuneMode, DeliverySignatureOverrides } from '../scene/delivery-fx/types'
 
 export interface ResolvedLayerRig {
   bodySha256?: string
@@ -31,6 +32,13 @@ export interface VfxMetadata {
   primary_color?: string
   secondary_color?: string
   backdrop_tint?: string
+  rune_mode?: DeliveryRuneMode
+  projectile_count?: number
+  ribbon_count?: number
+  mote_count?: number
+  primary_scale?: number
+  impact_spin?: number
+  dramatic_dim?: number
 }
 
 export interface ResolvedVfxAssets {
@@ -51,8 +59,12 @@ export interface ResolvedPetAssets {
   impactUrl?: string
   primaryUrl?: string
   runeUrl?: string
+  delivery?: string
+  vfxOverrides?: DeliverySignatureOverrides
+  boardStyle?: string
   backdropTint?: number
   accent?: number
+  secondaryAccent?: number
   source: AssetSourceTier
   version?: string
   spriteUrl?: string
@@ -158,6 +170,9 @@ function resolveFileUrl(
 
   if (r2PublicBaseUrl) {
     return withRevision(`${r2PublicBaseUrl}/${entry.r2_key}`, revision)
+  }
+  if (entry.r2_key.startsWith('bundles/')) {
+    return withRevision(`/api/catalog/media/${entry.r2_key}`, revision)
   }
   return withRevision(`/${entry.r2_key}`, revision)
 }
@@ -317,6 +332,54 @@ function extractPetMetadata(manifest?: AssetManifestV32): {
   }
 }
 
+const VALID_RUNE_MODES: ReadonlySet<DeliveryRuneMode> = new Set([
+  'floor',
+  'caster_target',
+  'vertical_shield',
+  'sky_mandala',
+  'eclipse',
+])
+
+function finiteNumberInRange(value: unknown, min: number, max: number): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max
+    ? value
+    : undefined
+}
+
+function parseVfxOverrides(meta: Record<string, unknown>): DeliverySignatureOverrides | undefined {
+  const rawRune = nonEmptyString(meta.rune_mode)
+  const runeMode =
+    rawRune && VALID_RUNE_MODES.has(rawRune as DeliveryRuneMode)
+      ? (rawRune as DeliveryRuneMode)
+      : undefined
+  const projectileCount = finiteNumberInRange(meta.projectile_count, 1, 16)
+  const ribbonCount = finiteNumberInRange(meta.ribbon_count, 1, 12)
+  const moteCount = finiteNumberInRange(meta.mote_count, 4, 64)
+  const primaryScale = finiteNumberInRange(meta.primary_scale, 120, 480)
+  const impactSpin = finiteNumberInRange(meta.impact_spin, 0, 3)
+  const dramaticDim = finiteNumberInRange(meta.dramatic_dim, 0, 0.85)
+  if (
+    runeMode === undefined &&
+    projectileCount === undefined &&
+    ribbonCount === undefined &&
+    moteCount === undefined &&
+    primaryScale === undefined &&
+    impactSpin === undefined &&
+    dramaticDim === undefined
+  ) {
+    return undefined
+  }
+  return {
+    runeMode,
+    projectileCount,
+    ribbonCount,
+    moteCount,
+    primaryScale,
+    impactSpin,
+    dramaticDim,
+  }
+}
+
 function extractVfxMetadata(manifest: AssetManifestV32): VfxMetadata {
   const payload = manifest.payload
   if (!isRecord(payload)) return {}
@@ -330,12 +393,17 @@ function extractVfxMetadata(manifest: AssetManifestV32): VfxMetadata {
     payload,
   ].filter((src): src is Record<string, unknown> => Boolean(src))
 
-  const pick = (field: keyof VfxMetadata): string | undefined => {
+  const pick = (field: 'delivery' | 'board_style' | 'primary_color' | 'secondary_color' | 'backdrop_tint'): string | undefined => {
     for (const src of sources) {
       const val = nonEmptyString(src[field])
       if (val) return val
     }
     return undefined
+  }
+  let overrides: DeliverySignatureOverrides | undefined
+  for (const src of sources) {
+    overrides = parseVfxOverrides(src)
+    if (overrides) break
   }
 
   return {
@@ -344,6 +412,13 @@ function extractVfxMetadata(manifest: AssetManifestV32): VfxMetadata {
     primary_color: pick('primary_color'),
     secondary_color: pick('secondary_color'),
     backdrop_tint: pick('backdrop_tint'),
+    ...(overrides?.runeMode ? { rune_mode: overrides.runeMode } : {}),
+    ...(overrides?.projectileCount !== undefined ? { projectile_count: overrides.projectileCount } : {}),
+    ...(overrides?.ribbonCount !== undefined ? { ribbon_count: overrides.ribbonCount } : {}),
+    ...(overrides?.moteCount !== undefined ? { mote_count: overrides.moteCount } : {}),
+    ...(overrides?.primaryScale !== undefined ? { primary_scale: overrides.primaryScale } : {}),
+    ...(overrides?.impactSpin !== undefined ? { impact_spin: overrides.impactSpin } : {}),
+    ...(overrides?.dramaticDim !== undefined ? { dramatic_dim: overrides.dramaticDim } : {}),
   }
 }
 
@@ -462,9 +537,44 @@ export class AssetManifestResolver {
 
     const active = record as unknown as ActiveAssetRecord
     const canonical = `${active.asset_type}:${active.asset_key.toLowerCase()}`
-    this.records.set(canonical, active)
-    for (const alias of extractAliases(active)) {
-      this.aliases.set(`${active.asset_type}:${alias}`, canonical)
+    const previous = this.records.get(canonical)
+    let stored = active
+    if (previous) {
+      const prevLocalUrls = isRecord(previous.active_manifest.payload?.local_urls)
+        ? previous.active_manifest.payload.local_urls
+        : null
+      const nextLocalUrls = isRecord(active.active_manifest.payload?.local_urls)
+        ? active.active_manifest.payload.local_urls
+        : null
+      if (
+        prevLocalUrls &&
+        !nextLocalUrls &&
+        (!this.r2PublicBaseUrl || previous.active_version === active.active_version)
+      ) {
+        const mergedLocalUrls: Record<string, string> = {}
+        for (const file of active.active_manifest.files) {
+          const url = prevLocalUrls[file.path]
+          if (typeof url === 'string' && url.length > 0) {
+            mergedLocalUrls[file.path] = url
+          }
+        }
+        if (Object.keys(mergedLocalUrls).length > 0) {
+          stored = {
+            ...active,
+            active_manifest: {
+              ...active.active_manifest,
+              payload: {
+                ...(isRecord(active.active_manifest.payload) ? active.active_manifest.payload : {}),
+                local_urls: mergedLocalUrls,
+              },
+            },
+          }
+        }
+      }
+    }
+    this.records.set(canonical, stored)
+    for (const alias of extractAliases(stored)) {
+      this.aliases.set(`${stored.asset_type}:${alias}`, canonical)
     }
   }
 
@@ -616,7 +726,12 @@ export class AssetManifestResolver {
         : undefined
 
       const runtimeMeta = m.payload?.runtime_meta
-      const profile = effect !== undefined ? effect : isRecord(runtimeMeta) && typeof runtimeMeta.vfx_profile === 'string' ? runtimeMeta.vfx_profile : undefined
+      const profile =
+        typeof effect === 'string' && effect.trim().length > 0
+          ? effect.trim()
+          : isRecord(runtimeMeta) && typeof runtimeMeta.vfx_profile === 'string'
+            ? runtimeMeta.vfx_profile
+            : undefined
       const fx = profile ? this.lookupRecord('vfx', profile)?.active_manifest : undefined
       const style = fx?.payload?.runtime_meta
       const colors = isRecord(style) && isRecord(style.metadata) ? style.metadata : {}
@@ -631,8 +746,12 @@ export class AssetManifestResolver {
           facing: isRecord(runtimeMeta) && runtimeMeta.native_facing === 'left' ? 'left' : 'right',
           skillArt: card && resolveConfiguredMediaUrl(m, card.path, this.r2PublicBaseUrl, this.revision),
           runeUrl: fx && resolveConfiguredMediaUrl(fx, 'board_rune.webp', this.r2PublicBaseUrl, this.revision),
+          delivery: nonEmptyString(colors.delivery),
+          vfxOverrides: parseVfxOverrides(colors),
+          boardStyle: nonEmptyString(colors.board_style),
           backdropTint: rgb(colors.backdrop_tint),
           accent: rgb(colors.primary_color),
+          secondaryAccent: rgb(colors.secondary_color),
           impactUrl: fx && resolveConfiguredMediaUrl(fx, 'impact.webp', this.r2PublicBaseUrl, this.revision),
           primaryUrl: fx && resolveConfiguredMediaUrl(fx, 'primary.webp', this.r2PublicBaseUrl, this.revision),
           spriteUrl,

@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_raijin_02/concept_raw.jpg",
+    "sha256": "dda83750c9de983927e81a7d82d751dd6afd92df1a1bd665ef8a7d0ad663a085",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_raijin_02/core_body_raw.png",
+    "sha256": "97ebb8a59c212af9dece836aaf62fe3e86f48544b0b6d725c2c70d3043b99511",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_raijin_02/card_art_raw.png",
+    "sha256": "74ab353ddb945d395db2b2012e5accf378058d371f869c249fbb18978204665b",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

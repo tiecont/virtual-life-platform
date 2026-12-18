@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Raijinar — Song Sét Trảm Phá VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "mecha",
+    "delivery": "aegis_cleave",
+    "board_style": "arc_circuit",
+    "primary_color": "#FFE52A",
+    "secondary_color": "#3BD9FF",
+    "backdrop_tint": "#10172A",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 258,
+    "impact_spin": 0.88,
+    "dramatic_dim": 0.08
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_raijin_02_arc_blade/primary.png",
+      "sha256": "5027e8498c03d3cc1b17e27ec3efdce63a13fd8f4d83758a8d53a0ecd11306f4",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_raijin_02_arc_blade/impact.png",
+      "sha256": "eaa8df5541d88a73243063212431eae42d343df4ac89970aea7a0c44abe6f6ba",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_raijin_02_arc_blade/board_rune.png",
+      "sha256": "21f4941c825162506c9bfb97051c653fb84cbdd64d98572b36315ec36abeecf1",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-a8b71381",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_raijin_02_arc_blade/v1.0.0-a8b71381/",
+    "last_published_at": "2026-12-18T05:10:51.800Z"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_cryosaphira_02_glacial_staff/primary.png",
+    "sha256": "1101ff8b7fdf6ec2bae61fde76b3da2bdfffa663f42de98d6cdef4fb1897ca8c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_cryosaphira_02_glacial_staff/impact.png",
+    "sha256": "36a734aaa748003085566040425e461effbd2b5c85048bf7c418882f554ad0b1",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_cryosaphira_02_glacial_staff/board_rune.png",
+    "sha256": "27d0005084baeb645fcb3b85af306051e5fff67d10f36cb879e0c81119d4ed94",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

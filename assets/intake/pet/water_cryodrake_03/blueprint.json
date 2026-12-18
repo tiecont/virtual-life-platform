@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "water_cryodrake_03",
+    "name": "Cryodrake",
+    "element": "water",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "B",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Long thú bốn chân với chỏm xanh, cặp giáp vây chữ V xanh ngọc mở dài, dấu X vàng nổi giữa ngực, vuốt trước như hai lưỡi băng, đuôi lá xanh. Giữ thế chồm thấp của ảnh và đủ chóp cánh. Vẽ lại sắc nét đúng Pet trong ảnh tha",
+      "rank": "B",
+      "form": 3
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Cryodrake từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1526,
+      "atk": 80,
+      "def": 50,
+      "speed": 115,
+      "max_shield": 537,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_cryodrake_03/concept_raw.png",
+      "sha256": "6becfe3e2dba7d8c3087159b57afb9c6904d09c8a2cfa246da9394788e8ad716",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_cryodrake_03/core_body_raw.png",
+      "sha256": "8f9c0b7d4e95fe0c1cd90a00bf6d5e609cf6ec6a17378207e61bbeea8f070c63",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_cryodrake_03/rig/5d6b0f7da09cba5bf437cf77d5ce9bda60e9a52c3f78b96b98ec65e9bf82f243/pet-rig.json",
+        "sha256": "5d6b0f7da09cba5bf437cf77d5ce9bda60e9a52c3f78b96b98ec65e9bf82f243"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_cryodrake_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_cryodrake_03/rig/8c576f02fcf6e65f3298707e6f3845b061429676deafdd3145c8d648a5dc2ee0/parts/tail.png",
+          "sha256": "8c576f02fcf6e65f3298707e6f3845b061429676deafdd3145c8d648a5dc2ee0"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_cryodrake_03/rig/39a79853c696c5dddd9651d7ae8db7f0a609eea894c103ffea5eeaac16456449/parts/body.png",
+          "sha256": "39a79853c696c5dddd9651d7ae8db7f0a609eea894c103ffea5eeaac16456449"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_cryodrake_03/rig/17b3cc5bf4b84961cbbbc37969fed586e0989f0292ce15143a805a2322a2dd0f/parts/head.png",
+          "sha256": "17b3cc5bf4b84961cbbbc37969fed586e0989f0292ce15143a805a2322a2dd0f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_cryodrake_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_cryodrake_03/rig/f384d1fabdc61af3d03da91e031dc252929ccb28b1cedf8470378d17e0f7016c/parts/front_fx.png",
+          "sha256": "f384d1fabdc61af3d03da91e031dc252929ccb28b1cedf8470378d17e0f7016c"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_water_cryodrake_03_cryo_fangs"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_cryodrake_03_cryo_fangs",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#B8F6FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "cryodrake_rage_03",
+      "name": "Băng Kiếm Tứ Phương",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/water_cryodrake_03/card_art_raw.png",
+        "sha256": "b5e2b69032eda856c22772f24ce78a00f11e8fa16b7218cb12f58f1363c1648f",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Cryodrake lao vuốt băng mở luồng sóng chữ thập khổng lồ nghiền nát bàn ngọc và tích trữ ngọc Kiếm.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_water_cryodrake_03_cryo_fangs",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_cryodrake_03_cryo_fangs",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-10ad601c",
+    "last_published_r2_prefix": "bundles/pet/water_cryodrake_03/v1.0.0-10ad601c/",
+    "last_published_at": "2026-12-17T09:06:34.581Z"
+  }
+}

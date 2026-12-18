@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Gildlance — Thánh Thương Phá Trận VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "lance_array",
+    "board_style": "royal_spear",
+    "primary_color": "#FBBF24",
+    "secondary_color": "#F8FAFC",
+    "backdrop_tint": "#1E170A",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 276,
+    "impact_spin": 0.8,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_aurumguard_02_royal_pike/primary.png",
+      "sha256": "cd6257ec8332ab86e0b608603659cb98bef1b48099a00ca96cc9399da4ecf3aa",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aurumguard_02_royal_pike/impact.png",
+      "sha256": "b7bd32e07db69fff21593579f075f352fc9d0ec0957684a2a7a8e3b651383a9a",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aurumguard_02_royal_pike/board_rune.png",
+      "sha256": "c8907b9becb8a39777002ffb72dbd92d863d3a707b3ab2ba98e2204a70d43aa5",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-fd1640d9",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_aurumguard_02_royal_pike/v1.0.0-fd1640d9/",
+    "last_published_at": "2026-12-17T09:04:14.118Z"
+  }
+}

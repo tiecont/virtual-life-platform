@@ -1,3 +1,4 @@
+pub mod commercial;
 pub mod world_boss;
 
 use std::sync::Arc;

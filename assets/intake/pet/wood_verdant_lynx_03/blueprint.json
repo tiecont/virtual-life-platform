@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_verdant_lynx_03",
     "name": "Morikami",
     "element": "wood",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_3",
+      "tier": "A",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "ancient_divine",
       "has_wings": false,
-      "seed": "Thú thần rừng cổ đại hai chân uy nghi, bờm lông trắng viền giáp vàng hoa văn mây, sừng vàng đôi kẹp mào lá xanh, hộ uyển vàng hai tay cuộn gió lục bảo, đuôi rậm xanh ngọc bích."
+      "seed": "Thú thần rừng cổ đại hai chân uy nghi, bờm lông trắng viền giáp vàng hoa văn mây, sừng vàng đôi kẹp mào lá xanh, hộ uyển vàng hai tay cuộn gió lục bảo, đuôi rậm xanh ngọc bích.",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1.04,
@@ -34,13 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1650,
-      "atk": 84,
-      "def": 48,
-      "speed": 119,
-      "max_shield": 535,
+      "hp": 1744,
+      "atk": 88,
+      "def": 58,
+      "speed": 120,
+      "max_shield": 613,
       "crit_rate": 0.18
-    }
+    },
+    "rank": "A",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "morikami_worldtree_storm",
-      "name": "Thế Giới Thụ Cuồng Phong",
-      "type": "active_card",
-      "rarity": "mega",
+      "id": "verdant_lynx_rage_03",
+      "name": "Cổ Thụ Chuyển Kiếm",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/wood_verdant_lynx_03/cards/morikami_worldtree_storm_art.png",
         "sha256": "2e3a81ba38f2d8ff5ba7817986fb299fdd0d49674c4a21a8de36d5d2c77e7240",
@@ -149,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Thẻ Ultimate của Morikami: kích nổ ngọc Ngũ Hành triệu hồi cuồng phong Thế Giới Thụ và gây Trúng Độc 30‰ trong 2 lượt.",
+      "description": "Cuộn xoáy gió lục bảo theo đường xoắn ốc trên bàn cờ, gom ngọc Ngũ Hành và giải phóng luồng chưởng phong.",
       "execution_sequence": [
         {
           "step": 1,

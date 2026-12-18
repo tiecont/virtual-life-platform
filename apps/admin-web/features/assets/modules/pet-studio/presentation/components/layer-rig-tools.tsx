@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPetLayerRig, validatePetLayerRig, type FlowPet, type PetArenaTier, type RigArchetype, type RigDraftBundle } from '@aetheria/pet-layer-rig';
+import { useAdminSession } from '../../../../../operations/modules/shell/presentation/admin-session-context';
 import type { StudioTab } from '../constants';
 import { FlowLayerIntake } from './flow-layer-intake';
 import { MotionEditor } from './motion-editor';
@@ -20,6 +21,7 @@ export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier
   hasSaved: boolean;
   onSave: (bundle: RigDraftBundle) => Promise<void>;
 }) {
+  const { adminFetch } = useAdminSession();
   const [bundle, setBundle] = useState<RigDraftBundle>(() => ({ rig: createPetLayerRig(catalogArchetype ?? (allowWings ? 'flyer' : 'walker')), parts: {} }));
   const [loadError, setLoadError] = useState('');
   const edited = useRef(false);
@@ -30,9 +32,8 @@ export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier
   useEffect(() => {
     if (!opened || !petKey || !hasSaved || edited.current) return;
     const controller = new AbortController();
-    void fetch('/api/admin/assets/pet/' + encodeURIComponent(petKey) + '/intake', {
+    void adminFetch('/api/admin/assets/pet/' + encodeURIComponent(petKey) + '/intake', {
       signal: controller.signal,
-      credentials: 'same-origin',
     }).then(async (response) => {
       const data = await response.json() as { rigBundle?: RigDraftBundle; message?: string };
       if (!response.ok) throw new Error(data.message ?? 'Không đọc được rig đã lưu');
@@ -45,7 +46,7 @@ export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier
       if (!controller.signal.aborted) setLoadError(error instanceof Error ? error.message : 'Không đọc được rig đã lưu');
     });
     return () => controller.abort();
-  }, [opened, petKey, hasSaved, catalogArchetype]);
+  }, [adminFetch, opened, petKey, hasSaved, catalogArchetype]);
 
   function edit(update: (current: RigDraftBundle) => RigDraftBundle) {
     edited.current = true;

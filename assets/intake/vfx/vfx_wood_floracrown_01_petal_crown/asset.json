@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Velvetin — Hương Thảo Toàn Nộ VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "organic",
+    "delivery": "petal_wisp",
+    "board_style": "royal_petal",
+    "primary_color": "#D47EFF",
+    "secondary_color": "#7CF59A",
+    "backdrop_tint": "#1B0D24",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 231,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_floracrown_01_petal_crown/primary.png",
+      "sha256": "006ff091e1577262a1339b93628741dddcad71b2285f7aa3bebec91d6ef19d36",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_floracrown_01_petal_crown/impact.png",
+      "sha256": "37fd0a05b10aaa4d4c65090933d3cf714b76201ad9cbfdcf476c76f23955c2ea",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_floracrown_01_petal_crown/board_rune.png",
+      "sha256": "8c3eb24e151e63b6be74dc3cf08cef64fe0916b8b36103c9e5008cfd043956de",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-d95791a9",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_floracrown_01_petal_crown/v1.0.0-d95791a9/",
+    "last_published_at": "2026-12-17T09:02:43.852Z"
+  }
+}

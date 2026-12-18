@@ -3,7 +3,7 @@ use std::{fmt, ops::Deref, path::Path};
 use pokiwar_combat_core::{CombatConfig, Side};
 pub use pokiwar_progression::{
     CardCatalogEntry, CardsFile, LoadoutCatalogEntry, LoadoutsFile, PassiveCatalogEntry,
-    PetCatalogEntry, PetTier, PetsFile, ProgressionCatalog, RageSkillCatalogEntry, RigArchetype,
+    PetCatalogEntry, PetRank, PetsFile, ProgressionCatalog, RageSkillCatalogEntry, RigArchetype,
     SkillsFile, default_catalog_dir,
 };
 
@@ -49,8 +49,8 @@ impl Catalog {
     }
 
     #[must_use]
-    pub fn pets_in_tier(&self, tier: PetTier) -> Vec<&PetCatalogEntry> {
-        self.0.pets_in_tier_order(tier)
+    pub fn pets_in_cohort(&self, rank: PetRank, form: u8) -> Vec<&PetCatalogEntry> {
+        self.0.pets_in_rank_form_order(rank, form)
     }
 
     pub fn build_duel_config(

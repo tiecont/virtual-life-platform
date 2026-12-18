@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Dusklunge — Huyền Thủy Phá Ảnh VFX",
+  "metadata": {
+    "element": "water",
+    "material": "organic",
+    "delivery": "maelstrom_veil",
+    "board_style": "dusk_ripple",
+    "primary_color": "#6D9EFF",
+    "secondary_color": "#C5A3FF",
+    "backdrop_tint": "#0C1126",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 252,
+    "impact_spin": 0.8,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_tempestlynx_02_dusk_pounce/primary.png",
+      "sha256": "d8b84d216dd16756cf987deec6d256bf8eee9a4d197927967ba878d24452c4c8",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_tempestlynx_02_dusk_pounce/impact.png",
+      "sha256": "d2868af9f157e1bba2bf46401a6f45138c08ba905f67a641316571840e2e1633",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_tempestlynx_02_dusk_pounce/board_rune.png",
+      "sha256": "b13bdcea43d0d59b44e4e10618bd18f7114469ec5163d7e501564a1649f56fd5",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-3616b8fd",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_tempestlynx_02_dusk_pounce/v1.0.0-3616b8fd/",
+    "last_published_at": "2026-12-17T09:03:11.603Z"
+  }
+}

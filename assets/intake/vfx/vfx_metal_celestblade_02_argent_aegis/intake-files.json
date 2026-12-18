@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_celestblade_02_argent_aegis/primary.png",
+    "sha256": "ecd3a5d56a88a03e2d27171511673f41d0add94287e08abae72826d1a3b9ce43",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_celestblade_02_argent_aegis/impact.png",
+    "sha256": "d19c93045bcf4ad8f999126be6c0baeb2ef7d386748e6303d821e389eaf7e7ad",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_celestblade_02_argent_aegis/board_rune.png",
+    "sha256": "670234502f1fc59678ad927e2ae2f6a3e3df3f919e64f6b1dc136d5245b77b66",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

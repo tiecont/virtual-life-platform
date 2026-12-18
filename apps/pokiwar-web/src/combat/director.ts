@@ -36,7 +36,13 @@ function cascadePlayback(groups: readonly Group[]) {
   let automaticCast = false
   for (const group of groups) {
     const event = group[0].event
-    if (event.type === 'rage_skill_triggered') automaticCast = true
+    if (
+      event.type === 'rage_skill_triggered' ||
+      event.type === 'card_cut_in_triggered' ||
+      event.type === 'domain_finisher_unleashed'
+    ) {
+      automaticCast = true
+    }
     if (automaticCast) {
       outro.push(group)
       continue

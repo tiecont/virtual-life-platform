@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_aetherwolf_02/concept_raw.jpg",
+    "sha256": "4899f7494a15f48c7e1ae8981aa05abe4e522c987e95bde75a190da9b61f1438",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_aetherwolf_02/core_body_raw.png",
+    "sha256": "f1c68796ce2246791a1f13bf56dcb63f1857067c3b3f1e2f4c534f854683c6e1",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_aetherwolf_02/card_art_raw.png",
+    "sha256": "1fb7f241b0a67b87b7d8efc4484221b20a3ca2281aeff9e6d6a8e27c4f522c9f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

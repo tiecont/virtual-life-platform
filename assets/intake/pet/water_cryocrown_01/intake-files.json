@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_cryocrown_01/concept_raw.jpg",
+    "sha256": "2545eb11689031d08489b21e6dc7baf284e916df3cdaa792f9a4b07def216979",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_cryocrown_01/core_body_raw.png",
+    "sha256": "c3e4fa84e65728308829dbae10212ac7fe1756cb5c805dc8f7a9c5d0cb6b3e8f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_cryocrown_01/card_art_raw.png",
+    "sha256": "df359dc13011d4a400e3b4f8f680148c778f79f53ffe8d485ce12fca81c285e7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

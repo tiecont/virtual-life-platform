@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_umbrahorn_03",
+    "name": "Umbrahorn",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "shadow_cloth",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "gothic_abyss"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "mischievous_dark",
+      "has_wings": false,
+      "seed": "Cho Pet này lên Dạng 3 nhé, trưởng thành mạnh mẽ hơn, đổi thế chiến đấu, giữ nguyên cách di chuyển. Giữ tinh linh tím một sừng bay lơ lửng không chân, tai dài, đuôi lụa, xích vàng và hai viên ngọc hồng. Tư thế vút lên, đ",
+      "rank": "A",
+      "form": 3
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Umbrahorn từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1784,
+      "atk": 89,
+      "def": 59,
+      "speed": 118,
+      "max_shield": 625,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_umbrahorn_03/concept_raw.jpg",
+      "sha256": "46024fc24460236a7e933302fe34bf5f03fe1612fe652849934983ea98f784eb",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_umbrahorn_03/core_body_raw.png",
+      "sha256": "fe5c50981719d236657540bc53e83100b4f87a7dfb6461372fa7f9ed252ba5b7",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_umbrahorn_03/rig/996e6d94d939dce140b9280821eff0b9b37aec598ffadb881c282b6b363fb879/pet-rig.json",
+        "sha256": "996e6d94d939dce140b9280821eff0b9b37aec598ffadb881c282b6b363fb879"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_umbrahorn_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_umbrahorn_03/rig/1d6b0bd4e9033aadec22751c7baa6483009db55a8fe4f6a77f81703bfe85bff1/parts/tail.png",
+          "sha256": "1d6b0bd4e9033aadec22751c7baa6483009db55a8fe4f6a77f81703bfe85bff1"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_umbrahorn_03/rig/91945b7ee24e632cadc3d0a9564be607ca0048f156616d8aee5f069845b1c4c6/parts/body.png",
+          "sha256": "91945b7ee24e632cadc3d0a9564be607ca0048f156616d8aee5f069845b1c4c6"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_umbrahorn_03/rig/eb41b247c42dfe244849ddb9eb8ea2f344ae4471aaec8270b45d793bd4d1f3d5/parts/head.png",
+          "sha256": "eb41b247c42dfe244849ddb9eb8ea2f344ae4471aaec8270b45d793bd4d1f3d5"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_umbrahorn_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_umbrahorn_03/rig/ef12f17f1a364b608b83983636200e1e166beb401bfb6298d225148f504ba712/parts/front_fx.png",
+          "sha256": "ef12f17f1a364b608b83983636200e1e166beb401bfb6298d225148f504ba712"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_earth_umbrahorn_03_umbra_collapse"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_earth_umbrahorn_03_umbra_collapse",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#F472B6",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "shadow_cloth"
+  },
+  "skill_cards": [
+    {
+      "id": "umbrahorn_rage_03",
+      "name": "Xiềng Hồn Vĩnh Cửu",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_umbrahorn_03/card_art_raw.png",
+        "sha256": "8825b2117102a9d5497ca3dbf6e78b5f6a7a7e816b6274e8638453bbd6a50916",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Siết chặt đôi vòng cầu vàng theo hình xoáy ốc trên bàn cờ, chuyển hóa ngọc thành Khiên và rút cạn sinh khí địch.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_earth_umbrahorn_03_umbra_collapse",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_umbrahorn_03_umbra_collapse",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-a78f0e28",
+    "last_published_r2_prefix": "bundles/pet/earth_umbrahorn_03/v1.0.0-a78f0e28/",
+    "last_published_at": "2026-12-17T09:09:29.554Z"
+  }
+}

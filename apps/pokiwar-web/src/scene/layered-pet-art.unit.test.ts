@@ -5,7 +5,7 @@ import { freshTiming } from '../combat/timing'
 import { loadLayerRigTextures } from './layered-pet-art'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 
-const spec: PetVisualSpec = { id: 'fire_hac_viem_dao_01', element: 'fire', tier: 'basic', rig_archetype: 'walker' }
+const spec: PetVisualSpec = { id: 'fire_hac_viem_dao_01', element: 'fire', rank: 'C', form: 1, rig_archetype: 'walker' }
 const content = createPetLayerRig('walker')
 const urls = Object.fromEntries(content.layers.map(({ role, file }) => [role, '/' + file]))
 const texture = new Texture({ source: new TextureSource({ width: content.width, height: content.height }) })

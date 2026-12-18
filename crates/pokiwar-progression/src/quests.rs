@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    catalog::{PetTier, ProgressionCatalog, StageKind},
+    catalog::{ProgressionCatalog, StageKind},
     error::ProgressionError,
     model::{ActivityCounters, PlayerProfile},
 };
@@ -150,7 +150,7 @@ const QUEST_DEFS: [QuestDef; 16] = [
         id: "ach_first_evolution",
         scope: QuestScope::Achievement,
         title: "Bước Tiến Hóa Đầu Tiên",
-        description: "Tiến hóa Linh Thú lên bậc S hoặc Mega.",
+        description: "Tiến hóa Linh Thú lên Dạng 2 hoặc Dạng 3.",
         target: 1,
         reward_beri: 1000,
         reward_spirit_essence: 0,
@@ -245,8 +245,8 @@ const QUEST_DEFS: [QuestDef; 16] = [
     QuestDef {
         id: "ach_mega_evolution_1",
         scope: QuestScope::Achievement,
-        title: "Thức Tỉnh Bậc Mega",
-        description: "Sở hữu ít nhất 1 Linh Thú tiến hóa bậc Mega.",
+        title: "Đỉnh Cao Tiến Hóa Dạng 3",
+        description: "Sở hữu ít nhất 1 Linh Thú đạt Dạng 3.",
         target: 1,
         reward_beri: 2200,
         reward_spirit_essence: 12,
@@ -388,11 +388,10 @@ fn quest_progress(
         }
         "ach_collect_3_pets" => profile.owned_pets.len() as u64,
         "ach_first_evolution" => {
-            let has_evolved_pet = profile.owned_pets.keys().any(|pet_id| {
-                catalog
-                    .pet(pet_id)
-                    .is_some_and(|pet| !pet.fixed_legendary && pet.tier != PetTier::Basic)
-            });
+            let has_evolved_pet = profile
+                .owned_pets
+                .keys()
+                .any(|pet_id| catalog.pet(pet_id).is_some_and(|pet| pet.form >= 2));
             if has_evolved_pet {
                 profile.activity.total_evolutions.max(1)
             } else {
@@ -429,11 +428,7 @@ fn quest_progress(
         "ach_mega_evolution_1" => profile
             .owned_pets
             .keys()
-            .filter(|pet_id| {
-                catalog
-                    .pet(pet_id)
-                    .is_some_and(|pet| !pet.fixed_legendary && pet.tier == PetTier::Mega)
-            })
+            .filter(|pet_id| catalog.pet(pet_id).is_some_and(|pet| pet.form == 3))
             .count() as u64,
         _ => 0,
     }

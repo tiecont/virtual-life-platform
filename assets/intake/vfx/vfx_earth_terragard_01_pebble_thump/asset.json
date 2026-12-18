@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Pebblet — Cự Thạch Nện Đất VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "ancient_stone",
+    "delivery": "crystal_claw",
+    "board_style": "jade_monolith",
+    "primary_color": "#34D399",
+    "secondary_color": "#FBBF24",
+    "backdrop_tint": "#0C1F17",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 231,
+    "impact_spin": 0.5,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_terragard_01_pebble_thump/primary.png",
+      "sha256": "e0386f0b75211e6bcc11947cd113417894f54c91c25d752a7a3a5bb29f1d398d",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_terragard_01_pebble_thump/impact.png",
+      "sha256": "007a70dde50f8a183d8e86cb4e72b5b188b47db42131e374dcd0a373a1c580ae",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_terragard_01_pebble_thump/board_rune.png",
+      "sha256": "8dc9a366c31701cb5447a7cbdea2747cad9bb5cfabde5f54ff48b62b89c6d93f",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-e4574f10",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_terragard_01_pebble_thump/v1.0.0-e4574f10/",
+    "last_published_at": "2026-12-17T09:03:51.403Z"
+  }
+}

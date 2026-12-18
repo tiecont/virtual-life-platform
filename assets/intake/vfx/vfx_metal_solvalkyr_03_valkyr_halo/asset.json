@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Solvalkyr — Thánh Quang Lăng Kính VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "crystal",
+    "delivery": "sovereign_core",
+    "board_style": "astral_prism",
+    "primary_color": "#FFE066",
+    "secondary_color": "#6CE5FF",
+    "backdrop_tint": "#121829",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 7,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 321,
+    "impact_spin": 1.1,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_solvalkyr_03_valkyr_halo/primary.png",
+      "sha256": "46d386728a2801103c061ae2c9b6ff58959886c9d7dc36001fadd63fd12d09de",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_solvalkyr_03_valkyr_halo/impact.png",
+      "sha256": "16fa1d86f685e0e6811390cbb10338d4d51187eccd87b7c04ce8a49ee264e349",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_solvalkyr_03_valkyr_halo/board_rune.png",
+      "sha256": "867f56d1e402db66e78bcd4602851a4130742eec5583929d033b24b2d01384a2",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-cbe61314",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_solvalkyr_03_valkyr_halo/v1.0.0-cbe61314/",
+    "last_published_at": "2026-12-17T09:02:31.871Z"
+  }
+}

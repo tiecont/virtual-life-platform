@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from 'node:util'
 import { readFile, writeFile, rename } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { validatePetBlueprintV33 } from '../../packages/asset-manifest-core/dist/index.js'
+import { isSPlusRank, validatePetBlueprintV33 } from '../../packages/asset-manifest-core/dist/index.js'
 
 // The Studio draft owns the card. A loadout must explicitly reserve that card
 // for its owner before the local compiler can change combat data.
@@ -10,18 +10,31 @@ export function compileUltimate(draft, pet, existing) {
   const check = validatePetBlueprintV33(draft)
   if (!check.valid) throw Error(check.errors.join('; '))
   const p = draft.pet
+  const isV34 = draft.schema_version === '3.4.0'
+  const rank = isV34 ? p.rank : p.tier
+  const form = isV34 ? p.form : null
+  const validEvolution = isV34
+    ? (form === 3 ? p.evolution === null : Boolean(p.evolution && typeof p.evolution === 'object'))
+    : p.evolution === null
+  const validProgression = isV34
+    ? p.progression_type === 'evolvable'
+    : p.progression_type === 'fixed_legendary'
+
   if (!pet?.studio_key || p.id !== pet.id || p.studio_key !== pet.studio_key ||
-      p.tier !== pet.rank || p.name !== pet.name || p.element !== pet.element ||
-      p.rig_archetype !== pet.rig_archetype || p.progression_type !== 'fixed_legendary' ||
-      p.progression_type !== pet.progression_type || p.evolution !== null || pet.form !== null ||
+      rank !== pet.rank || !isSPlusRank(String(rank)) ||
+      (isV34 && form !== pet.form) ||
+      p.name !== pet.name || p.element !== pet.element ||
+      p.rig_archetype !== pet.rig_archetype || !validProgression ||
+      p.progression_type !== pet.progression_type || !validEvolution ||
       p.base_stats.hp !== pet.max_hp || p.base_stats.atk !== pet.atk || p.base_stats.def !== pet.def ||
       draft.choreography.motion_rig !== p.design_axes?.motion_rig)
     throw Error(p.id + ': Studio identity, rank or stats disagree with combat')
   if (draft.skill_cards.length !== 1) throw Error(p.id + ': expected exactly one exclusive Ultimate')
   const {type, rarity, execution_sequence, ...card} = draft.skill_cards[0]
   if (type !== 'ultimate') throw Error(p.id + ': expected exactly one exclusive Ultimate')
-  if (rarity !== p.tier || card.id !== existing?.id || card.owner_pet_id !== p.id ||
-      card.pet_tier !== pet.tier || card.element !== pet.element || !card.description?.trim() ||
+  if (rarity !== rank || card.id !== existing?.id || card.owner_pet_id !== p.id ||
+      card.pet_rank !== pet.rank || card.pet_form !== pet.form ||
+      card.element !== pet.element || !card.description?.trim() ||
       !isDeepStrictEqual(execution_sequence, [{step:1,action:'PLAY_CARD_CUTIN'}]))
     throw Error(p.id + ': invalid Ultimate binding or extra action')
   return card

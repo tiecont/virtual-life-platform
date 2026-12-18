@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_seraphine_01_halo_spark/primary.png",
+    "sha256": "86d199c0b792cb2e9104ff049fd6b0e4aa2c4fdc35056cc21e769ffeb20c0c85",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_seraphine_01_halo_spark/impact.png",
+    "sha256": "37816dbe999251a107c21d4fcf13e1e5ad45060bdfd1ea28558ed26c47c3d986",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_seraphine_01_halo_spark/board_rune.png",
+    "sha256": "1ce83df52633edc37c2ec52b7f559eae8a9c74a929597334dda49c85b6e0be74",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

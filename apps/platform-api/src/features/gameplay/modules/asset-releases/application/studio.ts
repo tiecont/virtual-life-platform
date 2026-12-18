@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { POKIWAR_AUDIO_SLOTS } from '@aetheria/asset-manifest-core';
+import { PET_RANKS, POKIWAR_AUDIO_SLOTS } from '@aetheria/asset-manifest-core';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
@@ -193,7 +193,8 @@ export async function changeStudio(tx: PoolClient, actor: string, raw: unknown) 
             .min(1)
             .max(80)
             .regex(/^[^<>&]+$/),
-          tier: z.string(),
+          rank: z.enum(PET_RANKS),
+          form: z.union([z.literal(1), z.literal(2), z.literal(3)]),
           evolves_from: z.string().nullable(),
         }),
       ),
@@ -202,7 +203,7 @@ export async function changeStudio(tx: PoolClient, actor: string, raw: unknown) 
   const ids = new Set(pets.map((p) => p.id));
   if (
     Object.values(body.defaults).some((id) => !ids.has(id)) ||
-    !pets.some((p) => p.id === body.defaults.starter && p.tier === 'basic' && !p.evolves_from)
+    !pets.some((p) => p.id === body.defaults.starter && p.form === 1 && !p.evolves_from)
   )
     invalid('Invalid starting Pets');
   if (Object.keys(body.profiles).length !== ids.size || pets.some((p) => !body.profiles[p.id]))

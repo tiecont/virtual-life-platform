@@ -4,7 +4,7 @@ use pokiwar_combat_core::{
 };
 
 use crate::{
-    catalog::{ALL_ELEMENTS, OrbRewardKind, PetTier, ProgressionCatalog, StageKind, element_name},
+    catalog::{ALL_ELEMENTS, OrbRewardKind, PetRank, ProgressionCatalog, StageKind, element_name},
     error::ProgressionError,
     model::{
         BatchOrbOpenOutcome, CaptureOrbInventory, CardCraftOutcome, CardEquipOutcome,
@@ -14,6 +14,16 @@ use crate::{
     },
     rng::SplitMix64,
 };
+
+#[must_use]
+const fn scale_cost_u32(base: u32, mul_pm: u32) -> u32 {
+    ((base as u64 * mul_pm as u64 + 500) / 1000) as u32
+}
+
+#[must_use]
+const fn scale_cost_u64(base: u64, mul_pm: u32) -> u64 {
+    (base * mul_pm as u64 + 500) / 1000
+}
 
 pub const MAX_CARD_LEVEL: u8 = 5;
 
@@ -32,6 +42,9 @@ pub fn scale_card_for_level(card: &LoadoutCard, level: u8) -> LoadoutCard {
     };
 
     let mut scaled = card.clone();
+    if let Some(impact) = &mut scaled.board_impact {
+        impact.bonus_per_gem = scale_u16_capped(impact.bonus_per_gem, 100);
+    }
     match &mut scaled.effect {
         LoadoutCardEffect::PowerStrike { base, .. } => {
             *base = scale_u32(*base);
@@ -81,15 +94,22 @@ pub fn resolve_pet_combat_unit(
     ),
     ProgressionError,
 > {
+    let pet_entry = catalog
+        .pet(pet_id)
+        .ok_or_else(|| ProgressionError::PetNotFound(pet_id.to_string()))?;
     let owned_pet = profile
         .owned_pets
         .get(pet_id)
         .ok_or_else(|| ProgressionError::PetNotOwned(pet_id.to_string()))?;
-    let pet_config = catalog.effective_pet_config(pet_id, owned_pet.level)?;
+    let mut pet_config = catalog.effective_pet_config(pet_id, owned_pet.level)?;
+    crate::runes::apply_pet_build_bonuses(catalog, profile, owned_pet, &mut pet_config);
     let rage = catalog.rage_skill_for_pet(pet_id)?;
     let passive = catalog.passive_for_pet(pet_id)?;
 
-    let card = if let Some(equipped_id) = &owned_pet.equipped_card_id {
+    // SOP v3.4 Ultimate Unlock Gate: Sub-S (D..A) Pets never equip or fire Ultimate cards.
+    let card = if !pet_entry.rank.has_ultimate() {
+        None
+    } else if let Some(equipped_id) = &owned_pet.equipped_card_id {
         let owned_card = profile
             .owned_cards
             .get(equipped_id)
@@ -97,10 +117,26 @@ pub fn resolve_pet_combat_unit(
         let entry = catalog
             .card(equipped_id)
             .ok_or_else(|| ProgressionError::CardNotFound(equipped_id.clone()))?;
-        Some(scale_card_for_level(
-            &entry.to_loadout_card(),
-            owned_card.level,
-        ))
+        if entry.pet_rank != pet_entry.rank
+            || entry.pet_form != pet_entry.form
+            || entry
+                .owner_pet_id
+                .as_deref()
+                .is_some_and(|owner| owner != pet_id)
+        {
+            catalog.ultimate_card_for_pet(pet_id)?.map(|default_card| {
+                let level = profile
+                    .owned_cards
+                    .get(&default_card.id)
+                    .map_or(1, |c| c.level);
+                scale_card_for_level(&default_card, level)
+            })
+        } else {
+            Some(scale_card_for_level(
+                &entry.to_loadout_card(),
+                owned_card.level,
+            ))
+        }
     } else {
         catalog.ultimate_card_for_pet(pet_id)?.map(|default_card| {
             let level = profile
@@ -175,7 +211,7 @@ pub fn build_pve_match_config(
 }
 
 /// Grants a Pet to `profile` or converts a duplicate into evolution-line Pet Shards.
-fn grant_pet_or_shards(
+pub(crate) fn grant_pet_or_shards(
     catalog: &ProgressionCatalog,
     profile: &mut PlayerProfile,
     pet_id: &str,
@@ -188,7 +224,7 @@ fn grant_pet_or_shards(
         let shards = catalog
             .progression
             .duplicate_shard_conversion
-            .for_tier(pet.tier);
+            .for_rank(pet.rank);
         let entry = profile
             .pet_shards
             .entry(pet.evolution_line.clone())
@@ -207,6 +243,8 @@ fn grant_pet_or_shards(
                 level: 1,
                 exp: 0,
                 equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: std::collections::BTreeMap::new(),
             },
         );
         if profile.active_pet_id.is_none() {
@@ -400,7 +438,8 @@ pub fn level_up_pet(
     })
 }
 
-/// Evolves an owned Pet along `basic -> s -> mega` while preserving its level and EXP.
+/// Evolves an owned Pet along `Form 1 -> Form 2 -> Form 3` within its SAME rank while preserving
+/// level, EXP, star rank, runes, and squad slots. Scales costs by `rank_evolution_cost_pm[rank]`.
 pub fn evolve_pet(
     catalog: &ProgressionCatalog,
     profile: &mut PlayerProfile,
@@ -409,12 +448,6 @@ pub fn evolve_pet(
     let current_entry = catalog
         .pet(pet_id)
         .ok_or_else(|| ProgressionError::PetNotFound(pet_id.to_string()))?;
-    if current_entry.fixed_legendary {
-        return Err(ProgressionError::CannotEvolve {
-            pet_id: pet_id.to_string(),
-            reason: "fixed_legendary pets cannot evolve".to_string(),
-        });
-    }
     let owned = profile
         .owned_pets
         .get(pet_id)
@@ -424,20 +457,29 @@ pub fn evolve_pet(
             .next_evolution_pet(pet_id)
             .ok_or_else(|| ProgressionError::CannotEvolve {
                 pet_id: pet_id.to_string(),
-                reason: "pet is already at highest evolution tier".to_string(),
+                reason: "pet is already at highest evolution form".to_string(),
             })?;
+    if current_entry.rank != target_entry.rank {
+        return Err(ProgressionError::CannotEvolve {
+            pet_id: pet_id.to_string(),
+            reason: format!(
+                "evolution cannot cross ranks ({} -> {})",
+                current_entry.rank.as_str(),
+                target_entry.rank.as_str()
+            ),
+        });
+    }
     if profile.owned_pets.contains_key(&target_entry.id) {
         return Err(ProgressionError::PetAlreadyOwned(target_entry.id.clone()));
     }
 
     let recipe = catalog
-        .evolution_recipe(current_entry.tier, target_entry.tier)
+        .evolution_recipe(current_entry.form, target_entry.form)
         .ok_or_else(|| ProgressionError::CannotEvolve {
             pet_id: pet_id.to_string(),
             reason: format!(
-                "missing evolution recipe {}->{}",
-                current_entry.tier.as_str(),
-                target_entry.tier.as_str()
+                "missing evolution recipe form {}->{}",
+                current_entry.form, target_entry.form
             ),
         })?;
 
@@ -449,40 +491,47 @@ pub fn evolve_pet(
         });
     }
 
+    let mul_pm = catalog.rank_evolution_cost_pm(current_entry.rank);
+    let req_stones = scale_cost_u32(recipe.element_stones, mul_pm);
+    let req_spirit = scale_cost_u32(recipe.spirit_essence, mul_pm);
+    let req_soul = scale_cost_u32(recipe.guardian_soul, mul_pm);
+    let req_shards = scale_cost_u32(recipe.pet_shards, mul_pm);
+    let req_beri = scale_cost_u64(recipe.beri_cost, mul_pm);
+
     let stones_avail = profile.element_stone_count(current_entry.element);
-    if stones_avail < recipe.element_stones {
+    if stones_avail < req_stones {
         return Err(ProgressionError::InsufficientResources {
             resource: format!("element_stones_{}", element_name(current_entry.element)),
-            required: u64::from(recipe.element_stones),
+            required: u64::from(req_stones),
             available: u64::from(stones_avail),
         });
     }
-    if profile.spirit_essence < recipe.spirit_essence {
+    if profile.spirit_essence < req_spirit {
         return Err(ProgressionError::InsufficientResources {
             resource: "spirit_essence".to_string(),
-            required: u64::from(recipe.spirit_essence),
+            required: u64::from(req_spirit),
             available: u64::from(profile.spirit_essence),
         });
     }
-    if profile.guardian_soul < recipe.guardian_soul {
+    if profile.guardian_soul < req_soul {
         return Err(ProgressionError::InsufficientResources {
             resource: "guardian_soul".to_string(),
-            required: u64::from(recipe.guardian_soul),
+            required: u64::from(req_soul),
             available: u64::from(profile.guardian_soul),
         });
     }
     let shards_avail = profile.shard_count(&current_entry.evolution_line);
-    if shards_avail < recipe.pet_shards {
+    if shards_avail < req_shards {
         return Err(ProgressionError::InsufficientResources {
             resource: format!("pet_shards_{}", current_entry.evolution_line),
-            required: u64::from(recipe.pet_shards),
+            required: u64::from(req_shards),
             available: u64::from(shards_avail),
         });
     }
-    if profile.beri < recipe.beri_cost {
+    if profile.beri < req_beri {
         return Err(ProgressionError::InsufficientResources {
             resource: "beri".to_string(),
-            required: recipe.beri_cost,
+            required: req_beri,
             available: profile.beri,
         });
     }
@@ -490,30 +539,76 @@ pub fn evolve_pet(
     // All preconditions passed: apply deductions & transition atomically.
     profile
         .element_stones
-        .try_sub(current_entry.element, recipe.element_stones)?;
-    profile.spirit_essence -= recipe.spirit_essence;
-    profile.guardian_soul -= recipe.guardian_soul;
-    if recipe.pet_shards > 0 {
+        .try_sub(current_entry.element, req_stones)?;
+    profile.spirit_essence -= req_spirit;
+    profile.guardian_soul -= req_soul;
+    if req_shards > 0 {
         let entry = profile
             .pet_shards
             .get_mut(&current_entry.evolution_line)
             .expect("shards verified above");
-        *entry -= recipe.pet_shards;
+        *entry -= req_shards;
     }
-    profile.beri -= recipe.beri_cost;
+    profile.beri -= req_beri;
 
     let old_owned = profile
         .owned_pets
         .remove(pet_id)
         .expect("owned pet verified above");
     let level_preserved = old_owned.level;
+
+    // SOP v3.4 Ultimate handling: S+ Pets auto-grant & equip the target form's signature Ultimate
+    // (preserving previous card level if equipped); Sub-S Pets keep equipped_card_id = None.
+    let next_equipped_card_id = if target_entry.rank.is_s_plus() {
+        let prev_level = old_owned
+            .equipped_card_id
+            .as_deref()
+            .and_then(|cid| profile.owned_cards.get(cid))
+            .map(|c| c.level)
+            .or_else(|| {
+                catalog
+                    .loadout_for_pet(pet_id)
+                    .ok()
+                    .and_then(|l| l.ultimate_card_id.as_deref())
+                    .and_then(|cid| profile.owned_cards.get(cid))
+                    .map(|c| c.level)
+            })
+            .unwrap_or(1)
+            .clamp(1, MAX_CARD_LEVEL);
+        if let Some(target_card_id) = catalog
+            .loadout_for_pet(&target_entry.id)
+            .ok()
+            .and_then(|l| l.ultimate_card_id.clone())
+        {
+            profile
+                .owned_cards
+                .entry(target_card_id.clone())
+                .and_modify(|owned_card| {
+                    owned_card.level = owned_card.level.max(prev_level);
+                    owned_card.copies = owned_card.copies.max(1);
+                })
+                .or_insert(OwnedCard {
+                    card_id: target_card_id.clone(),
+                    level: prev_level,
+                    copies: 1,
+                });
+            Some(target_card_id)
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+
     profile.owned_pets.insert(
         target_entry.id.clone(),
         OwnedPet {
             pet_id: target_entry.id.clone(),
             level: level_preserved,
             exp: old_owned.exp,
-            equipped_card_id: old_owned.equipped_card_id,
+            equipped_card_id: next_equipped_card_id,
+            star_rank: old_owned.star_rank,
+            equipped_runes: old_owned.equipped_runes,
         },
     );
     if profile.active_pet_id.as_deref() == Some(pet_id) {
@@ -539,14 +634,15 @@ pub fn evolve_pet(
     Ok(EvolutionOutcome {
         from_pet_id: current_entry.id.clone(),
         to_pet_id: target_entry.id.clone(),
-        from_tier: current_entry.tier,
-        to_tier: target_entry.tier,
+        rank: current_entry.rank,
+        from_form: current_entry.form,
+        to_form: target_entry.form,
         level_preserved,
-        element_stones_spent: recipe.element_stones,
-        spirit_essence_spent: recipe.spirit_essence,
-        guardian_soul_spent: recipe.guardian_soul,
-        pet_shards_spent: recipe.pet_shards,
-        beri_spent: recipe.beri_cost,
+        element_stones_spent: req_stones,
+        spirit_essence_spent: req_spirit,
+        guardian_soul_spent: req_soul,
+        pet_shards_spent: req_shards,
+        beri_spent: req_beri,
     })
 }
 
@@ -600,20 +696,20 @@ pub fn open_capture_orb(
 
     let reward = match selected.reward_kind {
         OrbRewardKind::Pet => {
-            let tier = selected
-                .pet_tier
-                .expect("validated pet_tier present for pet reward");
-            let pool = catalog.pets_for_tier(tier);
+            let rank = selected
+                .pet_rank
+                .expect("validated pet_rank present for pet reward");
+            let pool = catalog.pets_for_rank_with_fallback(rank, 1);
             let idx = rng.next_range(pool.len() as u64) as usize;
             let chosen_pet = pool[idx];
             let grant = grant_pet_or_shards(catalog, profile, &chosen_pet.id)?;
             OrbRewardOutcome::Pet { grant }
         }
         OrbRewardKind::PetShard => {
-            let tier = selected
-                .pet_tier
-                .expect("validated pet_tier present for pet_shard reward");
-            let pool = catalog.pets_for_tier(tier);
+            let rank = selected
+                .pet_rank
+                .expect("validated pet_rank present for pet_shard reward");
+            let pool = catalog.pets_for_rank_with_fallback(rank, 1);
             let idx = rng.next_range(pool.len() as u64) as usize;
             let chosen_pet = pool[idx];
             *profile
@@ -718,18 +814,44 @@ pub fn open_capture_orbs_batch(
     })
 }
 
-/// Equips an owned Ultimate Card onto an owned Pet.
+/// Equips an owned Ultimate Card onto an owned S+ Pet (enforcing SOP v3.4 Ultimate Unlock Gate).
 pub fn equip_card(
     catalog: &ProgressionCatalog,
     profile: &mut PlayerProfile,
     pet_id: &str,
     card_id: &str,
 ) -> Result<CardEquipOutcome, ProgressionError> {
-    if catalog.pet(pet_id).is_none() {
-        return Err(ProgressionError::PetNotFound(pet_id.to_string()));
+    let pet_entry = catalog
+        .pet(pet_id)
+        .ok_or_else(|| ProgressionError::PetNotFound(pet_id.to_string()))?;
+    let card_entry = catalog
+        .card(card_id)
+        .ok_or_else(|| ProgressionError::CardNotFound(card_id.to_string()))?;
+    if !pet_entry.rank.has_ultimate() {
+        return Err(ProgressionError::InvalidOperation(format!(
+            "Pet '{}' (Hạng {}) chưa mở khóa Thẻ Ultimate — chỉ Pet Hạng S trở lên mới trang bị được",
+            pet_entry.name,
+            pet_entry.rank.as_str()
+        )));
     }
-    if catalog.card(card_id).is_none() {
-        return Err(ProgressionError::CardNotFound(card_id.to_string()));
+    if card_entry.pet_rank != pet_entry.rank || card_entry.pet_form != pet_entry.form {
+        return Err(ProgressionError::InvalidOperation(format!(
+            "Thẻ Ultimate '{}' ({} Dạng {}) không khớp với Pet '{}' ({} Dạng {})",
+            card_entry.id,
+            card_entry.pet_rank.as_str(),
+            card_entry.pet_form,
+            pet_entry.id,
+            pet_entry.rank.as_str(),
+            pet_entry.form
+        )));
+    }
+    if let Some(owner) = &card_entry.owner_pet_id
+        && owner != pet_id
+    {
+        return Err(ProgressionError::InvalidOperation(format!(
+            "Thẻ Ultimate '{}' thuộc độc quyền Pet '{}', không thể gắn cho '{}'",
+            card_entry.id, owner, pet_id
+        )));
     }
     if !profile.owned_cards.contains_key(card_id) {
         return Err(ProgressionError::CardNotOwned(card_id.to_string()));
@@ -844,9 +966,16 @@ pub fn craft_card(
         .card(card_id)
         .ok_or_else(|| ProgressionError::CardNotFound(card_id.to_string()))?;
     let element = card_entry.element.unwrap_or(Element::Metal);
-    let (beri_cost, stone_cost, spirit_cost, soul_cost) = match card_entry.pet_tier {
-        PetTier::Basic | PetTier::S => (400u64, 5u32, 3u32, 0u32),
-        PetTier::Mega => (1000u64, 12u32, 8u32, 2u32),
+    let (beri_cost, stone_cost, spirit_cost, soul_cost) = match card_entry.pet_rank {
+        PetRank::D | PetRank::C | PetRank::B | PetRank::A | PetRank::S => {
+            (400u64, 5u32, 3u32, 0u32)
+        }
+        PetRank::Legendary => (700u64, 8u32, 5u32, 1u32),
+        PetRank::Mega => (1000u64, 12u32, 8u32, 2u32),
+        PetRank::MegaS => (1400u64, 16u32, 11u32, 3u32),
+        PetRank::Galaxy => (1900u64, 20u32, 14u32, 4u32),
+        PetRank::Titan => (2500u64, 25u32, 18u32, 6u32),
+        PetRank::Ancient => (3200u64, 32u32, 24u32, 8u32),
     };
 
     let stones_avail = profile.element_stone_count(element);

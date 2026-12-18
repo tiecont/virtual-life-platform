@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_gouken_02",
     "name": "Gouken",
     "element": "fire",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_2",
+      "tier": "A",
       "material": "blazing_plasma",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "heavy_mantle",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Hỏa võ sĩ giáp đỏ sậm mang hộ giáp vai dung nham và nắm đấm liên hoàn rực tia lửa."
+      "seed": "Hỏa võ sĩ giáp đỏ sậm mang hộ giáp vai dung nham và nắm đấm liên hoàn rực tia lửa.",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.92,
@@ -34,17 +36,20 @@
     "evolution": {
       "next_pet_id": "fire_ryujinken_03",
       "min_level": 20,
-      "stone_cost": 35
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1415,
-      "atk": 79,
-      "def": 40,
-      "speed": 114,
-      "max_shield": 455,
+      "hp": 1522,
+      "atk": 80,
+      "def": 50,
+      "speed": 112,
+      "max_shield": 527,
       "crit_rate": 0.19
-    }
+    },
+    "rank": "A",
+    "form": 2,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +143,10 @@
   },
   "skill_cards": [
     {
-      "id": "gouken_crimson_combo",
-      "name": "Liên Hoàn Hỏa Quyền",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "blazing_monk_rage_02",
+      "name": "Xích Quyền Chuyển Ngọc",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/fire_gouken_02/cards/gouken_crimson_combo_art.png",
         "sha256": "1c80fd8cfd32ea50baf8b3befb7387181d71e6bdad12d6b51ac450ec848d9bea",
@@ -153,7 +158,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Gouken: Liên Hoàn Hỏa Quyền.",
+      "description": "Tung liên quyền hình mũi nanh hướng sang cánh địch, gom ngọc Nộ và thiêu đốt giáp kẻ thù.",
       "execution_sequence": [
         {
           "step": 1,

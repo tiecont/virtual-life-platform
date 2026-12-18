@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_eldrosia_03",
     "name": "Eldrosia",
     "element": "wood",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_3",
+      "tier": "B",
       "material": "living_flora",
       "entity_archetype": "elemental_cosmic",
       "motion_rig": "floating_hover",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "elemental_crown",
       "vibe": "ancient_divine",
       "has_wings": false,
-      "seed": "Nữ thần rừng thiêng đội vương miện lá vàng hoàng gia và trường bào cổ thụ phát sáng lục bảo."
+      "seed": "Nữ thần rừng thiêng đội vương miện lá vàng hoàng gia và trường bào cổ thụ phát sáng lục bảo.",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1.02,
@@ -34,13 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1750,
-      "atk": 84,
-      "def": 52,
+      "hp": 1546,
+      "atk": 79,
+      "def": 51,
       "speed": 115,
-      "max_shield": 575,
+      "max_shield": 548,
       "crit_rate": 0.17
-    }
+    },
+    "rank": "B",
+    "form": 3,
+    "rig_archetype": "flyer"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "eldrosia_canopy_sanctuary",
-      "name": "Thánh Vực Cổ Thụ",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "sylvan_spirit_rage_03",
+      "name": "Cổ Mộc Chuyển Kiếm",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/wood_eldrosia_03/cards/eldrosia_canopy_sanctuary_art.png",
         "sha256": "4afb3b3a725140e486ab96d5782c95c0c1212ae57983e504ee037ef5636ea163",
@@ -149,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Eldrosia: Thánh Vực Cổ Thụ.",
+      "description": "Tạo vòng xoáy lá sắc dọc viền bàn cờ, gom ngọc Mana và phóng bão lá ngọc lục bảo.",
       "execution_sequence": [
         {
           "step": 1,

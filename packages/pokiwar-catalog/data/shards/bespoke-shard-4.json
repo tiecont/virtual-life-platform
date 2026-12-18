@@ -1,0 +1,4726 @@
+{
+  "shard": 4,
+  "entries": [
+    {
+      "petId": "fire_homurao_01",
+      "evolutionLine": "homurao_line",
+      "formIndex": 1,
+      "visualAudit": "Chibi four-legged orange-red flame fox pup facing right; big smiling head with warm amber eyes, crimson spiral forehead flame mark, fluffy snow-white neck ruff with cyan cloud coils and three ice-blue diamond pendants, silver claws on four paws, rainbow iridescent flame fins erupting from both forelegs, and multi-tiered golden-yellow white-tipped flame tails fanning high on the upper-left.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.65,
+          0.49
+        ],
+        "chestCore": [
+          0.64,
+          0.67
+        ],
+        "weaponGrip": [
+          0.55,
+          0.78
+        ],
+        "weaponTip": [
+          0.62,
+          0.87
+        ],
+        "castEmitter": [
+          0.68,
+          0.44
+        ],
+        "tailTip": [
+          0.35,
+          0.17
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.32,
+        "windupLeanDeg": 12,
+        "strikeArcDeg": 24,
+        "leapHeightPx": 34,
+        "dashGapPx": 152,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#FF7E1A",
+          "secondaryColor": "#9C3CFF",
+          "coreColor": "#FFF6C4",
+          "salvoCount": 1,
+          "scaleMul": 0.82,
+          "spinSpeed": 1.1
+        },
+        "elemental": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#FF6A14",
+          "secondaryColor": "#1CE6C8",
+          "coreColor": "#FFF9D6",
+          "salvoCount": 2,
+          "scaleMul": 0.94,
+          "spinSpeed": 1.6
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FF5912",
+          "secondaryColor": "#B23EFF",
+          "coreColor": "#FFFCE6",
+          "salvoCount": 3,
+          "scaleMul": 1.08,
+          "spinSpeed": 2
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Ấn Xoáy Hỏa Hồ · Sơ Khởi",
+        "passiveDescVi": "Ấn lửa xoáy đỏ trên trán và chùm đuôi vàng trắng giúp Blazekit nhóm lửa ngũ sắc quanh vuốt bạc, tích tụ thêm sát thương Hỏa sau mỗi lượt đánh.",
+        "rageNameVi": "Vây Lửa Cầu Vồng · Sơ Kích",
+        "rageDescVi": "Blazekit bật nhảy tung vuốt bạc kéo theo vây lửa ngũ sắc xé hình chữ V trên bàn cờ, ưu tiên tụ ngọc Kiếm và gia cường Công.",
+        "rageBoardShape": "v_chevron",
+        "rageFocusGem": "sword",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "fire_homurao_02",
+      "evolutionLine": "homurao_line",
+      "formIndex": 2,
+      "visualAudit": "Agile crouched orange-red flame fox predator leaping forward-right on all fours; fierce sharp muzzle with glowing cyan eyes and crimson spiral crest, jagged white cheek ruff and ice-blue collar shards, golden spiral shoulder tattoos, towering iridescent cyan-violet-crimson flame fins rising off both forelegs, oversized faceted triple silver steel claws on extended front paw, and a massive curved golden-white flame tail arching across upper-left.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.67,
+          0.57
+        ],
+        "chestCore": [
+          0.6,
+          0.63
+        ],
+        "weaponGrip": [
+          0.55,
+          0.75
+        ],
+        "weaponTip": [
+          0.65,
+          0.89
+        ],
+        "castEmitter": [
+          0.68,
+          0.57
+        ],
+        "tailTip": [
+          0.6,
+          0.12
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.12,
+        "windupLeanDeg": 16,
+        "strikeArcDeg": 36,
+        "leapHeightPx": 48,
+        "dashGapPx": 146,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#FF6D1A",
+          "secondaryColor": "#8D3BFF",
+          "coreColor": "#FFF4BA",
+          "salvoCount": 2,
+          "scaleMul": 0.98,
+          "spinSpeed": 1.5
+        },
+        "elemental": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#FF5B14",
+          "secondaryColor": "#1DE6CC",
+          "coreColor": "#FFFBE0",
+          "salvoCount": 3,
+          "scaleMul": 1.14,
+          "spinSpeed": 2.1
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FF4C12",
+          "secondaryColor": "#A538FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.28,
+          "spinSpeed": 2.6
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Vây Lửa Ngũ Sắc · Thức Tỉnh",
+        "passiveDescVi": "Hoa văn xoáy lửa vàng trên vai và cặp vây lửa ngũ sắc rực cháy khi Pyretails xung kích, giúp mỗi đòn cào bạc tăng tốc nạp Nộ và chí mạng.",
+        "rageNameVi": "Tam Tầng Hỏa Trảo",
+        "rageDescVi": "Pyretails vung cặp móng thép bạc cùng đuôi lửa khổng lồ càn quét cụm ngọc tấn công theo hình mũi nanh, thiêu rụi phòng thủ đối phương.",
+        "rageBoardShape": "caret_fang",
+        "rageFocusGem": "sword",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "solar_phoenix_wings",
+        "trajectory": "zigzag_phantom_blitz",
+        "primaryColor": "#FF6814",
+        "secondaryColor": "#1CE4D0",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.46,
+        "spinSpeed": 3.2,
+        "skyBackdropTint": "#2A1014",
+        "atmosphereKind": "molten_hellfire_rift",
+        "climaxMotif": "solar_phoenix_wings",
+        "quakeMul": 1.38
+      }
+    },
+    {
+      "petId": "fire_homurao_03",
+      "evolutionLine": "homurao_line",
+      "formIndex": 3,
+      "visualAudit": "Ferocious mega orange-red flame beast sovereign pouncing forward-right with roaring fanged jaws and blazing cyan eyes; crimson spiral mark on forehead, huge billowing snow-white mane over cyan cloud coils and three ice-blue chest crystals, glowing golden sun-swirl shoulder mark, giant triple silver steel claws lunging down-right, vivid cyan-violet-gold rainbow flame fins on forearms, and five massive multi-tiered golden-white flame tails spreading behind.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.7,
+          0.54
+        ],
+        "chestCore": [
+          0.63,
+          0.65
+        ],
+        "weaponGrip": [
+          0.57,
+          0.74
+        ],
+        "weaponTip": [
+          0.66,
+          0.89
+        ],
+        "castEmitter": [
+          0.7,
+          0.6
+        ],
+        "tailTip": [
+          0.55,
+          0.11
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 0.94,
+        "windupLeanDeg": 18,
+        "strikeArcDeg": 44,
+        "leapHeightPx": 60,
+        "dashGapPx": 140,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#FF5E14",
+          "secondaryColor": "#1DE4CE",
+          "coreColor": "#FFF9D1",
+          "salvoCount": 3,
+          "scaleMul": 1.14,
+          "spinSpeed": 1.9
+        },
+        "elemental": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#FF4D12",
+          "secondaryColor": "#9C36FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.32,
+          "spinSpeed": 2.5
+        },
+        "rage": {
+          "motif": "solar_phoenix_wings",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#FF3D0D",
+          "secondaryColor": "#20E8D4",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.48,
+          "spinSpeed": 3
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Viêm Vương Bạch Bờm · Tối Thượng",
+        "passiveDescVi": "Bờm tuyết trắng tung bay cùng năm tầng đuôi lửa vàng giúp Homurao bùng nổ sát thương Ngũ Hành và thiêu đốt kẻ thù mỗi khi xuất chiêu.",
+        "rageNameVi": "Liệt Diễm Bát Phương Vĩ",
+        "rageDescVi": "Homurao gầm vang quét năm tầng đuôi lửa cùng vây cầu vồng bùng nổ hình sao tám cánh, tiêu hủy ngọc Hệ và bạo phát hỏa lực.",
+        "rageBoardShape": "starburst8",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "solar_phoenix_wings",
+        "trajectory": "multi_fan_salvo",
+        "primaryColor": "#FF5212",
+        "secondaryColor": "#A436FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 10,
+        "scaleMul": 1.72,
+        "spinSpeed": 3.8,
+        "skyBackdropTint": "#290D16",
+        "atmosphereKind": "molten_hellfire_rift",
+        "climaxMotif": "solar_phoenix_wings",
+        "quakeMul": 1.82
+      }
+    },
+    {
+      "petId": "earth_tempusarcan_01",
+      "evolutionLine": "tempusarcan_line",
+      "formIndex": 1,
+      "visualAudit": "Chibi legless floating phantom jester facing front; big smiling white clown face with sparkling crimson eyes, red round nose, and cyan diamond cheek marks, stitched dark-purple hood with drooping purple-gold striped left tail tipped by a gold crystal and blue-checkered right tail with gold bell, crimson bell-trimmed tunic, oversized clawed white cuffed hands, swirling purple phantom smoke tail below, and four translucent ice-blue spade daggers hovering around its hands with the upper-right dagger cleanly detached.",
+      "rig": {
+        "stance": "floating_spirit",
+        "facingInArt": "front",
+        "headAnchor": [
+          0.57,
+          0.4
+        ],
+        "chestCore": [
+          0.56,
+          0.63
+        ],
+        "weaponGrip": [
+          0.74,
+          0.66
+        ],
+        "weaponTip": [
+          0.85,
+          0.5
+        ],
+        "castEmitter": [
+          0.77,
+          0.45
+        ],
+        "tailTip": [
+          0.49,
+          0.94
+        ],
+        "detachedParts": [
+          {
+            "id": "crystal_spade_dagger",
+            "box": [
+              0.72,
+              0.35,
+              0.82,
+              0.54
+            ],
+            "anchor": [
+              0.77,
+              0.45
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0.4
+          }
+        ],
+        "idleHoverPx": 16,
+        "idleBreathHz": 1.18,
+        "windupLeanDeg": -10,
+        "strikeArcDeg": 24,
+        "leapHeightPx": 24,
+        "dashGapPx": 230,
+        "weaponSpinDeg": 180
+      },
+      "vfx": {
+        "basic": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#A259FF",
+          "secondaryColor": "#59D2FF",
+          "coreColor": "#FFF3B0",
+          "salvoCount": 2,
+          "scaleMul": 0.84,
+          "spinSpeed": 3.2
+        },
+        "elemental": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "clockwork_card_arena",
+          "primaryColor": "#9448FF",
+          "secondaryColor": "#4CC9FF",
+          "coreColor": "#FFF8CC",
+          "salvoCount": 3,
+          "scaleMul": 0.96,
+          "spinSpeed": 4.2
+        },
+        "rage": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "clockwork_card_arena",
+          "primaryColor": "#873BFF",
+          "secondaryColor": "#5CE0FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 5.2
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Chuông Hề Ma Khói · Sơ Khởi",
+        "passiveDescVi": "Đuôi khói tím lơ lửng và bốn đoản kiếm pha lê quay quanh tay giúp Ticklet hấp thụ thêm Mana mỗi lượt để tung ảo thuật.",
+        "rageNameVi": "Pha Lê Đoản Đao · Sơ Kích",
+        "rageDescVi": "Ticklet cười vang phóng quạt đoản đao pha lê khắc hình bích cắt chéo chữ X trên bàn cờ, gom ngọc Mana và tăng Công.",
+        "rageBoardShape": "x_slash",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "earth_tempusarcan_02",
+      "evolutionLine": "tempusarcan_line",
+      "formIndex": 2,
+      "visualAudit": "Sinister legless floating phantom jester facing right; pale clown mask with glowing red eyes, sharp fanged grin, red nose, and cyan triangular face paint, stitched purple jester hood with drooping purple-gold striped tail and blue-checkered belled tail, ruffled crimson-gold collar and belled coat, swirling purple ghost smoke tail below, and three completely detached glowing ice-blue crystal spade daggers hovering in a fan above his raised left hand.",
+      "rig": {
+        "stance": "floating_spirit",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.55,
+          0.31
+        ],
+        "chestCore": [
+          0.51,
+          0.53
+        ],
+        "weaponGrip": [
+          0.75,
+          0.47
+        ],
+        "weaponTip": [
+          0.79,
+          0.23
+        ],
+        "castEmitter": [
+          0.77,
+          0.35
+        ],
+        "tailTip": [
+          0.49,
+          0.94
+        ],
+        "detachedParts": [
+          {
+            "id": "crystal_dagger_left",
+            "box": [
+              0.68,
+              0.29,
+              0.74,
+              0.43
+            ],
+            "anchor": [
+              0.71,
+              0.36
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "crystal_dagger_center",
+            "box": [
+              0.73,
+              0.21,
+              0.81,
+              0.39
+            ],
+            "anchor": [
+              0.77,
+              0.3
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 2.1
+          },
+          {
+            "id": "crystal_dagger_right",
+            "box": [
+              0.77,
+              0.32,
+              0.88,
+              0.43
+            ],
+            "anchor": [
+              0.82,
+              0.37
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 4.2
+          }
+        ],
+        "idleHoverPx": 20,
+        "idleBreathHz": 1.04,
+        "windupLeanDeg": -12,
+        "strikeArcDeg": 30,
+        "leapHeightPx": 28,
+        "dashGapPx": 240,
+        "weaponSpinDeg": 240
+      },
+      "vfx": {
+        "basic": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#9B4DFF",
+          "secondaryColor": "#52D1FF",
+          "coreColor": "#FFE680",
+          "salvoCount": 3,
+          "scaleMul": 1,
+          "spinSpeed": 4
+        },
+        "elemental": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "clockwork_card_arena",
+          "primaryColor": "#8C3DFF",
+          "secondaryColor": "#45CAFF",
+          "coreColor": "#FFF4B8",
+          "salvoCount": 4,
+          "scaleMul": 1.15,
+          "spinSpeed": 5.2
+        },
+        "rage": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "clockwork_card_arena",
+          "primaryColor": "#7B2CFF",
+          "secondaryColor": "#5CE2FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.3,
+          "spinSpeed": 6.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Tam Bích Ma Kiếm · Thức Tỉnh",
+        "passiveDescVi": "Ba thanh đoản kiếm pha lê lơ lửng trên bàn tay găng tím xoay tròn theo nhịp đồng hồ, gia tăng sát thương chí mạng và hiệu suất Mana cho Chronojest.",
+        "rageNameVi": "Ma Hề Loạn Trận",
+        "rageDescVi": "Chronojest vẩy tay phóng loạt đoản đao bích xuyên qua lưới bàn cờ dạng bàn cờ ô vuông, đánh dấu và phá ngọc Mana đối phương.",
+        "rageBoardShape": "checker_web",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "crystal_tarot_cards",
+        "trajectory": "clockwork_card_arena",
+        "primaryColor": "#9845FF",
+        "secondaryColor": "#52D9FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.5,
+        "spinSpeed": 7.6,
+        "skyBackdropTint": "#1A0E2E",
+        "atmosphereKind": "clockwork_chronosphere",
+        "climaxMotif": "crystal_tarot_cards",
+        "quakeMul": 1.42
+      }
+    },
+    {
+      "petId": "earth_tempusarcan_03",
+      "evolutionLine": "tempusarcan_line",
+      "formIndex": 3,
+      "visualAudit": "Grand legless clockwork-crowned phantom jester sovereign facing front; miniature golden clock-face crown atop stitched purple-gold striped and blue-checkered jester hood, glowing cyan-white eyes and wicked red grin, tiered crimson-gold ruffled collar and epaulettes over swirling purple ghost vortex, grinning floating purple mini-jester ghost companion with red eyes hovering upper-right, and an illuminated arc of eight translucent ice-blue crystal playing-tarot cards fanned between both gloved hands.",
+      "rig": {
+        "stance": "companion_summoner",
+        "facingInArt": "front",
+        "headAnchor": [
+          0.49,
+          0.28
+        ],
+        "chestCore": [
+          0.5,
+          0.48
+        ],
+        "weaponGrip": [
+          0.8,
+          0.36
+        ],
+        "weaponTip": [
+          0.78,
+          0.25
+        ],
+        "castEmitter": [
+          0.55,
+          0.54
+        ],
+        "tailTip": [
+          0.48,
+          0.94
+        ],
+        "detachedParts": [
+          {
+            "id": "mini_jester_companion",
+            "box": [
+              0.62,
+              0.08,
+              0.8,
+              0.33
+            ],
+            "anchor": [
+              0.71,
+              0.17
+            ],
+            "behavior": "hover_companion",
+            "phaseOffset": 0
+          },
+          {
+            "id": "top_tarot_card",
+            "box": [
+              0.73,
+              0.22,
+              0.82,
+              0.31
+            ],
+            "anchor": [
+              0.77,
+              0.26
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 1.9
+          }
+        ],
+        "idleHoverPx": 24,
+        "idleBreathHz": 0.9,
+        "windupLeanDeg": -14,
+        "strikeArcDeg": 36,
+        "leapHeightPx": 34,
+        "dashGapPx": 256,
+        "weaponSpinDeg": 360
+      },
+      "vfx": {
+        "basic": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#9C4DFF",
+          "secondaryColor": "#5CE1FF",
+          "coreColor": "#FFE98A",
+          "salvoCount": 4,
+          "scaleMul": 1.15,
+          "spinSpeed": 5
+        },
+        "elemental": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "clockwork_card_arena",
+          "primaryColor": "#8936FF",
+          "secondaryColor": "#45D4FF",
+          "coreColor": "#FFF8D6",
+          "salvoCount": 6,
+          "scaleMul": 1.32,
+          "spinSpeed": 6.5
+        },
+        "rage": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "clockwork_card_arena",
+          "primaryColor": "#7B24FF",
+          "secondaryColor": "#59E6FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.48,
+          "spinSpeed": 8
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Vương Miện Đồng Hồ · Tối Thượng",
+        "passiveDescVi": "Vương miện đồng hồ vàng cùng linh hồn tiểu hề ma mắt đỏ đồng hành xoay vòng tám lá bài pha lê, khuếch đại Mana và uy lực kỹ năng của Tempusarcan.",
+        "rageNameVi": "Bát Quái Pha Lê Bài Trận",
+        "rageDescVi": "Tempusarcan vung hai tay trải vòng tám lá bài Tarot pha lê khóa chặt bốn góc bàn cờ, khuếch đại sức đánh theo lượng ngọc Mana.",
+        "rageBoardShape": "corner_sigils",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "crystal_tarot_cards",
+        "trajectory": "clockwork_card_arena",
+        "primaryColor": "#9B44FF",
+        "secondaryColor": "#5CE6FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.76,
+        "spinSpeed": 10.5,
+        "skyBackdropTint": "#160A2B",
+        "atmosphereKind": "clockwork_chronosphere",
+        "climaxMotif": "crystal_tarot_cards",
+        "quakeMul": 1.85
+      }
+    },
+    {
+      "petId": "wood_verdantron_01",
+      "evolutionLine": "verdantron_line",
+      "formIndex": 1,
+      "visualAudit": "Chibi emerald-green bipedal mecha robot angled front-right; round lime-accented helmet crowned with a single faceted cyan crystal crest, matte-black visor with big determined ruby-red eyes, glowing hexagonal emerald-cyan diamond core crystal on chest, compact white articulated mechanical fists with left punch extended forward, and triple white claw toes.",
+      "rig": {
+        "stance": "biped_brawler",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.49,
+          0.4
+        ],
+        "chestCore": [
+          0.46,
+          0.62
+        ],
+        "weaponGrip": [
+          0.69,
+          0.62
+        ],
+        "weaponTip": [
+          0.73,
+          0.61
+        ],
+        "castEmitter": [
+          0.46,
+          0.62
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.08,
+        "windupLeanDeg": 12,
+        "strikeArcDeg": 24,
+        "leapHeightPx": 22,
+        "dashGapPx": 154,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#4CE052",
+          "secondaryColor": "#35C8FF",
+          "coreColor": "#D9FFE0",
+          "salvoCount": 1,
+          "scaleMul": 0.84,
+          "spinSpeed": 0.8
+        },
+        "elemental": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#3DD648",
+          "secondaryColor": "#2AC0FF",
+          "coreColor": "#EBFFEF",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 1.2
+        },
+        "rage": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#32E344",
+          "secondaryColor": "#3BD4FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 1.6
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Lõi Ngọc Sinh Cơ · Sơ Khởi",
+        "passiveDescVi": "Tinh thể lục giác xanh ngọc giữa ngực Sproutbot chuyển hóa năng lượng Mộc thành lớp Khiên cơ giới vững chắc đầu mỗi lượt.",
+        "rageNameVi": "Thiết Quyền Lục Mạch · Sơ Kích",
+        "rageDescVi": "Sproutbot nện nắm đấm cơ giới làm nứt khối vuông trung tâm bàn cờ, gom ngọc Hệ để kích nổ năng lượng lõi.",
+        "rageBoardShape": "square_crater",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "wood_verdantron_02",
+      "evolutionLine": "verdantron_line",
+      "formIndex": 2,
+      "visualAudit": "Tall angular emerald-and-obsidian bipedal combat mecha facing right; spiky cyan crystal helm crest shading white faceplate with crimson eye, dark charcoal shoulder and shin armor etched with glowing neon-green hexagonal circuit veins, glowing emerald diamond chest reactor, dual hexagonal shield plates on right forearm, giant three-clawed mechanical left hand with dual armored guards, cyan crystal knee spurs, and triple white claw feet.",
+      "rig": {
+        "stance": "biped_brawler",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.51,
+          0.32
+        ],
+        "chestCore": [
+          0.48,
+          0.41
+        ],
+        "weaponGrip": [
+          0.71,
+          0.45
+        ],
+        "weaponTip": [
+          0.79,
+          0.42
+        ],
+        "castEmitter": [
+          0.48,
+          0.41
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 0.88,
+        "windupLeanDeg": 15,
+        "strikeArcDeg": 34,
+        "leapHeightPx": 26,
+        "dashGapPx": 150,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#4BE84D",
+          "secondaryColor": "#2DC3FF",
+          "coreColor": "#E2FFE8",
+          "salvoCount": 2,
+          "scaleMul": 1,
+          "spinSpeed": 1.1
+        },
+        "elemental": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#3CE046",
+          "secondaryColor": "#29D1FF",
+          "coreColor": "#F0FFF4",
+          "salvoCount": 3,
+          "scaleMul": 1.15,
+          "spinSpeed": 1.6
+        },
+        "rage": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#2EE848",
+          "secondaryColor": "#38DEFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.32,
+          "spinSpeed": 2
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Mạch Lục Giác Hắc Giáp · Thức Tỉnh",
+        "passiveDescVi": "Hệ thống mạch lục giác phát sáng trên cặp khiên giáp đen giúp Viridmech gia cố Thủ và tích tụ năng lượng pha lê lam cho từng đòn đánh.",
+        "rageNameVi": "Mộc Cơ Phá Giáp Trảo",
+        "rageDescVi": "Viridmech gồng trảo cơ giới ba móng đập mạnh tạo địa chấn hình thoi trên bàn cờ, hút năng lượng ngọc Hệ để nâng uy lực.",
+        "rageBoardShape": "diamond_burst",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "mecha_pincer_railgun",
+        "trajectory": "escalating_cannon_barrage",
+        "primaryColor": "#44EE4E",
+        "secondaryColor": "#2DD4FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.52,
+        "spinSpeed": 2.4,
+        "skyBackdropTint": "#0D241C",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "mecha_pincer_railgun",
+        "quakeMul": 1.48
+      }
+    },
+    {
+      "petId": "wood_verdantron_03",
+      "evolutionLine": "verdantron_line",
+      "formIndex": 3,
+      "visualAudit": "Massive wide-stance emerald-and-obsidian colossus mecha facing front; multi-layered black shoulder wings etched with neon-green hexagonal circuits and topped with sharp cyan crystal spires, horned emerald-cyan helm with green forehead diamond and crimson eyes, bright diamond chest reactor, both heavy gauntlets clenched forward armed with twin razor cyan crystal claw-blades, and cyan crystal spurs along armored greaves above triple silver claw feet.",
+      "rig": {
+        "stance": "biped_brawler",
+        "facingInArt": "front",
+        "headAnchor": [
+          0.49,
+          0.31
+        ],
+        "chestCore": [
+          0.46,
+          0.4
+        ],
+        "weaponGrip": [
+          0.77,
+          0.44
+        ],
+        "weaponTip": [
+          0.89,
+          0.41
+        ],
+        "castEmitter": [
+          0.46,
+          0.4
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 0.74,
+        "windupLeanDeg": 16,
+        "strikeArcDeg": 44,
+        "leapHeightPx": 28,
+        "dashGapPx": 146,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#44ED53",
+          "secondaryColor": "#32D4FF",
+          "coreColor": "#EDFFF0",
+          "salvoCount": 3,
+          "scaleMul": 1.16,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#35E64B",
+          "secondaryColor": "#28CCFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 2
+        },
+        "rage": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#2CEB48",
+          "secondaryColor": "#38E0FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.52,
+          "spinSpeed": 2.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Cự Lõi Lục Bảo · Tối Thượng",
+        "passiveDescVi": "Giáp vai mở tầng và song đao pha lê lam ở hai cổ tay giúp Verdantron dựng Khiên phản chấn bền bỉ đồng thời khuếch đại sức công phá Mộc.",
+        "rageNameVi": "Song Đao Pha Lê Trấn Địa",
+        "rageDescVi": "Verdantron khóa hai nắm đấm gai pha lê giáng đòn chữ thập rung chuyển bàn cờ, càn quét tuyến giữa và tích tụ Khiên cơ giới.",
+        "rageBoardShape": "cross_plus",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "mecha_pincer_railgun",
+        "trajectory": "escalating_cannon_barrage",
+        "primaryColor": "#3DF24F",
+        "secondaryColor": "#30DEFF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 10,
+        "scaleMul": 1.76,
+        "spinSpeed": 3,
+        "skyBackdropTint": "#0A2118",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "mecha_pincer_railgun",
+        "quakeMul": 1.88
+      }
+    },
+    {
+      "petId": "fire_crimsonfang_01",
+      "evolutionLine": "crimsonfang_line",
+      "formIndex": 1,
+      "visualAudit": "Low-slung crouched wine-purple horned beast cub facing right; spiky fiery-orange dorsal mane, golden V-shaped brow visor inset with a faceted ruby crystal, fierce golden slit eyes, twin protruding white saber fangs, curved segmented ivory-gold horns, small ivory elbow spurs on sturdy clawed paws, and an arched spiked tail tipped with a sharp golden spearhead.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.64,
+          0.62
+        ],
+        "chestCore": [
+          0.55,
+          0.72
+        ],
+        "weaponGrip": [
+          0.47,
+          0.79
+        ],
+        "weaponTip": [
+          0.53,
+          0.91
+        ],
+        "castEmitter": [
+          0.67,
+          0.56
+        ],
+        "tailTip": [
+          0.22,
+          0.1
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.15,
+        "windupLeanDeg": 14,
+        "strikeArcDeg": 28,
+        "leapHeightPx": 26,
+        "dashGapPx": 152,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#E63B3B",
+          "secondaryColor": "#F5A623",
+          "coreColor": "#FFF0B3",
+          "salvoCount": 1,
+          "scaleMul": 0.84,
+          "spinSpeed": 0.8
+        },
+        "elemental": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#E02F38",
+          "secondaryColor": "#FFB82E",
+          "coreColor": "#FFF6CC",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 1.1
+        },
+        "rage": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#D92332",
+          "secondaryColor": "#FFC538",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 1.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Hồng Ngọc Giáp Trán · Sơ Khởi",
+        "passiveDescVi": "Viên hồng ngọc giữa gờ giáp vàng trên trán Rubypaw phát sáng khi gánh đòn, giúp tăng sức bền và tích tụ thêm Nộ khi cận chiến.",
+        "rageNameVi": "Xích Nha Xung Kích · Sơ Kích",
+        "rageDescVi": "Rubypaw ghì thấp cặp sừng cong và nanh trắng lao thẳng tới phá vỡ cụm ngọc Nộ theo hình mũi nanh.",
+        "rageBoardShape": "caret_fang",
+        "rageFocusGem": "rage",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "fire_crimsonfang_02",
+      "evolutionLine": "crimsonfang_line",
+      "formIndex": 2,
+      "visualAudit": "Sleek agile crouched wine-purple horned feline predator facing right; fiery orange spiky mane, golden V-visor crowned with a tall faceted ruby gem, glowing yellow eyes, twin curved saber fangs, twin ringed ivory-gold horns, twin long razor-sharp curved ivory-and-gold forearm scimitar blades strapped to gold bracers, and a long arched spiked tail ending in a golden spear blade.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.64,
+          0.64
+        ],
+        "chestCore": [
+          0.52,
+          0.66
+        ],
+        "weaponGrip": [
+          0.49,
+          0.79
+        ],
+        "weaponTip": [
+          0.31,
+          0.57
+        ],
+        "castEmitter": [
+          0.66,
+          0.59
+        ],
+        "tailTip": [
+          0.23,
+          0.1
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 0.96,
+        "windupLeanDeg": 16,
+        "strikeArcDeg": 42,
+        "leapHeightPx": 38,
+        "dashGapPx": 146,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#E8323B",
+          "secondaryColor": "#FFB42B",
+          "coreColor": "#FFF2C2",
+          "salvoCount": 2,
+          "scaleMul": 1,
+          "spinSpeed": 1.1
+        },
+        "elemental": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#E02634",
+          "secondaryColor": "#FFC233",
+          "coreColor": "#FFF8D9",
+          "salvoCount": 3,
+          "scaleMul": 1.16,
+          "spinSpeed": 1.5
+        },
+        "rage": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#D91E2E",
+          "secondaryColor": "#FFD042",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.32,
+          "spinSpeed": 1.9
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Song Đao Ngà Vàng · Thức Tỉnh",
+        "passiveDescVi": "Cặp đao cong màu ngà viền vàng gắn trên hai chân trước giúp Magmalynx cắt xuyên giáp mục tiêu và nhận thêm Nộ mỗi lần lao vồ.",
+        "rageNameVi": "Xích Thú Song Đao Trảm",
+        "rageDescVi": "Magmalynx chồm người vung đôi đao ngà vạch đường chéo chính lửa dung nham qua bàn cờ, tụ ngọc Nộ và gia tăng phòng thủ.",
+        "rageBoardShape": "slash_main",
+        "rageFocusGem": "rage",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "ground_erupting_wave",
+        "primaryColor": "#EB2A3A",
+        "secondaryColor": "#FFBD2E",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.52,
+        "spinSpeed": 2.3,
+        "skyBackdropTint": "#290F18",
+        "atmosphereKind": "molten_hellfire_rift",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 1.52
+      }
+    },
+    {
+      "petId": "fire_crimsonfang_03",
+      "evolutionLine": "crimsonfang_line",
+      "formIndex": 3,
+      "visualAudit": "Colossal heavy-armored wine-purple demonic horned beast crouched facing right; massive rune-engraved curved golden horns framing fiery-orange and billowing dark-violet mane, towering faceted ruby crown crystal above fierce golden-masked eyes and tusks, enormous twin curved ivory-and-gold crescent wing-blades sweeping up from both armored forelegs, ruby-inset gold bracers on clawed paws, and an arched armored tail tipped with a gold-and-ruby trident spearhead.",
+      "rig": {
+        "stance": "quadruped_colossus",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.66,
+          0.67
+        ],
+        "chestCore": [
+          0.53,
+          0.68
+        ],
+        "weaponGrip": [
+          0.44,
+          0.6
+        ],
+        "weaponTip": [
+          0.13,
+          0.31
+        ],
+        "castEmitter": [
+          0.68,
+          0.61
+        ],
+        "tailTip": [
+          0.58,
+          0.3
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 0.78,
+        "windupLeanDeg": 18,
+        "strikeArcDeg": 52,
+        "leapHeightPx": 26,
+        "dashGapPx": 144,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#E62839",
+          "secondaryColor": "#FFBA2E",
+          "coreColor": "#FFF6CC",
+          "salvoCount": 3,
+          "scaleMul": 1.16,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#DF1E30",
+          "secondaryColor": "#FFC93B",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 1.9
+        },
+        "rage": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#D41628",
+          "secondaryColor": "#FFD64D",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.54,
+          "spinSpeed": 2.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Cự Giác Minh Văn · Tối Thượng",
+        "passiveDescVi": "Cặp sừng khắc cổ tự vàng cùng song đao ngà khổng lồ trên vai giúp Crimsonfang nghiền nát lớp giáp đối thủ và bùng nổ sát thương khi máu thấp.",
+        "rageNameVi": "Dung Nham Bạo Đao Chấn",
+        "rageDescVi": "Crimsonfang vung đôi cự đao ngà và đuôi thương hồng ngọc xé toạc hàng ngang bàn cờ, làm vỡ ngọc Kiếm và tăng mạnh Công.",
+        "rageBoardShape": "row_sweep",
+        "rageFocusGem": "sword",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#F02438",
+        "secondaryColor": "#FFC233",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 10,
+        "scaleMul": 1.8,
+        "spinSpeed": 2.9,
+        "skyBackdropTint": "#260A14",
+        "atmosphereKind": "molten_hellfire_rift",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 1.92
+      }
+    },
+    {
+      "petId": "water_cryocrown_01",
+      "evolutionLine": "cryocrown_line",
+      "formIndex": 1,
+      "visualAudit": "Floating spherical pale-blue snow-spirit facing left; faceted glacial ice-crystal crown crest atop head, small diamond ice gem on forehead, fierce slanted deep-navy eyes, open pink mouth with twin fangs, white snowflake decals on cheeks, twin clenched crystalline ice fists thrust forward-left, and a wispy sparkling blue frost mist tail streaming upward-right.",
+      "rig": {
+        "stance": "floating_spirit",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.43,
+          0.55
+        ],
+        "chestCore": [
+          0.45,
+          0.62
+        ],
+        "weaponGrip": [
+          0.16,
+          0.65
+        ],
+        "weaponTip": [
+          0.09,
+          0.65
+        ],
+        "castEmitter": [
+          0.4,
+          0.52
+        ],
+        "tailTip": [
+          0.86,
+          0.27
+        ],
+        "idleHoverPx": 16,
+        "idleBreathHz": 1.24,
+        "windupLeanDeg": 12,
+        "strikeArcDeg": 24,
+        "leapHeightPx": 22,
+        "dashGapPx": 160,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#5CC8FF",
+          "secondaryColor": "#A5E4FF",
+          "coreColor": "#F2FBFF",
+          "salvoCount": 1,
+          "scaleMul": 0.84,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#47BEFF",
+          "secondaryColor": "#B5ECFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 2
+        },
+        "rage": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#38B6FF",
+          "secondaryColor": "#C4F2FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.6
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Tuyết Hoa Hàn Quyền · Sơ Khởi",
+        "passiveDescVi": "Hoa tuyết trắng in trên gò má và đôi nắm đấm băng tinh giúp Icetot tích tụ hàn khí, tăng thêm Khiên băng mỗi khi tấn công.",
+        "rageNameVi": "Hàn Băng Liên Quyền · Sơ Kích",
+        "rageDescVi": "Icetot lao xoáy vung đôi quyền băng tinh kết tinh hình thoi giữa bàn cờ, thu gom ngọc Khiên và gia cường Công.",
+        "rageBoardShape": "diamond_burst",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "water_cryocrown_02",
+      "evolutionLine": "cryocrown_line",
+      "formIndex": 2,
+      "visualAudit": "Floating spherical ice spirit facing left; tall jagged glacial crystal crown above diamond forehead gem, fierce slanted navy eyes, fanged open pink mouth, white snowflake cheek decals, swirling icy mist tail curling down-right, and two huge floating crystalline clawed ice gauntlets hovering detached to its left and right.",
+      "rig": {
+        "stance": "floating_spirit",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.43,
+          0.53
+        ],
+        "chestCore": [
+          0.46,
+          0.59
+        ],
+        "weaponGrip": [
+          0.19,
+          0.63
+        ],
+        "weaponTip": [
+          0.12,
+          0.71
+        ],
+        "castEmitter": [
+          0.4,
+          0.5
+        ],
+        "tailTip": [
+          0.52,
+          0.93
+        ],
+        "detachedParts": [
+          {
+            "id": "left_ice_claw",
+            "box": [
+              0.09,
+              0.49,
+              0.29,
+              0.77
+            ],
+            "anchor": [
+              0.19,
+              0.63
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 0
+          },
+          {
+            "id": "right_ice_claw",
+            "box": [
+              0.7,
+              0.36,
+              0.91,
+              0.7
+            ],
+            "anchor": [
+              0.8,
+              0.53
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 3.14
+          }
+        ],
+        "idleHoverPx": 20,
+        "idleBreathHz": 1.06,
+        "windupLeanDeg": 14,
+        "strikeArcDeg": 34,
+        "leapHeightPx": 26,
+        "dashGapPx": 168,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#4DBEFF",
+          "secondaryColor": "#9BE5FF",
+          "coreColor": "#F5FDFF",
+          "salvoCount": 2,
+          "scaleMul": 1,
+          "spinSpeed": 1.8
+        },
+        "elemental": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#3BB5FF",
+          "secondaryColor": "#AEECFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.15,
+          "spinSpeed": 2.5
+        },
+        "rage": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#2CAEFF",
+          "secondaryColor": "#C2F3FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.3,
+          "spinSpeed": 3.2
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Song Trảo Băng Phù · Thức Tỉnh",
+        "passiveDescVi": "Đôi trảo băng tinh lơ lửng độc lập hai bên thân xoay quanh vương miện băng, giúp Frostclaw vừa hút Khiên vừa tăng lực cào băng giá.",
+        "rageNameVi": "Băng Trảo Lốc Xoáy",
+        "rageDescVi": "Frostclaw điều khiển đôi trảo băng tách rời cuộn xoáy trôn ốc giữa bàn cờ, đóng băng ngọc và gia cố lớp Khiên.",
+        "rageBoardShape": "spiral_coil",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "starlight_ice_scepter",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#3EB8FF",
+        "secondaryColor": "#B5F0FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.5,
+        "spinSpeed": 4,
+        "skyBackdropTint": "#0B1D36",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "starlight_ice_scepter",
+        "quakeMul": 1.44
+      }
+    },
+    {
+      "petId": "water_cryocrown_03",
+      "evolutionLine": "cryocrown_line",
+      "formIndex": 3,
+      "visualAudit": "Regal floating glacial sovereign orb facing left; towering ornate silver-filigree ice crystal tiara with central sapphire diamond, crystal cheek spurs, snowflake cheek emblems, fierce slanted dark-blue eyes and fanged open pink mouth, billowing icy mist plume sweeping upper-right and curling tail below, twin colossal crystallized clawed frost gauntlets lunging forward flanked by detached orbiting diamond ice shards.",
+      "rig": {
+        "stance": "floating_spirit",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.41,
+          0.59
+        ],
+        "chestCore": [
+          0.46,
+          0.64
+        ],
+        "weaponGrip": [
+          0.18,
+          0.72
+        ],
+        "weaponTip": [
+          0.09,
+          0.82
+        ],
+        "castEmitter": [
+          0.38,
+          0.53
+        ],
+        "tailTip": [
+          0.78,
+          0.11
+        ],
+        "detachedParts": [
+          {
+            "id": "right_frost_claw",
+            "box": [
+              0.65,
+              0.52,
+              0.91,
+              0.9
+            ],
+            "anchor": [
+              0.78,
+              0.71
+            ],
+            "behavior": "orbit_cannon",
+            "phaseOffset": 0
+          },
+          {
+            "id": "ice_shard_cluster_left",
+            "box": [
+              0.1,
+              0.52,
+              0.18,
+              0.65
+            ],
+            "anchor": [
+              0.14,
+              0.58
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 1.6
+          },
+          {
+            "id": "ice_shard_cluster_right",
+            "box": [
+              0.89,
+              0.51,
+              0.94,
+              0.75
+            ],
+            "anchor": [
+              0.91,
+              0.63
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 3.9
+          }
+        ],
+        "idleHoverPx": 24,
+        "idleBreathHz": 0.9,
+        "windupLeanDeg": 16,
+        "strikeArcDeg": 44,
+        "leapHeightPx": 32,
+        "dashGapPx": 164,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#3BB2FF",
+          "secondaryColor": "#9CEBFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.15,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#2BA8FF",
+          "secondaryColor": "#B5F2FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 3
+        },
+        "rage": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#1E9EFF",
+          "secondaryColor": "#CEF7FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.52,
+          "spinSpeed": 3.8
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Vương Miện Cực Hàn · Tối Thượng",
+        "passiveDescVi": "Vương miện băng chạm bạc cùng mảnh băng tinh quay quanh hai đại trảo giúp Cryocrown tỏa hàn khí đông cứng kẻ thù và nâng mạnh sát thương Hệ Thủy.",
+        "rageNameVi": "Băng Tinh Tinh Tú Bạo",
+        "rageDescVi": "Cryocrown giải phóng bão tuyết từ đuôi sương mù và đôi đại trảo băng, kích nổ tám hướng sao băng phá nát ngọc Ngũ Hành.",
+        "rageBoardShape": "starburst8",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "starlight_ice_scepter",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#30B2FF",
+        "secondaryColor": "#BFF4FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 10,
+        "scaleMul": 1.76,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#091832",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "starlight_ice_scepter",
+        "quakeMul": 1.82
+      }
+    },
+    {
+      "petId": "metal_rhombarch_01",
+      "evolutionLine": "rhombarch_line",
+      "formIndex": 1,
+      "visualAudit": "Chibi front-facing hooded masked rune-mage in sacred symmetry; cream pointed hood patterned with slate-blue rhombus runes and twin sky-blue feathered wing-ears, round ivory bone-mask with deep black eye sockets and crimson slit pupils flanked by gold sparkles inside indigo hood shadow, navy-lined cream cape tied with crossed brown cords, stubby dark-navy boots, and right palm raised holding a small golden spark.",
+      "rig": {
+        "stance": "biped_staff_mage",
+        "facingInArt": "front",
+        "headAnchor": [
+          0.5,
+          0.37
+        ],
+        "chestCore": [
+          0.5,
+          0.59
+        ],
+        "weaponGrip": [
+          0.28,
+          0.61
+        ],
+        "weaponTip": [
+          0.27,
+          0.58
+        ],
+        "castEmitter": [
+          0.28,
+          0.6
+        ],
+        "idleHoverPx": 6,
+        "idleBreathHz": 1.04,
+        "windupLeanDeg": -8,
+        "strikeArcDeg": 18,
+        "leapHeightPx": 16,
+        "dashGapPx": 236,
+        "weaponSpinDeg": 90
+      },
+      "vfx": {
+        "basic": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F5D061",
+          "secondaryColor": "#5C76C9",
+          "coreColor": "#FFF9DF",
+          "salvoCount": 1,
+          "scaleMul": 0.84,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F7C844",
+          "secondaryColor": "#6384E6",
+          "coreColor": "#FFFCEB",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 3.2
+        },
+        "rage": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFCD38",
+          "secondaryColor": "#6F94FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Ấn Thoi Mũ Trùm · Sơ Khởi",
+        "passiveDescVi": "Hoa văn hình thoi trên mũ trùm trắng và đôi mắt đỏ trong bóng áo chàm giúp Runetot tích tụ thêm Mana mỗi khi ghép ngọc.",
+        "rageNameVi": "Kim Thoi Pháp Trận · Sơ Kích",
+        "rageDescVi": "Runetot giơ lòng bàn tay tụ tia sáng vàng phóng ấn hình thoi hội tụ trên bốn góc bàn cờ, khuếch đại sát thương theo ngọc Hệ.",
+        "rageBoardShape": "corner_sigils",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "metal_rhombarch_02",
+      "evolutionLine": "rhombarch_line",
+      "formIndex": 2,
+      "visualAudit": "Front-facing hooded masked rune-mage in wide battle stance; cream hood embroidered with golden geometric rhombus runes and twin slate-blue feathered ear-horns, ivory mask with black sockets and glowing crimson pupils surrounded by tiny golden stars, billowing gold-trimmed white-and-indigo cloak with braided brown cords and rune pouch at waist, and raised right fingers channeling a radiant glowing golden hollow rhombus prism sigil.",
+      "rig": {
+        "stance": "biped_staff_mage",
+        "facingInArt": "front",
+        "headAnchor": [
+          0.5,
+          0.35
+        ],
+        "chestCore": [
+          0.51,
+          0.54
+        ],
+        "weaponGrip": [
+          0.25,
+          0.46
+        ],
+        "weaponTip": [
+          0.24,
+          0.31
+        ],
+        "castEmitter": [
+          0.24,
+          0.37
+        ],
+        "idleHoverPx": 10,
+        "idleBreathHz": 0.94,
+        "windupLeanDeg": -10,
+        "strikeArcDeg": 24,
+        "leapHeightPx": 22,
+        "dashGapPx": 244,
+        "weaponSpinDeg": 180
+      },
+      "vfx": {
+        "basic": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#F7D154",
+          "secondaryColor": "#5E7FE0",
+          "coreColor": "#FFFCE8",
+          "salvoCount": 2,
+          "scaleMul": 1,
+          "spinSpeed": 3
+        },
+        "elemental": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFCC3D",
+          "secondaryColor": "#5695FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.16,
+          "spinSpeed": 4.2
+        },
+        "rage": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFD447",
+          "secondaryColor": "#63B0FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.32,
+          "spinSpeed": 5.2
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Quang Ấn Hình Thoi · Thức Tỉnh",
+        "passiveDescVi": "Ấn thoi vàng rực xoay trên đầu ngón tay giúp Sigilmage dẫn truyền quang năng xuyên giáp và hồi thêm Mana sau mỗi đợt kích nổ.",
+        "rageNameVi": "Tam Lăng Kim Ấn Hội Tụ",
+        "rageDescVi": "Sigilmage kết ấn phóng chùm tia hình thoi vàng-chàm xuyên qua hình thoi trung tâm bàn cờ, thu hoạch ngọc Mana và Ngũ Hành.",
+        "rageBoardShape": "diamond_burst",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "rhombus_prism_sigils",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#FFD44A",
+        "secondaryColor": "#5C8BFF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.52,
+        "spinSpeed": 6.4,
+        "skyBackdropTint": "#141936",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "rhombus_prism_sigils",
+        "quakeMul": 1.44
+      }
+    },
+    {
+      "petId": "metal_rhombarch_03",
+      "evolutionLine": "rhombarch_line",
+      "formIndex": 3,
+      "visualAudit": "Regal striding front-facing grand hooded rune-archmage; gold-embroidered cream hood with large twin slate-blue feathered rune-ears, ivory mask with dark eye sockets and crimson glowing eyes amid golden sparkles, multi-layered billowing cream-and-indigo mantle with golden borders, braided tassels, and twin belted rune pouches, extended left hand glowing cyan while conjuring floating golden-cyan multi-layered rhombus prism sigils with an upper floating rune chevron and lower glowing rhombus mandala.",
+      "rig": {
+        "stance": "biped_staff_mage",
+        "facingInArt": "front",
+        "headAnchor": [
+          0.5,
+          0.35
+        ],
+        "chestCore": [
+          0.49,
+          0.54
+        ],
+        "weaponGrip": [
+          0.7,
+          0.46
+        ],
+        "weaponTip": [
+          0.67,
+          0.58
+        ],
+        "castEmitter": [
+          0.7,
+          0.46
+        ],
+        "detachedParts": [
+          {
+            "id": "upper_rhombus_sigil",
+            "box": [
+              0.7,
+              0.25,
+              0.8,
+              0.35
+            ],
+            "anchor": [
+              0.75,
+              0.3
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "lower_rhombus_mandala",
+            "box": [
+              0.61,
+              0.51,
+              0.73,
+              0.66
+            ],
+            "anchor": [
+              0.67,
+              0.58
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 2.4
+          }
+        ],
+        "idleHoverPx": 14,
+        "idleBreathHz": 0.84,
+        "windupLeanDeg": -12,
+        "strikeArcDeg": 30,
+        "leapHeightPx": 28,
+        "dashGapPx": 258,
+        "weaponSpinDeg": 360
+      },
+      "vfx": {
+        "basic": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFD95E",
+          "secondaryColor": "#54C6FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.16,
+          "spinSpeed": 4.2
+        },
+        "elemental": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFD042",
+          "secondaryColor": "#4CB8FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 5.6
+        },
+        "rage": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFC72E",
+          "secondaryColor": "#639BFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.52,
+          "spinSpeed": 7
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Đại Pháp Bào Kim Thoi · Tối Thượng",
+        "passiveDescVi": "Áo choàng đa tầng thêu chỉ vàng và cụm ấn hình thoi lơ lửng giúp Rhombarch bẻ gãy phòng ngự đối thủ bằng những chùm tia hội tụ chuẩn xác.",
+        "rageNameVi": "Vạn Lăng Ấn Hội Tụ",
+        "rageDescVi": "Rhombarch vén áo choàng khai mở vòng pháp trận hình thoi rỗng quanh bàn cờ, chuyển hóa năng lượng ngọc Mana thành sát thương Kim.",
+        "rageBoardShape": "hollow_ring",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "rhombus_prism_sigils",
+        "trajectory": "orbital_converge_beams",
+        "primaryColor": "#FFD852",
+        "secondaryColor": "#52C4FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.78,
+        "spinSpeed": 9.2,
+        "skyBackdropTint": "#101633",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "rhombus_prism_sigils",
+        "quakeMul": 1.84
+      }
+    },
+    {
+      "petId": "water_shirakitsune_01",
+      "evolutionLine": "shirakitsune_line",
+      "formIndex": 1,
+      "visualAudit": "Chibi snow-white frost fox cub standing on four short icy-blue-tipped paws facing left; big round head with sparkling sapphire-blue eyes, blush cheeks, large faceted cyan diamond crystal on forehead, blue ice clusters inside pink-lined tall ears, one small detached floating cyan crystal shard hovering to the left of its head, and three fluffy white tails tipped with jagged cyan ice crystal blades fanning right.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.32,
+          0.48
+        ],
+        "chestCore": [
+          0.36,
+          0.7
+        ],
+        "weaponGrip": [
+          0.24,
+          0.84
+        ],
+        "weaponTip": [
+          0.2,
+          0.87
+        ],
+        "castEmitter": [
+          0.31,
+          0.4
+        ],
+        "tailTip": [
+          0.92,
+          0.44
+        ],
+        "detachedParts": [
+          {
+            "id": "frost_forehead_shard",
+            "box": [
+              0.06,
+              0.37,
+              0.12,
+              0.44
+            ],
+            "anchor": [
+              0.09,
+              0.4
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          }
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.3,
+        "windupLeanDeg": 10,
+        "strikeArcDeg": 20,
+        "leapHeightPx": 28,
+        "dashGapPx": 224,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#5CD6FF",
+          "secondaryColor": "#B8EFFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.82,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#45CCFF",
+          "secondaryColor": "#C4F3FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 0.94,
+          "spinSpeed": 2
+        },
+        "rage": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#33C2FF",
+          "secondaryColor": "#D6F7FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.08,
+          "spinSpeed": 2.6
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Tam Vĩ Băng Tinh · Sơ Khởi",
+        "passiveDescVi": "Viên ngọc băng hình thoi giữa trán và ba chóp đuôi pha lê lam giúp Kitfrost giữ nhịp tốc độ cao và tích tụ băng năng nhẹ nhàng.",
+        "rageNameVi": "Hàn Hồ Tam Vĩ · Sơ Kích",
+        "rageDescVi": "Kitfrost xòe ba đuôi băng tinh phóng chùm mảnh băng theo đường chéo nghịch trên bàn cờ, gom ngọc Hệ Thủy và tăng Khiên.",
+        "rageBoardShape": "slash_anti",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "water_shirakitsune_02",
+      "evolutionLine": "shirakitsune_line",
+      "formIndex": 2,
+      "visualAudit": "Graceful adolescent snow-white frost kitsune standing proudly on four slender paws facing right; glowing cyan fox eyes with pale-blue cheek markings, faceted blue diamond gem on forehead, blue-lined ears, ornate dark-navy and gold V-shaped chest collar armor, blue crystal bracers on forelegs and hind ankle, and five bushy white tails with sharp translucent cyan-ice blade tips fanning across upper-left.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.77,
+          0.27
+        ],
+        "chestCore": [
+          0.74,
+          0.5
+        ],
+        "weaponGrip": [
+          0.62,
+          0.78
+        ],
+        "weaponTip": [
+          0.66,
+          0.89
+        ],
+        "castEmitter": [
+          0.79,
+          0.23
+        ],
+        "tailTip": [
+          0.31,
+          0.15
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.08,
+        "windupLeanDeg": 12,
+        "strikeArcDeg": 26,
+        "leapHeightPx": 38,
+        "dashGapPx": 234,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#4BCBFF",
+          "secondaryColor": "#F2C94C",
+          "coreColor": "#F2FDFF",
+          "salvoCount": 3,
+          "scaleMul": 0.98,
+          "spinSpeed": 1.8
+        },
+        "elemental": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#38C0FF",
+          "secondaryColor": "#A8ECFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.14,
+          "spinSpeed": 2.4
+        },
+        "rage": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#2BB6FF",
+          "secondaryColor": "#FFE075",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.3,
+          "spinSpeed": 3
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Ngũ Vĩ Băng Giáp · Thức Tỉnh",
+        "passiveDescVi": "Yếm giáp cổ viền vàng và năm chiếc đuôi chóp băng sắc nhọn giúp Yukigitsune giữ lớp Khiên sương lạnh và tăng sức mạnh đòn phép Thủy.",
+        "rageNameVi": "Tuyết Hồ Ngũ Vĩ Trận",
+        "rageDescVi": "Yukigitsune vung năm đuôi băng tinh phóng mưa mảnh tuyết hình chữ V quét qua bàn cờ, tụ ngọc Hệ và giảm sát thương nhận vào.",
+        "rageBoardShape": "v_chevron",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "nine_tail_frost_fox",
+        "trajectory": "multi_fan_salvo",
+        "primaryColor": "#42C8FF",
+        "secondaryColor": "#BAEFFF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.5,
+        "spinSpeed": 3.8,
+        "skyBackdropTint": "#0D1C38",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "nine_tail_frost_fox",
+        "quakeMul": 1.4
+      }
+    },
+    {
+      "petId": "water_shirakitsune_03",
+      "evolutionLine": "shirakitsune_line",
+      "formIndex": 3,
+      "visualAudit": "Regal tall snow-white nine-tail frost kitsune standing proudly on four slender navy-pawed legs facing right; noble elongated fox snout, blazing cyan eyes with frost-rune cheek flourishes, sapphire forehead diamond, royal dark-indigo and gold high-collar chest armor with snowflake-embroidered saddle mantle, ice-crystal shin guards on all four legs, and a magnificent sweeping fan of luminous white-to-cyan-to-cobalt jagged glacial tails.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.85,
+          0.31
+        ],
+        "chestCore": [
+          0.83,
+          0.52
+        ],
+        "weaponGrip": [
+          0.72,
+          0.76
+        ],
+        "weaponTip": [
+          0.75,
+          0.9
+        ],
+        "castEmitter": [
+          0.86,
+          0.28
+        ],
+        "tailTip": [
+          0.44,
+          0.12
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 0.88,
+        "windupLeanDeg": 14,
+        "strikeArcDeg": 34,
+        "leapHeightPx": 46,
+        "dashGapPx": 244,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#38C6FF",
+          "secondaryColor": "#2979FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.15,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#28BDFF",
+          "secondaryColor": "#9EEBFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.32,
+          "spinSpeed": 3
+        },
+        "rage": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#1DB2FF",
+          "secondaryColor": "#FFE17A",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.5,
+          "spinSpeed": 3.8
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Cửu Vĩ Nguyệt Hàn · Tối Thượng",
+        "passiveDescVi": "Giáp ngực chàm viền vàng và chùm cửu vĩ băng lam rực sáng giúp Shirakitsune duy trì tốc độ vượt trội và khuếch đại toàn bộ sát thương nguyên tố Thủy.",
+        "rageNameVi": "Cửu Hàn Bão Tuyết Vòng",
+        "rageDescVi": "Shirakitsune quét chùm cửu vĩ tạo vòng xoáy băng quanh viền bàn cờ, gom mạnh ngọc Hệ Thủy để bạo phát hàn khí.",
+        "rageBoardShape": "border_vortex",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "nine_tail_frost_fox",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#32C4FF",
+        "secondaryColor": "#2F80FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.78,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#091633",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "nine_tail_frost_fox",
+        "quakeMul": 1.84
+      }
+    },
+    {
+      "petId": "water_pelagios_01",
+      "evolutionLine": "pelagios_line",
+      "formIndex": 1,
+      "visualAudit": "Chibi floating aqua water sprite facing left; large turquoise head with curved dorsal crest fin, coral-pink ringed forehead pearl, wide ruffled white-and-pink ear fins, bright blue determined eyes, pink cheek circles, compact white body with pink chest ring and clenched fists, forked blue tail fin lower-right, and a completely detached floating splashing water orb hovering on the lower-left.",
+      "rig": {
+        "stance": "floating_spirit",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.39,
+          0.51
+        ],
+        "chestCore": [
+          0.4,
+          0.72
+        ],
+        "weaponGrip": [
+          0.32,
+          0.68
+        ],
+        "weaponTip": [
+          0.17,
+          0.74
+        ],
+        "castEmitter": [
+          0.17,
+          0.74
+        ],
+        "tailTip": [
+          0.71,
+          0.8
+        ],
+        "detachedParts": [
+          {
+            "id": "floating_water_orb",
+            "box": [
+              0.06,
+              0.64,
+              0.28,
+              0.84
+            ],
+            "anchor": [
+              0.17,
+              0.74
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          }
+        ],
+        "idleHoverPx": 18,
+        "idleBreathHz": 1.22,
+        "windupLeanDeg": -10,
+        "strikeArcDeg": 22,
+        "leapHeightPx": 22,
+        "dashGapPx": 236,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#29C7E6",
+          "secondaryColor": "#FF6B9A",
+          "coreColor": "#E6FFFF",
+          "salvoCount": 1,
+          "scaleMul": 0.84,
+          "spinSpeed": 1.5
+        },
+        "elemental": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#1EBEE6",
+          "secondaryColor": "#FF7AA6",
+          "coreColor": "#F2FFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 2.2
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#17B4EB",
+          "secondaryColor": "#FF5E93",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.8
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Thủy Châu Vây Ngọc · Sơ Khởi",
+        "passiveDescVi": "Quả cầu nước phép lơ lửng bên cạnh cùng cặp vây tai xanh ngọc giúp Wavelet dẫn dòng hồi Mana mượt mà sau mỗi lượt ghép ngọc.",
+        "rageNameVi": "Thanh Ba Thủy Cầu · Sơ Kích",
+        "rageDescVi": "Wavelet đẩy quả cầu nước phép nổ tung thành sóng vòng ngang bàn cờ, thu gom ngọc Mana và gia tăng sức mạnh phép Thủy.",
+        "rageBoardShape": "row_sweep",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "water_pelagios_02",
+      "evolutionLine": "pelagios_line",
+      "formIndex": 2,
+      "visualAudit": "Sleek translucent azure water spirit facing left; luminous cyan eye with white lash accent, frothy wave-crest forehead tiara, gigantic layered translucent turquoise-sapphire ocean-wave fin crest billowing far backward to upper-right, bright magenta-pink flowing silk scarf wrapped around neck trailing right, curling translucent water-ribbon fin arms splashing left and trailing lower-right, standing lightly on two slender pointed blue legs.",
+      "rig": {
+        "stance": "floating_spirit",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.35,
+          0.5
+        ],
+        "chestCore": [
+          0.4,
+          0.68
+        ],
+        "weaponGrip": [
+          0.22,
+          0.76
+        ],
+        "weaponTip": [
+          0.11,
+          0.7
+        ],
+        "castEmitter": [
+          0.24,
+          0.44
+        ],
+        "tailTip": [
+          0.85,
+          0.81
+        ],
+        "idleHoverPx": 18,
+        "idleBreathHz": 1.02,
+        "windupLeanDeg": -12,
+        "strikeArcDeg": 28,
+        "leapHeightPx": 28,
+        "dashGapPx": 244,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#26B8FF",
+          "secondaryColor": "#D9468F",
+          "coreColor": "#E8FDFF",
+          "salvoCount": 2,
+          "scaleMul": 1,
+          "spinSpeed": 2
+        },
+        "elemental": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#1CADFF",
+          "secondaryColor": "#EB529E",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.16,
+          "spinSpeed": 2.8
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#14A2FF",
+          "secondaryColor": "#F25CA8",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.32,
+          "spinSpeed": 3.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Hải Lụa Sóng Trong · Thức Tỉnh",
+        "passiveDescVi": "Mào sóng nhiều lớp trong veo cùng dải khăn hồng tím giúp Tidescarf khúc xạ đòn đánh phép và tăng cường năng lượng Mana.",
+        "rageNameVi": "Triều Dâng Thủy Lụa",
+        "rageDescVi": "Tidescarf vung đôi vây nước cuộn dải lụa sóng dọc trục chéo bàn cờ, quét ngọc Mana và tăng mạnh Công phép.",
+        "rageBoardShape": "slash_main",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "siren_tidal_symphony",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#24B6FF",
+        "secondaryColor": "#E64A97",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.52,
+        "spinSpeed": 4.2,
+        "skyBackdropTint": "#0B203B",
+        "atmosphereKind": "deep_sea_siren_sanctuary",
+        "climaxMotif": "siren_tidal_symphony",
+        "quakeMul": 1.42
+      }
+    },
+    {
+      "petId": "water_pelagios_03",
+      "evolutionLine": "pelagios_line",
+      "formIndex": 3,
+      "visualAudit": "Majestic bipedal azure tidal spirit sovereign facing left; sharp sapphire eye, faceted aqua wave-crown, huge multi-tiered translucent foam-topped tsunami crest sweeping behind head to upper-right, billowing rose-magenta patterned silk neck scarf streaming both sides, slender blue body with layered ocean-wave skirt and webbed claw feet, and both outstretched arms conjuring enormous curling translucent tidal wave arcs with airborne droplets.",
+      "rig": {
+        "stance": "serpentine_siren",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.45,
+          0.35
+        ],
+        "chestCore": [
+          0.45,
+          0.52
+        ],
+        "weaponGrip": [
+          0.24,
+          0.49
+        ],
+        "weaponTip": [
+          0.11,
+          0.38
+        ],
+        "castEmitter": [
+          0.2,
+          0.46
+        ],
+        "tailTip": [
+          0.85,
+          0.79
+        ],
+        "idleHoverPx": 16,
+        "idleBreathHz": 0.88,
+        "windupLeanDeg": -14,
+        "strikeArcDeg": 36,
+        "leapHeightPx": 30,
+        "dashGapPx": 252,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#24B8FF",
+          "secondaryColor": "#D94B94",
+          "coreColor": "#EEFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.15,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#18AEFF",
+          "secondaryColor": "#ED5AA5",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 3.4
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#10A0FF",
+          "secondaryColor": "#F564B0",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.52,
+          "spinSpeed": 4.2
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Mào Sóng Tam Tầng · Tối Thượng",
+        "passiveDescVi": "Mào sóng ba tầng trong veo cùng hai luồng sóng uốn cong quanh hai tay giúp Pelagios khúc xạ sát thương và bùng nổ sức mạnh Hệ Thủy.",
+        "rageNameVi": "Hải Vương Song Lãng Quét",
+        "rageDescVi": "Pelagios dang rộng đôi tay vây nước cuốn xoáy vòng biên bàn cờ, hút cạn năng lượng ngọc Hệ để giáng nộ triều.",
+        "rageBoardShape": "border_vortex",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "siren_tidal_symphony",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#22B6FF",
+        "secondaryColor": "#E84D9C",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.78,
+        "spinSpeed": 5.4,
+        "skyBackdropTint": "#081C38",
+        "atmosphereKind": "deep_sea_siren_sanctuary",
+        "climaxMotif": "siren_tidal_symphony",
+        "quakeMul": 1.84
+      }
+    },
+    {
+      "petId": "water_iridescorn_01",
+      "evolutionLine": "iridescorn_line",
+      "formIndex": 1,
+      "visualAudit": "Chibi floating white sky-unicorn fox-pony facing left; heterochromatic sparkling eyes (amber left eye, bright cyan right eye), large silver-tipped ears with twin golden ear cuffs, faceted rainbow prismatic crystal horn sprouting upper-left from a jeweled gold tiara, striped teal bow with diamond brooch on fluffy chest ruff, golden rune belt at base of a huge fluffy white tail studded with six glowing rainbow crystal squares curving down-left.",
+      "rig": {
+        "stance": "quadruped_gallop",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.37,
+          0.39
+        ],
+        "chestCore": [
+          0.37,
+          0.54
+        ],
+        "weaponGrip": [
+          0.34,
+          0.3
+        ],
+        "weaponTip": [
+          0.19,
+          0.14
+        ],
+        "castEmitter": [
+          0.19,
+          0.14
+        ],
+        "tailTip": [
+          0.3,
+          0.91
+        ],
+        "idleHoverPx": 14,
+        "idleBreathHz": 1.24,
+        "windupLeanDeg": 10,
+        "strikeArcDeg": 22,
+        "leapHeightPx": 34,
+        "dashGapPx": 228,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#5CE1FF",
+          "secondaryColor": "#FF72C6",
+          "coreColor": "#FFF9E6",
+          "salvoCount": 1,
+          "scaleMul": 0.84,
+          "spinSpeed": 1.6
+        },
+        "elemental": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#4ED9FF",
+          "secondaryColor": "#FF80D2",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 2.2
+        },
+        "rage": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#42D4FF",
+          "secondaryColor": "#FFE059",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.8
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Sừng Cầu Vồng Dị Sắc · Sơ Khởi",
+        "passiveDescVi": "Đôi mắt dị sắc cam-lam cùng chiếc sừng lăng kính cầu vồng giúp Prispony cộng hưởng ánh sáng từ các viên ngọc Hệ trên bàn cờ.",
+        "rageNameVi": "Cầu Vồng Thủy Giác · Sơ Kích",
+        "rageDescVi": "Prispony hạ sừng cầu vồng phóng tia quang phổ dọc theo một cột ngọc, kích nổ năng lượng Hệ và tăng tốc độ.",
+        "rageBoardShape": "col_pierce",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "water_iridescorn_02",
+      "evolutionLine": "iridescorn_line",
+      "formIndex": 2,
+      "visualAudit": "Agile sky-galloping white prism unicorn facing right; heterochromatic eyes (sky-blue left eye, amber-gold right eye), tall silver-tipped ears with twin gold ear cuffs, jeweled gold forehead tiara mounting a faceted rainbow crystal horn angled upper-right, striped teal chest bow with prism diamond, slender white hooved legs with golden rune anklets, and a billowing fluffy snow-white tail dotted with glowing multi-colored prism crystals streaming left.",
+      "rig": {
+        "stance": "quadruped_gallop",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.76,
+          0.43
+        ],
+        "chestCore": [
+          0.74,
+          0.57
+        ],
+        "weaponGrip": [
+          0.8,
+          0.38
+        ],
+        "weaponTip": [
+          0.92,
+          0.25
+        ],
+        "castEmitter": [
+          0.92,
+          0.25
+        ],
+        "tailTip": [
+          0.08,
+          0.47
+        ],
+        "idleHoverPx": 16,
+        "idleBreathHz": 1.06,
+        "windupLeanDeg": 12,
+        "strikeArcDeg": 28,
+        "leapHeightPx": 44,
+        "dashGapPx": 236,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#4FD8FF",
+          "secondaryColor": "#FF7AE5",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 1,
+          "spinSpeed": 2
+        },
+        "elemental": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#3FD0FF",
+          "secondaryColor": "#FFD84D",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.16,
+          "spinSpeed": 2.8
+        },
+        "rage": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#33C8FF",
+          "secondaryColor": "#FF6ED4",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.32,
+          "spinSpeed": 3.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Vĩ Ngọc Thất Sắc · Thức Tỉnh",
+        "passiveDescVi": "Bảy viên pha lê thất sắc lấp lánh trên đuôi trắng giúp Skylance phi nước đại giữa không trung, tăng mạnh sát thương nguyên tố Thủy.",
+        "rageNameVi": "Phi Mã Lăng Kính Xuyên",
+        "rageDescVi": "Skylance phóng ngang bầu trời tung tia cầu vồng xuyên chéo hình chữ X qua bàn cờ, bùng nổ ngọc Ngũ Hành.",
+        "rageBoardShape": "x_slash",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "prismatic_unicorn_horn",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#4CE0FF",
+        "secondaryColor": "#FF70D8",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.54,
+        "spinSpeed": 4.2,
+        "skyBackdropTint": "#151B3B",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "prismatic_unicorn_horn",
+        "quakeMul": 1.44
+      }
+    },
+    {
+      "petId": "water_iridescorn_03",
+      "evolutionLine": "iridescorn_line",
+      "formIndex": 3,
+      "visualAudit": "Majestic sky-galloping white aurora unicorn sovereign facing left; noble slender muzzle, heterochromatic amber and sapphire eyes, tall silver-tipped ears with gold ear cuffs, jeweled gold tiara mounting an elongated gleaming rainbow prismatic crystal lance-horn pointing upper-left, wide striped teal bow with gold-framed prism brooch on fluffy neck ruff flecked with pastel gems, sleek galloping legs ringed with golden cloud-tufted cuffs, and a lush curled white tail studded with spectrum crystals intertwined with flowing iridescent aurora silk ribbons streaming right.",
+      "rig": {
+        "stance": "quadruped_gallop",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.27,
+          0.37
+        ],
+        "chestCore": [
+          0.29,
+          0.53
+        ],
+        "weaponGrip": [
+          0.24,
+          0.3
+        ],
+        "weaponTip": [
+          0.08,
+          0.16
+        ],
+        "castEmitter": [
+          0.08,
+          0.16
+        ],
+        "tailTip": [
+          0.87,
+          0.22
+        ],
+        "idleHoverPx": 18,
+        "idleBreathHz": 0.9,
+        "windupLeanDeg": 14,
+        "strikeArcDeg": 34,
+        "leapHeightPx": 52,
+        "dashGapPx": 246,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#4CE2FF",
+          "secondaryColor": "#FF6FD8",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.16,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#3AD8FF",
+          "secondaryColor": "#FFE159",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 3.4
+        },
+        "rage": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#30D0FF",
+          "secondaryColor": "#FF63CE",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.52,
+          "spinSpeed": 4.2
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Cực Quang Lụa Pha Lê · Tối Thượng",
+        "passiveDescVi": "Dải lụa cực quang đa sắc và trường giác cầu vồng giúp Iridescorn khuếch đại sát thương nguyên tố đồng thời đẩy tốc độ hành động lên đỉnh điểm.",
+        "rageNameVi": "Thiên Hồng Cực Quang Bạo",
+        "rageDescVi": "Iridescorn tung sừng cầu vồng vẽ vòng quang phổ hình sao tám cánh trên bàn cờ, khuếch đại sức đánh theo ngọc Ngũ Hành.",
+        "rageBoardShape": "starburst8",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "prismatic_unicorn_horn",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#48E4FF",
+        "secondaryColor": "#FF6BD6",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.8,
+        "spinSpeed": 5.4,
+        "skyBackdropTint": "#13163B",
+        "atmosphereKind": "aurora_prism_firmament",
+        "climaxMotif": "prismatic_unicorn_horn",
+        "quakeMul": 1.86
+      }
+    },
+    {
+      "petId": "water_nereidia_01",
+      "evolutionLine": "nereidia_line",
+      "formIndex": 1,
+      "visualAudit": "Adorable chibi floating sky-blue mermaid sprite facing right; glossy azure wave-curl crest hair backed by twin scalloped pearl-white shell buns, large sparkling ruby-red eyes, white-and-coral striped ear fins, coral-red ring necklace on chest, flowing ruffled translucent blue mermaid fin skirt trailing left, and extended right fin-arm conjuring a swirling transparent water bubble splash.",
+      "rig": {
+        "stance": "serpentine_siren",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.54,
+          0.44
+        ],
+        "chestCore": [
+          0.52,
+          0.68
+        ],
+        "weaponGrip": [
+          0.64,
+          0.66
+        ],
+        "weaponTip": [
+          0.8,
+          0.56
+        ],
+        "castEmitter": [
+          0.76,
+          0.6
+        ],
+        "tailTip": [
+          0.16,
+          0.7
+        ],
+        "idleHoverPx": 18,
+        "idleBreathHz": 1.18,
+        "windupLeanDeg": -10,
+        "strikeArcDeg": 22,
+        "leapHeightPx": 22,
+        "dashGapPx": 236,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#38C6FF",
+          "secondaryColor": "#FF4D79",
+          "coreColor": "#E8FDFF",
+          "salvoCount": 1,
+          "scaleMul": 0.84,
+          "spinSpeed": 1.8
+        },
+        "elemental": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#28BCFF",
+          "secondaryColor": "#FF5E88",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 2.4
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#1DB3FF",
+          "secondaryColor": "#FF4273",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 3
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Vòng San Hô Hải Tiên · Sơ Khởi",
+        "passiveDescVi": "Vòng cổ san hô đỏ cùng đuôi vây trong suốt giúp Coralyn gom bong bóng nước tạo lớp Khiên bảo hộ nhẹ đầu mỗi lượt.",
+        "rageNameVi": "Hải Tinh Xoáy Bọt · Sơ Kích",
+        "rageDescVi": "Coralyn vẫy tay tạo dòng xoáy nước vòng tròn giữa bàn cờ, thu tụ ngọc Khiên và hồi phục sức bền bản thân.",
+        "rageBoardShape": "hollow_ring",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "water_nereidia_02",
+      "evolutionLine": "nereidia_line",
+      "formIndex": 2,
+      "visualAudit": "Graceful legless floating sky-blue siren mermaid facing right; billowing azure ocean-wave hair crowned with twin pearl-white scallop shells, bright ruby-red eyes, coral-accented white ear fins, coral-red ring chest pendant, outstretched webbed blue hands conjuring twin swirling translucent water ribbons orbiting around torso, and a sweeping luminous aqua-white veiled mermaid tail curling below-left.",
+      "rig": {
+        "stance": "serpentine_siren",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.55,
+          0.35
+        ],
+        "chestCore": [
+          0.55,
+          0.5
+        ],
+        "weaponGrip": [
+          0.69,
+          0.44
+        ],
+        "weaponTip": [
+          0.8,
+          0.38
+        ],
+        "castEmitter": [
+          0.76,
+          0.43
+        ],
+        "tailTip": [
+          0.22,
+          0.78
+        ],
+        "idleHoverPx": 22,
+        "idleBreathHz": 1,
+        "windupLeanDeg": -12,
+        "strikeArcDeg": 28,
+        "leapHeightPx": 28,
+        "dashGapPx": 244,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#2CC2FF",
+          "secondaryColor": "#FF477E",
+          "coreColor": "#ECFFFF",
+          "salvoCount": 2,
+          "scaleMul": 1,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#1DB8FF",
+          "secondaryColor": "#FF598B",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.16,
+          "spinSpeed": 3
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#14ADFF",
+          "secondaryColor": "#FF3D75",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.32,
+          "spinSpeed": 3.8
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Song Lụa Xoáy Triều · Thức Tỉnh",
+        "passiveDescVi": "Hai dải nước trong suốt quấn quanh thân cùng mái tóc sóng biếc giúp Veilwave hấp thụ sát thương và củng cố lớp Khiên liên tục.",
+        "rageNameVi": "Bích Ba Xoáy Cuộn",
+        "rageDescVi": "Veilwave xoay mình khuấy động lốc xoáy nước theo đường xoắn ốc giữa bàn cờ, thu gom ngọc Khiên và giảm lực công của đối thủ.",
+        "rageBoardShape": "spiral_coil",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "siren_tidal_symphony",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#26C0FF",
+        "secondaryColor": "#FF477D",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.54,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#0B2240",
+        "atmosphereKind": "deep_sea_siren_sanctuary",
+        "climaxMotif": "siren_tidal_symphony",
+        "quakeMul": 1.44
+      }
+    },
+    {
+      "petId": "water_nereidia_03",
+      "evolutionLine": "nereidia_line",
+      "formIndex": 3,
+      "visualAudit": "Regal floating sky-blue ocean siren princess facing left; ornate turquoise-crystal wave tiara atop cascading foam-tipped azure wave hair flowing right, wide iridescent pearl-white ear fins streaked with coral-pink ribbons, sparkling ruby-red eyes, coral-branch necklace holding a glowing ruby heart crystal, delicate ruffled water-gauntlet arms outstretched, three-tiered translucent aqua wave-veil skirt, and a colossal foaming tidal wave mermaid tail surging high on the right.",
+      "rig": {
+        "stance": "serpentine_siren",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.31,
+          0.34
+        ],
+        "chestCore": [
+          0.3,
+          0.52
+        ],
+        "weaponGrip": [
+          0.16,
+          0.63
+        ],
+        "weaponTip": [
+          0.12,
+          0.66
+        ],
+        "castEmitter": [
+          0.3,
+          0.52
+        ],
+        "tailTip": [
+          0.77,
+          0.45
+        ],
+        "idleHoverPx": 24,
+        "idleBreathHz": 0.86,
+        "windupLeanDeg": -14,
+        "strikeArcDeg": 34,
+        "leapHeightPx": 34,
+        "dashGapPx": 254,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#29C7FF",
+          "secondaryColor": "#FF4275",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.16,
+          "spinSpeed": 2.6
+        },
+        "elemental": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#1BBDFC",
+          "secondaryColor": "#FF5788",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 3.6
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#12B0FF",
+          "secondaryColor": "#FF386E",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.54,
+          "spinSpeed": 4.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Vương Miện Hải Công Chúa · Tối Thượng",
+        "passiveDescVi": "Vương miện sóng ngọc và chuỗi san hô hồng ngọc giữa ngực giúp Nereidia điều khiển bản giao hưởng đại dương, vừa tăng Mana vừa hồi phục bền bỉ.",
+        "rageNameVi": "Hải Thần Vĩ Sóng Cuồng",
+        "rageDescVi": "Nereidia vung đuôi sóng ba tầng phủ bọt trắng quét vòng cung qua trung tâm bàn cờ, hội tụ ngọc Mana và dội sóng thủy lực.",
+        "rageBoardShape": "hollow_ring",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "siren_tidal_symphony",
+        "trajectory": "refracting_lens_matrix",
+        "primaryColor": "#24C4FF",
+        "secondaryColor": "#FF4278",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.8,
+        "spinSpeed": 5.6,
+        "skyBackdropTint": "#091E3D",
+        "atmosphereKind": "deep_sea_siren_sanctuary",
+        "climaxMotif": "siren_tidal_symphony",
+        "quakeMul": 1.86
+      }
+    },
+    {
+      "petId": "water_borealrex_01",
+      "evolutionLine": "borealrex_line",
+      "formIndex": 1,
+      "visualAudit": "Adorable chibi sky-blue crystal-lion cub bounding left; big round head with warm amber-gold sparkling eyes, stubby segmented golden horn sprouting on forehead, fluffy snow-white mane ruff, faceted cyan ice-crystal ears and cheek spikes, golden rings around all four dark-clawed paws, and a short curled tail tipped with twin cyan crystal buds on the right.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.34,
+          0.43
+        ],
+        "chestCore": [
+          0.4,
+          0.67
+        ],
+        "weaponGrip": [
+          0.29,
+          0.3
+        ],
+        "weaponTip": [
+          0.27,
+          0.22
+        ],
+        "castEmitter": [
+          0.28,
+          0.24
+        ],
+        "tailTip": [
+          0.83,
+          0.44
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.24,
+        "windupLeanDeg": 12,
+        "strikeArcDeg": 24,
+        "leapHeightPx": 30,
+        "dashGapPx": 154,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#4DC4FF",
+          "secondaryColor": "#F7C93B",
+          "coreColor": "#EBF9FF",
+          "salvoCount": 1,
+          "scaleMul": 0.84,
+          "spinSpeed": 0.9
+        },
+        "elemental": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#3BB9FF",
+          "secondaryColor": "#FFD247",
+          "coreColor": "#F5FDFF",
+          "salvoCount": 2,
+          "scaleMul": 0.96,
+          "spinSpeed": 1.2
+        },
+        "rage": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#2BB0FF",
+          "secondaryColor": "#FFDC59",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.1,
+          "spinSpeed": 1.6
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Kim Giác Băng Sư · Sơ Khởi",
+        "passiveDescVi": "Chiếc sừng vàng non trên trán và bốn vòng kim loại cổ chân giúp Gildcub vững thế phòng thủ và nhận thêm Khiên đầu lượt.",
+        "rageNameVi": "Lăng Kính Kim Giác · Sơ Kích",
+        "rageDescVi": "Gildcub cúi đầu húc sừng vàng phóng vệt băng chéo chính qua bàn cờ, gom ngọc Kiếm và gia cường Công.",
+        "rageBoardShape": "slash_main",
+        "rageFocusGem": "sword",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "water_borealrex_02",
+      "evolutionLine": "borealrex_line",
+      "formIndex": 2,
+      "visualAudit": "Proud agile sky-blue frost lion standing on four gold-greaved legs facing left; sharp golden-amber eye, tall jagged faceted golden lightning-horn rising upper-left, layered white-blue mane, large diamond-faceted cyan ice ear and cheek crystals, royal cobalt chest scarf, segmented golden leg armor above dark-navy claws, and an impressive fanned sapphire-and-cyan crystalline shard tail rising on the right.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.24,
+          0.37
+        ],
+        "chestCore": [
+          0.37,
+          0.6
+        ],
+        "weaponGrip": [
+          0.16,
+          0.25
+        ],
+        "weaponTip": [
+          0.1,
+          0.12
+        ],
+        "castEmitter": [
+          0.11,
+          0.15
+        ],
+        "tailTip": [
+          0.87,
+          0.13
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1,
+        "windupLeanDeg": 14,
+        "strikeArcDeg": 34,
+        "leapHeightPx": 34,
+        "dashGapPx": 148,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#3BB8FF",
+          "secondaryColor": "#FFC933",
+          "coreColor": "#F0FCFF",
+          "salvoCount": 2,
+          "scaleMul": 1,
+          "spinSpeed": 1.2
+        },
+        "elemental": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#2CADFF",
+          "secondaryColor": "#FFD54A",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.16,
+          "spinSpeed": 1.6
+        },
+        "rage": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#20A2FF",
+          "secondaryColor": "#FFE066",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.32,
+          "spinSpeed": 2
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Giáp Kim Đuôi Lam · Thức Tỉnh",
+        "passiveDescVi": "Bốn ống giáp vàng khắc cạnh cùng chùm đuôi lăng trụ sapphire giúp Prismmane giảm sát thương nhận vào và nâng uy lực cú húc sừng vàng.",
+        "rageNameVi": "Hoàng Kim Băng Nha Xung",
+        "rageDescVi": "Prismmane lao tới phóng sừng vàng chẻ dọc cột ngọc Kiếm và dựng hàng cột băng tinh bảo vệ bản thân.",
+        "rageBoardShape": "col_pierce",
+        "rageFocusGem": "sword",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "ground_erupting_wave",
+        "primaryColor": "#32B6FF",
+        "secondaryColor": "#FFCE38",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.52,
+        "spinSpeed": 2.5,
+        "skyBackdropTint": "#0D1C3A",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 1.5
+      }
+    },
+    {
+      "petId": "water_borealrex_03",
+      "evolutionLine": "borealrex_line",
+      "formIndex": 3,
+      "visualAudit": "Colossal ferocious arctic crystal lion-rex lunging left with roaring fanged jaws and blazing amber eyes; huge faceted golden spike-horn jutting upper-left, towering multi-tiered frosty white-blue mane studded with jagged ice-crystal ear horns, heavy beveled golden chest armor, shoulder pauldrons, and gauntlets inset with sapphire diamonds, muscular dark-clawed paws slamming forward-left, and a massive arching fan of giant faceted sapphire-cyan crystal prism spires forming its tail on the right.",
+      "rig": {
+        "stance": "quadruped_colossus",
+        "facingInArt": "left",
+        "headAnchor": [
+          0.23,
+          0.42
+        ],
+        "chestCore": [
+          0.34,
+          0.59
+        ],
+        "weaponGrip": [
+          0.16,
+          0.34
+        ],
+        "weaponTip": [
+          0.08,
+          0.22
+        ],
+        "castEmitter": [
+          0.11,
+          0.26
+        ],
+        "tailTip": [
+          0.6,
+          0.16
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 0.76,
+        "windupLeanDeg": 16,
+        "strikeArcDeg": 48,
+        "leapHeightPx": 26,
+        "dashGapPx": 144,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#2FB4FF",
+          "secondaryColor": "#FFC72C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.16,
+          "spinSpeed": 1.4
+        },
+        "elemental": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#1FA6FF",
+          "secondaryColor": "#FFD447",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 2
+        },
+        "rage": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#149BFF",
+          "secondaryColor": "#FFE061",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.54,
+          "spinSpeed": 2.5
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Băng Vương Kim Giáp · Tối Thượng",
+        "passiveDescVi": "Giáp vai hoàng kim khảm ngọc lam và đại sừng vàng cực bắc biến Borealrex thành pháo đài băng giá, phản chấn sát thương và gia tăng uy lực cận chiến.",
+        "rageNameVi": "Cực Bắc Lăng Trụ Chấn",
+        "rageDescVi": "Borealrex gầm vang giáng móng trước cùng chùm đuôi lăng trụ khổng lồ làm sụp khối vuông bàn cờ, tụ ngọc Khiên và nghiền nát phòng tuyến.",
+        "rageBoardShape": "square_crater",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "tectonic_horn_monolith",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#29B2FF",
+        "secondaryColor": "#FFCC33",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 10,
+        "scaleMul": 1.8,
+        "spinSpeed": 3,
+        "skyBackdropTint": "#091734",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "tectonic_horn_monolith",
+        "quakeMul": 1.92
+      }
+    },
+    {
+      "petId": "fire_gokuro_01",
+      "evolutionLine": "gokuro_line",
+      "formIndex": 1,
+      "visualAudit": "Chibi white-furred Monkey King martial artist in low wide stance facing right; crimson-masked monkey face with intense golden eyes, red-tipped spiky white hair, blue-silver ear guards, twin long curving turquoise pheasant crown plumes with gold runes arching upper-left, crimson tunic and trousers with teal-gold belt and knee guards, curled white monkey tail left, gripping a diagonal crimson Ruyi Jingu Bang staff with gold ferrules while a bright golden flame flickers above his raised left hand.",
+      "rig": {
+        "stance": "biped_polearm",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.57,
+          0.39
+        ],
+        "chestCore": [
+          0.55,
+          0.56
+        ],
+        "weaponGrip": [
+          0.5,
+          0.62
+        ],
+        "weaponTip": [
+          0.87,
+          0.4
+        ],
+        "castEmitter": [
+          0.73,
+          0.4
+        ],
+        "tailTip": [
+          0.21,
+          0.51
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.24,
+        "windupLeanDeg": 14,
+        "strikeArcDeg": 36,
+        "leapHeightPx": 42,
+        "dashGapPx": 152,
+        "weaponSpinDeg": 180
+      },
+      "vfx": {
+        "basic": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "polearm_pierce_rush",
+          "primaryColor": "#FF4D26",
+          "secondaryColor": "#FFCC33",
+          "coreColor": "#FFF7CC",
+          "salvoCount": 1,
+          "scaleMul": 0.86,
+          "spinSpeed": 4.2
+        },
+        "elemental": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#FF5B1F",
+          "secondaryColor": "#3CE0D5",
+          "coreColor": "#FFFCE0",
+          "salvoCount": 2,
+          "scaleMul": 0.98,
+          "spinSpeed": 5.4
+        },
+        "rage": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF3E1A",
+          "secondaryColor": "#FFD438",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 6.6
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Tiểu Hầu Hỏa Nhãn · Sơ Khởi",
+        "passiveDescVi": "Đôi mắt vàng sắc bén cùng đốm lửa nhảy múa trên đầu gậy Như Ý giúp Enzaru tăng tốc độ xuất chiêu và tỷ lệ chí mạng.",
+        "rageNameVi": "Như Ý Bạo Côn · Sơ Kích",
+        "rageDescVi": "Enzaru xoay gậy Như Ý đỏ viền vàng quét thẳng một đường chéo rực lửa qua bàn cờ, gom ngọc Nộ và dồn lực Hỏa.",
+        "rageBoardShape": "slash_main",
+        "rageFocusGem": "rage",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "fire_gokuro_02",
+      "evolutionLine": "gokuro_line",
+      "formIndex": 2,
+      "visualAudit": "Athletic adolescent white-furred Monkey King warrior standing proudly facing right; crimson face-mask with sharp confident golden eyes, blue-silver ear guards, twin sweeping turquoise-jade pheasant tail ribbons arching high left, engraved golden dragon-cloud breastplate over teal braided sash and crimson trousers, white-gold greaves, right hand gripping crimson-gold Ruyi Jingu Bang staff angled across back, and raised left palm cradling a roaring bright golden-orange fireball.",
+      "rig": {
+        "stance": "biped_polearm",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.57,
+          0.31
+        ],
+        "chestCore": [
+          0.55,
+          0.44
+        ],
+        "weaponGrip": [
+          0.39,
+          0.6
+        ],
+        "weaponTip": [
+          0.71,
+          0.3
+        ],
+        "castEmitter": [
+          0.74,
+          0.46
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.06,
+        "windupLeanDeg": 16,
+        "strikeArcDeg": 48,
+        "leapHeightPx": 56,
+        "dashGapPx": 146,
+        "weaponSpinDeg": 270
+      },
+      "vfx": {
+        "basic": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "polearm_pierce_rush",
+          "primaryColor": "#FF5A1F",
+          "secondaryColor": "#FFD13B",
+          "coreColor": "#FFFBE0",
+          "salvoCount": 2,
+          "scaleMul": 1.02,
+          "spinSpeed": 5.4
+        },
+        "elemental": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#FF451A",
+          "secondaryColor": "#3CE6D8",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.18,
+          "spinSpeed": 6.8
+        },
+        "rage": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF3614",
+          "secondaryColor": "#FFD940",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 8.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Kim Giáp Hỏa Hầu · Thức Tỉnh",
+        "passiveDescVi": "Giáp ngực chạm rồng vàng và cầu lửa bùng cháy trên bàn tay trái giúp Kinkong liên tục tích tụ Nộ khí và xuyên phá phòng tuyến đối phương.",
+        "rageNameVi": "Hỏa Hầu Toàn Phong Côn",
+        "rageDescVi": "Kinkong vung gậy Như Ý cuốn bão lửa tạo dấu thập rực cháy trên bàn cờ, gom mạnh ngọc Nộ và gia tăng chí mạng.",
+        "rageBoardShape": "cross_plus",
+        "rageFocusGem": "rage",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "ruyi_jingu_staff",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#FF4B1A",
+        "secondaryColor": "#FFD438",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.56,
+        "spinSpeed": 10,
+        "skyBackdropTint": "#2E160A",
+        "atmosphereKind": "heavens_cloud_palace",
+        "climaxMotif": "ruyi_jingu_staff",
+        "quakeMul": 1.54
+      }
+    },
+    {
+      "petId": "fire_gokuro_03",
+      "evolutionLine": "gokuro_line",
+      "formIndex": 3,
+      "visualAudit": "Dynamic airborne leaping Monkey King sovereign spinning mid-air facing right; crimson face-mask with fierce glowing amber eyes, golden cloud-crown circlet, twin dramatic looping turquoise-and-gold phoenix plumes sweeping upper-left, sculpted golden cloud-carved pauldrons and breastplate with teal-gold tassets, crimson pants, and gold greaves, both hands gripping and spinning the massive crimson-and-gold Ruyi Jingu Bang staff diagonally with blazing flame ribbons wreathing his wrist and lower staff ferrule.",
+      "rig": {
+        "stance": "biped_polearm",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.57,
+          0.33
+        ],
+        "chestCore": [
+          0.55,
+          0.46
+        ],
+        "weaponGrip": [
+          0.37,
+          0.56
+        ],
+        "weaponTip": [
+          0.92,
+          0.25
+        ],
+        "castEmitter": [
+          0.34,
+          0.48
+        ],
+        "idleHoverPx": 10,
+        "idleBreathHz": 0.96,
+        "windupLeanDeg": 20,
+        "strikeArcDeg": 64,
+        "leapHeightPx": 72,
+        "dashGapPx": 142,
+        "weaponSpinDeg": 360
+      },
+      "vfx": {
+        "basic": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "polearm_pierce_rush",
+          "primaryColor": "#FF451A",
+          "secondaryColor": "#FFD438",
+          "coreColor": "#FFFCE8",
+          "salvoCount": 3,
+          "scaleMul": 1.18,
+          "spinSpeed": 7
+        },
+        "elemental": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#FF3814",
+          "secondaryColor": "#3CEAE0",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.36,
+          "spinSpeed": 9
+        },
+        "rage": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF2B0F",
+          "secondaryColor": "#FFDC42",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.56,
+          "spinSpeed": 11.5
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Đấu Chiến Kim Cô · Tối Thượng",
+        "passiveDescVi": "Giáp mây vàng rực lửa cùng vòng kim cô và hai dải trán ngọc bích giúp Gokuro xoay gậy Như Ý bạo kích liên hoàn, không thể ngăn cản.",
+        "rageNameVi": "Như Ý Kinh Thiên Côn",
+        "rageDescVi": "Gokuro bật nhảy xoay tròn thiết bảng kéo theo mưa thiên thạch lửa giáng khắp bàn cờ, bùng nổ ngọc Nộ và công kích chí mạng.",
+        "rageBoardShape": "meteor_rain",
+        "rageFocusGem": "rage",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "ruyi_jingu_staff",
+        "trajectory": "sky_drop_colossus",
+        "primaryColor": "#FF3D14",
+        "secondaryColor": "#FFD638",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.88,
+        "spinSpeed": 14,
+        "skyBackdropTint": "#2E1308",
+        "atmosphereKind": "heavens_cloud_palace",
+        "climaxMotif": "ruyi_jingu_staff",
+        "quakeMul": 2
+      }
+    },
+    {
+      "petId": "metal_argentis_01",
+      "evolutionLine": "argentis_line",
+      "formIndex": 1,
+      "visualAudit": "Chibi floating legless silver-white crystal mecha drone angled slightly right; tall faceted cyan crystal spire atop pointed white helmet, dark charcoal visor with bright neon-green glowing eyes, small cyan diamond chest jewel, twin chunky white-and-cyan articulated crab-pincer gauntlets, and tapered silver lower shell housing a glowing cyan crystal thruster core.",
+      "rig": {
+        "stance": "floating_construct",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.58,
+          0.51
+        ],
+        "chestCore": [
+          0.55,
+          0.68
+        ],
+        "weaponGrip": [
+          0.76,
+          0.66
+        ],
+        "weaponTip": [
+          0.9,
+          0.77
+        ],
+        "castEmitter": [
+          0.6,
+          0.3
+        ],
+        "tailTip": [
+          0.43,
+          0.92
+        ],
+        "idleHoverPx": 18,
+        "idleBreathHz": 1.12,
+        "windupLeanDeg": -8,
+        "strikeArcDeg": 20,
+        "leapHeightPx": 20,
+        "dashGapPx": 236,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#38D9FF",
+          "secondaryColor": "#D9E6F2",
+          "coreColor": "#A8FFCE",
+          "salvoCount": 2,
+          "scaleMul": 0.84,
+          "spinSpeed": 1.2
+        },
+        "elemental": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#28CEFF",
+          "secondaryColor": "#EBF4FC",
+          "coreColor": "#C2FFE0",
+          "salvoCount": 3,
+          "scaleMul": 0.96,
+          "spinSpeed": 1.8
+        },
+        "rage": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#1EC4FF",
+          "secondaryColor": "#F5FAFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.1,
+          "spinSpeed": 2.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Vỏ Bạc Khúc Xạ · Sơ Khởi",
+        "passiveDescVi": "Vỏ giáp bạc trắng lơ lửng cùng lõi tinh thể lam ở bụng giúp Carapip tự kích hoạt Khiên bảo vệ đầu lượt và ổn định xạ kích.",
+        "rageNameVi": "Song Kìm Quang Pháo · Sơ Kích",
+        "rageDescVi": "Carapip mở đôi càng bạc bắn tia năng lượng cắt lưới bàn cờ dạng chữ thập, thu gom ngọc Khiên và gia cố giáp.",
+        "rageBoardShape": "cross_plus",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "metal_argentis_02",
+      "evolutionLine": "argentis_line",
+      "formIndex": 2,
+      "visualAudit": "Floating legless silver-white crystal mecha construct facing front; multi-spiked silver crown framing a tall faceted cyan teardrop crystal gem, dark mask with fiercely glowing neon-green eyes, cyan shield-gem on chest, large pointed cyan crystal reactor tail below, and two huge curved silver-and-cyan armored railgun pincer claws mounted on glowing cyan energy rings.",
+      "rig": {
+        "stance": "floating_construct",
+        "facingInArt": "front",
+        "headAnchor": [
+          0.44,
+          0.45
+        ],
+        "chestCore": [
+          0.44,
+          0.56
+        ],
+        "weaponGrip": [
+          0.75,
+          0.53
+        ],
+        "weaponTip": [
+          0.87,
+          0.78
+        ],
+        "castEmitter": [
+          0.44,
+          0.56
+        ],
+        "tailTip": [
+          0.44,
+          0.93
+        ],
+        "idleHoverPx": 22,
+        "idleBreathHz": 0.96,
+        "windupLeanDeg": -10,
+        "strikeArcDeg": 26,
+        "leapHeightPx": 24,
+        "dashGapPx": 248,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#2AD4FF",
+          "secondaryColor": "#E2EDF8",
+          "coreColor": "#B8FFD9",
+          "salvoCount": 3,
+          "scaleMul": 1,
+          "spinSpeed": 1.8
+        },
+        "elemental": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#1EC8FF",
+          "secondaryColor": "#F0F7FF",
+          "coreColor": "#D4FFE8",
+          "salvoCount": 5,
+          "scaleMul": 1.16,
+          "spinSpeed": 2.4
+        },
+        "rage": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#14BEFF",
+          "secondaryColor": "#FFFFFF",
+          "coreColor": "#E3FFF0",
+          "salvoCount": 7,
+          "scaleMul": 1.34,
+          "spinSpeed": 3
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Lõi Quang Bạch Ngân · Thức Tỉnh",
+        "passiveDescVi": "Hai vòng năng lượng lam ở khớp càng giúp Prismclaw nạp pháo tăng dần uy lực mỗi đợt bắn đồng thời củng cố lớp Khiên phản xạ.",
+        "rageNameVi": "Lưỡng Kìm Điện Từ Loạt",
+        "rageDescVi": "Prismclaw phóng loạt xung điện từ tạo mạng lưới ô vuông đan xen trên bàn cờ, chuyển hóa sức mạnh từ ngọc Khiên.",
+        "rageBoardShape": "checker_web",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "mecha_pincer_railgun",
+        "trajectory": "escalating_cannon_barrage",
+        "primaryColor": "#26D2FF",
+        "secondaryColor": "#E8F4FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 9,
+        "scaleMul": 1.54,
+        "spinSpeed": 3.8,
+        "skyBackdropTint": "#0D1B2E",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "mecha_pincer_railgun",
+        "quakeMul": 1.48
+      }
+    },
+    {
+      "petId": "metal_argentis_03",
+      "evolutionLine": "argentis_line",
+      "formIndex": 3,
+      "visualAudit": "Sacred-symmetry floating silver-crystal mecha sovereign facing front; towering multi-spired white-metal crown centered on a bright cyan teardrop jewel and tall crystal spire, dark mask with fiercely glowing neon-green eyes, gleaming multi-faceted prismatic cyan diamond reactor embedded in ribbed silver chest armor, crystal-plated skirt tapering to a downward cyan energy thruster tail, flared crystal-inlaid white shoulder wings, and twin colossal symmetrical curved silver scythe-pincer railguns lined with glowing blue plasma inner edges.",
+      "rig": {
+        "stance": "floating_construct",
+        "facingInArt": "front",
+        "headAnchor": [
+          0.5,
+          0.37
+        ],
+        "chestCore": [
+          0.5,
+          0.57
+        ],
+        "weaponGrip": [
+          0.81,
+          0.58
+        ],
+        "weaponTip": [
+          0.84,
+          0.91
+        ],
+        "castEmitter": [
+          0.5,
+          0.57
+        ],
+        "tailTip": [
+          0.5,
+          0.92
+        ],
+        "idleHoverPx": 26,
+        "idleBreathHz": 0.82,
+        "windupLeanDeg": -12,
+        "strikeArcDeg": 34,
+        "leapHeightPx": 28,
+        "dashGapPx": 260,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#24D8FF",
+          "secondaryColor": "#EFF6FF",
+          "coreColor": "#C2FFE0",
+          "salvoCount": 4,
+          "scaleMul": 1.18,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#14CCFF",
+          "secondaryColor": "#FFFFFF",
+          "coreColor": "#DBFFED",
+          "salvoCount": 6,
+          "scaleMul": 1.36,
+          "spinSpeed": 3.4
+        },
+        "rage": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#0CC2FF",
+          "secondaryColor": "#FFFFFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 9,
+          "scaleMul": 1.56,
+          "spinSpeed": 4.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Bạch Ngân Thánh Đối Xứng · Tối Thượng",
+        "passiveDescVi": "Cặp cự kìm lưỡi liềm đối xứng và lõi pha lê đa diện giữa ngực giúp Argentis tích năng lượng pháo tăng tiến không ngừng kèm giáp phản đòn kiên cố.",
+        "rageNameVi": "Song Kìm Quang Pháo Liên Xạ",
+        "rageDescVi": "Argentis khóa mục tiêu khai hỏa liên hoàn song pháo dọc trục trung tâm bàn cờ, xuyên phá hàng phòng ngự và thu tụ ngọc Kiếm.",
+        "rageBoardShape": "col_pierce",
+        "rageFocusGem": "sword",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "mecha_pincer_railgun",
+        "trajectory": "escalating_cannon_barrage",
+        "primaryColor": "#20D6FF",
+        "secondaryColor": "#F2F8FF",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 14,
+        "scaleMul": 1.82,
+        "spinSpeed": 5.6,
+        "skyBackdropTint": "#0A1629",
+        "atmosphereKind": "cyber_orbital_grid",
+        "climaxMotif": "mecha_pincer_railgun",
+        "quakeMul": 1.9
+      }
+    },
+    {
+      "petId": "wood_sylvamane_01",
+      "evolutionLine": "sylvamane_line",
+      "formIndex": 1,
+      "visualAudit": "Floating round lime-green leafy seed puffball facing right; layered spiky chartreuse-and-emerald leaves with bold dark ink outlines crowning its spherical body, big glossy dark-olive eyes with mischievous brow, tiny fang in smiling pink mouth, and two cleanly detached fluttering leaves trailing upper-left.",
+      "rig": {
+        "stance": "floating_spirit",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.56,
+          0.65
+        ],
+        "chestCore": [
+          0.55,
+          0.72
+        ],
+        "weaponGrip": [
+          0.76,
+          0.56
+        ],
+        "weaponTip": [
+          0.9,
+          0.47
+        ],
+        "castEmitter": [
+          0.58,
+          0.28
+        ],
+        "detachedParts": [
+          {
+            "id": "floating_leaf_top",
+            "box": [
+              0.31,
+              0.1,
+              0.37,
+              0.2
+            ],
+            "anchor": [
+              0.34,
+              0.15
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          },
+          {
+            "id": "floating_leaf_left",
+            "box": [
+              0.06,
+              0.37,
+              0.18,
+              0.53
+            ],
+            "anchor": [
+              0.11,
+              0.45
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 2.5
+          }
+        ],
+        "idleHoverPx": 18,
+        "idleBreathHz": 1.32,
+        "windupLeanDeg": 12,
+        "strikeArcDeg": 24,
+        "leapHeightPx": 26,
+        "dashGapPx": 162,
+        "weaponSpinDeg": 120
+      },
+      "vfx": {
+        "basic": {
+          "motif": "fern_razor_vines",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#78E03C",
+          "secondaryColor": "#E6F542",
+          "coreColor": "#F2FFE0",
+          "salvoCount": 1,
+          "scaleMul": 0.82,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "fern_razor_vines",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#66D934",
+          "secondaryColor": "#DDF23B",
+          "coreColor": "#F7FFE8",
+          "salvoCount": 2,
+          "scaleMul": 0.94,
+          "spinSpeed": 3
+        },
+        "rage": {
+          "motif": "fern_razor_vines",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#54D12E",
+          "secondaryColor": "#E8F74A",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.08,
+          "spinSpeed": 3.8
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Hạt Mầm Phiến Lá · Sơ Khởi",
+        "passiveDescVi": "Những chiếc lá non vàng chanh bay quanh thân giúp Seedling hấp thụ sinh khí rừng xanh, hồi nhẹ sức bền sau từng lượt đấu.",
+        "rageNameVi": "Phiến Lá Xoáy Gió · Sơ Kích",
+        "rageDescVi": "Seedling xoay tròn phóng chùm lá sắc cắt chéo bàn cờ, thu gom ngọc Hệ Mộc và gia tăng Công.",
+        "rageBoardShape": "slash_anti",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "wood_sylvamane_02",
+      "evolutionLine": "sylvamane_line",
+      "formIndex": 2,
+      "visualAudit": "Compact bipedal lime-green forest cub facing right; large head crowned with lush yellow-tipped emerald leaf mane and a twin-leaf sprout antenna on top, big determined dark-olive eyes, pale-green belly, short leaf-tipped tail on lower-left, clutching a large veined emerald-green leaf shield across its front with both stubby paws.",
+      "rig": {
+        "stance": "biped_brawler",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.56,
+          0.45
+        ],
+        "chestCore": [
+          0.55,
+          0.68
+        ],
+        "weaponGrip": [
+          0.6,
+          0.72
+        ],
+        "weaponTip": [
+          0.72,
+          0.6
+        ],
+        "castEmitter": [
+          0.53,
+          0.15
+        ],
+        "tailTip": [
+          0.27,
+          0.67
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.08,
+        "windupLeanDeg": 14,
+        "strikeArcDeg": 32,
+        "leapHeightPx": 32,
+        "dashGapPx": 152,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "fern_razor_vines",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#5ED938",
+          "secondaryColor": "#DDF244",
+          "coreColor": "#F0FFE3",
+          "salvoCount": 2,
+          "scaleMul": 0.98,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "fern_razor_vines",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#4CCF30",
+          "secondaryColor": "#D4F03C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.14,
+          "spinSpeed": 3.2
+        },
+        "rage": {
+          "motif": "fern_razor_vines",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#3FC92A",
+          "secondaryColor": "#E3F74D",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.3,
+          "spinSpeed": 4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Thuẫn Lá Rừng Xanh · Thức Tỉnh",
+        "passiveDescVi": "Chiếc khiên lá lục bảo ôm trước ngực cùng chồi mầm trên đỉnh đầu giúp Fernpaw đỡ đòn bền bỉ và chuyển hóa sát thương thành Khiên Mộc.",
+        "rageNameVi": "Bờm Lá Cuồng Phong Đột",
+        "rageDescVi": "Fernpaw dựng khiên lá lao vút về trước, mở vòng bảo hộ hình nhẫn rỗng trên bàn cờ thu gom ngọc Khiên và đẩy lùi địch.",
+        "rageBoardShape": "hollow_ring",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "fern_razor_vines",
+        "trajectory": "ground_erupting_wave",
+        "primaryColor": "#52D636",
+        "secondaryColor": "#E2F74A",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 7,
+        "scaleMul": 1.5,
+        "spinSpeed": 4.8,
+        "skyBackdropTint": "#102916",
+        "atmosphereKind": "ancient_worldtree_canopy",
+        "climaxMotif": "fern_razor_vines",
+        "quakeMul": 1.44
+      }
+    },
+    {
+      "petId": "wood_sylvamane_03",
+      "evolutionLine": "sylvamane_line",
+      "formIndex": 3,
+      "visualAudit": "Powerful crouched emerald-green forest lion facing right ready to pounce; sleek muscular lime-emerald feline body with fierce olive-gold eyes, sharp ivory claws on four planted paws, layered spiky jungle-green and chartreuse leaf mane flaring backward with three towering yellow-tipped crown leaf-blades sweeping off forehead, and a massive tightly spiral-coiled emerald fern frond tail arching high on the upper-left.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.8,
+          0.56
+        ],
+        "chestCore": [
+          0.65,
+          0.64
+        ],
+        "weaponGrip": [
+          0.59,
+          0.8
+        ],
+        "weaponTip": [
+          0.91,
+          0.82
+        ],
+        "castEmitter": [
+          0.75,
+          0.34
+        ],
+        "tailTip": [
+          0.31,
+          0.27
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 0.88,
+        "windupLeanDeg": 16,
+        "strikeArcDeg": 44,
+        "leapHeightPx": 52,
+        "dashGapPx": 144,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "fern_razor_vines",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#4BD63A",
+          "secondaryColor": "#D9F53B",
+          "coreColor": "#F2FFE6",
+          "salvoCount": 3,
+          "scaleMul": 1.16,
+          "spinSpeed": 2.8
+        },
+        "elemental": {
+          "motif": "fern_razor_vines",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#3ACC2E",
+          "secondaryColor": "#E3F745",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.34,
+          "spinSpeed": 3.8
+        },
+        "rage": {
+          "motif": "fern_razor_vines",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#2EC425",
+          "secondaryColor": "#EEFF59",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.54,
+          "spinSpeed": 4.8
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Dương Xỉ Bờm Vương · Tối Thượng",
+        "passiveDescVi": "Đuôi dương xỉ cuộn xoắn khổng lồ cùng ba chồi lá kiếm trên trán giúp Sylvamane phóng dây leo sắc bén xuyên giáp và hút sinh lực mạnh mẽ.",
+        "rageNameVi": "Dương Xỉ Cuộn Trảo Xé Rừng",
+        "rageDescVi": "Sylvamane vung đuôi dương xỉ quất thành vòng xoắn ốc lưỡi lá xuyên qua bàn cờ, thu gom ngọc Hệ Mộc và tăng mạnh sát thương.",
+        "rageBoardShape": "spiral_coil",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "fern_razor_vines",
+        "trajectory": "ground_erupting_wave",
+        "primaryColor": "#42DB35",
+        "secondaryColor": "#E3FA4B",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 11,
+        "scaleMul": 1.8,
+        "spinSpeed": 5.8,
+        "skyBackdropTint": "#0B2412",
+        "atmosphereKind": "ancient_worldtree_canopy",
+        "climaxMotif": "fern_razor_vines",
+        "quakeMul": 1.86
+      }
+    },
+    {
+      "petId": "water_mitsunami_01",
+      "evolutionLine": "mitsunami_line",
+      "formIndex": 1,
+      "visualAudit": "Adorable chibi snow-white frost fox pup leaping right; giant sparkling teal-cyan eyes with pink blush cheeks, smiling fanged mouth, tiny golden crown behind a curled sky-blue wave forelock, faceted diamond ice gem on forehead, tall jagged translucent ice-tipped fox ears, faceted sky-blue ice-crystal collar ruff around neck, blue wave swirls on paws, and two billowing white-and-cyan flame-like frost-wave tails flaring left.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.64,
+          0.58
+        ],
+        "chestCore": [
+          0.58,
+          0.8
+        ],
+        "weaponGrip": [
+          0.58,
+          0.88
+        ],
+        "weaponTip": [
+          0.63,
+          0.93
+        ],
+        "castEmitter": [
+          0.68,
+          0.54
+        ],
+        "tailTip": [
+          0.19,
+          0.2
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.28,
+        "windupLeanDeg": 12,
+        "strikeArcDeg": 22,
+        "leapHeightPx": 34,
+        "dashGapPx": 224,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#4BCBFF",
+          "secondaryColor": "#FFD447",
+          "coreColor": "#EEFCFF",
+          "salvoCount": 2,
+          "scaleMul": 0.82,
+          "spinSpeed": 1.6
+        },
+        "elemental": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#38BFFF",
+          "secondaryColor": "#FFE066",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 0.94,
+          "spinSpeed": 2.2
+        },
+        "rage": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#29B4FF",
+          "secondaryColor": "#B8F0FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.08,
+          "spinSpeed": 2.8
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Tiểu Miện Băng Hồ · Sơ Khởi",
+        "passiveDescVi": "Vương miện vàng tí hon cùng vòng cổ tinh thể băng lam giúp Frosmi tích trữ Mana và làm chậm đối thủ bằng luồng sương lạnh.",
+        "rageNameVi": "Song Lãng Băng Cuộn · Sơ Kích",
+        "rageDescVi": "Frosmi vẫy đôi đuôi sóng băng quét đường chéo nghịch trên bàn cờ, gom ngọc Mana và tăng sát thương Hệ Thủy.",
+        "rageBoardShape": "slash_anti",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "water_mitsunami_02",
+      "evolutionLine": "mitsunami_line",
+      "formIndex": 2,
+      "visualAudit": "Graceful adolescent snow-white frost kitsune standing alertly facing right with front-right paw raised conjuring a swirling translucent icy-water spiral wisp; tall jagged ice-crystal fox ears, small golden crown flanked by twin blue crystal buds behind a curled turquoise wave forelock, diamond ice forehead gem, piercing bright cyan eyes with playful smirk, layered faceted cyan diamond collar, pale-blue wave runes on flanks and ankles, and twin billowing white-to-azure frost-wave tails arching left.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.68,
+          0.42
+        ],
+        "chestCore": [
+          0.64,
+          0.6
+        ],
+        "weaponGrip": [
+          0.82,
+          0.65
+        ],
+        "weaponTip": [
+          0.87,
+          0.56
+        ],
+        "castEmitter": [
+          0.86,
+          0.57
+        ],
+        "tailTip": [
+          0.24,
+          0.21
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 1.08,
+        "windupLeanDeg": 12,
+        "strikeArcDeg": 28,
+        "leapHeightPx": 40,
+        "dashGapPx": 234,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#38C6FF",
+          "secondaryColor": "#FFD240",
+          "coreColor": "#F2FDFF",
+          "salvoCount": 3,
+          "scaleMul": 0.98,
+          "spinSpeed": 2
+        },
+        "elemental": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#28BCFF",
+          "secondaryColor": "#A8ECFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.14,
+          "spinSpeed": 2.8
+        },
+        "rage": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#1DB2FF",
+          "secondaryColor": "#FFDF66",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.3,
+          "spinSpeed": 3.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Song Vĩ Băng Miện · Thức Tỉnh",
+        "passiveDescVi": "Cặp mầm tinh thể bên vương miện vàng và xoáy nước trên bàn chân nâng cao giúp Twinwave chuyển hóa phép Thủy cực nhanh và tăng hiệu suất Mana.",
+        "rageNameVi": "Song Triều Băng Hoa",
+        "rageDescVi": "Twinwave vẽ luồng sóng băng từ móng trước quét theo hình chữ V qua bàn cờ, gom ngọc Mana và dội sóng hàn băng.",
+        "rageBoardShape": "v_chevron",
+        "rageFocusGem": "mana",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "nine_tail_frost_fox",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#32C2FF",
+        "secondaryColor": "#FFD54A",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 8,
+        "scaleMul": 1.52,
+        "spinSpeed": 4.2,
+        "skyBackdropTint": "#0B1D3B",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "nine_tail_frost_fox",
+        "quakeMul": 1.44
+      }
+    },
+    {
+      "petId": "water_mitsunami_03",
+      "evolutionLine": "mitsunami_line",
+      "formIndex": 3,
+      "visualAudit": "Majestic leaping snow-white three-tailed frost kitsune sovereign dashing forward-right; fierce glowing cyan eyes, sleek elongated fox snout, faceted sapphire diamond on forehead, curled turquoise wave forelock topped with a golden crown flanked by twin branching crystalline ice antlers and tall frosted ears, grand multi-layered faceted cyan crystal shard collar, sweeping glacial frost-wave ribbons slashing beneath its lunging clawed forepaws, and three massive surging azure-tipped white tsunami-frost tails arcing across upper-left.",
+      "rig": {
+        "stance": "quadruped_pounce",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.75,
+          0.57
+        ],
+        "chestCore": [
+          0.66,
+          0.68
+        ],
+        "weaponGrip": [
+          0.82,
+          0.84
+        ],
+        "weaponTip": [
+          0.9,
+          0.9
+        ],
+        "castEmitter": [
+          0.78,
+          0.54
+        ],
+        "tailTip": [
+          0.19,
+          0.11
+        ],
+        "idleHoverPx": 0,
+        "idleBreathHz": 0.9,
+        "windupLeanDeg": 16,
+        "strikeArcDeg": 38,
+        "leapHeightPx": 54,
+        "dashGapPx": 238,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "multi_fan_salvo",
+          "primaryColor": "#26C2FF",
+          "secondaryColor": "#FFCE38",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.16,
+          "spinSpeed": 2.4
+        },
+        "elemental": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#1AB6FF",
+          "secondaryColor": "#A8EEFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.34,
+          "spinSpeed": 3.4
+        },
+        "rage": {
+          "motif": "nine_tail_frost_fox",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#10AAFF",
+          "secondaryColor": "#FFE066",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.54,
+          "spinSpeed": 4.4
+        },
+        "ultimate": null
+      },
+      "gameplay": {
+        "passiveNameVi": "Tam Vĩ Băng Lộc Miện · Tối Thượng",
+        "passiveDescVi": "Đôi gạc băng tinh phân nhánh bên vương miện vàng và ba đuôi sóng thần giúp Mitsunami cuộn băng triều tăng tốc độ cùng uy lực nguyên tố Thủy.",
+        "rageNameVi": "Tam Vĩ Đại Lãng Xoáy",
+        "rageDescVi": "Mitsunami lướt sóng phóng ba luồng băng triều cuộn xoắn ốc giữa bàn cờ, thu gom ngọc Ngũ Hành và nghiền nát đối phương.",
+        "rageBoardShape": "spiral_coil",
+        "rageFocusGem": "elemental",
+        "ultimateCard": null
+      },
+      "rankPreviewUltimate": {
+        "motif": "nine_tail_frost_fox",
+        "trajectory": "whirlpool_spiral_surge",
+        "primaryColor": "#24C0FF",
+        "secondaryColor": "#FFD442",
+        "coreColor": "#FFFFFF",
+        "salvoCount": 12,
+        "scaleMul": 1.8,
+        "spinSpeed": 5.6,
+        "skyBackdropTint": "#081736",
+        "atmosphereKind": "nine_tail_blizzard_moon",
+        "climaxMotif": "nine_tail_frost_fox",
+        "quakeMul": 1.86
+      }
+    },
+    {
+      "petId": "water_tidecrest_01",
+      "evolutionLine": "tidecrest_line",
+      "formIndex": 1,
+      "visualAudit": "Adorable hovering pearl-white baby prism dragon facing right; large luminous aquamarine eyes, twin ribbed golden brow horns, four translucent hexagonal-faceted ice-cyan crystal wings spread symmetrically behind, golden collar framing a radiant cyan diamond chest gem, tucked petite clawed forelegs, long white tail curling left to a gold-framed cyan spear-diamond blade.",
+      "rig": {
+        "stance": "winged_seraph",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.63,
+          0.45
+        ],
+        "chestCore": [
+          0.6,
+          0.64
+        ],
+        "weaponGrip": [
+          0.62,
+          0.7
+        ],
+        "weaponTip": [
+          0.71,
+          0.72
+        ],
+        "castEmitter": [
+          0.64,
+          0.65
+        ],
+        "tailTip": [
+          0.11,
+          0.63
+        ],
+        "wingLeftTip": [
+          0.1,
+          0.2
+        ],
+        "wingRightTip": [
+          0.91,
+          0.21
+        ],
+        "idleHoverPx": 14,
+        "idleBreathHz": 1.02,
+        "windupLeanDeg": -8,
+        "strikeArcDeg": 32,
+        "leapHeightPx": 28,
+        "dashGapPx": 190,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "celestial_star_lance",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#38D4FF",
+          "secondaryColor": "#F2C94C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.9,
+          "spinSpeed": 1.8
+        },
+        "elemental": {
+          "motif": "celestial_star_lance",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#24C6FF",
+          "secondaryColor": "#FFD559",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.06,
+          "spinSpeed": 2.3
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#1AB8FF",
+          "secondaryColor": "#FFE06B",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.22,
+          "spinSpeed": 2.8
+        },
+        "ultimate": {
+          "motif": "celestial_star_lance",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#24C6FF",
+          "secondaryColor": "#FFD559",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.26,
+          "spinSpeed": 2.6,
+          "skyBackdropTint": "#081C2E",
+          "atmosphereKind": "deep_sea_siren_sanctuary",
+          "climaxMotif": "siren_tidal_symphony",
+          "quakeMul": 1.05
+        }
+      },
+      "gameplay": {
+        "passiveNameVi": "Lưu Ly Mầm Giáp",
+        "passiveDescVi": "Bốn cánh pha lê lưu ly nhỏ tỏa lớp Khiên hộ mệnh đầu mỗi lượt và phản lại một phần sát thương.",
+        "rageNameVi": "Sóng Lưu Ly Sơ Kích",
+        "rageDescVi": "Tiêu 100 Nộ phóng tia lưu ly chéo nghịch qua bàn cờ, chuyển hóa ngọc Khiên và tăng Công cho Tidelet.",
+        "rageBoardShape": "slash_anti",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "water_tidecrest_02",
+      "evolutionLine": "tidecrest_line",
+      "formIndex": 2,
+      "visualAudit": "Sleek athletic pearl-white adolescent prism dragon crouched ready to lunge right; fierce aquamarine eye, swept ribbed golden horns and cyan diamond forehead crest, four swept-back hexagonal-faceted ice-crystal wings trimmed with gold spars, cyan diamond core inset in scaled white chest, muscular white limbs with golden claws and hip-plates, long sinuous white tail arching high left into a gold-framed cyan spear-diamond blade.",
+      "rig": {
+        "stance": "winged_seraph",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.8,
+          0.59
+        ],
+        "chestCore": [
+          0.63,
+          0.69
+        ],
+        "weaponGrip": [
+          0.76,
+          0.77
+        ],
+        "weaponTip": [
+          0.86,
+          0.79
+        ],
+        "castEmitter": [
+          0.84,
+          0.54
+        ],
+        "tailTip": [
+          0.27,
+          0.21
+        ],
+        "wingLeftTip": [
+          0.19,
+          0.37
+        ],
+        "wingRightTip": [
+          0.39,
+          0.37
+        ],
+        "idleHoverPx": 8,
+        "idleBreathHz": 0.9,
+        "windupLeanDeg": 10,
+        "strikeArcDeg": 40,
+        "leapHeightPx": 32,
+        "dashGapPx": 215,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "celestial_star_lance",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#38D4FF",
+          "secondaryColor": "#F2C94C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 2,
+          "scaleMul": 0.98,
+          "spinSpeed": 2
+        },
+        "elemental": {
+          "motif": "celestial_star_lance",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#24C6FF",
+          "secondaryColor": "#FFD559",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.14,
+          "spinSpeed": 2.6
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#1AB8FF",
+          "secondaryColor": "#FFE06B",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.32,
+          "spinSpeed": 3.3
+        },
+        "ultimate": {
+          "motif": "celestial_star_lance",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#24C6FF",
+          "secondaryColor": "#FFD559",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.38,
+          "spinSpeed": 3,
+          "skyBackdropTint": "#081C2E",
+          "atmosphereKind": "deep_sea_siren_sanctuary",
+          "climaxMotif": "siren_tidal_symphony",
+          "quakeMul": 1.18
+        }
+      },
+      "gameplay": {
+        "passiveNameVi": "Lưu Ly Tinh Giáp",
+        "passiveDescVi": "Lớp vảy lưu ly và bốn cánh băng khúc xạ đòn đánh, tạo Khiên đầu lượt và phản chấn sắc bén.",
+        "rageNameVi": "Lăng Kính Lưu Ly Phá",
+        "rageDescVi": "Tiêu 100 Nộ phóng chuỗi tia băng lăng kính chéo nghịch qua bàn cờ, chuyển hóa ngọc Khiên và tăng Công.",
+        "rageBoardShape": "slash_anti",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      }
+    },
+    {
+      "petId": "tidecrest",
+      "evolutionLine": "tidecrest_line",
+      "formIndex": 3,
+      "visualAudit": "Majestic hovering silver-white prism dragon facing right with two pairs of translucent hexagonal-faceted cyan ice-crystal wings framed in golden armor struts; noble white dragon head with swept ribbed golden horns, cyan diamond forehead gem, and piercing aquamarine eyes, golden armored breastplate inset with a radiant cyan diamond core, muscular white forelegs with gold talons, long sweeping white tail coiling under body into a gold-framed cyan spear-diamond blade, and a cleanly detached floating golden four-pointed star halo orbited by four cyan pearls hovering between its neck and left wing.",
+      "rig": {
+        "stance": "winged_seraph",
+        "facingInArt": "right",
+        "headAnchor": [
+          0.74,
+          0.33
+        ],
+        "chestCore": [
+          0.67,
+          0.56
+        ],
+        "weaponGrip": [
+          0.81,
+          0.68
+        ],
+        "weaponTip": [
+          0.86,
+          0.7
+        ],
+        "castEmitter": [
+          0.51,
+          0.24
+        ],
+        "tailTip": [
+          0.79,
+          0.91
+        ],
+        "wingLeftTip": [
+          0.08,
+          0.07
+        ],
+        "wingRightTip": [
+          0.94,
+          0.09
+        ],
+        "detachedParts": [
+          {
+            "id": "prism_star_halo",
+            "box": [
+              0.44,
+              0.16,
+              0.57,
+              0.33
+            ],
+            "anchor": [
+              0.51,
+              0.24
+            ],
+            "behavior": "orbit_sigils",
+            "phaseOffset": 0
+          }
+        ],
+        "idleHoverPx": 22,
+        "idleBreathHz": 0.88,
+        "windupLeanDeg": -10,
+        "strikeArcDeg": 30,
+        "leapHeightPx": 36,
+        "dashGapPx": 244,
+        "weaponSpinDeg": 0
+      },
+      "vfx": {
+        "basic": {
+          "motif": "celestial_star_lance",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#38D4FF",
+          "secondaryColor": "#F2C94C",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.04,
+          "spinSpeed": 2.2
+        },
+        "elemental": {
+          "motif": "celestial_star_lance",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#24C6FF",
+          "secondaryColor": "#FFD559",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.22,
+          "spinSpeed": 3
+        },
+        "rage": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#1AB8FF",
+          "secondaryColor": "#FFE06B",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.42,
+          "spinSpeed": 3.8
+        },
+        "ultimate": {
+          "motif": "siren_tidal_symphony",
+          "trajectory": "refracting_lens_matrix",
+          "primaryColor": "#24C6FF",
+          "secondaryColor": "#FFD559",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.48,
+          "spinSpeed": 3.4,
+          "skyBackdropTint": "#071B2E",
+          "atmosphereKind": "deep_sea_siren_sanctuary",
+          "climaxMotif": "celestial_star_lance",
+          "quakeMul": 1.25
+        }
+      },
+      "gameplay": {
+        "passiveNameVi": "Lưu Ly Băng Dực",
+        "passiveDescVi": "Hai đôi cánh băng lưu ly lục giác và tinh tú vàng lơ lửng giúp Tidecrest dựng thành lũy Khiên bền bỉ đầu mỗi lượt và phản chấn sát thương.",
+        "rageNameVi": "Tinh Tú Lưu Ly Phá",
+        "rageDescVi": "Tidecrest vung đôi cánh pha lê và tinh tú vàng phóng tia khúc xạ chéo nghịch qua cụm ngọc tấn công, chuyển hóa ngọc Khiên và hồi phục.",
+        "rageBoardShape": "slash_anti",
+        "rageFocusGem": "shield",
+        "ultimateCard": null
+      }
+    }
+  ]
+}

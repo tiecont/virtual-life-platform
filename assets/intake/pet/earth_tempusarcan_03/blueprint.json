@@ -1,0 +1,190 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_tempusarcan_03",
+    "name": "Tempusarcan",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "crystal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "gothic_abyss",
+        "mythic_ancient"
+      ],
+      "composition_geometry": "sacred_symmetry",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "mischievous_dark",
+      "has_wings": false,
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 oai phong, vương miện đồng hồ tí hon trên mũ, cổ áo xếp tầng, hai tay tung bài pha lê. Giữ tiểu hề ma mắt đỏ lơ lửng, mũ rủ sọc tím vàng xanh, găng tay chuông, thân dưới xoáy khói tím khôn",
+      "rank": "A",
+      "form": 3
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Tempusarcan từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1751,
+      "atk": 88,
+      "def": 59,
+      "speed": 120,
+      "max_shield": 619,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_tempusarcan_03/concept_raw.jpg",
+      "sha256": "6e066f0d8a45ce50a03bd189a511f2bfce26a6158e6b1b3a1f9394be056dd12b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_tempusarcan_03/core_body_raw.png",
+      "sha256": "ab02500f1ca30e5a4fc21f40fba0041d4cffbfd661bce3c2e64cdc3cbd546b07",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_tempusarcan_03/rig/d9569276c014e61cb8a7a241fafa0248b2498a7ec1d7153bb1e4295231f7c0b1/pet-rig.json",
+        "sha256": "d9569276c014e61cb8a7a241fafa0248b2498a7ec1d7153bb1e4295231f7c0b1"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_tempusarcan_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_tempusarcan_03/rig/79c1b04bce95ffc3be86d315e4dcf3603d23bf0c24f2015567ff3dd3e15f281c/parts/tail.png",
+          "sha256": "79c1b04bce95ffc3be86d315e4dcf3603d23bf0c24f2015567ff3dd3e15f281c"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_tempusarcan_03/rig/84d4f70317e7d50de5a78a0c5974a8428eadac1e4544945cf48d271f660de9ff/parts/body.png",
+          "sha256": "84d4f70317e7d50de5a78a0c5974a8428eadac1e4544945cf48d271f660de9ff"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_tempusarcan_03/rig/1fe49d0937cfa51a793000f7b85f65a7ac812b4792cd0da516b53e533d566a01/parts/head.png",
+          "sha256": "1fe49d0937cfa51a793000f7b85f65a7ac812b4792cd0da516b53e533d566a01"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_tempusarcan_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_tempusarcan_03/rig/78e290500902b9bcd031c5882d96b54920d32951955985f90a527d863a32bafa/parts/front_fx.png",
+          "sha256": "78e290500902b9bcd031c5882d96b54920d32951955985f90a527d863a32bafa"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_earth_tempusarcan_03_chrono_grand"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_earth_tempusarcan_03_chrono_grand",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#A78BFA",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "tempusarcan_rage_03",
+      "name": "Bát Quái Pha Lê Bài Trận",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_tempusarcan_03/card_art_raw.png",
+        "sha256": "e364e9cab30cbea1d5e8aa6ce0e916427abeed3711f50e6458e33faf811cafb7",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Tempusarcan vung hai tay trải vòng tám lá bài Tarot pha lê khóa chặt bốn góc bàn cờ, khuếch đại sức đánh theo lượng ngọc Mana.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_earth_tempusarcan_03_chrono_grand",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_tempusarcan_03_chrono_grand",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-15ed1ad9",
+    "last_published_r2_prefix": "bundles/pet/earth_tempusarcan_03/v1.0.0-15ed1ad9/",
+    "last_published_at": "2026-12-17T09:10:52.618Z"
+  }
+}

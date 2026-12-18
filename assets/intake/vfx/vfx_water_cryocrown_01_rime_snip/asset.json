@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Icetot — Hàn Băng Cự Trảo VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "frost_paw",
+    "board_style": "ice_crown",
+    "primary_color": "#38E4FF",
+    "secondary_color": "#E0F2FE",
+    "backdrop_tint": "#071826",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 215,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_cryocrown_01_rime_snip/primary.png",
+      "sha256": "f11cf38a07564ee40c15b2f604d185e61741d5f090056749405d0ac53db216d1",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_cryocrown_01_rime_snip/impact.png",
+      "sha256": "bbd8052a5ad7d8a14c0042f5bdf56e02c28157d8d121f445dd63db9345b82f60",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_cryocrown_01_rime_snip/board_rune.png",
+      "sha256": "1745208dc6252e541c5b4a28b85e997d28371898ff5113eaf4529a4dd861df75",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-ec116456",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_cryocrown_01_rime_snip/v1.0.0-ec116456/",
+    "last_published_at": "2026-12-17T09:04:52.290Z"
+  }
+}

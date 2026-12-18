@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_sovereigna_01/concept_raw.jpg",
+    "sha256": "ddaf8e7ecda1527c1328a833a24554882e1b8ee699bd99dfe1cd14cf7971401f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_sovereigna_01/core_body_raw.png",
+    "sha256": "0a04f8499e49d4383349eded4af218fc93602e3d0e85c149b49763c671dc2ef1",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_sovereigna_01/card_art_raw.png",
+    "sha256": "821f3fa7a9e2ecbe4b8d1682fccabe70c72193687fc6f5dd06b697acf0e63fb3",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

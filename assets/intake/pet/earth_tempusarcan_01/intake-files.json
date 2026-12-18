@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/earth_tempusarcan_01/concept_raw.jpg",
+    "sha256": "817ed631685ceb26fd90d9ea5d238516c19861554f37a3efb686c4f849351485",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/earth_tempusarcan_01/core_body_raw.png",
+    "sha256": "c5511c691b5b7d3f44c79e56e193d9ef5e8024025e47f1c028f4962a101d9214",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/earth_tempusarcan_01/card_art_raw.png",
+    "sha256": "c691c6db5d68560ae85dd071ae3435b37607cfd40ccf1f8a632097739e7eecbf",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

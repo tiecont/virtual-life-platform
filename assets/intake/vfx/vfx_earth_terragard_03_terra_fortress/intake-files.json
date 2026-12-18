@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_terragard_03_terra_fortress/primary.png",
+    "sha256": "9a46d135e853f637e7ba8aafab89702c89e26b4bacd76acd62e9d705d70452f0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_terragard_03_terra_fortress/impact.png",
+    "sha256": "f0d8d5364f14aba2774ad033c380f5b92a237c77e209303d2ffea5f0591ee5b2",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_terragard_03_terra_fortress/board_rune.png",
+    "sha256": "9c490dcbf6889ac851227fe41976509813648140bbc9d0f2657e9cd9cd6841f1",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

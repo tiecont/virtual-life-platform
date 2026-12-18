@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "water_aetherwolf_02",
+    "name": "Azurfang",
+    "element": "water",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "B",
+      "material": "pure_energy",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Tạo Dạng 2 trung gian đã biết chiến đấu của bé trong mẫu. Vẫn nhỏ, chân đã vững, tai xanh đen dựng đứng, mắt xanh nghiêm nghị, lửa lam trên trán tách hai nhánh. Nhấc một tay thủ thế, khăn choàng đỏ rượu khóa vàng bay gọn",
+      "rank": "B",
+      "form": 2
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Azurfang từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_aetherwolf_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1324,
+      "atk": 70,
+      "def": 44,
+      "speed": 109,
+      "max_shield": 462,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_aetherwolf_02/concept_raw.jpg",
+      "sha256": "4899f7494a15f48c7e1ae8981aa05abe4e522c987e95bde75a190da9b61f1438",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_aetherwolf_02/core_body_raw.png",
+      "sha256": "f1c68796ce2246791a1f13bf56dcb63f1857067c3b3f1e2f4c534f854683c6e1",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_aetherwolf_02/rig/efdfa92b3d73b129d0166e8e0604f1af3cdcae89e23d1f409396b432e67fbeb8/pet-rig.json",
+        "sha256": "efdfa92b3d73b129d0166e8e0604f1af3cdcae89e23d1f409396b432e67fbeb8"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_aetherwolf_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_aetherwolf_02/rig/1492dbc326b99d897c1c511b515eb06aad5e5bd2970f2d0aaa84e1456018bb88/parts/tail.png",
+          "sha256": "1492dbc326b99d897c1c511b515eb06aad5e5bd2970f2d0aaa84e1456018bb88"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_aetherwolf_02/rig/530b3f862310bdd35e70b2dbdb6ebbf20d8e5c9339ae6b96caa1c51c5233ba47/parts/body.png",
+          "sha256": "530b3f862310bdd35e70b2dbdb6ebbf20d8e5c9339ae6b96caa1c51c5233ba47"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_aetherwolf_02/rig/0c23d51ac7e5e33f65406d9d64a30133693b3092c51fc1eee0b9d92fc859dc89/parts/head.png",
+          "sha256": "0c23d51ac7e5e33f65406d9d64a30133693b3092c51fc1eee0b9d92fc859dc89"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_aetherwolf_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_aetherwolf_02/rig/2f3634aa0f335b0dad5497acab7832bb5d18fbccb110e7974fd605654c98e069/parts/front_fx.png",
+          "sha256": "2f3634aa0f335b0dad5497acab7832bb5d18fbccb110e7974fd605654c98e069"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_water_aetherwolf_02_spirit_fang"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_aetherwolf_02_spirit_fang",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#E8FAFF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "aetherwolf_rage_02",
+      "name": "Lam Viêm Trảo Phá",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/water_aetherwolf_02/card_art_raw.png",
+        "sha256": "1fb7f241b0a67b87b7d8efc4484221b20a3ca2281aeff9e6d6a8e27c4f522c9f",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Azurfang vung song chưởng linh hỏa cắt hình nanh sói trên bàn cờ, gom ngọc Kiếm dồi dào.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_water_aetherwolf_02_spirit_fang",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_aetherwolf_02_spirit_fang",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-b7c80bde",
+    "last_published_r2_prefix": "bundles/pet/water_aetherwolf_02/v1.0.0-b7c80bde/",
+    "last_published_at": "2026-12-17T09:07:10.823Z"
+  }
+}

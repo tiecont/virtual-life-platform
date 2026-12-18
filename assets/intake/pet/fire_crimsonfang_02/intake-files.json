@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/fire_crimsonfang_02/concept_raw.jpg",
+    "sha256": "f97d77b26aa81574e291bf856d526fcaeb18e6fc9efdab70ca9fea20fac2aef5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/fire_crimsonfang_02/core_body_raw.png",
+    "sha256": "916396e4c36b10cc59198b811c2a9493a91c436d8fc7150216cb33b7e01c592a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/fire_crimsonfang_02/card_art_raw.png",
+    "sha256": "023e0d6789ef1d83b714117a17614e653b0a951e796307def6d37d49a8e9e59b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

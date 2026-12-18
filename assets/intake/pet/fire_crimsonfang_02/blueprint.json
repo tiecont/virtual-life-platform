@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "fire_crimsonfang_02",
+    "name": "Magmalynx",
+    "element": "fire",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "A",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Cho Pet này về Dạng 2 vóc dáng trung gian, sừng vừa nhú, giáp chân một lớp, thế chồm tự tin. Giữ mãnh thú bốn chân tím rượu vang, giáp trán cam sừng vàng, đao cong ngà viền vàng trên hai chân trước, đuôi dài chóp nhọn. C",
+      "rank": "A",
+      "form": 2
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Magmalynx từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_crimsonfang_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1500,
+      "atk": 79,
+      "def": 50,
+      "speed": 113,
+      "max_shield": 530,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_crimsonfang_02/concept_raw.jpg",
+      "sha256": "f97d77b26aa81574e291bf856d526fcaeb18e6fc9efdab70ca9fea20fac2aef5",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_crimsonfang_02/core_body_raw.png",
+      "sha256": "916396e4c36b10cc59198b811c2a9493a91c436d8fc7150216cb33b7e01c592a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_crimsonfang_02/rig/fbbfd7245132bac54fb0d6520c32fc52217e44d141a394ea197080998f14a50b/pet-rig.json",
+        "sha256": "fbbfd7245132bac54fb0d6520c32fc52217e44d141a394ea197080998f14a50b"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_crimsonfang_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_crimsonfang_02/rig/cebbcd571fc889def79f4217926dbb333f208bd4b8890d6f2547457e4a7a735f/parts/tail.png",
+          "sha256": "cebbcd571fc889def79f4217926dbb333f208bd4b8890d6f2547457e4a7a735f"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_crimsonfang_02/rig/305dd9c111c0ebb67e01885cd57e3af840c75021aec9a72325ce5f561151858d/parts/body.png",
+          "sha256": "305dd9c111c0ebb67e01885cd57e3af840c75021aec9a72325ce5f561151858d"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_crimsonfang_02/rig/c319fbeefde358a66553052c77dd450ab0d131c8315bb9bcecf5e6709fd9f947/parts/head.png",
+          "sha256": "c319fbeefde358a66553052c77dd450ab0d131c8315bb9bcecf5e6709fd9f947"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_crimsonfang_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_crimsonfang_02/rig/f7f42efdb77f40062bda30de5c0f7e2c305d0c1f959b465caac9638c0837a44b/parts/front_fx.png",
+          "sha256": "f7f42efdb77f40062bda30de5c0f7e2c305d0c1f959b465caac9638c0837a44b"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_fire_crimsonfang_02_magma_pounce"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_crimsonfang_02_magma_pounce",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FB923C",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "crimsonfang_rage_02",
+      "name": "Xích Thú Song Đao Trảm",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/fire_crimsonfang_02/card_art_raw.png",
+        "sha256": "023e0d6789ef1d83b714117a17614e653b0a951e796307def6d37d49a8e9e59b",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Magmalynx chồm người vung đôi đao ngà vạch đường chéo chính lửa dung nham qua bàn cờ, tụ ngọc Nộ và gia tăng phòng thủ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_fire_crimsonfang_02_magma_pounce",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_crimsonfang_02_magma_pounce",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-ea3763d9",
+    "last_published_r2_prefix": "bundles/pet/fire_crimsonfang_02/v1.0.0-ea3763d9/",
+    "last_published_at": "2026-12-17T09:11:04.707Z"
+  }
+}

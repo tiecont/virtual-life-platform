@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Pyrocrest — Hồng Dực Xé Mây VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "pure_energy",
+    "delivery": "crescent_rend",
+    "board_style": "solar_ribbon",
+    "primary_color": "#FF4E1F",
+    "secondary_color": "#38BDF8",
+    "backdrop_tint": "#260B06",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 266,
+    "impact_spin": 0.8,
+    "dramatic_dim": 0.08
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_fire_solarius_02_solar_plume/primary.png",
+      "sha256": "9f663a75c2d1e23fce00c4976fe922a31242d47c8ed7190929aac615809dd80d",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_solarius_02_solar_plume/impact.png",
+      "sha256": "df0110839aab80ccda64531ab1b1098c6138c48f742800d5c783cc686238b2e7",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_solarius_02_solar_plume/board_rune.png",
+      "sha256": "85b7ec22bedd087a9c842776623acec0939b6458bd9f5948f8d71861cc5518b9",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-eebae1c1",
+    "last_published_r2_prefix": "bundles/vfx/vfx_fire_solarius_02_solar_plume/v1.0.0-eebae1c1/",
+    "last_published_at": "2026-12-18T05:10:51.799Z"
+  }
+}

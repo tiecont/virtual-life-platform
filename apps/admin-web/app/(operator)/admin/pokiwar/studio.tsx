@@ -1,7 +1,19 @@
 'use client';
 import { useCallback, useDeferredValue, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react';
 import Link from 'next/link';
+import {
+  PET_RANKS,
+  RANK_VISUAL_TIERS,
+  isPetRank,
+  isSPlusRank,
+  normalizePetRank,
+  type PetRank,
+} from '@aetheria/asset-manifest-core';
 import { useAdminSession } from '../../../../features/operations/modules/shell/presentation/admin-session-context';
+import {
+  getAdminCache,
+  setAdminCache,
+} from '../../../../features/operations/modules/shell/presentation/admin-query-cache';
 import styles from './studio.module.css';
 
 import {
@@ -16,11 +28,15 @@ import {
   type Result,
   type Cue,
   type Profile,
+  type BespokeBadgeInfo,
 } from './model';
-import { Field, Catalog, Timing, Timeline, JointEditor, Outcome } from './controls';
-async function request(csrf?: string, data?: unknown) {
-  const res = await fetch('/api/admin/pokiwar', {
-    cache: 'no-store',
+import { Field, Catalog, Timing, Timeline, JointEditor, Outcome, PetCombatSpecCard } from './controls';
+async function request(
+  fetcher: (input: string, init?: RequestInit) => Promise<Response>,
+  csrf?: string,
+  data?: unknown,
+) {
+  const res = await fetcher('/api/admin/pokiwar', {
     ...(csrf
       ? {
           method: 'POST',
@@ -51,11 +67,56 @@ function PreviewStatus({ reporter }: { reporter: Ref<(text: string) => void> }) 
   return <span role="status" className={styles.badge}>{text}</span>;
 }
 
-export default function Studio({ game }: { game: string }) {
-  const { session, assetMode } = useAdminSession();
-  const [ws, setWs] = useState<Workspace>();
-  const [doc, setDoc] = useState<Body>();
-  const [id, select] = useState(''),
+const RANK_SHORT_LABEL: Record<PetRank, string> = {
+  D: 'D',
+  C: 'C',
+  B: 'B',
+  A: 'A',
+  S: 'S',
+  legendary: 'Legendary',
+  mega: 'Mega',
+  mega_s: 'Mega S',
+  galaxy: 'Galaxy',
+  titan: 'Titan',
+  ancient: 'Ancient',
+};
+
+function resolvePetRank(pet: { rank?: string; tier?: string }): PetRank {
+  return normalizePetRank(pet.rank) ?? normalizePetRank(pet.tier) ?? 'B';
+}
+
+function formatRank(rank: PetRank): string {
+  return RANK_VISUAL_TIERS[rank].labelVi;
+}
+
+function formatRankShort(rank: PetRank): string {
+  return RANK_SHORT_LABEL[rank];
+}
+
+export default function Studio({
+  game,
+  bespokeBadges,
+}: {
+  game: string;
+  bespokeBadges?: Record<string, BespokeBadgeInfo>;
+}) {
+  const { session, adminFetch, assetMode } = useAdminSession();
+  const [ws, setWs] = useState<Workspace | undefined>(() =>
+    getAdminCache<Workspace>('pokiwar-workspace'),
+  );
+  const [doc, setDoc] = useState<Body | undefined>(
+    () => getAdminCache<Workspace>('pokiwar-workspace')?.body ?? undefined,
+  );
+  const [id, select] = useState(() => {
+      const cached = getAdminCache<Workspace>('pokiwar-workspace')?.body;
+      if (!cached) return '';
+      const requested =
+        typeof window !== 'undefined' ? (new URLSearchParams(window.location.search).get('pet') ?? '') : '';
+      return requested && Object.hasOwn(cached.profiles, requested) ? requested : cached.defaults.player;
+    }),
+    [opponentId, selectOpponent] = useState(
+      () => getAdminCache<Workspace>('pokiwar-workspace')?.body?.defaults.opponent ?? '',
+    ),
     [kind, action] = useState<Strike>('sword_strike');
   const [filter, search] = useState(''),
     query = useDeferredValue(filter).trim().toLowerCase();
@@ -78,6 +139,7 @@ export default function Studio({ game }: { game: string }) {
     [result, show] = useState<Result>();
   const [compare, compareToLive] = useState(false),
     [auto, autoSave] = useState(true);
+  const [rankFeelPreview, setRankFeelPreview] = useState<PetRank | ''>('');
   const [busyId, setBusyId] = useState('');
   const playhead = useRef<((frame: number) => void) | null>(null);
   const move = (frame: number) => playhead.current?.(frame);
@@ -88,22 +150,27 @@ export default function Studio({ game }: { game: string }) {
     last = useRef(0),
     inFlight = useRef(false),
     failed = useRef<Body | undefined>(undefined);
-  const load = useCallback(async () => {
-    const value: Workspace = await request();
+  const dirtyRef = useRef(false);
+  const load = useCallback(async (forceReset = false) => {
+    const value: Workspace = await request(adminFetch);
+    setAdminCache('pokiwar-workspace', value);
     const requested = new URLSearchParams(location.search).get('pet') ?? '';
     setWs(value);
-    if (value.body) {
+    if (value.body && (forceReset || !dirtyRef.current)) {
       setDoc(value.body);
       select(
         (old) =>
           [old, requested].find((key) => Object.hasOwn(value.body!.profiles, key)) ??
           value.body!.defaults.player,
       );
+      selectOpponent((old) =>
+        old && Object.hasOwn(value.body!.profiles, old) ? old : value.body!.defaults.opponent,
+      );
+      past.current = [];
+      future.current = [];
+      compareToLive(false);
     }
-    past.current = [];
-    future.current = [];
-    compareToLive(false);
-  }, []);
+  }, [adminFetch]);
   const started = useRef(false);
   useEffect(() => {
     if (!started.current) {
@@ -116,6 +183,7 @@ export default function Studio({ game }: { game: string }) {
   const profile = model?.profiles[id];
   const board = model?.board;
   const dirty = !!doc && doc !== ws?.body;
+  dirtyRef.current = dirty;
   const undo = (redo = false) => {
     if (!doc || compare || inFlight.current) return;
     const next = (redo ? future : past).current.pop();
@@ -163,6 +231,7 @@ export default function Studio({ game }: { game: string }) {
         {
           type: 'pokiwar-preview',
           id,
+          opponent: opponentId || model.defaults.opponent,
           action: cue,
           profile,
           board,
@@ -170,11 +239,12 @@ export default function Studio({ game }: { game: string }) {
           catalog: model.catalog,
           frames: model.frames,
           seed,
+          rankFeelPreview: rankFeelPreview || null,
         },
         game,
       );
     },
-    [game, ready, profile, id, model, board, rate, muted, controls, seed],
+    [game, ready, profile, id, opponentId, model, board, rate, muted, controls, seed, rankFeelPreview],
   );
   const latest = useRef(send);
   useLayoutEffect(() => {
@@ -226,7 +296,7 @@ export default function Studio({ game }: { game: string }) {
   }, [game, id, loop]);
   useLayoutEffect(() => {
     if (ready) latest.current('idle');
-  }, [ready, id, board, compare]);
+  }, [ready, id, opponentId, board, compare, rankFeelPreview]);
   useEffect(() => {
     if (!ready || !profile) return;
     controls({ id, idle: profile.idle });
@@ -281,7 +351,7 @@ export default function Studio({ game }: { game: string }) {
     lock(true);
     say('');
     try {
-      const response = await request(session.csrfToken, {
+      const response = await request(adminFetch, session.csrfToken, {
         action: command,
         expected: ws.revision,
         target,
@@ -295,18 +365,20 @@ export default function Studio({ game }: { game: string }) {
           action: command,
           actor: 'Bạn',
         };
-        setWs({
+        const nextWs: Workspace = {
           ...ws,
           revision,
           baseline,
           body: doc,
           history: [current, ...(ws.history ?? [])].slice(0, 40),
-        });
+        };
+        setAdminCache('pokiwar-workspace', nextWs);
+        setWs(nextWs);
         last.current = 0;
         say(automatic ? 'Đã tự lưu v' + revision : 'Đã lưu nháp');
       } else {
         connect(false);
-        await load();
+        await load(true);
         say('Đã cập nhật bản đang chạy');
       }
     } catch (e) {
@@ -335,24 +407,53 @@ export default function Studio({ game }: { game: string }) {
   const list = useMemo(
     () =>
       pets
-        ?.filter(
-          (p) =>
-            (p.name + ' ' + p.id + ' ' + p.element).toLowerCase().includes(query) &&
+        ?.filter((p) => {
+          const petRank = resolvePetRank(p);
+          return (
+            (
+              p.name +
+              ' ' +
+              p.id +
+              ' ' +
+              p.element +
+              ' ' +
+              petRank +
+              ' ' +
+              formatRank(petRank) +
+              ' ' +
+              formatRankShort(petRank) +
+              ' dang ' +
+              (p.form ?? 1)
+            )
+              .toLowerCase()
+              .includes(query) &&
             (!element || p.element === element) &&
-            (!rank || p.rank === rank) &&
-            (!view || (view === 'live') === art.has(p.id)),
-        )
+            (!rank || petRank === rank) &&
+            (!view || (view === 'live') === art.has(p.id))
+          );
+        })
         .sort((a, b) => Number(art.has(b.id)) - Number(art.has(a.id))) ?? [],
     [pets, query, element, rank, view, art],
   );
+  const rankCounts = useMemo(() => {
+    const counts = new Map<PetRank, number>();
+    for (const r of PET_RANKS) counts.set(r, 0);
+    for (const p of pets ?? []) {
+      const r = resolvePetRank(p);
+      counts.set(r, (counts.get(r) ?? 0) + 1);
+    }
+    return counts;
+  }, [pets]);
   const badge = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
   const petButtons = useMemo(
     () =>
       list.map((p) => {
         const image = art.get(p.id)?.portrait;
+        const petRank = resolvePetRank(p);
         return (
           <button
             key={p.id}
+            disabled={playing}
             aria-pressed={p.id === id}
             onFocus={() => controls({ warm: p.id })}
             onPointerEnter={() => controls({ warm: p.id })}
@@ -381,16 +482,20 @@ export default function Studio({ game }: { game: string }) {
             )}
             <span>
               <strong>{p.name}</strong>
-              <small>
-                {badge(p.element)} · {p.rank}
-                {p.form ? ' / ' + p.form : ''}
+              <small className={styles.listMetaRow}>
+                <span className={styles.listRankPill} data-rank={petRank}>
+                  {formatRankShort(petRank)}
+                </span>
+                <span>
+                  Dạng {p.form ?? 1} · {badge(p.element)}
+                </span>
               </small>
             </span>
             {art.has(p.id) && <i title="Có gói R2" />}
           </button>
         );
       }),
-    [list, art, game, id, controls],
+    [list, art, game, id, playing, controls],
   );
   if (!ws)
     return (
@@ -411,7 +516,7 @@ export default function Studio({ game }: { game: string }) {
             if (!session || !source || inFlight.current || compare) return;
             if (source.size > 1024 * 1024) throw Error('Tệp quá lớn');
             const parsed = JSON.parse(await source.text());
-            const checked = await request(session.csrfToken, {
+            const checked = await request(adminFetch, session.csrfToken, {
               action: 'draft',
               body: parsed,
               expected: ws.revision,
@@ -437,9 +542,16 @@ export default function Studio({ game }: { game: string }) {
       </section>
     );
   const pet = pets.find((p) => p.id === id)!;
-  const card = model.catalog.cards_file.cards.find((c) => c.owner_pet_id === id);
+  const petRank = resolvePetRank(pet);
   const loadout = model.catalog.loadouts_file.loadouts.find((l) => l.pet_id === id);
+  const card = model.catalog.cards_file.cards.find(
+    (c) => (loadout?.ultimate_card_id && c.id === loadout.ultimate_card_id) || c.owner_pet_id === id,
+  );
   const rage = model.catalog.skills_file.rage_skills.find((r) => r.id === loadout?.rage_skill_id);
+  const authenticHasUltimate = Boolean(card && isSPlusRank(petRank));
+  const previewHasUltimate = Boolean(rankFeelPreview && isSPlusRank(rankFeelPreview));
+  const canTriggerUltimate = authenticHasUltimate || previewHasUltimate;
+  const effectivePreviewRank: PetRank = rankFeelPreview || petRank;
   const clip =
     (kind === 'card_cast' ? card : kind === 'rage_skill' ? rage : undefined)?.effect.type === 'guard_buff'
       ? 'guard_buff'
@@ -480,6 +592,32 @@ export default function Studio({ game }: { game: string }) {
         <span role="status" className={styles.notice}>
           {saving ? 'Đang lưu…' : message || (dirty ? 'Chưa lưu' : 'Bản làm việc v' + ws.revision)}
         </span>
+        <label className={styles.rankFeelPick} title="Xem thử UI/VFX/camera theo từng bậc D→Ancient (không ghi vào catalog)">
+          <span>Rank Feel</span>
+          <select
+            aria-label="Thử Cảm Giác Bậc"
+            data-testid="studio-rank-feel-select"
+            disabled={playing}
+            value={rankFeelPreview}
+            onChange={(e) => {
+              const raw = e.target.value;
+              const next: PetRank | '' = isPetRank(raw) ? raw : '';
+              setRankFeelPreview(next);
+              repeat(false);
+              if (kind === 'card_cast' && !authenticHasUltimate && (!next || !isSPlusRank(next))) {
+                action('sword_strike');
+              }
+            }}
+          >
+            <option value="">Theo Pet ({formatRankShort(petRank)})</option>
+            {PET_RANKS.map((r) => (
+              <option key={r} value={r}>
+                {formatRankShort(r)} · {formatRank(r)}
+                {isSPlusRank(r) ? ' ★ Ultimate' : ''}
+              </option>
+            ))}
+          </select>
+        </label>
         <label className={styles.autosave}>
           <input
             type="checkbox"
@@ -542,10 +680,12 @@ export default function Studio({ game }: { game: string }) {
                 </option>
               ))}
             </select>
-            <select aria-label="Hạng" value={rank} onChange={(e) => byRank(e.target.value)}>
-              <option value="">Hạng</option>
-              {Array.from(new Set(pets.map((p) => p.rank))).map((v) => (
-                <option key={v}>{v}</option>
+            <select aria-label="Bậc" value={rank} onChange={(e) => byRank(e.target.value)}>
+              <option value="">Tất cả 11 Bậc</option>
+              {PET_RANKS.map((r) => (
+                <option key={r} value={r}>
+                  {formatRankShort(r)} · {formatRank(r)} ({rankCounts.get(r) ?? 0})
+                </option>
               ))}
             </select>
           </div>
@@ -554,18 +694,47 @@ export default function Studio({ game }: { game: string }) {
             <option value="live">Có gói R2</option>
             <option value="missing">Thiếu hình ảnh</option>
           </select>
-          <fieldset className={styles.list} disabled={playing} aria-label="Danh sách Pet">
+          <div role="group" className={styles.list} aria-label="Danh sách Pet">
             {petButtons}
             {!list.length && <p>Không tìm thấy Pet.</p>}
-          </fieldset>
+          </div>
         </aside>
         <div className={styles.editor}>
           <div className={styles.line}>
-            <h3>{pet.name}</h3>
-            <small>
-              Mục tiêu cố định ·{' '}
-              {ws.body?.catalog.pets_file.pets.find((p) => p.id === ws.body?.defaults.opponent)?.name}
-            </small>
+            <div className={styles.stageTitle}>
+              <h3>{pet.name}</h3>
+              <span className={styles.tierPill} data-rank={petRank}>
+                {formatRank(petRank)}
+              </span>
+              <span className={styles.formPill}>Dạng {pet.form ?? 1}</span>
+              <span className={styles.elemPill}>{badge(pet.element)}</span>
+              {rankFeelPreview && (
+                <span className={styles.tierPill} data-rank={rankFeelPreview} data-testid="studio-rank-feel-pill">
+                  Thử {formatRankShort(rankFeelPreview)}
+                </span>
+              )}
+            </div>
+            <label className={styles.targetPick}>
+              <span>Mục tiêu</span>
+              <select
+                aria-label="Chọn Pet mục tiêu"
+                disabled={playing}
+                value={opponentId || model.defaults.opponent}
+                onChange={(e) => {
+                  selectOpponent(e.target.value);
+                  repeat(false);
+                }}
+              >
+                {pets.map((p) => {
+                  const oppRank = resolvePetRank(p);
+                  return (
+                    <option key={p.id} value={p.id}>
+                      {p.name} ({formatRankShort(oppRank)} · D{p.form ?? 1})
+                    </option>
+                  );
+                })}
+              </select>
+            </label>
             <button aria-label="Tập trung" aria-pressed={focus} onClick={() => expand(!focus)}>
               {focus ? 'Thu gọn' : '⛶'}
             </button>
@@ -591,23 +760,31 @@ export default function Studio({ game }: { game: string }) {
           </div>
           <div className={styles.actions}>
             {(Object.keys(labels) as Strike[])
-              .filter((k) => k !== 'guard_buff' && (k !== 'card_cast' || card))
+              .filter((k) => k !== 'guard_buff' && (k !== 'card_cast' || canTriggerUltimate))
               .map((k) => (
                 <button
                   key={k}
                   disabled={blocked}
                   aria-pressed={kind === k}
+                  data-rank={k === 'card_cast' ? effectivePreviewRank : undefined}
                   onClick={() => {
                     action(k);
                     send(k);
                   }}
                 >
-                  {labels[k]}
+                  {k === 'card_cast' && !authenticHasUltimate
+                    ? `Ultimate (Thử ${formatRankShort(effectivePreviewRank)})`
+                    : labels[k]}
                 </button>
               ))}
             <button disabled={blocked} onClick={() => send('board')}>
               Thử lượt ngọc
             </button>
+            {!canTriggerUltimate && (
+              <span className={styles.ultimateGateNote} data-testid="studio-ultimate-gate-note">
+                Bậc D–A không có Ultimate · Mở khóa từ Bậc S
+              </span>
+            )}
           </div>
           <div className={styles.line}>
             <button disabled={blocked} className={styles.primary} onClick={() => send(kind)}>
@@ -700,15 +877,29 @@ export default function Studio({ game }: { game: string }) {
               </button>
             ))}
           </nav>
-          {compare && <p>Đang xem bản đang áp dụng · chỉ đọc</p>}
-          <fieldset disabled={compare || saving || playing}>
+          <div className={styles.inspectorScroll}>
+            {compare && <p>Đang xem bản đang áp dụng · chỉ đọc</p>}
+            <fieldset className={styles.formSet} disabled={compare || saving || playing}>
             {tab === 0 && (
               <>
                 <div className={styles.line}>
                   <h3>{labels[kind]}</h3>
                   <Link href={'/admin/pet-studio?key=' + encodeURIComponent(id)}>Pet Studio ↗</Link>
                 </div>
-                {kind === 'card_cast' && <p>{card?.description}</p>}
+                {kind === 'card_cast' && (
+                  <p>
+                    {card?.description ??
+                      `Chế độ thử cảm giác Bậc ${formatRank(effectivePreviewRank)} (không sửa dữ liệu catalog Pet Sub-S).`}
+                  </p>
+                )}
+                <PetCombatSpecCard
+                  pet={pet}
+                  card={card}
+                  rage={rage}
+                  bespoke={bespokeBadges?.[pet.id]}
+                  activeKind={kind}
+                  compact
+                />
                 <Field title="Nhịp chờ" min={0.2} value={profile.idle} change={(idle) => update({ idle })} />
                 {Object.entries(stages)
                   .slice(0, 5)
@@ -800,6 +991,13 @@ export default function Studio({ game }: { game: string }) {
             {tab === 1 && <Timing doc={model} patch={patch} />}
             {tab === 2 && (
               <>
+                <PetCombatSpecCard
+                  pet={pet}
+                  card={card}
+                  rage={rage}
+                  bespoke={bespokeBadges?.[pet.id]}
+                  activeKind={kind}
+                />
                 <Catalog doc={model} pet={pet} patch={patch} />
                 {file}
               </>
@@ -845,10 +1043,10 @@ export default function Studio({ game }: { game: string }) {
                     }
                   >
                     {pets
-                      .filter((p) => p.tier === 'basic' && !p.evolves_from)
+                      .filter((p) => p.form === 1 && !p.evolves_from)
                       .map((p) => (
                         <option key={p.id} value={p.id}>
-                          {p.name}
+                          {p.name} ({formatRankShort(resolvePetRank(p))} · D1)
                         </option>
                       ))}
                   </select>
@@ -881,7 +1079,8 @@ export default function Studio({ game }: { game: string }) {
                 ))}
               </>
             )}
-          </fieldset>
+            </fieldset>
+          </div>
         </aside>
       </div>
     </section>

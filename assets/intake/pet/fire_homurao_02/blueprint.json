@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "fire_homurao_02",
+    "name": "Pyretails",
+    "element": "fire",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "A",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Vẽ mới thật chi tiết Pet này Dạng 2 đang trưởng thành theo chuẩn Pokiwar. Giữ linh thú lửa cam đỏ lao tới bằng bốn chân, bờm trắng, vuốt bạc, vây lửa cầu vồng và đuôi lửa vàng trắng, mặt cáo lửa tinh anh, bờm trắng tách ",
+      "rank": "A",
+      "form": 2
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Pyretails từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_homurao_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1504,
+      "atk": 79,
+      "def": 50,
+      "speed": 112,
+      "max_shield": 533,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_homurao_02/concept_raw.jpg",
+      "sha256": "4e0d16f1ff23bebf4e8e8077d4d4ca9037cc1c34cad4ad6880fbc5ed32a68e6b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_homurao_02/core_body_raw.png",
+      "sha256": "0626fda71aa818a5a20d7402b87d702681fdd26cb2d51d2139f09968ff7d2a1c",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_homurao_02/rig/cbb291a859309804aad1e4f7495fb73c595e49fb1d017aa7a43f7ce654d6999e/pet-rig.json",
+        "sha256": "cbb291a859309804aad1e4f7495fb73c595e49fb1d017aa7a43f7ce654d6999e"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_homurao_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_homurao_02/rig/63cb532cb2566be7704bbc2d09f1da5d03d99100227024803ad62c147d667e07/parts/tail.png",
+          "sha256": "63cb532cb2566be7704bbc2d09f1da5d03d99100227024803ad62c147d667e07"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_homurao_02/rig/71e6c6ce7e8fe8ffb649d14b340428a6f88a184f8f8f481e54de4cacace48a23/parts/body.png",
+          "sha256": "71e6c6ce7e8fe8ffb649d14b340428a6f88a184f8f8f481e54de4cacace48a23"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_homurao_02/rig/f399f2371cab3a2f01b089c2ce4d0cb90220d0972917c6da7026e9a3ac43b4ce/parts/head.png",
+          "sha256": "f399f2371cab3a2f01b089c2ce4d0cb90220d0972917c6da7026e9a3ac43b4ce"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_homurao_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_homurao_02/rig/7c9acf9c9f46ba256c04de8aa93f79567b81f1b55dbc4554a0e4919ad6e3d675/parts/front_fx.png",
+          "sha256": "7c9acf9c9f46ba256c04de8aa93f79567b81f1b55dbc4554a0e4919ad6e3d675"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_fire_homurao_02_triple_flare"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_homurao_02_triple_flare",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFF0B3",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "homurao_rage_02",
+      "name": "Tam Tầng Hỏa Trảo",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/fire_homurao_02/card_art_raw.png",
+        "sha256": "e6f550359244a1e21e00e9e0389ba7ccfad3f0263807deec768d6317ad214543",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Pyretails vung cặp móng thép bạc cùng đuôi lửa khổng lồ càn quét cụm ngọc tấn công theo hình mũi nanh, thiêu rụi phòng thủ đối phương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_fire_homurao_02_triple_flare",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_homurao_02_triple_flare",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-9a89f7bc",
+    "last_published_r2_prefix": "bundles/pet/fire_homurao_02/v1.0.0-9a89f7bc/",
+    "last_published_at": "2026-12-17T09:10:40.946Z"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Cobaltrex — Huyền Lam Thạch Long VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "armored_metal",
+    "delivery": "crystal_quake",
+    "board_style": "cobalt_spire",
+    "primary_color": "#4F8CFF",
+    "secondary_color": "#93C5FD",
+    "backdrop_tint": "#091229",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 276,
+    "impact_spin": 0.88,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_dreadspire_02_spine_tremor/primary.png",
+      "sha256": "e53c0428728bdcaa94985b47da092852fe8151ea14f7fdd6c3cb9261f23659eb",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_dreadspire_02_spine_tremor/impact.png",
+      "sha256": "cfd85597c3fac4e175ac0da897c46a782d42a43d7ae47077a12ae5e1ef80a6cd",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_dreadspire_02_spine_tremor/board_rune.png",
+      "sha256": "b9be2fff849ac84655ce8aecfb247f5e2d135fc8ac62ed37512710579b7136cd",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-48ae96e8",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_dreadspire_02_spine_tremor/v1.0.0-48ae96e8/",
+    "last_published_at": "2026-12-17T09:03:39.958Z"
+  }
+}

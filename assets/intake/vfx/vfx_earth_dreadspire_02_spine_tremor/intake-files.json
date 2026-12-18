@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_dreadspire_02_spine_tremor/primary.png",
+    "sha256": "e53c0428728bdcaa94985b47da092852fe8151ea14f7fdd6c3cb9261f23659eb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_dreadspire_02_spine_tremor/impact.png",
+    "sha256": "cfd85597c3fac4e175ac0da897c46a782d42a43d7ae47077a12ae5e1ef80a6cd",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_dreadspire_02_spine_tremor/board_rune.png",
+    "sha256": "b9be2fff849ac84655ce8aecfb247f5e2d135fc8ac62ed37512710579b7136cd",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

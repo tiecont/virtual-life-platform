@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Mistpaw — Tử Lam Đột Kích VFX",
+  "metadata": {
+    "element": "water",
+    "material": "organic",
+    "delivery": "frost_paw",
+    "board_style": "dusk_ripple",
+    "primary_color": "#6D9EFF",
+    "secondary_color": "#C5A3FF",
+    "backdrop_tint": "#0C1126",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 215,
+    "impact_spin": 0.5,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_tempestlynx_01_mist_leap/primary.png",
+      "sha256": "f0f1d2e2a56fbb2968e312b0a5598032ba74c06e107c2c88ebc9124ea71c7d5c",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_tempestlynx_01_mist_leap/impact.png",
+      "sha256": "6af3cb268b68d703a9a08f2df693e8e258f07ddd3689181ebad17f976d2d0a0f",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_tempestlynx_01_mist_leap/board_rune.png",
+      "sha256": "6617b6da2cd0f311e89f89a615d401f2c14e3388437ef0df9280516976a20299",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-416fb948",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_tempestlynx_01_mist_leap/v1.0.0-416fb948/",
+    "last_published_at": "2026-12-17T09:03:11.206Z"
+  }
+}

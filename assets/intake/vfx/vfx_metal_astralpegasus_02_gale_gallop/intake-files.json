@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_astralpegasus_02_gale_gallop/primary.png",
+    "sha256": "3fcc1f8baecfed9625c2528591ec8eb7a38ee775962778ae831900fa2b497e7b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_astralpegasus_02_gale_gallop/impact.png",
+    "sha256": "e4b39296fedefbe700d8abd3e6dad012fc2caab6248d33959893b209d6b4e158",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_astralpegasus_02_gale_gallop/board_rune.png",
+    "sha256": "b3f1926b7e330de91a4b30c514a9cc8c87141ba2254c88c2effff375b162954f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

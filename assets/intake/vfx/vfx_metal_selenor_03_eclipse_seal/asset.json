@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Selenor — Ngân Nguyệt Thiên Luân VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "pure_energy",
+    "delivery": "judgement_cross",
+    "board_style": "lunar_halo",
+    "primary_color": "#7CF7E4",
+    "secondary_color": "#FFE599",
+    "backdrop_tint": "#0B1D24",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 8,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 329,
+    "impact_spin": 1.14,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_selenor_03_eclipse_seal/primary.png",
+      "sha256": "f8996da0342867af2e503fb27399a863e07bc39478af1c7427be7edc28ab42fe",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_selenor_03_eclipse_seal/impact.png",
+      "sha256": "d6768cb014f08da3e945df07e5feae622667d911fa992fa448810259fbc28d75",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_selenor_03_eclipse_seal/board_rune.png",
+      "sha256": "04d945a1dbecab76d95d1dc6f469676fa0e09bea07419e7456c44e0d83568357",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-5f1b9215",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_selenor_03_eclipse_seal/v1.0.0-5f1b9215/",
+    "last_published_at": "2026-12-17T09:02:33.116Z"
+  }
+}

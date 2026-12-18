@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Sigilmage — Lăng Ấn Xuyên Thấu VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "shadow_cloth",
+    "delivery": "volt_siphon",
+    "board_style": "rhombus_seal",
+    "primary_color": "#FACC15",
+    "secondary_color": "#818CF8",
+    "backdrop_tint": "#14142B",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 260,
+    "impact_spin": 0.8,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_rhombarch_02_tri_rhombus/primary.png",
+      "sha256": "098a400746a972bd2162fda32862fb8037dd4f0acb5eb3827e6693eb38ac6a91",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_rhombarch_02_tri_rhombus/impact.png",
+      "sha256": "6265f6e08cff48228d7ee582952cd7a9d279a0ad0682a00fea885cde185b6565",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_rhombarch_02_tri_rhombus/board_rune.png",
+      "sha256": "51995244a05c8e33d865688c893e2940e4d0c6757a862fc423115149086b3033",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-5ae1a9f4",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_rhombarch_02_tri_rhombus/v1.0.0-5ae1a9f4/",
+    "last_published_at": "2026-12-17T09:04:57.639Z"
+  }
+}

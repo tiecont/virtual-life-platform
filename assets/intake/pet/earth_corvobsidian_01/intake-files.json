@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/earth_corvobsidian_01/concept_raw.jpg",
+    "sha256": "626cc0b2a3daaba55a6e10b2690573509b8928f927069fc36ad73d480bdef25c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/earth_corvobsidian_01/core_body_raw.png",
+    "sha256": "472793a80c74f722df41c59656c3ff8e4b9cddf43b93f6c64cdf985659b3908f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/earth_corvobsidian_01/card_art_raw.png",
+    "sha256": "bb797e2132a00a234070f5084cf9a98855032d310ba2ea1f14f33adfb627ecea",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

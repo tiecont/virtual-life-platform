@@ -497,6 +497,7 @@ impl TeamBattleSession {
             let action = CombatAction::UseCard {
                 actor: viewer_side,
                 slot_index: 0,
+                target_cell: None,
             };
             cards.push(CardSlotView {
                 id: card.id.clone(),

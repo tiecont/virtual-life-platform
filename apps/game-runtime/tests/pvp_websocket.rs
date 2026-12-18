@@ -296,6 +296,8 @@ async fn pvp_3v3_vs_bot_and_5v5_defense_challenge_and_reconnect_and_timeout() {
                 level: 20,
                 exp: 0,
                 equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: std::collections::BTreeMap::new(),
             },
         );
     }

@@ -252,7 +252,7 @@ it('plays the committed knockout without inventing a refill or a subsequent payo
   ])
 })
 
-it('exposes 0 cards for Basic pet, 1 Ultimate card for S+ pet, plus Rage Skill and Passives via WASM', () => {
+it('exposes 0 cards for Sub-S pet, 1 Ultimate card for S+ pet, plus Rage Skill and Passives via WASM', () => {
   const wasm = new URL('../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar_bg.wasm', import.meta.url)
   initSync({ module: readFileSync(wasm) })
 
@@ -263,9 +263,14 @@ it('exposes 0 cards for Basic pet, 1 Ultimate card for S+ pet, plus Rage Skill a
   expect(basicOpened.passives?.[0]?.id).toBe('hac_viem_passive_01')
   expect(basicOpened.passives?.[1]?.id).toBe('thach_long_passive_01')
 
-  const sConfig = buildCatalogMatchConfig('fire_hac_viem_dao_02', 'earth_thach_long_02')
+  const subSForm2Config = buildCatalogMatchConfig('fire_hac_viem_dao_02', 'earth_thach_long_02')
+  const subSForm2Opened: Resolution = JSON.parse(start_match_json(42n, subSForm2Config))
+  expect(subSForm2Opened.cards).toHaveLength(0)
+  expect(subSForm2Opened.rage_skill?.id).toBe('hac_viem_rage_02')
+
+  const sConfig = buildCatalogMatchConfig('water_tidecrest_02', 'earth_thach_long_02')
   const sOpened: Resolution = JSON.parse(start_match_json(42n, sConfig))
   expect(sOpened.cards).toHaveLength(1)
-  expect(sOpened.cards[0].id).toBe('obsidian_crescent_rend')
-  expect(sOpened.rage_skill?.id).toBe('hac_viem_rage_02')
+  expect(sOpened.cards[0].id).toBe('tide_prism_bastion')
+  expect(sOpened.rage_skill?.id).toBe('tidecrest_rage_02')
 })

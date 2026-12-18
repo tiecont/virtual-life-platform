@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Carapip — Song Kìm Ngân Giáp VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "crystal",
+    "delivery": "spark_bite",
+    "board_style": "crystal_prism",
+    "primary_color": "#E2E8F0",
+    "secondary_color": "#38D9FF",
+    "backdrop_tint": "#0F172A",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 215,
+    "impact_spin": 0.58,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_argentis_01_silver_pincer/primary.png",
+      "sha256": "a7258e0a93ec6088faa7ad112640af6ad1d27c987e20e095d8fc5c155329f71a",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_argentis_01_silver_pincer/impact.png",
+      "sha256": "26727676512e7e6237c36a37996b11fe0508ba2e13ef7d7908b8e8b795e6a0e8",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_argentis_01_silver_pincer/board_rune.png",
+      "sha256": "c987194f7e6866e7cffd50b59d296d1022da9ccb3ded1ee8341b5670de4e79ff",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-2dc1d57e",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_argentis_01_silver_pincer/v1.0.0-2dc1d57e/",
+    "last_published_at": "2026-12-17T09:05:26.039Z"
+  }
+}

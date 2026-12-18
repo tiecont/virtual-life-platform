@@ -1,0 +1,363 @@
+/* ============================================================================
+   SOP v3.4 Canonical 11-Rank Visual Identity Pyramid (D -> Ancient)
+   Data-driven purely via [data-rank="D|C|B|A|S|legendary|mega|mega_s|galaxy|titan|ancient"]
+   ============================================================================ */
+
+/* --- Base 11-Rank Design Tokens --- */
+[data-rank="D"] {
+  --rank-accent: #94a3b8;
+  --rank-border: #64748b;
+  --rank-bg: linear-gradient(155deg, rgba(30, 36, 48, 0.94), rgba(18, 22, 30, 0.96));
+  --rank-glow: none;
+  --rank-badge-bg: rgba(100, 116, 139, 0.2);
+  --rank-badge-fg: #cbd5e1;
+}
+
+[data-rank="C"] {
+  --rank-accent: #34d399;
+  --rank-border: #059669;
+  --rank-bg: linear-gradient(155deg, rgba(16, 40, 36, 0.94), rgba(11, 24, 24, 0.96));
+  --rank-glow: 0 2px 10px rgba(5, 150, 105, 0.14);
+  --rank-badge-bg: rgba(16, 185, 129, 0.18);
+  --rank-badge-fg: #6ee7b7;
+}
+
+[data-rank="B"] {
+  --rank-accent: #38bdf8;
+  --rank-border: #0284c7;
+  --rank-bg: linear-gradient(155deg, rgba(14, 38, 62, 0.94), rgba(10, 22, 42, 0.96));
+  --rank-glow: 0 3px 14px rgba(56, 189, 248, 0.2);
+  --rank-badge-bg: rgba(14, 165, 233, 0.2);
+  --rank-badge-fg: #7dd3fc;
+}
+
+[data-rank="A"] {
+  --rank-accent: #c084fc;
+  --rank-border: #9333ea;
+  --rank-bg: linear-gradient(155deg, rgba(38, 20, 66, 0.94), rgba(18, 13, 38, 0.96));
+  --rank-glow: 0 4px 18px rgba(168, 85, 247, 0.26);
+  --rank-badge-bg: rgba(147, 51, 234, 0.24);
+  --rank-badge-fg: #e9d5ff;
+}
+
+/* --- S+ Tiers: Gold Crest -> Mythic Amber -> Platinum Blade -> Astral Silk -> Cosmic Nebula -> Reactor Titan -> Sacred Mandala --- */
+[data-rank="S"] {
+  --rank-accent: #facc15;
+  --rank-border: #ca8a04;
+  --rank-bg: linear-gradient(145deg, rgba(58, 42, 12, 0.94), rgba(24, 18, 10, 0.97));
+  --rank-glow: 0 0 20px rgba(250, 204, 21, 0.34), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+  --rank-badge-bg: linear-gradient(135deg, rgba(250, 204, 21, 0.32), rgba(202, 138, 4, 0.28));
+  --rank-badge-fg: #fef08a;
+}
+
+[data-rank="legendary"] {
+  --rank-accent: #fb923c;
+  --rank-border: #ea580c;
+  --rank-bg: linear-gradient(145deg, rgba(72, 32, 10, 0.94), rgba(28, 14, 10, 0.97));
+  --rank-glow: 0 0 24px rgba(251, 146, 60, 0.42), inset 0 1px 0 rgba(254, 215, 170, 0.5);
+  --rank-badge-bg: linear-gradient(135deg, rgba(251, 146, 60, 0.36), rgba(194, 65, 12, 0.32));
+  --rank-badge-fg: #ffedd5;
+}
+
+[data-rank="mega"] {
+  --rank-accent: #f43f5e;
+  --rank-border: #e11d48;
+  --rank-bg: linear-gradient(145deg, rgba(66, 18, 34, 0.94), rgba(28, 22, 38, 0.97));
+  --rank-glow: 0 0 26px rgba(244, 63, 94, 0.42), inset 0 0 0 1px rgba(226, 232, 240, 0.38);
+  --rank-badge-bg: linear-gradient(135deg, rgba(244, 63, 94, 0.36), rgba(226, 232, 240, 0.22));
+  --rank-badge-fg: #ffe4e6;
+}
+
+[data-rank="mega_s"] {
+  --rank-accent: #e879f9;
+  --rank-border: #c026d3;
+  --rank-bg: linear-gradient(145deg, rgba(66, 16, 78, 0.94), rgba(26, 12, 46, 0.97));
+  --rank-glow: 0 0 28px rgba(232, 121, 249, 0.48), inset 0 0 14px rgba(250, 204, 21, 0.16);
+  --rank-badge-bg: linear-gradient(135deg, rgba(232, 121, 249, 0.38), rgba(250, 204, 21, 0.24));
+  --rank-badge-fg: #fae8ff;
+}
+
+[data-rank="galaxy"] {
+  --rank-accent: #60a5fa;
+  --rank-border: #2563eb;
+  --rank-bg:
+    radial-gradient(circle at 20% 18%, rgba(168, 85, 247, 0.28), transparent 48%),
+    radial-gradient(circle at 82% 82%, rgba(56, 189, 248, 0.24), transparent 52%),
+    linear-gradient(145deg, rgba(16, 26, 72, 0.96), rgba(9, 12, 36, 0.98));
+  --rank-glow: 0 0 32px rgba(96, 165, 250, 0.52), 0 0 14px rgba(168, 85, 247, 0.4), inset 0 0 16px rgba(96, 165, 250, 0.2);
+  --rank-badge-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.42), rgba(147, 51, 234, 0.42));
+  --rank-badge-fg: #dbeafe;
+}
+
+[data-rank="titan"] {
+  --rank-accent: #22d3ee;
+  --rank-border: #0891b2;
+  --rank-bg:
+    linear-gradient(135deg, rgba(249, 115, 22, 0.2), transparent 38%),
+    linear-gradient(315deg, rgba(34, 211, 238, 0.2), transparent 42%),
+    linear-gradient(145deg, rgba(17, 24, 39, 0.97), rgba(10, 14, 22, 0.99));
+  --rank-glow: 0 0 30px rgba(34, 211, 238, 0.46), 0 0 14px rgba(249, 115, 22, 0.36), inset 0 0 0 1px rgba(249, 115, 22, 0.42);
+  --rank-badge-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.38), rgba(8, 145, 178, 0.42));
+  --rank-badge-fg: #cffafe;
+}
+
+[data-rank="ancient"] {
+  --rank-accent: #fef08a;
+  --rank-border: #d97706;
+  --rank-bg:
+    radial-gradient(circle at 50% 0%, rgba(254, 240, 138, 0.28), transparent 58%),
+    radial-gradient(circle at 50% 100%, rgba(217, 119, 6, 0.24), transparent 56%),
+    linear-gradient(155deg, rgba(52, 34, 10, 0.97), rgba(18, 12, 8, 0.99));
+  --rank-glow: 0 0 36px rgba(254, 240, 138, 0.56), 0 0 16px rgba(217, 119, 6, 0.55), inset 0 0 18px rgba(254, 240, 138, 0.24);
+  --rank-badge-bg: linear-gradient(135deg, rgba(254, 240, 138, 0.44), rgba(217, 119, 6, 0.48));
+  --rank-badge-fg: #fffbeb;
+}
+
+/* --- Unified Rank Badge Pill --- */
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: var(--rank-badge-bg, rgba(148, 163, 184, 0.2));
+  color: var(--rank-badge-fg, #e2e8f0);
+  border: 1px solid var(--rank-border, #64748b);
+  white-space: nowrap;
+}
+
+.rank-badge[data-rank="ancient"]::before {
+  content: "♛ ";
+  color: #fef08a;
+}
+
+.rank-badge[data-rank="galaxy"]::before {
+  content: "✦ ";
+  color: #93c5fd;
+}
+
+.rank-badge[data-rank="titan"]::before {
+  content: "⬡ ";
+  color: #fb923c;
+}
+
+/* --- Unified Rank Card & Portrait Frames --- */
+.rank-frame[data-rank] {
+  position: relative;
+  border-color: var(--rank-border) !important;
+  background: var(--rank-bg) !important;
+  box-shadow: var(--rank-glow);
+  overflow: hidden;
+}
+
+.rank-frame[data-rank="D"] {
+  border-style: solid;
+  border-width: 1px;
+}
+
+.rank-frame[data-rank="S"],
+.rank-frame[data-rank="legendary"],
+.rank-frame[data-rank="mega"],
+.rank-frame[data-rank="mega_s"],
+.rank-frame[data-rank="galaxy"],
+.rank-frame[data-rank="titan"],
+.rank-frame[data-rank="ancient"] {
+  border-width: 1.5px;
+}
+
+.rank-frame[data-rank="galaxy"]::after,
+.rank-frame[data-rank="ancient"]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.35;
+}
+
+.rank-frame[data-rank="galaxy"]::after {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(96, 165, 250, 0.65) 60deg, transparent 140deg, rgba(192, 132, 252, 0.55) 230deg, transparent 360deg);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 2px;
+  animation: rankOrbitSheen 8s linear infinite;
+}
+
+.rank-frame[data-rank="ancient"]::after {
+  border: 2px double rgba(254, 240, 138, 0.8);
+  box-shadow: inset 0 0 24px rgba(254, 240, 138, 0.25);
+  opacity: 0.72;
+}
+
+@keyframes rankOrbitSheen {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Arena HUD Portrait Pedestal & Nameplate by 11 Ranks --- */
+.pet[data-rank] .portrait {
+  box-shadow:
+    inset 0 0 0 0.16cqw #08142c,
+    0 0 0 0.16cqw var(--rank-accent),
+    0 0 0 0.34cqw var(--rank-border),
+    var(--rank-glow);
+}
+
+.pet[data-rank="D"] .portrait {
+  box-shadow: inset 0 0 0 0.16cqw #08142c, 0 0 0 0.18cqw #64748b;
+}
+
+.pet[data-rank] .pet-heading > span {
+  border-color: var(--rank-border);
+  color: var(--rank-badge-fg);
+  background: var(--rank-badge-bg);
+}
+
+.pet[data-rank="ancient"] .pet-heading h2 {
+  color: #fef08a;
+  text-shadow: 0 0 10px rgba(254, 240, 138, 0.5), 0 0.13cqw 0.2cqw #000;
+}
+
+/* --- Ultimate Skill Card Foil by S+ Rank --- */
+.skill-face[data-rank],
+.ultimate-card-btn[data-rank] {
+  border-color: var(--rank-border) !important;
+  box-shadow: var(--rank-glow);
+}
+
+.skill-face[data-rank="S"] { --rim: #facc15; }
+.skill-face[data-rank="legendary"] { --rim: #fb923c; }
+.skill-face[data-rank="mega"] { --rim: #f43f5e; }
+.skill-face[data-rank="mega_s"] { --rim: #e879f9; }
+.skill-face[data-rank="galaxy"] { --rim: #60a5fa; }
+.skill-face[data-rank="titan"] { --rim: #22d3ee; }
+.skill-face[data-rank="ancient"] { --rim: #fef08a; }
+
+/* --- Sub-S Ultimate Gate Info Pill --- */
+.ultimate-gate-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(250, 204, 21, 0.45);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.78), rgba(40, 32, 16, 0.55));
+  color: #fde68a;
+  font-size: 0.82rem;
+}
+
+.ultimate-gate-notice small {
+  color: #cbd5e1;
+  font-size: 0.75rem;
+}
+
+/* --- 3-Form Evolution Chain Strip (Unified Rank Header + Lv 10 / Lv 20) --- */
+.evo-chain-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.evo-chain-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(10, 16, 30, 0.72);
+  text-align: center;
+}
+
+.evo-chain-node.is-current {
+  border-color: var(--rank-accent, #facc15);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.25);
+}
+
+.evo-chain-node img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* --- Interactive 11-Rank Pyramid Showcase Drawer inside Codex --- */
+.rank-pyramid-drawer {
+  margin: 12px 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  background: linear-gradient(135deg, rgba(13, 20, 38, 0.92), rgba(20, 16, 36, 0.92));
+  padding: 12px 14px;
+}
+
+.rank-pyramid-drawer summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 750;
+  color: #fef08a;
+  list-style: none;
+}
+
+.rank-pyramid-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.rank-pyramid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.rank-pyramid-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--rank-border);
+  background: var(--rank-bg);
+  box-shadow: var(--rank-glow);
+}
+
+.rank-pyramid-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rank-pyramid-card-head strong {
+  font-size: 0.84rem;
+  color: var(--rank-badge-fg);
+}
+
+.rank-pyramid-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.rank-pyramid-metrics span {
+  background: rgba(7, 11, 22, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+
+.rank-pyramid-gate {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--rank-accent);
+}

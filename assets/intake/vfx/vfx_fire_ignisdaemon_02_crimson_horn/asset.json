@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Pyrefiend — Huyết Hỏa Chú Sát VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "shadow_cloth",
+    "delivery": "crimson_combo",
+    "board_style": "abyss_ember",
+    "primary_color": "#FF4D4D",
+    "secondary_color": "#FFB36B",
+    "backdrop_tint": "#26080E",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 260,
+    "impact_spin": 0.76,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_fire_ignisdaemon_02_crimson_horn/primary.png",
+      "sha256": "484245a37c21f4f6b31eb814db215e7faab0f4cd5736887ffd5a1af037d0cc6d",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_ignisdaemon_02_crimson_horn/impact.png",
+      "sha256": "b650aabed8ff43513b506529c96f3f8f27ed3a0fdb7aceeeb883b46affefc232",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_ignisdaemon_02_crimson_horn/board_rune.png",
+      "sha256": "0c39ba51235c4b186437a468f20dc7d2740000dade20436ec13cd41977020fd3",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-324f2419",
+    "last_published_r2_prefix": "bundles/vfx/vfx_fire_ignisdaemon_02_crimson_horn/v1.0.0-324f2419/",
+    "last_published_at": "2026-12-17T09:02:26.635Z"
+  }
+}

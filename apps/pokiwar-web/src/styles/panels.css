@@ -1,0 +1,377 @@
+/* Shared Section & Panel Layouts */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.section-head h3, .section-head h4 { margin: 0; color: #f7e2c1; }
+.section-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+.section-title { margin: 16px 0 8px; color: #f7e2c1; }
+.inline-picker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #cbd7eb; }
+
+.pve-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pve-tabs, .pve-regions, .pve-pet-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pve-notice {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, #172742, #122036);
+  border: 1px solid #3b5c8e;
+  font-size: 12px;
+  color: #deeeff;
+}
+.pve-region-desc { margin: 6px 0 10px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+.pve-stage-grid, .pve-pet-grid, .pve-orb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.pve-stage-card, .pve-pet-card, .pve-orb-card {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--el-tone, #2c3e5e) 26%, #25344f);
+  background: linear-gradient(180deg, #111b31 0%, #0c1425 100%);
+  align-content: start;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.pve-stage-card:hover:not(.is-locked),
+.pve-pet-card:hover,
+.pve-orb-card:hover {
+  border-color: color-mix(in srgb, var(--el-tone, var(--gold)) 56%, #455d86);
+}
+.pve-stage-card.is-boss {
+  border-color: rgba(206, 130, 74, 0.65);
+  background: linear-gradient(160deg, #21182c 0%, #111629 100%);
+}
+.pve-stage-card.is-active, .pve-pet-card.is-active {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+}
+.pve-stage-card.is-locked { opacity: 0.6; }
+.pve-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12.5px; }
+.pve-card-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pve-thumb {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #080f1d;
+  border: 1px solid #2b3e5e;
+  flex: none;
+}
+.pve-stage-card small, .pve-pet-card small, .pve-orb-card small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+.stage-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #17243d;
+  overflow: hidden;
+  border: 1px solid #253754;
+}
+.stage-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #56b6ff, #f0cc7e);
+  transition: width 220ms ease-out;
+}
+
+/* Squads & Pet Inspector / Evolution Altar */
+.pets-squad-wrap, .cards-panel-wrap, .pvp-hub-wrap, .leaderboard-wrap { display: grid; gap: 12px; }
+.squad-builder {
+  padding: 13px;
+  border-radius: var(--radius-md);
+  background: #0b1323;
+  border: 1px solid #263652;
+  display: grid;
+  gap: 10px;
+}
+.squad-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.squad-slot {
+  display: grid;
+  gap: 5px;
+  padding: 9px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed #324668;
+  background: #0e172a;
+  font-size: 11px;
+  color: var(--muted);
+}
+.squad-slot.is-filled {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--el-tone, #6d92c4) 55%, #3b537a);
+  background: linear-gradient(180deg, #162440 0%, #101b30 100%);
+  color: #eef3ff;
+}
+
+.pet-inspector-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--el-tone, var(--gold)) 52%, #3a4f74);
+  background: linear-gradient(155deg, #16233d 0%, #0e1629 100%);
+}
+.pet-inspector-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.inspector-col { display: grid; gap: 5px; align-content: start; }
+.inspector-col strong { font-size: 12.5px; color: #ffebc7; }
+.inspector-col small { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.evo-checklist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.evo-check-pill {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #354764;
+  background: #101b30;
+}
+.evo-check-pill.is-ok { border-color: #3fa674; color: #9ff7c8; background: rgba(20, 62, 44, 0.55); }
+.evo-check-pill.is-missing { border-color: #8c6538; color: #ffd7a6; background: rgba(62, 40, 20, 0.45); }
+
+/* Ritual Summon Altar & Reveal Cards */
+.summon-altar-wrap { display: grid; gap: 12px; }
+.summon-altar-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse at 12% 0%, rgba(240, 204, 126, 0.14), transparent 55%), #0c1426;
+  border: 1px solid rgba(201, 155, 74, 0.34);
+}
+.summon-altar-banner strong { font: 700 15px Georgia, serif; color: #ffebc7; }
+.pve-orb-card.orb-tier-2 { border-color: rgba(112, 186, 255, 0.42); }
+.pve-orb-card.orb-tier-3 { border-color: rgba(240, 204, 126, 0.55); }
+.orb-rates { margin: 4px 0; padding-left: 16px; font-size: 11px; color: var(--muted); }
+.summon-reveal-section {
+  padding: 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(240, 204, 126, 0.42);
+  background: radial-gradient(ellipse at 50% 0%, rgba(240, 204, 126, 0.12), transparent 60%), #0a1222;
+}
+.summon-reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+}
+.summon-reveal-card {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--el-tone, var(--gold)) 52%, #2f4364);
+  background: linear-gradient(170deg, #162440 0%, #0d1628 100%);
+  animation: summonRevealPop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.summon-reveal-card.is-new-pet {
+  box-shadow: 0 0 22px rgba(240, 204, 126, 0.28);
+  border-color: var(--gold);
+}
+.summon-pet-art { width: 58px; height: 58px; object-fit: contain; }
+.summon-stamp {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.summon-stamp.is-new { background: #e8b349; color: #1a1004; }
+.summon-stamp.is-shard { background: #2d4d7e; color: #d8ebff; }
+.summon-stamp.is-resource { background: #23334e; color: #f6d8ae; }
+.pve-orb-log {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #0a1120;
+  border: 1px solid #25344b;
+  font-size: 11px;
+}
+.pve-orb-log ul { margin: 5px 0 0; padding-left: 18px; color: var(--muted); }
+
+@keyframes summonRevealPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* PvP, Leaderboard, Quests, Codex, World Boss */
+.pvp-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: #0c1425;
+  border: 1px solid #263650;
+  font-size: 12px;
+  color: var(--muted);
+}
+.pvp-mode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pvp-mode-card {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  padding: 13px;
+  border-radius: var(--radius-md);
+  background: #0d1526;
+  border: 1px solid #293850;
+}
+.pvp-mode-card small { color: var(--muted); font-weight: 400; line-height: 1.4; }
+.pvp-squad-preview, .pvp-queue-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: #0c1425;
+  border: 1px solid #273750;
+  font-size: 12px;
+}
+.pvp-queue-box input { flex: 1 1 220px; }
+.pvp-wait-msg { margin: 0; color: var(--amber); font-weight: 650; }
+
+.lb-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.lb-table th, .lb-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #223149; }
+.lb-table th { color: var(--muted); font-weight: 650; }
+.lb-table tr.is-self { background: #192a46; }
+.pvp-history-list { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+.pvp-history-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid #1d293f;
+}
+.pvp-history-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.quests-wrap { display: grid; gap: 10px; }
+.quests-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.quest-card {
+  display: grid;
+  gap: 7px;
+  padding: 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid #283852;
+  background: #0d1526;
+}
+.quest-card.is-claimable { border-color: var(--gold); background: #181e31; box-shadow: var(--shadow-gold); }
+.quest-card.is-claimed { opacity: 0.7; }
+.quest-card small { font-size: 11px; color: var(--muted); line-height: 1.38; }
+.quest-progress-row { display: flex; align-items: center; gap: 8px; }
+.quest-progress-track { flex: 1; height: 7px; border-radius: 999px; background: #1a2740; overflow: hidden; }
+.quest-progress-fill { height: 100%; background: linear-gradient(90deg, #56b6ff, #f6c26b); }
+.quest-progress-count { font-size: 11px; color: #c8d3e5; font-variant-numeric: tabular-nums; }
+.quest-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+.season-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid #b68a4a;
+  background: #2b2112;
+  color: #ffe1a8;
+}
+.season-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #354764;
+  background: #111c30;
+  font-size: 12px;
+}
+.season-summary-bar small { color: var(--muted); margin-left: auto; }
+
+.codex-wrap, .wb-wrap { display: grid; gap: 12px; }
+.codex-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid #354764;
+  background: #101c31;
+}
+.codex-summary-bar small { color: var(--muted); }
+.codex-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.codex-search-input { flex: 1 1 200px; max-width: 300px; margin-left: auto; }
+.codex-section-title { margin: 4px 0 0; font-size: 13px; color: #ffe4be; letter-spacing: 0.02em; }
+.codex-boss-grid, .codex-trio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.codex-trios-list { display: grid; gap: 10px; }
+.codex-trio-group {
+  display: grid;
+  gap: 8px;
+  padding: 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid #263650;
+  background: #0b1221;
+}
+.codex-trio-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+.codex-pet-card {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid #293850;
+  background: #0d1525;
+  align-content: start;
+}
+.codex-pet-card.is-owned { border-color: #4f8564; background: #0f1b24; }
+.codex-pet-card.is-boss { border-color: #9e6049; background: #1a1524; }
+.codex-pet-card small { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.codex-skills { color: #c7d9f0; }
+.codex-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
+.codex-own-pill { font-size: 11px; color: var(--muted); }
+.codex-own-pill.is-owned { color: #86efac; font-weight: 650; }
+
+.wb-hero-card {
+  display: grid;
+  grid-template-columns: minmax(140px, 180px) 1fr;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid #965b45;
+  background: linear-gradient(135deg, #1d1629, #101a2e);
+  align-items: center;
+}
+.wb-boss-visual { display: grid; place-items: center; min-height: 120px; border-radius: var(--radius-md); background: #0a101d; padding: 8px; }
+.wb-boss-portrait { max-width: 140px; max-height: 140px; object-fit: contain; }
+.wb-hero-info { display: grid; gap: 8px; }
+.wb-meta-badges, .wb-action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wb-action-row select { min-width: 220px; }
+.wb-milestone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.wb-milestone-card {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid #293850;
+  background: #0d1525;
+}
+.wb-milestone-card.is-claimable { border-color: var(--gold); background: #181c2e; }
+.wb-milestone-card.is-claimed { opacity: 0.72; }
+.wb-milestone-card small { font-size: 11px; color: var(--muted); }
+.wb-leaderboard-list {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid #25344b;
+  background: #0b1220;
+}

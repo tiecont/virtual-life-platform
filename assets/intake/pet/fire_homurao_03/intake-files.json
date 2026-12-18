@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/fire_homurao_03/concept_raw.jpg",
+    "sha256": "2e2c8bb5348c822d212e7c883372067c636b4230efa63e82958a66338b1915b4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/fire_homurao_03/core_body_raw.png",
+    "sha256": "69b2bc049ff246aa9004ef3b48c6df6a604ce2c8df55c54344733df7d935b96d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/fire_homurao_03/card_art_raw.png",
+    "sha256": "edd14bd8984930004753e3c098b6cc52283e5f6563d7bf5196c59b42653b9930",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

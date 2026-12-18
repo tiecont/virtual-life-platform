@@ -2,7 +2,7 @@ use std::fmt::Write;
 
 use pokiwar_combat_core::Element;
 
-use crate::sim::{ELEMENTS_ORDER, SimulationReport, TierFilter};
+use crate::sim::{ELEMENTS_ORDER, SimulationReport};
 
 fn element_label(element: Element) -> &'static str {
     match element {
@@ -14,34 +14,35 @@ fn element_label(element: Element) -> &'static str {
     }
 }
 
-fn tier_filter_label(filter: TierFilter) -> &'static str {
-    match filter {
-        TierFilter::All => "all",
-        TierFilter::Basic => "basic",
-        TierFilter::S => "s",
-        TierFilter::Mega => "mega",
-    }
-}
-
 pub fn format_markdown(report: &SimulationReport) -> String {
     let mut out = String::new();
+    let form_label = report
+        .form_filter
+        .map_or_else(|| "all".to_string(), |f| format!("F{f}"));
     let _ = writeln!(
         out,
-        "# Pokiwar Balance Simulation Report (seed={}, tier={}, games_per_pair={})\n",
+        "# Pokiwar Balance Simulation Report (seed={}, rank={}, form={}, games_per_pair={})\n",
         report.seed,
-        tier_filter_label(report.tier_filter),
+        report.rank_filter.label(),
+        form_label,
         report.games_per_pair
     );
 
-    let _ = writeln!(out, "## 1. Tỉ lệ thắng từng Pet theo bậc");
-    for tier in &report.tiers {
-        let _ = writeln!(out, "\n### Bậc `{}`", tier.tier.as_str());
+    let _ = writeln!(out, "## 1. Tỉ lệ thắng từng Pet theo (Hạng, Dạng)");
+    for cohort in &report.cohorts {
+        let _ = writeln!(
+            out,
+            "\n### Hạng `{}` · Dạng `{}` ({} Pet)",
+            cohort.rank.as_str(),
+            cohort.form,
+            cohort.pets.len()
+        );
         let _ = writeln!(
             out,
             "| Pet ID | Tên | Hệ | Thắng | Thua | Hòa | Trận | Winrate |"
         );
         let _ = writeln!(out, "|---|---|---|---:|---:|---:|---:|---:|");
-        for pet in &tier.pets {
+        for pet in &cohort.pets {
             let _ = writeln!(
                 out,
                 "| `{}` | {} | {} | {} | {} | {} | {} | {:.1}% |",
@@ -99,18 +100,19 @@ pub fn format_markdown(report: &SimulationReport) -> String {
     );
     let _ = writeln!(
         out,
-        "| Card ID | Tên | Hệ | Bậc | Lần bật | Trận dùng | Thắng khi dùng | Winrate khi dùng |"
+        "| Card ID | Tên | Hệ | Hạng/Dạng | Lần bật | Trận dùng | Thắng khi dùng | Winrate khi dùng |"
     );
     let _ = writeln!(out, "|---|---|---|---|---:|---:|---:|---:|");
     for card in &report.cards {
         let el = card.element.map_or("Chung", element_label);
         let _ = writeln!(
             out,
-            "| `{}` | {} | {} | `{}` | {} | {} | {} | {:.1}% |",
+            "| `{}` | {} | {} | `{}` F{} | {} | {} | {} | {:.1}% |",
             card.card_id,
             card.name,
             el,
-            card.pet_tier.as_str(),
+            card.pet_rank.as_str(),
+            card.pet_form,
             card.activations,
             card.matches_used,
             card.wins_when_used,
@@ -118,20 +120,21 @@ pub fn format_markdown(report: &SimulationReport) -> String {
         );
     }
 
-    let _ = writeln!(out, "\n## 4. Thống kê kích hoạt Kỹ năng Nộ (Tất cả bậc)");
+    let _ = writeln!(out, "\n## 4. Thống kê kích hoạt Kỹ năng Nộ (Tất cả hạng)");
     let _ = writeln!(
         out,
-        "| Skill ID | Tên | Hệ | Bậc | Lần bật | Trận dùng | Thắng khi dùng | Winrate khi dùng |"
+        "| Skill ID | Tên | Hệ | Hạng/Dạng | Lần bật | Trận dùng | Thắng khi dùng | Winrate khi dùng |"
     );
     let _ = writeln!(out, "|---|---|---|---|---:|---:|---:|---:|");
     for skill in &report.rage_skills {
         let _ = writeln!(
             out,
-            "| `{}` | {} | {} | `{}` | {} | {} | {} | {:.1}% |",
+            "| `{}` | {} | {} | `{}` F{} | {} | {} | {} | {:.1}% |",
             skill.skill_id,
             skill.name,
             element_label(skill.element),
-            skill.pet_tier.as_str(),
+            skill.pet_rank.as_str(),
+            skill.pet_form,
             skill.activations,
             skill.matches_used,
             skill.wins_when_used,
@@ -155,6 +158,11 @@ pub fn format_markdown(report: &SimulationReport) -> String {
     );
 
     let _ = writeln!(out, "\n## 6. Cảnh báo cân bằng tự động (Balance Flags)");
+    let _ = writeln!(
+        out,
+        "- Total balance flags: **{}**",
+        report.balance_flags.len()
+    );
     if report.balance_flags.is_empty() {
         let _ = writeln!(
             out,

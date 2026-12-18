@@ -114,6 +114,8 @@ export function hydratePetDraftFromBlueprint(
   const normalizedAxes = normalizePetDesignAxes({
     element: designAxes?.element ?? blueprint.pet.element,
     tier: designAxes?.tier ?? blueprint.pet.tier,
+    rank: designAxes?.rank ?? blueprint.pet.rank,
+    form: designAxes?.form ?? blueprint.pet.form,
     material: narrowEnum<DesignMaterial>(rawAxes.material, DESIGN_MATERIALS, 'crystal'),
     entity_archetype: designAxes?.entity_archetype,
     motion_rig:
@@ -218,6 +220,8 @@ export function compileDraftSafe(
     const bundle = compilePetPrompts(draft.axes, {
       petId: draft.petId.trim() || undefined,
       petName: draft.petName.trim() || undefined,
+      rank: draft.axes.rank,
+      form: draft.axes.form,
       attackStyle: draft.attackStyle,
       skillName: draft.skillName.trim() || undefined,
       skillDescription: draft.skillDescription.trim() || undefined,
@@ -228,7 +232,7 @@ export function compileDraftSafe(
   } catch (err) {
     return {
       bundle: null,
-      error: err instanceof Error ? err.message : 'Lỗi biên dịch prompt SOP v3.3.',
+      error: err instanceof Error ? err.message : 'Lỗi biên dịch prompt SOP v3.4.',
     };
   }
 }

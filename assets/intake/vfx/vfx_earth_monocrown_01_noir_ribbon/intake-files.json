@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_monocrown_01_noir_ribbon/primary.png",
+    "sha256": "72f9a2a1bc574fbc4fecd092c8264f936c73f5ffc2ca78fefbc023ef79ee12a2",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_monocrown_01_noir_ribbon/impact.png",
+    "sha256": "521493b216e459bcf8463ec13d730cec92dc5a66e12bf71d2bec258fde2f5eb0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_monocrown_01_noir_ribbon/board_rune.png",
+    "sha256": "cd7ff942f85cb356fb099a98fbc9b1b05653ebb1c0848bcf81039c9c061ba09c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

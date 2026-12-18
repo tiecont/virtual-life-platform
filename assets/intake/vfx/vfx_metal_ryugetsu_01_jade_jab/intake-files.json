@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_ryugetsu_01_jade_jab/primary.png",
+    "sha256": "804b110a1165a83844e474fa4bc633aae32b8688d946009cc7e096fce49836bb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_ryugetsu_01_jade_jab/impact.png",
+    "sha256": "9f7613e931877a4bdcb8f414f395bd1f727505d6371cf3de0aa817f37fd1da7c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_ryugetsu_01_jade_jab/board_rune.png",
+    "sha256": "db70c760e67f37dc91a1108cb6d2a7e593bcd136e758222821eb14520a6673ff",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

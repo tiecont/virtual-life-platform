@@ -13,7 +13,7 @@ import type {
 import { validateCatalog } from './validator.js';
 
 export * from './types.js';
-export { validateCatalog } from './validator.js';
+export { validateBespokeChoreography, validateCatalog } from './validator.js';
 
 const PACKAGE_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_DATA_DIR = resolve(PACKAGE_DIR, 'data');

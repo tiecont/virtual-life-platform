@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Coralyn — Hải Tinh Xoáy Sóng VFX",
+  "metadata": {
+    "element": "water",
+    "material": "pure_energy",
+    "delivery": "bubble_jet",
+    "board_style": "spiral_veil",
+    "primary_color": "#38BDF8",
+    "secondary_color": "#6EE7B7",
+    "backdrop_tint": "#061B26",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 223,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_nereidia_01_coral_swirl/primary.png",
+      "sha256": "9ea0181bde9e5ab9a129a413d2fbceed32b7be76649bd5ed0e826403c03e4c47",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_nereidia_01_coral_swirl/impact.png",
+      "sha256": "0bedafaa4260bd4b43c47f3733b8e140a12e3d8171d93f93a168d29fc6943607",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_nereidia_01_coral_swirl/board_rune.png",
+      "sha256": "6913d1a8d6a8b3db5e534c0baf7169a8386b19cfe2917fa88fd28b3d3a35c162",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-6357a5d4",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_nereidia_01_coral_swirl/v1.0.0-6357a5d4/",
+    "last_published_at": "2026-12-17T09:05:12.719Z"
+  }
+}

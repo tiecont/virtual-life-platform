@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Homurao — Viêm Vương Phần Thiên VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "organic",
+    "delivery": "dragon_inferno",
+    "board_style": "triple_flame",
+    "primary_color": "#FF6B35",
+    "secondary_color": "#FFF0B3",
+    "backdrop_tint": "#260E06",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.1,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_fire_homurao_03_homura_inferno/primary.png",
+      "sha256": "08f242323d17ec16ec0019b16caf88f7e126e103a5624f52c1576e1559a2dc8b",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_homurao_03_homura_inferno/impact.png",
+      "sha256": "68f30fe0972b68e0851d3792c2168cfd204a80cc52be736e549c616eb74eea1a",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_homurao_03_homura_inferno/board_rune.png",
+      "sha256": "88c560445d152c15e570f241103f64aca7578c3a85165db37519fabf1dac91f2",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-812e6c90",
+    "last_published_r2_prefix": "bundles/vfx/vfx_fire_homurao_03_homura_inferno/v1.0.0-812e6c90/",
+    "last_published_at": "2026-12-17T09:04:37.354Z"
+  }
+}

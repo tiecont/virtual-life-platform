@@ -1,4 +1,5 @@
-import { CATALOG_PETS_BY_ID } from '../combat/catalog'
+import { shouldFlipPetArt } from '../combat/bespoke-registry'
+import { CATALOG_PETS_BY_ID, formatRankShort } from '../combat/catalog'
 import { animate, type Arena } from '../scene/arena'
 import type { Playback } from '../combat/timing'
 import { elementHue, gems } from '../scene/paint'
@@ -19,8 +20,20 @@ export const resources: Record<Resource, string> = {
   shield: 'Khiên', mana: 'Mana', rage: 'Nộ', elemental_charge: 'Điện tích hệ',
 }
 const statuses: Record<Status, string> = {
-  burn: 'Thiêu đốt', damage_reduction: 'Giảm sát thương', poison: 'Độc xuyên khiên',
-  shield_regen: 'Hồi khiên', atk_up: 'Tăng công', def_up: 'Tăng thủ',
+  burn: 'Thiêu đốt',
+  damage_reduction: 'Giảm sát thương',
+  poison: 'Độc xuyên khiên',
+  shield_regen: 'Hồi khiên',
+  atk_up: 'Tăng công',
+  def_up: 'Tăng thủ',
+  hp_regen: 'Hồi huyết',
+  crit_up: 'Tăng bạo kích',
+  thorns: 'Phản đòn gai',
+  undying: 'Bất tử 1 HP',
+  armor_break: 'Phá giáp',
+  weaken: 'Suy nhược',
+  grievous_wounds: 'Trọng thương',
+  silence: 'Câm lặng',
 }
 const sides = ['player', 'opponent'] as const
 const bars = ['hp', 'shield', 'mana', 'rage', 'elemental_charge'] as const
@@ -31,6 +44,7 @@ export class Hud {
   private readonly stage: HTMLElement
   private readonly tallyCounts = new Map<Gem, number>()
   private readonly flashes = new WeakMap<HTMLElement, Animation>()
+  private qteRunId = 0
 
   constructor(private readonly root: HTMLElement, private readonly arena: Arena) {
     this.stage = this.root.querySelector<HTMLElement>('.stage')!
@@ -43,7 +57,7 @@ export class Hud {
             const name = kind === 'hp' ? 'Máu' : resources[kind]
             const graphic = icon(kind === 'elemental_charge' ? 'elemental' : kind)
             return `<div class="meter ${kind}" data-bar="${kind}"><span class="meter-title">${graphic} ${name}</span><span class="meter-value"></span><div class="track" role="progressbar" aria-label="${name}"><i></i></div></div>`
-          }).join('')}</div><div class="statuses" data-statuses></div>`
+          }).join('')}</div><div class="pet-domain-gauge" data-domain hidden></div><div class="statuses" data-statuses></div>`
     }
   }
 
@@ -65,6 +79,9 @@ export class Hud {
     const title = this.tally.querySelector('strong')!
     title.hidden = waves.length < 2
     title.textContent = 'Liên hoàn ×' + waves.length
+    if (waves.length >= 2) {
+      this.showQteCombo(waves.length >= 3 ? 'perfect' : 'good', timing.ms(860))
+    }
     this.drawTally()
     const rows = Array.from(this.tally.querySelectorAll<HTMLElement>('.tally-row'))
     const { tally_ms, tally_stagger_ms } = timing.settings.cascade
@@ -184,9 +201,50 @@ export class Hud {
     if (state.phase.type === 'playing') this.showTurn(state.active_side, state.turn_number)
   }
 
+  showQteCombo(grade: 'good' | 'perfect', durationMs = 900) {
+    const box = this.stage?.querySelector<HTMLElement>('[data-qte-combo]')
+    if (!box || !this.arena.battleEffects) return
+    const runId = ++this.qteRunId
+    const glyphs = grade === 'perfect' ? ['↓', '→', '↑', '↑', '↓', '↑', '↓'] : ['→', '↑', '↓', '→', '↑']
+    box.replaceChildren()
+
+    const top = document.createElement('div')
+    top.className = 'pk-qte-top'
+    const gauge = document.createElement('div')
+    gauge.className = 'pk-qte-gauge'
+    const fill = document.createElement('i')
+    gauge.append(fill)
+    const label = document.createElement('span')
+    label.className = 'pk-qte-grade'
+    label.textContent = grade === 'perfect' ? 'perfect!' : 'good!'
+    top.append(gauge, label)
+
+    const row = document.createElement('div')
+    row.className = 'pk-qte-arrows'
+    const dots: HTMLElement[] = glyphs.map((g) => {
+      const d = document.createElement('span')
+      d.className = 'pk-qte-arrow'
+      d.textContent = g
+      row.append(d)
+      return d
+    })
+    box.append(top, row)
+    box.hidden = false
+
+    const total = Math.max(260, durationMs)
+    void animate(total, (q) => {
+      if (runId !== this.qteRunId) return
+      const litCount = Math.floor(q * (dots.length + 1.5))
+      dots.forEach((d, idx) => d.classList.toggle('is-lit', idx < litCount))
+      fill.style.transform = `scaleX(${Math.max(0.08, Math.min(1, q * 1.15))})`
+      label.style.opacity = String(q > 0.35 ? 1 : q / 0.35)
+      if (q >= 1) box.hidden = true
+    })
+  }
+
   private showTurn(side: Side, number: number) {
     const opponentName = this.arena.name('opponent', this.pet('opponent')?.stats.name ?? 'Đối thủ')
-    this.turn(side === 'player' ? 'Đến lượt bạn' : `${opponentName} đang đi`)
+    this.turn(side === 'player' ? 'ĐẾN LƯỢT BẠN' : `${opponentName} ĐANG ĐI`)
     this.root.dataset.actor = side
     const roundEl = this.root.querySelector<HTMLElement>('[data-round]')
     if (roundEl) roundEl.textContent = String(number)
@@ -243,6 +301,52 @@ export class Hud {
         this.draw(event.target)
         break
       }
+      case 'domain_rule_activated': {
+        const pet = this.pet(event.actor)
+        if (!pet) break
+        pet.active_domain = {
+          card_id: event.card_id,
+          card_name: event.rule_name,
+          rule: {
+            kind: event.rule_kind,
+            favored_gem: event.favored_gem,
+            alt_gem: event.alt_gem ?? undefined,
+          },
+          stacks: 0,
+          max_stacks: event.max_stacks,
+          bonus_atk_pm: 0,
+          remaining_turns: event.remaining_turns,
+        }
+        this.draw(event.actor)
+        break
+      }
+      case 'domain_rule_progressed': {
+        const pet = this.pet(event.actor)
+        if (!pet?.active_domain) break
+        pet.active_domain.stacks = event.stacks
+        pet.active_domain.max_stacks = event.max_stacks
+        pet.active_domain.bonus_atk_pm = event.bonus_atk_pm
+        this.draw(event.actor)
+        const box = this.panel(event.actor).querySelector<HTMLElement>('[data-domain]')
+        box?.animate([{ filter: 'brightness(2.2)' }, { filter: 'brightness(1)' }], { duration: 420 })
+        break
+      }
+      case 'domain_finisher_unleashed': {
+        const pet = this.pet(event.actor)
+        if (!pet) break
+        pet.active_domain = null
+        this.draw(event.actor)
+        break
+      }
+      case 'turn_ended': {
+        const pet = this.pet(event.side)
+        if (pet?.active_domain) {
+          pet.active_domain.remaining_turns = Math.max(0, pet.active_domain.remaining_turns - 1)
+          if (pet.active_domain.remaining_turns <= 0) pet.active_domain = null
+          this.draw(event.side)
+        }
+        break
+      }
       case 'match_ended':
         this.turn(`Kết thúc - Lượt ${event.turn_number}`)
         break
@@ -254,11 +358,32 @@ export class Hud {
     if (!pet) return
     const panel = this.panel(side)
     panel.style.setProperty('--pet-color', `#${elementHue[pet.stats.element].toString(16).padStart(6, '0')}`)
+    const catPet = CATALOG_PETS_BY_ID.get(pet.stats.id)
+    const portraitImg = panel.querySelector<HTMLImageElement>('.portrait img')
+    const portraitSrc = this.arena.portraitUrl?.(side)
+    if (portraitImg) {
+      if (portraitSrc && portraitImg.getAttribute('src') !== portraitSrc) {
+        portraitImg.src = portraitSrc
+        portraitImg.alt = pet.stats.name
+      }
+      const desiredFacing: 'left' | 'right' = side === 'player' ? 'right' : 'left'
+      portraitImg.classList.toggle(
+        'is-flipped',
+        shouldFlipPetArt(pet.stats.id, desiredFacing, catPet?.native_facing),
+      )
+    }
     panel.querySelector('[data-name]')!.textContent = this.arena.name(side, pet.stats.name)
     const element = { fire: 'Hỏa', water: 'Thủy', earth: 'Thổ', metal: 'Kim', wood: 'Mộc' }[pet.stats.element]
-    const tier = CATALOG_PETS_BY_ID.get(pet.stats.id)?.tier
-    panel.querySelector('[data-element]')!.textContent = tier === 's' ? 'S · ' + element : element
+    const effectiveRank = this.arena.rigs[side]?.spec.effectiveRank ?? catPet?.rank
+    if (effectiveRank) panel.dataset.rank = effectiveRank
+    else delete panel.dataset.rank
+    if (catPet?.form) panel.dataset.form = String(catPet.form)
+    panel.querySelector('[data-element]')!.textContent = catPet
+      ? `${formatRankShort(effectiveRank ?? catPet.rank)} · Dạng ${catPet.form} · ${element}`
+      : element
+    this.drawFootplate(side, pet, element, effectiveRank ?? catPet?.rank, catPet?.form)
     for (const key of bars) this.drawMeter(panel, pet, key)
+    this.drawDomain(panel, pet)
     const list = panel.querySelector('[data-statuses]')!
     list.replaceChildren(...pet.statuses.map((status) => {
       const description = statuses[status.kind]
@@ -270,6 +395,93 @@ export class Hud {
       badge.append(String(status.remaining_turns))
       return badge
     }))
+  }
+
+  private drawFootplate(
+    side: Side,
+    pet: Pet,
+    elementVi: string,
+    rank: string | undefined,
+    form: number | undefined,
+  ) {
+    const foot = this.stage?.querySelector<HTMLElement>(`[data-footplate="${side}"]`)
+    if (!foot) return
+    const catPet = CATALOG_PETS_BY_ID.get(pet.stats.id)
+    const displayName = this.arena.name(side, pet.stats.name)
+    const powerEst = Math.round(
+      pet.stats.max_hp + (catPet?.atk ?? 60) * 18 + (catPet?.def ?? 36) * 12,
+    )
+
+    foot.replaceChildren()
+    const trainer = document.createElement('div')
+    trainer.className = 'pk-foot-trainer'
+    trainer.textContent = side === 'player' ? 'Hiệp Sĩ Poki' : displayName
+
+    const row = document.createElement('div')
+    row.className = 'pk-foot-row'
+
+    const plate = document.createElement('div')
+    plate.className = 'pk-foot-plate'
+
+    const crest = document.createElement('span')
+    crest.className = 'pk-foot-crest'
+    crest.textContent = elementVi.slice(0, 1).toUpperCase()
+
+    const text = document.createElement('div')
+    text.className = 'pk-foot-text'
+    const title = document.createElement('strong')
+    title.textContent = displayName
+    const meta = document.createElement('small')
+    meta.textContent = rank && form ? `${formatRankShort(rank as never)} · Dạng ${form} · ${elementVi}` : elementVi
+    text.append(title, meta)
+
+    plate.append(crest, text)
+
+    const power = document.createElement('span')
+    power.className = 'pk-foot-power'
+    power.textContent = `(+${powerEst.toLocaleString('vi-VN')})`
+
+    row.append(plate, power)
+    foot.append(trainer, row)
+  }
+
+  private drawDomain(panel: HTMLElement, pet: Pet) {
+    const box = panel.querySelector<HTMLElement>('[data-domain]')
+    if (!box) return
+    const domain = pet.active_domain
+    if (!domain) {
+      box.hidden = true
+      box.replaceChildren()
+      return
+    }
+    box.hidden = false
+    const pctFill = domain.max_stacks > 0 ? Math.min(100, Math.round((domain.stacks / domain.max_stacks) * 100)) : 0
+    const kindTag =
+      domain.rule.kind === 'inner_qi_stance'
+        ? '🔥 Nội Năng'
+        : domain.rule.kind === 'runic_gem_bounty'
+          ? '💠 Khắc Ấn'
+          : '⏳ Thiên Ấn'
+    const fav = domain.rule.favored_gem ? gems[domain.rule.favored_gem]?.label : ''
+    const alt = domain.rule.alt_gem ? `/${gems[domain.rule.alt_gem]?.label}` : ''
+    const atkPct = Math.round(domain.bonus_atk_pm / 10)
+    box.className = `pet-domain-gauge${pctFill >= 75 ? ' is-near-full' : ''}`
+    box.replaceChildren()
+    const head = document.createElement('div')
+    head.className = 'domain-head'
+    const title = document.createElement('strong')
+    title.textContent = `${kindTag}: ${domain.card_name}`
+    const stat = document.createElement('span')
+    stat.textContent = `${domain.stacks}/${domain.max_stacks}${atkPct > 0 ? ` · +${atkPct}% Công` : ''} · ${domain.remaining_turns}L`
+    head.append(title, stat)
+    const track = document.createElement('div')
+    track.className = 'domain-track'
+    const fill = document.createElement('i')
+    fill.style.width = `${pctFill}%`
+    track.append(fill)
+    const sub = document.createElement('small')
+    sub.textContent = fav ? `Ăn ngọc ${fav}${alt} để tích tầng & giáng Thiên Phạt` : 'Tích đủ tầng để giáng Thiên Phạt'
+    box.append(head, track, sub)
   }
 
   private drawMeter(panel: HTMLElement, pet: Pet, key: typeof bars[number]) {

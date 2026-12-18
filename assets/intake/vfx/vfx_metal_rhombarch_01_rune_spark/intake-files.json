@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_rhombarch_01_rune_spark/primary.png",
+    "sha256": "f1571a948c7af127ea8fa854651f130a10fd03eb325dea7aeff0d6b49b914ef6",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_rhombarch_01_rune_spark/impact.png",
+    "sha256": "bfb7193124d144ce1d1224f2240564eec1161dca103ddbc4b5578a93a81ed4dd",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_rhombarch_01_rune_spark/board_rune.png",
+    "sha256": "1ac91c44bd8556ea76c9b98d46b692e0898cf785657f5e8b787012f0c8d212f6",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

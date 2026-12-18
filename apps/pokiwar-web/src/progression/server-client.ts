@@ -3,6 +3,23 @@ import type { LiveCatalogBundleWire } from '../combat/catalog'
 import type { Action, EndReason } from '../combat/wire'
 import type { PvpMode, TeamEndReason } from '../pvp/perspective'
 import type {
+  AccountMeritSummary,
+  BannerInfo,
+  BannerPullOutcome,
+  CheckInDayDef,
+  CoopBossDef,
+  CoopRaidRoom,
+  FriendEntry,
+  ItemSourceReport,
+  PullHistoryEntry,
+  RuneSetKind,
+  ShopItemView,
+  StartCoopBattleResponse,
+  StartTowerResponse,
+  SynthesizeRecipe,
+  TowerOverviewPayload,
+} from './commercial-types'
+import type {
   BatchOrbOpenOutcome,
   CardCraftOutcome,
   CardEquipOutcome,
@@ -845,6 +862,383 @@ export class ServerProgressionClient {
     return this.requestJson<ClaimWorldBossMilestoneResponse>('/world-boss/claim-milestone', {
       method: 'POST',
       body: JSON.stringify({ player_id: playerId, threshold }),
+    })
+  }
+
+  // --- Commercial Systems: Merit, Multi-Banner Pity, 5-Tab Shop, Inline Sources, Runes, Tower, Sanctuary, Friends & Co-op ---
+
+  async getAccountMerit(playerId: string): Promise<AccountMeritSummary> {
+    return this.requestJson<AccountMeritSummary>(
+      `/profiles/${encodeURIComponent(playerId)}/merit`,
+      { method: 'GET' },
+    )
+  }
+
+  async getBanners(
+    playerId: string,
+  ): Promise<{ banners: BannerInfo[]; pull_history: PullHistoryEntry[] }> {
+    return this.requestJson<{ banners: BannerInfo[]; pull_history: PullHistoryEntry[] }>(
+      `/profiles/${encodeURIComponent(playerId)}/banners`,
+      { method: 'GET' },
+    )
+  }
+
+  async pullBanner(
+    playerId: string,
+    bannerId: string,
+    count: 1 | 10,
+  ): Promise<ServerMutationResponse<BannerPullOutcome>> {
+    return this.requestJson<ServerMutationResponse<BannerPullOutcome>>(
+      `/profiles/${encodeURIComponent(playerId)}/banners/pull`,
+      { method: 'POST', body: JSON.stringify({ banner_id: bannerId, count }) },
+    )
+  }
+
+  async setBannerWishlist(
+    playerId: string,
+    bannerId: string,
+    petIds: string[],
+  ): Promise<ServerMutationResponse<string[]>> {
+    return this.requestJson<ServerMutationResponse<string[]>>(
+      `/profiles/${encodeURIComponent(playerId)}/banners/wishlist`,
+      { method: 'POST', body: JSON.stringify({ banner_id: bannerId, pet_ids: petIds }) },
+    )
+  }
+
+  async redeemBannerSpark(
+    playerId: string,
+    bannerId: string,
+    petId?: string,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/banners/spark`,
+      { method: 'POST', body: JSON.stringify({ banner_id: bannerId, pet_id: petId ?? null }) },
+    )
+  }
+
+  async getShop(
+    playerId: string,
+  ): Promise<{ items: ShopItemView[]; synthesis_recipes: SynthesizeRecipe[] }> {
+    return this.requestJson<{ items: ShopItemView[]; synthesis_recipes: SynthesizeRecipe[] }>(
+      `/profiles/${encodeURIComponent(playerId)}/shop`,
+      { method: 'GET' },
+    )
+  }
+
+  async buyShopItem(
+    playerId: string,
+    itemId: string,
+    quantity: number,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/shop/buy`,
+      { method: 'POST', body: JSON.stringify({ item_id: itemId, quantity }) },
+    )
+  }
+
+  async synthesizeMaterial(
+    playerId: string,
+    recipeId: string,
+    quantity: number,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/materials/synthesize`,
+      { method: 'POST', body: JSON.stringify({ recipe_id: recipeId, quantity }) },
+    )
+  }
+
+  async getItemSources(
+    playerId: string,
+    resourceKey: string,
+    deficit = 1,
+  ): Promise<ItemSourceReport> {
+    return this.requestJson<ItemSourceReport>(
+      `/profiles/${encodeURIComponent(playerId)}/items/sources?resource=${encodeURIComponent(resourceKey)}&deficit=${deficit}`,
+      { method: 'GET' },
+    )
+  }
+
+  async useExpBooks(
+    playerId: string,
+    petId: string,
+    targetLevels: number,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/pets/exp-books`,
+      { method: 'POST', body: JSON.stringify({ pet_id: petId, target_levels: targetLevels }) },
+    )
+  }
+
+  async awakenPetStar(
+    playerId: string,
+    petId: string,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/pets/awaken-star`,
+      { method: 'POST', body: JSON.stringify({ pet_id: petId }) },
+    )
+  }
+
+  async forgeRune(
+    playerId: string,
+    set: RuneSetKind,
+    slot: number,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/runes/forge`,
+      { method: 'POST', body: JSON.stringify({ set, slot }) },
+    )
+  }
+
+  async upgradeRune(
+    playerId: string,
+    runeUid: string,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/runes/upgrade`,
+      { method: 'POST', body: JSON.stringify({ rune_uid: runeUid }) },
+    )
+  }
+
+  async equipRune(
+    playerId: string,
+    petId: string,
+    runeUid: string,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/runes/equip`,
+      { method: 'POST', body: JSON.stringify({ pet_id: petId, rune_uid: runeUid }) },
+    )
+  }
+
+  async unequipRune(
+    playerId: string,
+    petId: string,
+    slot: number,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/runes/unequip`,
+      { method: 'POST', body: JSON.stringify({ pet_id: petId, slot }) },
+    )
+  }
+
+  async autoEquipRunes(
+    playerId: string,
+    petId: string,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/runes/auto-equip`,
+      { method: 'POST', body: JSON.stringify({ pet_id: petId }) },
+    )
+  }
+
+  async sweepPveStage(
+    playerId: string,
+    stageId: string,
+    petId: string,
+    count: 1 | 3 | 5,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/pve/sweep`,
+      { method: 'POST', body: JSON.stringify({ stage_id: stageId, pet_id: petId, count }) },
+    )
+  }
+
+  async getTowerFloors(playerId: string, towerId: string): Promise<TowerOverviewPayload> {
+    return this.requestJson<TowerOverviewPayload>(
+      `/profiles/${encodeURIComponent(playerId)}/tower/${encodeURIComponent(towerId)}`,
+      { method: 'GET' },
+    )
+  }
+
+  async startTowerSession(
+    playerId: string,
+    towerId: string,
+    floor: number,
+    petId: string,
+  ): Promise<StartTowerResponse> {
+    return this.requestJson<StartTowerResponse>('/tower/start', {
+      method: 'POST',
+      body: JSON.stringify({ player_id: playerId, tower_id: towerId, floor, pet_id: petId }),
+    })
+  }
+
+  async completeTowerSession(
+    matchId: string,
+    actions: Action[],
+  ): Promise<{
+    match_id: string
+    winner: string | null
+    reason: EndReason
+    reward: Record<string, unknown> | null
+    profile: PlayerProfile
+  }> {
+    return this.requestJson('/tower/complete', {
+      method: 'POST',
+      body: JSON.stringify({ match_id: matchId, actions }),
+    })
+  }
+
+  async sweepTowerDaily(playerId: string): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson<ServerMutationResponse<Record<string, unknown>>>(
+      `/profiles/${encodeURIComponent(playerId)}/tower/sweep`,
+      { method: 'POST', body: JSON.stringify({}) },
+    )
+  }
+
+  async getCheckinStatus(
+    playerId: string,
+  ): Promise<{ days: CheckInDayDef[]; current_day: number; claimed_today: boolean }> {
+    return this.requestJson(
+      `/profiles/${encodeURIComponent(playerId)}/sanctuary/checkin`,
+      { method: 'GET' },
+    )
+  }
+
+  async claimCheckin(playerId: string): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson(
+      `/profiles/${encodeURIComponent(playerId)}/sanctuary/checkin`,
+      { method: 'POST', body: JSON.stringify({}) },
+    )
+  }
+
+  async startExpedition(
+    playerId: string,
+    slotId: string,
+    petIds: string[],
+    element: string,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson(
+      `/profiles/${encodeURIComponent(playerId)}/sanctuary/expeditions/start`,
+      { method: 'POST', body: JSON.stringify({ slot_id: slotId, pet_ids: petIds, element }) },
+    )
+  }
+
+  async claimExpedition(
+    playerId: string,
+    slotId: string,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson(
+      `/profiles/${encodeURIComponent(playerId)}/sanctuary/expeditions/claim`,
+      { method: 'POST', body: JSON.stringify({ slot_id: slotId }) },
+    )
+  }
+
+  async claimMail(
+    playerId: string,
+    mailId: string,
+  ): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson(
+      `/profiles/${encodeURIComponent(playerId)}/mail/claim`,
+      { method: 'POST', body: JSON.stringify({ mail_id: mailId }) },
+    )
+  }
+
+  async claimAllMail(playerId: string): Promise<ServerMutationResponse<Record<string, unknown>>> {
+    return this.requestJson(
+      `/profiles/${encodeURIComponent(playerId)}/mail/claim-all`,
+      { method: 'POST', body: JSON.stringify({}) },
+    )
+  }
+
+  async getFriends(playerId: string): Promise<FriendEntry[]> {
+    return this.requestJson<FriendEntry[]>(
+      `/profiles/${encodeURIComponent(playerId)}/friends`,
+      { method: 'GET' },
+    )
+  }
+
+  async addFriend(playerId: string, username: string): Promise<FriendEntry> {
+    return this.requestJson<FriendEntry>(
+      `/profiles/${encodeURIComponent(playerId)}/friends/add`,
+      { method: 'POST', body: JSON.stringify({ username }) },
+    )
+  }
+
+  async giftFriend(
+    playerId: string,
+    friendPlayerId: string,
+  ): Promise<ServerMutationResponse<{ friend_player_id: string; friendship_points_gained: number }>> {
+    return this.requestJson(
+      `/profiles/${encodeURIComponent(playerId)}/friends/gift`,
+      { method: 'POST', body: JSON.stringify({ friend_player_id: friendPlayerId }) },
+    )
+  }
+
+  async getCoopBosses(): Promise<CoopBossDef[]> {
+    return this.requestJson<CoopBossDef[]>('/coop/bosses', { method: 'GET' })
+  }
+
+  async getCoopRooms(): Promise<CoopRaidRoom[]> {
+    return this.requestJson<CoopRaidRoom[]>('/coop/rooms', { method: 'GET' })
+  }
+
+  async createCoopRoom(playerId: string, bossId: string, petId: string): Promise<CoopRaidRoom> {
+    return this.requestJson<CoopRaidRoom>('/coop/rooms', {
+      method: 'POST',
+      body: JSON.stringify({ player_id: playerId, boss_id: bossId, pet_id: petId }),
+    })
+  }
+
+  async joinCoopRoom(roomId: string, playerId: string, petId: string): Promise<CoopRaidRoom> {
+    return this.requestJson<CoopRaidRoom>(`/coop/rooms/${encodeURIComponent(roomId)}/join`, {
+      method: 'POST',
+      body: JSON.stringify({ player_id: playerId, pet_id: petId }),
+    })
+  }
+
+  async recruitCoopAlly(
+    roomId: string,
+    playerId: string,
+    allyId?: string,
+  ): Promise<CoopRaidRoom> {
+    return this.requestJson<CoopRaidRoom>(`/coop/rooms/${encodeURIComponent(roomId)}/ally`, {
+      method: 'POST',
+      body: JSON.stringify({ player_id: playerId, ally_id: allyId ?? null }),
+    })
+  }
+
+  async postCoopPing(
+    roomId: string,
+    playerId: string,
+    message: string,
+    cell?: number,
+  ): Promise<CoopRaidRoom> {
+    return this.requestJson<CoopRaidRoom>(`/coop/rooms/${encodeURIComponent(roomId)}/ping`, {
+      method: 'POST',
+      body: JSON.stringify({ player_id: playerId, message, cell: cell ?? null }),
+    })
+  }
+
+  async startCoopBattle(
+    roomId: string,
+    playerId: string,
+    petId: string,
+  ): Promise<StartCoopBattleResponse> {
+    return this.requestJson<StartCoopBattleResponse>(
+      `/coop/rooms/${encodeURIComponent(roomId)}/start`,
+      { method: 'POST', body: JSON.stringify({ player_id: playerId, pet_id: petId }) },
+    )
+  }
+
+  async completeCoopBattle(
+    matchId: string,
+    actions: Action[],
+  ): Promise<{
+    match_id: string
+    damage_dealt: number
+    chain_burst_bonus: number
+    boss_defeated: boolean
+    beri_gained: number
+    tower_emblems_gained: number
+    friendship_points_gained: number
+    guardian_soul_gained: number
+    room: CoopRaidRoom
+    profile: PlayerProfile
+  }> {
+    return this.requestJson('/coop/complete', {
+      method: 'POST',
+      body: JSON.stringify({ match_id: matchId, actions }),
     })
   }
 

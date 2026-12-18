@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/fire_ignisdaemon_03/concept_raw.png",
+    "sha256": "a608618bd34aa55fcb990f13642a33c8676a7218c20b686d4f56a795d2fa8bda",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/fire_ignisdaemon_03/core_body_raw.png",
+    "sha256": "5f1f243c781a3c6a17584a5ac601cc55a2a52bc1e32c70eca106102c5090f4bf",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/fire_ignisdaemon_03/card_art_raw.png",
+    "sha256": "5f1bba35efd089bd359f3326d2c790d7b1fbc8ae00cf6198eb11f5314899c7c3",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

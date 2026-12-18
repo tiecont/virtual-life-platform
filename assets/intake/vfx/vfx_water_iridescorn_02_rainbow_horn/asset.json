@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Skylance — Pha Lê Phi Mã VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "maelstrom_veil",
+    "board_style": "prism_silk",
+    "primary_color": "#67E8F9",
+    "secondary_color": "#F9A8D4",
+    "backdrop_tint": "#0E172A",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 252,
+    "impact_spin": 0.72,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_iridescorn_02_rainbow_horn/primary.png",
+      "sha256": "0ce42bad402ee2f27695fefd61e075f500f4fc7c19dab4776c7300d63bb11885",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_iridescorn_02_rainbow_horn/impact.png",
+      "sha256": "5b829852433176e219a8d5ca24e7dc1bc84e2aa27d87ac1a276a239f30b0793e",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_iridescorn_02_rainbow_horn/board_rune.png",
+      "sha256": "5ba815f32bf154e1df4d73d48a749eb43b8e49a605a0f343fa431670c7b35bcb",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-f28f9f5f",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_iridescorn_02_rainbow_horn/v1.0.0-f28f9f5f/",
+    "last_published_at": "2026-12-17T09:05:09.967Z"
+  }
+}

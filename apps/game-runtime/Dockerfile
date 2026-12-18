@@ -19,6 +19,8 @@ COPY crates/pokiwar-progression crates/pokiwar-progression
 COPY packages/pokiwar-catalog/data packages/pokiwar-catalog/data
 COPY proto/native proto/native
 COPY config/aurora-blockout-collision.json config/aurora-blockout-collision.json
+ARG CARGO_BUILD_JOBS=2
+ENV CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS}
 RUN cargo build --release --locked --package aetheria-game-runtime
 
 FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc

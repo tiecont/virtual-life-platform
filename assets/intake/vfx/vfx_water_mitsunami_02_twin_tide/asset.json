@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Twinwave — Băng Miện Thủy Hoa VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "maelstrom_veil",
+    "board_style": "triple_wave",
+    "primary_color": "#38E4FF",
+    "secondary_color": "#818CF8",
+    "backdrop_tint": "#081629",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 268,
+    "impact_spin": 0.76,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_mitsunami_02_twin_tide/primary.png",
+      "sha256": "74d77ee1d1ceb8f6f164cfb59201dd1d54b923dbf6ba52e11e318d29fbe9b6c5",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_mitsunami_02_twin_tide/impact.png",
+      "sha256": "e7c5b098a52c6b07fa2e51f737ee057e6ecf97c248739cadfa1510ce30f7e3b0",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_mitsunami_02_twin_tide/board_rune.png",
+      "sha256": "9b9660992d9b891ce1770a25cb805d65113375201774012062a40067f807155d",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-81061b02",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_mitsunami_02_twin_tide/v1.0.0-81061b02/",
+    "last_published_at": "2026-12-17T09:05:35.616Z"
+  }
+}

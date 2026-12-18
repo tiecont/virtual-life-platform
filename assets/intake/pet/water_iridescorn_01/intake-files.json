@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_iridescorn_01/concept_raw.jpg",
+    "sha256": "453333b64964445cac2f7562f92b9754a1d01eaf596ea65dd2dafe62917dcd16",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_iridescorn_01/core_body_raw.png",
+    "sha256": "4439fa2d9e11689cfa5208a8d4ab4deb3824cf9433fbdb35ef9477ec861b7d73",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_iridescorn_01/card_art_raw.png",
+    "sha256": "3e0924f2b2912affafb2a8f42671565be7176ee92bf39b99077b08b4d9936007",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

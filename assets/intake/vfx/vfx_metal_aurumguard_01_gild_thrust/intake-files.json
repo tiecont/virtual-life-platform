@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_aurumguard_01_gild_thrust/primary.png",
+    "sha256": "4cbe4e47587c7ca8734de49a080f5f000e5ccfc9b9f178ec34c5542bd7c1948e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_aurumguard_01_gild_thrust/impact.png",
+    "sha256": "7a803b7b3baae2f0a4136b10da910280d1521638ad058831755dcf7a307fd234",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_aurumguard_01_gild_thrust/board_rune.png",
+    "sha256": "7a4846a81f5990b3b26a9341cda895c5dc55a976f9019d3f63f3e331a184985c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

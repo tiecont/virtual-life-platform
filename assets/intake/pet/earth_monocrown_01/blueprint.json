@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_monocrown_01",
+    "name": "Noirbun",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "shadow_cloth",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "mischievous_dark",
+      "has_wings": false,
+      "seed": "Cho Pet này về Dạng 1 chibi nhỏ nhắn đáng yêu. Giữ tinh linh mắt đỏ trắng đen lơ lửng, đôi tai dài cực lớn với chóp nơ tím đen, ngọc đỏ và bạn ma nhỏ màu cam, bỏ mảng giao diện thừa. Chuẩn Pokiwar 2D Flash vector, nét mả",
+      "rank": "A",
+      "form": 1
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Noirbun từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "earth_monocrown_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1331,
+      "atk": 66,
+      "def": 45,
+      "speed": 104,
+      "max_shield": 479,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_monocrown_01/concept_raw.jpg",
+      "sha256": "ebb78a81bd9f8a01eebd4b2fe04384cdcb5004e551d3eab80dc6785a86d54219",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_monocrown_01/core_body_raw.png",
+      "sha256": "ea9e3c80f9d6d1ae7ccdb2a53e7bc728660aab32a42255abe3598789028337bc",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_monocrown_01/rig/11e6aa73aa7435e062517f512f93f2a75fdbf19f5e07201a01cd93aa48d3bfec/pet-rig.json",
+        "sha256": "11e6aa73aa7435e062517f512f93f2a75fdbf19f5e07201a01cd93aa48d3bfec"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_monocrown_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_monocrown_01/rig/e885e3d0ceddc710856f2c7d97b9e545e80d35db73da9f834d0ed6084fcf3e3e/parts/tail.png",
+          "sha256": "e885e3d0ceddc710856f2c7d97b9e545e80d35db73da9f834d0ed6084fcf3e3e"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_monocrown_01/rig/cac6697d9c44ba9b2b26d350731a379c590a2cda104173f9be1e2981392a51d2/parts/body.png",
+          "sha256": "cac6697d9c44ba9b2b26d350731a379c590a2cda104173f9be1e2981392a51d2"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_monocrown_01/rig/a407f4399745457d91b99c0c84d6488755d5efdaab3bee42416ae945a672eddb/parts/head.png",
+          "sha256": "a407f4399745457d91b99c0c84d6488755d5efdaab3bee42416ae945a672eddb"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_monocrown_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_monocrown_01/rig/b6fb7abf5e18a1d353e51a73e87f6eac244d5b5e96ee5e6c5df237fc30c732d5/parts/front_fx.png",
+          "sha256": "b6fb7abf5e18a1d353e51a73e87f6eac244d5b5e96ee5e6c5df237fc30c732d5"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_earth_monocrown_01_noir_ribbon"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_earth_monocrown_01_noir_ribbon",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#E2E8F0",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "shadow_cloth"
+  },
+  "skill_cards": [
+    {
+      "id": "monocrown_rage_01",
+      "name": "Song Nhĩ Lụa Ảnh · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_monocrown_01/card_art_raw.png",
+        "sha256": "b3910300fd288190b3194f514e18a555f500f11018c18aeeddfc31b48c4ab2f8",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Vung đôi tai dài bọc vòng sắt quét dấu X tinh nghịch trên bàn cờ, gom ngọc Nộ và phóng u linh cam công kích.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_earth_monocrown_01_noir_ribbon",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_monocrown_01_noir_ribbon",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-8460226d",
+    "last_published_r2_prefix": "bundles/pet/earth_monocrown_01/v1.0.0-8460226d/",
+    "last_published_at": "2026-12-17T09:09:41.949Z"
+  }
+}

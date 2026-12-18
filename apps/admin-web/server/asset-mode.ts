@@ -70,7 +70,7 @@ export async function proxyProductionRelease(
 
 export async function proxyPokiwar(request:Request):Promise<Response>{
   const cfg=adminConfig(process.env);
-  if (!cfg || (getAdminAssetMode()==='local' && !['localhost','127.0.0.1','[::1]'].includes(new URL(cfg.api).hostname))) {
+  if (!cfg || (getAdminAssetMode()==='local' && !['localhost','127.0.0.1','[::1]'].includes(new URL(cfg.api).hostname) && cfg.api !== 'http://api:4300')) {
     return jsonNoStore({error:'ADMIN_API_UNCONFIGURED'},503);
   }
   return proxyOperatorApi(request,'/api/admin/pokiwar',process.env);
@@ -156,7 +156,15 @@ export async function proxyPetReview(request: Request, suffix = '') {
       if (suffix.endsWith('/history') ? mime !== 'application/json' : !['image/jpeg','image/webp','image/png'].includes(mime)) {
         return jsonNoStore({error:'INVALID_RESPONSE'},502);
       }
-      return new Response(response.body, {headers:{'cache-control':'private, no-store','content-type':mime,'x-content-type-options':'nosniff'}});
+      const isImage = !suffix.endsWith('/history');
+      return new Response(response.body, {
+        headers: {
+          'cache-control': isImage ? 'private, max-age=3600, immutable' : 'private, no-store',
+          vary: 'Cookie',
+          'content-type': mime,
+          'x-content-type-options': 'nosniff',
+        },
+      });
     } catch {
       return jsonNoStore({error:'REVIEW_UNAVAILABLE'},502);
     }

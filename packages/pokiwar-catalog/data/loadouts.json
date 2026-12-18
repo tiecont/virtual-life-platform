@@ -13,14 +13,14 @@
       "element": "earth",
       "passive_id": "thach_long_passive_02",
       "rage_skill_id": "thach_long_rage_02",
-      "ultimate_card_id": "prism_geode_quake"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "earth_thach_long_03",
       "element": "earth",
       "passive_id": "thach_long_passive_03",
       "rage_skill_id": "thach_long_rage_03",
-      "ultimate_card_id": "geode_cataclysm"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "fire_hac_viem_dao_01",
@@ -34,14 +34,14 @@
       "element": "fire",
       "passive_id": "hac_viem_passive_02",
       "rage_skill_id": "hac_viem_rage_02",
-      "ultimate_card_id": "obsidian_crescent_rend"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "fire_hac_viem_dao_03",
       "element": "fire",
       "passive_id": "hac_viem_passive_03",
       "rage_skill_id": "hac_viem_rage_03",
-      "ultimate_card_id": "dragon_inferno_cross"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "metal_aegis_knight_01",
@@ -55,14 +55,14 @@
       "element": "metal",
       "passive_id": "aegis_knight_passive_02",
       "rage_skill_id": "aegis_knight_rage_02",
-      "ultimate_card_id": "valduron_aegis_cleave"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "metal_aegis_knight_03",
       "element": "metal",
       "passive_id": "aegis_knight_passive_03",
       "rage_skill_id": "aegis_knight_rage_03",
-      "ultimate_card_id": "kaiserion_judgement_cross"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "water_tidal_spirit_01",
@@ -76,56 +76,98 @@
       "element": "water",
       "passive_id": "tidal_spirit_passive_02",
       "rage_skill_id": "tidal_spirit_rage_02",
-      "ultimate_card_id": "suiryu_maelstrom_veil"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "water_tidal_spirit_03",
       "element": "water",
       "passive_id": "tidal_spirit_passive_03",
       "rage_skill_id": "tidal_spirit_rage_03",
-      "ultimate_card_id": "watatsumi_abyssal_deluge"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "wood_verdant_lynx_01",
       "element": "wood",
       "passive_id": "verdant_lynx_passive_01",
       "rage_skill_id": "konoha_rage_01",
-      "ultimate_card_id": null
+      "ultimate_card_id": "verdant_lynx_ult_01"
     },
     {
       "pet_id": "wood_verdant_lynx_02",
       "element": "wood",
       "passive_id": "verdant_lynx_passive_02",
       "rage_skill_id": "verdant_lynx_rage_02",
-      "ultimate_card_id": "shinryoku_thorn_flurry"
+      "ultimate_card_id": "verdant_lynx_ult_02"
     },
     {
       "pet_id": "wood_verdant_lynx_03",
       "element": "wood",
       "passive_id": "verdant_lynx_passive_03",
       "rage_skill_id": "verdant_lynx_rage_03",
-      "ultimate_card_id": "morikami_worldtree_storm"
+      "ultimate_card_id": "verdant_lynx_ult_03"
+    },
+    {
+      "pet_id": "metal_raijin_01",
+      "element": "metal",
+      "passive_id": "boss_raijin_passive_01",
+      "rage_skill_id": "boss_raijin_rage_01",
+      "ultimate_card_id": "raijin_ult_01"
+    },
+    {
+      "pet_id": "metal_raijin_02",
+      "element": "metal",
+      "passive_id": "boss_raijin_passive_02",
+      "rage_skill_id": "boss_raijin_rage_02",
+      "ultimate_card_id": "raijin_ult_02"
     },
     {
       "pet_id": "boss_r1_raijin",
       "element": "metal",
       "passive_id": "boss_raijin_passive",
       "rage_skill_id": "boss_raijin_rage",
-      "ultimate_card_id": "raijinken_thunder_decree"
+      "ultimate_card_id": "raijin_ult_03"
+    },
+    {
+      "pet_id": "water_glacivern_01",
+      "element": "water",
+      "passive_id": "boss_glacivern_passive_01",
+      "rage_skill_id": "boss_glacivern_rage_01",
+      "ultimate_card_id": "glacivern_ult_01"
+    },
+    {
+      "pet_id": "water_glacivern_02",
+      "element": "water",
+      "passive_id": "boss_glacivern_passive_02",
+      "rage_skill_id": "boss_glacivern_rage_02",
+      "ultimate_card_id": "glacivern_ult_02"
     },
     {
       "pet_id": "boss_r2_hyorin",
       "element": "water",
       "passive_id": "boss_hyorin_passive",
       "rage_skill_id": "boss_hyorin_rage",
-      "ultimate_card_id": "glacivern_zero_horizon"
+      "ultimate_card_id": "glacivern_ult_03"
+    },
+    {
+      "pet_id": "fire_solarius_01",
+      "element": "fire",
+      "passive_id": "boss_solarius_passive_01",
+      "rage_skill_id": "boss_solarius_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_solarius_02",
+      "element": "fire",
+      "passive_id": "boss_solarius_passive_02",
+      "rage_skill_id": "boss_solarius_rage_02",
+      "ultimate_card_id": null
     },
     {
       "pet_id": "boss_r3_ignisrex",
       "element": "fire",
       "passive_id": "boss_ignisrex_passive",
       "rage_skill_id": "boss_ignisrex_rage",
-      "ultimate_card_id": "solarius_corona_judgement"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "metal_voltfang_01",
@@ -139,14 +181,14 @@
       "element": "metal",
       "passive_id": "thunder_drake_passive_02",
       "rage_skill_id": "thunder_drake_rage_02",
-      "ultimate_card_id": "raikozan_volt_siphon"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "metal_thoraxis_03",
       "element": "metal",
       "passive_id": "thunder_drake_passive_03",
       "rage_skill_id": "thunder_drake_rage_03",
-      "ultimate_card_id": "thoraxis_thunder_matrix"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "wood_sylphira_01",
@@ -160,56 +202,56 @@
       "element": "wood",
       "passive_id": "sylvan_spirit_passive_02",
       "rage_skill_id": "sylvan_spirit_rage_02",
-      "ultimate_card_id": "midoriel_bloom_alchemy"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "wood_eldrosia_03",
       "element": "wood",
       "passive_id": "sylvan_spirit_passive_03",
       "rage_skill_id": "sylvan_spirit_rage_03",
-      "ultimate_card_id": "eldrosia_canopy_sanctuary"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "water_yukiko_01",
       "element": "water",
       "passive_id": "frost_fang_passive_01",
       "rage_skill_id": "yukiko_rage_01",
-      "ultimate_card_id": null
+      "ultimate_card_id": "frost_fang_ult_01"
     },
     {
       "pet_id": "water_hyogamaru_02",
       "element": "water",
       "passive_id": "frost_fang_passive_02",
       "rage_skill_id": "frost_fang_rage_02",
-      "ultimate_card_id": "hyogamaru_glacier_rend"
+      "ultimate_card_id": "frost_fang_ult_02"
     },
     {
       "pet_id": "water_fubukirex_03",
       "element": "water",
       "passive_id": "frost_fang_passive_03",
       "rage_skill_id": "frost_fang_rage_03",
-      "ultimate_card_id": "fubukirex_blizzard_fang"
+      "ultimate_card_id": "frost_fang_ult_03"
     },
     {
       "pet_id": "fire_rekka_01",
       "element": "fire",
       "passive_id": "blazing_monk_passive_01",
       "rage_skill_id": "rekka_rage_01",
-      "ultimate_card_id": null
+      "ultimate_card_id": "blazing_monk_ult_01"
     },
     {
       "pet_id": "fire_gouken_02",
       "element": "fire",
       "passive_id": "blazing_monk_passive_02",
       "rage_skill_id": "blazing_monk_rage_02",
-      "ultimate_card_id": "gouken_crimson_combo"
+      "ultimate_card_id": "blazing_monk_ult_02"
     },
     {
       "pet_id": "fire_ryujinken_03",
       "element": "fire",
       "passive_id": "blazing_monk_passive_03",
       "rage_skill_id": "blazing_monk_rage_03",
-      "ultimate_card_id": "ryujinken_dragon_fist"
+      "ultimate_card_id": "blazing_monk_ult_03"
     },
     {
       "pet_id": "earth_terrakid_01",
@@ -223,28 +265,1085 @@
       "element": "earth",
       "passive_id": "sapphire_arachne_passive_02",
       "rage_skill_id": "sapphire_arachne_rage_02",
-      "ultimate_card_id": "obsidrak_venom_crystal"
+      "ultimate_card_id": null
     },
     {
       "pet_id": "earth_sapphirax_03",
       "element": "earth",
       "passive_id": "sapphire_arachne_passive_03",
       "rage_skill_id": "sapphire_arachne_rage_03",
-      "ultimate_card_id": "sapphirax_abyssal_web"
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_sylvarion_01",
+      "element": "wood",
+      "passive_id": "boss_sylvarion_passive_01",
+      "rage_skill_id": "boss_sylvarion_rage_01",
+      "ultimate_card_id": "sylvarion_ult_01"
+    },
+    {
+      "pet_id": "wood_sylvarion_02",
+      "element": "wood",
+      "passive_id": "boss_sylvarion_passive_02",
+      "rage_skill_id": "boss_sylvarion_rage_02",
+      "ultimate_card_id": "sylvarion_ult_02"
     },
     {
       "pet_id": "boss_r2_sylvarion",
       "element": "wood",
       "passive_id": "boss_sylvarion_passive",
       "rage_skill_id": "boss_sylvarion_rage",
-      "ultimate_card_id": "sylvarion_emerald_howl"
+      "ultimate_card_id": "sylvarion_ult_03"
+    },
+    {
+      "pet_id": "earth_necrodraxx_01",
+      "element": "earth",
+      "passive_id": "boss_necrodraxx_passive_01",
+      "rage_skill_id": "boss_necrodraxx_rage_01",
+      "ultimate_card_id": "necrodraxx_ult_01"
+    },
+    {
+      "pet_id": "earth_necrodraxx_02",
+      "element": "earth",
+      "passive_id": "boss_necrodraxx_passive_02",
+      "rage_skill_id": "boss_necrodraxx_rage_02",
+      "ultimate_card_id": "necrodraxx_ult_02"
     },
     {
       "pet_id": "boss_r4_necrodraxx",
       "element": "earth",
       "passive_id": "boss_necrodraxx_passive",
       "rage_skill_id": "boss_necrodraxx_rage",
-      "ultimate_card_id": "necrodraxx_obsidian_cataclysm"
+      "ultimate_card_id": "necrodraxx_ult_03"
+    },
+    {
+      "pet_id": "metal_aetherblade_01",
+      "element": "metal",
+      "passive_id": "aetherblade_passive_01",
+      "rage_skill_id": "aetherblade_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_aetherblade_02",
+      "element": "metal",
+      "passive_id": "aetherblade_passive_02",
+      "rage_skill_id": "aetherblade_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_aetherblade_03",
+      "element": "metal",
+      "passive_id": "aetherblade_passive_03",
+      "rage_skill_id": "aetherblade_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_heliolynx_01",
+      "element": "metal",
+      "passive_id": "heliolynx_passive_01",
+      "rage_skill_id": "heliolynx_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_heliolynx_02",
+      "element": "metal",
+      "passive_id": "heliolynx_passive_02",
+      "rage_skill_id": "heliolynx_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_heliolynx_03",
+      "element": "metal",
+      "passive_id": "heliolynx_passive_03",
+      "rage_skill_id": "heliolynx_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_ignisdaemon_01",
+      "element": "fire",
+      "passive_id": "ignisdaemon_passive_01",
+      "rage_skill_id": "ignisdaemon_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_ignisdaemon_02",
+      "element": "fire",
+      "passive_id": "ignisdaemon_passive_02",
+      "rage_skill_id": "ignisdaemon_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_ignisdaemon_03",
+      "element": "fire",
+      "passive_id": "ignisdaemon_passive_03",
+      "rage_skill_id": "ignisdaemon_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_solvalkyr_01",
+      "element": "metal",
+      "passive_id": "solvalkyr_passive_01",
+      "rage_skill_id": "solvalkyr_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_solvalkyr_02",
+      "element": "metal",
+      "passive_id": "solvalkyr_passive_02",
+      "rage_skill_id": "solvalkyr_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_solvalkyr_03",
+      "element": "metal",
+      "passive_id": "solvalkyr_passive_03",
+      "rage_skill_id": "solvalkyr_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_selenor_01",
+      "element": "metal",
+      "passive_id": "selenor_passive_01",
+      "rage_skill_id": "selenor_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_selenor_02",
+      "element": "metal",
+      "passive_id": "selenor_passive_02",
+      "rage_skill_id": "selenor_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_selenor_03",
+      "element": "metal",
+      "passive_id": "selenor_passive_03",
+      "rage_skill_id": "selenor_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_sylvanox_01",
+      "element": "wood",
+      "passive_id": "sylvanox_passive_01",
+      "rage_skill_id": "sylvanox_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_sylvanox_02",
+      "element": "wood",
+      "passive_id": "sylvanox_passive_02",
+      "rage_skill_id": "sylvanox_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_sylvanox_03",
+      "element": "wood",
+      "passive_id": "sylvanox_passive_03",
+      "rage_skill_id": "sylvanox_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_cryodrake_01",
+      "element": "water",
+      "passive_id": "cryodrake_passive_01",
+      "rage_skill_id": "cryodrake_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_cryodrake_02",
+      "element": "water",
+      "passive_id": "cryodrake_passive_02",
+      "rage_skill_id": "cryodrake_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_cryodrake_03",
+      "element": "water",
+      "passive_id": "cryodrake_passive_03",
+      "rage_skill_id": "cryodrake_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_floracrown_01",
+      "element": "wood",
+      "passive_id": "floracrown_passive_01",
+      "rage_skill_id": "floracrown_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_floracrown_02",
+      "element": "wood",
+      "passive_id": "floracrown_passive_02",
+      "rage_skill_id": "floracrown_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_floracrown_03",
+      "element": "wood",
+      "passive_id": "floracrown_passive_03",
+      "rage_skill_id": "floracrown_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_albatide_01",
+      "element": "water",
+      "passive_id": "albatide_passive_01",
+      "rage_skill_id": "albatide_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_albatide_02",
+      "element": "water",
+      "passive_id": "albatide_passive_02",
+      "rage_skill_id": "albatide_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_albatide_03",
+      "element": "water",
+      "passive_id": "albatide_passive_03",
+      "rage_skill_id": "albatide_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_solarcrescent_01",
+      "element": "fire",
+      "passive_id": "solarcrescent_passive_01",
+      "rage_skill_id": "solarcrescent_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_solarcrescent_02",
+      "element": "fire",
+      "passive_id": "solarcrescent_passive_02",
+      "rage_skill_id": "solarcrescent_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_solarcrescent_03",
+      "element": "fire",
+      "passive_id": "solarcrescent_passive_03",
+      "rage_skill_id": "solarcrescent_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_aetherwolf_01",
+      "element": "water",
+      "passive_id": "aetherwolf_passive_01",
+      "rage_skill_id": "aetherwolf_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_aetherwolf_02",
+      "element": "water",
+      "passive_id": "aetherwolf_passive_02",
+      "rage_skill_id": "aetherwolf_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_aetherwolf_03",
+      "element": "water",
+      "passive_id": "aetherwolf_passive_03",
+      "rage_skill_id": "aetherwolf_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_astralhare_01",
+      "element": "fire",
+      "passive_id": "astralhare_passive_01",
+      "rage_skill_id": "astralhare_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_astralhare_02",
+      "element": "fire",
+      "passive_id": "astralhare_passive_02",
+      "rage_skill_id": "astralhare_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_astralhare_03",
+      "element": "fire",
+      "passive_id": "astralhare_passive_03",
+      "rage_skill_id": "astralhare_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_novastriker_01",
+      "element": "metal",
+      "passive_id": "novastriker_passive_01",
+      "rage_skill_id": "novastriker_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_novastriker_02",
+      "element": "metal",
+      "passive_id": "novastriker_passive_02",
+      "rage_skill_id": "novastriker_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_novastriker_03",
+      "element": "metal",
+      "passive_id": "novastriker_passive_03",
+      "rage_skill_id": "novastriker_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_tempestlynx_01",
+      "element": "water",
+      "passive_id": "tempestlynx_passive_01",
+      "rage_skill_id": "tempestlynx_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_tempestlynx_02",
+      "element": "water",
+      "passive_id": "tempestlynx_passive_02",
+      "rage_skill_id": "tempestlynx_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_tempestlynx_03",
+      "element": "water",
+      "passive_id": "tempestlynx_passive_03",
+      "rage_skill_id": "tempestlynx_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_seraphine_01",
+      "element": "metal",
+      "passive_id": "seraphine_passive_01",
+      "rage_skill_id": "seraphine_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_seraphine_02",
+      "element": "metal",
+      "passive_id": "seraphine_passive_02",
+      "rage_skill_id": "seraphine_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_seraphine_03",
+      "element": "metal",
+      "passive_id": "seraphine_passive_03",
+      "rage_skill_id": "seraphine_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_draconis_01",
+      "element": "metal",
+      "passive_id": "draconis_passive_01",
+      "rage_skill_id": "draconis_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_draconis_02",
+      "element": "metal",
+      "passive_id": "draconis_passive_02",
+      "rage_skill_id": "draconis_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_draconis_03",
+      "element": "metal",
+      "passive_id": "draconis_passive_03",
+      "rage_skill_id": "draconis_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_celestblade_01",
+      "element": "metal",
+      "passive_id": "celestblade_passive_01",
+      "rage_skill_id": "celestblade_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_celestblade_02",
+      "element": "metal",
+      "passive_id": "celestblade_passive_02",
+      "rage_skill_id": "celestblade_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_celestblade_03",
+      "element": "metal",
+      "passive_id": "celestblade_passive_03",
+      "rage_skill_id": "celestblade_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_kurokaiser_01",
+      "element": "metal",
+      "passive_id": "kurokaiser_passive_01",
+      "rage_skill_id": "kurokaiser_rage_01",
+      "ultimate_card_id": "kurokaiser_ult_01"
+    },
+    {
+      "pet_id": "metal_kurokaiser_02",
+      "element": "metal",
+      "passive_id": "kurokaiser_passive_02",
+      "rage_skill_id": "kurokaiser_rage_02",
+      "ultimate_card_id": "kurokaiser_ult_02"
+    },
+    {
+      "pet_id": "metal_kurokaiser_03",
+      "element": "metal",
+      "passive_id": "kurokaiser_passive_03",
+      "rage_skill_id": "kurokaiser_rage_03",
+      "ultimate_card_id": "kurokaiser_ult_03"
+    },
+    {
+      "pet_id": "metal_halberdion_01",
+      "element": "metal",
+      "passive_id": "halberdion_passive_01",
+      "rage_skill_id": "halberdion_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_halberdion_02",
+      "element": "metal",
+      "passive_id": "halberdion_passive_02",
+      "rage_skill_id": "halberdion_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_halberdion_03",
+      "element": "metal",
+      "passive_id": "halberdion_passive_03",
+      "rage_skill_id": "halberdion_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_corvobsidian_01",
+      "element": "earth",
+      "passive_id": "corvobsidian_passive_01",
+      "rage_skill_id": "corvobsidian_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_corvobsidian_02",
+      "element": "earth",
+      "passive_id": "corvobsidian_passive_02",
+      "rage_skill_id": "corvobsidian_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_corvobsidian_03",
+      "element": "earth",
+      "passive_id": "corvobsidian_passive_03",
+      "rage_skill_id": "corvobsidian_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_dreadspire_01",
+      "element": "earth",
+      "passive_id": "dreadspire_passive_01",
+      "rage_skill_id": "dreadspire_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_dreadspire_02",
+      "element": "earth",
+      "passive_id": "dreadspire_passive_02",
+      "rage_skill_id": "dreadspire_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_dreadspire_03",
+      "element": "earth",
+      "passive_id": "dreadspire_passive_03",
+      "rage_skill_id": "dreadspire_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_ignisera_01",
+      "element": "fire",
+      "passive_id": "ignisera_passive_01",
+      "rage_skill_id": "ignisera_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_ignisera_02",
+      "element": "fire",
+      "passive_id": "ignisera_passive_02",
+      "rage_skill_id": "ignisera_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_ignisera_03",
+      "element": "fire",
+      "passive_id": "ignisera_passive_03",
+      "rage_skill_id": "ignisera_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_novawarden_01",
+      "element": "metal",
+      "passive_id": "novawarden_passive_01",
+      "rage_skill_id": "novawarden_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_novawarden_02",
+      "element": "metal",
+      "passive_id": "novawarden_passive_02",
+      "rage_skill_id": "novawarden_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_novawarden_03",
+      "element": "metal",
+      "passive_id": "novawarden_passive_03",
+      "rage_skill_id": "novawarden_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_terragard_01",
+      "element": "earth",
+      "passive_id": "terragard_passive_01",
+      "rage_skill_id": "terragard_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_terragard_02",
+      "element": "earth",
+      "passive_id": "terragard_passive_02",
+      "rage_skill_id": "terragard_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_terragard_03",
+      "element": "earth",
+      "passive_id": "terragard_passive_03",
+      "rage_skill_id": "terragard_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_cryosaphira_01",
+      "element": "water",
+      "passive_id": "cryosaphira_passive_01",
+      "rage_skill_id": "cryosaphira_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_cryosaphira_02",
+      "element": "water",
+      "passive_id": "cryosaphira_passive_02",
+      "rage_skill_id": "cryosaphira_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_cryosaphira_03",
+      "element": "water",
+      "passive_id": "cryosaphira_passive_03",
+      "rage_skill_id": "cryosaphira_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_umbrahorn_01",
+      "element": "earth",
+      "passive_id": "umbrahorn_passive_01",
+      "rage_skill_id": "umbrahorn_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_umbrahorn_02",
+      "element": "earth",
+      "passive_id": "umbrahorn_passive_02",
+      "rage_skill_id": "umbrahorn_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_umbrahorn_03",
+      "element": "earth",
+      "passive_id": "umbrahorn_passive_03",
+      "rage_skill_id": "umbrahorn_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_glaciatitan_01",
+      "element": "water",
+      "passive_id": "glaciatitan_passive_01",
+      "rage_skill_id": "glaciatitan_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_glaciatitan_02",
+      "element": "water",
+      "passive_id": "glaciatitan_passive_02",
+      "rage_skill_id": "glaciatitan_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_glaciatitan_03",
+      "element": "water",
+      "passive_id": "glaciatitan_passive_03",
+      "rage_skill_id": "glaciatitan_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_monocrown_01",
+      "element": "earth",
+      "passive_id": "monocrown_passive_01",
+      "rage_skill_id": "monocrown_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_monocrown_02",
+      "element": "earth",
+      "passive_id": "monocrown_passive_02",
+      "rage_skill_id": "monocrown_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_monocrown_03",
+      "element": "earth",
+      "passive_id": "monocrown_passive_03",
+      "rage_skill_id": "monocrown_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_aurumguard_01",
+      "element": "metal",
+      "passive_id": "aurumguard_passive_01",
+      "rage_skill_id": "aurumguard_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_aurumguard_02",
+      "element": "metal",
+      "passive_id": "aurumguard_passive_02",
+      "rage_skill_id": "aurumguard_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_aurumguard_03",
+      "element": "metal",
+      "passive_id": "aurumguard_passive_03",
+      "rage_skill_id": "aurumguard_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_ryugetsu_01",
+      "element": "metal",
+      "passive_id": "ryugetsu_passive_01",
+      "rage_skill_id": "ryugetsu_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_ryugetsu_02",
+      "element": "metal",
+      "passive_id": "ryugetsu_passive_02",
+      "rage_skill_id": "ryugetsu_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_ryugetsu_03",
+      "element": "metal",
+      "passive_id": "ryugetsu_passive_03",
+      "rage_skill_id": "ryugetsu_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_astralpegasus_01",
+      "element": "metal",
+      "passive_id": "astralpegasus_passive_01",
+      "rage_skill_id": "astralpegasus_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_astralpegasus_02",
+      "element": "metal",
+      "passive_id": "astralpegasus_passive_02",
+      "rage_skill_id": "astralpegasus_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_astralpegasus_03",
+      "element": "metal",
+      "passive_id": "astralpegasus_passive_03",
+      "rage_skill_id": "astralpegasus_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_monolithox_01",
+      "element": "earth",
+      "passive_id": "monolithox_passive_01",
+      "rage_skill_id": "monolithox_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_monolithox_02",
+      "element": "earth",
+      "passive_id": "monolithox_passive_02",
+      "rage_skill_id": "monolithox_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_monolithox_03",
+      "element": "earth",
+      "passive_id": "monolithox_passive_03",
+      "rage_skill_id": "monolithox_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_sovereigna_01",
+      "element": "metal",
+      "passive_id": "sovereigna_passive_01",
+      "rage_skill_id": "sovereigna_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_sovereigna_02",
+      "element": "metal",
+      "passive_id": "sovereigna_passive_02",
+      "rage_skill_id": "sovereigna_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_sovereigna_03",
+      "element": "metal",
+      "passive_id": "sovereigna_passive_03",
+      "rage_skill_id": "sovereigna_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_homurao_01",
+      "element": "fire",
+      "passive_id": "homurao_passive_01",
+      "rage_skill_id": "homurao_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_homurao_02",
+      "element": "fire",
+      "passive_id": "homurao_passive_02",
+      "rage_skill_id": "homurao_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_homurao_03",
+      "element": "fire",
+      "passive_id": "homurao_passive_03",
+      "rage_skill_id": "homurao_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "earth_tempusarcan_01",
+      "element": "earth",
+      "passive_id": "tempusarcan_passive_01",
+      "rage_skill_id": "tempusarcan_rage_01",
+      "ultimate_card_id": "tempusarcan_ult_01"
+    },
+    {
+      "pet_id": "earth_tempusarcan_02",
+      "element": "earth",
+      "passive_id": "tempusarcan_passive_02",
+      "rage_skill_id": "tempusarcan_rage_02",
+      "ultimate_card_id": "tempusarcan_ult_02"
+    },
+    {
+      "pet_id": "earth_tempusarcan_03",
+      "element": "earth",
+      "passive_id": "tempusarcan_passive_03",
+      "rage_skill_id": "tempusarcan_rage_03",
+      "ultimate_card_id": "tempusarcan_ult_03"
+    },
+    {
+      "pet_id": "wood_verdantron_01",
+      "element": "wood",
+      "passive_id": "verdantron_passive_01",
+      "rage_skill_id": "verdantron_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_verdantron_02",
+      "element": "wood",
+      "passive_id": "verdantron_passive_02",
+      "rage_skill_id": "verdantron_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_verdantron_03",
+      "element": "wood",
+      "passive_id": "verdantron_passive_03",
+      "rage_skill_id": "verdantron_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_crimsonfang_01",
+      "element": "fire",
+      "passive_id": "crimsonfang_passive_01",
+      "rage_skill_id": "crimsonfang_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_crimsonfang_02",
+      "element": "fire",
+      "passive_id": "crimsonfang_passive_02",
+      "rage_skill_id": "crimsonfang_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_crimsonfang_03",
+      "element": "fire",
+      "passive_id": "crimsonfang_passive_03",
+      "rage_skill_id": "crimsonfang_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_cryocrown_01",
+      "element": "water",
+      "passive_id": "cryocrown_passive_01",
+      "rage_skill_id": "cryocrown_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_cryocrown_02",
+      "element": "water",
+      "passive_id": "cryocrown_passive_02",
+      "rage_skill_id": "cryocrown_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_cryocrown_03",
+      "element": "water",
+      "passive_id": "cryocrown_passive_03",
+      "rage_skill_id": "cryocrown_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_rhombarch_01",
+      "element": "metal",
+      "passive_id": "rhombarch_passive_01",
+      "rage_skill_id": "rhombarch_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_rhombarch_02",
+      "element": "metal",
+      "passive_id": "rhombarch_passive_02",
+      "rage_skill_id": "rhombarch_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_rhombarch_03",
+      "element": "metal",
+      "passive_id": "rhombarch_passive_03",
+      "rage_skill_id": "rhombarch_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_shirakitsune_01",
+      "element": "water",
+      "passive_id": "shirakitsune_passive_01",
+      "rage_skill_id": "shirakitsune_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_shirakitsune_02",
+      "element": "water",
+      "passive_id": "shirakitsune_passive_02",
+      "rage_skill_id": "shirakitsune_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_shirakitsune_03",
+      "element": "water",
+      "passive_id": "shirakitsune_passive_03",
+      "rage_skill_id": "shirakitsune_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_pelagios_01",
+      "element": "water",
+      "passive_id": "pelagios_passive_01",
+      "rage_skill_id": "pelagios_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_pelagios_02",
+      "element": "water",
+      "passive_id": "pelagios_passive_02",
+      "rage_skill_id": "pelagios_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_pelagios_03",
+      "element": "water",
+      "passive_id": "pelagios_passive_03",
+      "rage_skill_id": "pelagios_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_iridescorn_01",
+      "element": "water",
+      "passive_id": "iridescorn_passive_01",
+      "rage_skill_id": "iridescorn_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_iridescorn_02",
+      "element": "water",
+      "passive_id": "iridescorn_passive_02",
+      "rage_skill_id": "iridescorn_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_iridescorn_03",
+      "element": "water",
+      "passive_id": "iridescorn_passive_03",
+      "rage_skill_id": "iridescorn_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_nereidia_01",
+      "element": "water",
+      "passive_id": "nereidia_passive_01",
+      "rage_skill_id": "nereidia_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_nereidia_02",
+      "element": "water",
+      "passive_id": "nereidia_passive_02",
+      "rage_skill_id": "nereidia_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_nereidia_03",
+      "element": "water",
+      "passive_id": "nereidia_passive_03",
+      "rage_skill_id": "nereidia_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_borealrex_01",
+      "element": "water",
+      "passive_id": "borealrex_passive_01",
+      "rage_skill_id": "borealrex_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_borealrex_02",
+      "element": "water",
+      "passive_id": "borealrex_passive_02",
+      "rage_skill_id": "borealrex_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_borealrex_03",
+      "element": "water",
+      "passive_id": "borealrex_passive_03",
+      "rage_skill_id": "borealrex_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "fire_gokuro_01",
+      "element": "fire",
+      "passive_id": "gokuro_passive_01",
+      "rage_skill_id": "gokuro_rage_01",
+      "ultimate_card_id": "gokuro_ult_01"
+    },
+    {
+      "pet_id": "fire_gokuro_02",
+      "element": "fire",
+      "passive_id": "gokuro_passive_02",
+      "rage_skill_id": "gokuro_rage_02",
+      "ultimate_card_id": "gokuro_ult_02"
+    },
+    {
+      "pet_id": "fire_gokuro_03",
+      "element": "fire",
+      "passive_id": "gokuro_passive_03",
+      "rage_skill_id": "gokuro_rage_03",
+      "ultimate_card_id": "gokuro_ult_03"
+    },
+    {
+      "pet_id": "metal_argentis_01",
+      "element": "metal",
+      "passive_id": "argentis_passive_01",
+      "rage_skill_id": "argentis_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_argentis_02",
+      "element": "metal",
+      "passive_id": "argentis_passive_02",
+      "rage_skill_id": "argentis_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_argentis_03",
+      "element": "metal",
+      "passive_id": "argentis_passive_03",
+      "rage_skill_id": "argentis_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_sylvamane_01",
+      "element": "wood",
+      "passive_id": "sylvamane_passive_01",
+      "rage_skill_id": "sylvamane_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_sylvamane_02",
+      "element": "wood",
+      "passive_id": "sylvamane_passive_02",
+      "rage_skill_id": "sylvamane_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_sylvamane_03",
+      "element": "wood",
+      "passive_id": "sylvamane_passive_03",
+      "rage_skill_id": "sylvamane_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_mitsunami_01",
+      "element": "water",
+      "passive_id": "mitsunami_passive_01",
+      "rage_skill_id": "mitsunami_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_mitsunami_02",
+      "element": "water",
+      "passive_id": "mitsunami_passive_02",
+      "rage_skill_id": "mitsunami_rage_02",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_mitsunami_03",
+      "element": "water",
+      "passive_id": "mitsunami_passive_03",
+      "rage_skill_id": "mitsunami_rage_03",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_tidecrest_01",
+      "element": "water",
+      "passive_id": "tidecrest_passive_01",
+      "rage_skill_id": "tidecrest_rage_01",
+      "ultimate_card_id": "tide_ripple_guard"
+    },
+    {
+      "pet_id": "water_tidecrest_02",
+      "element": "water",
+      "passive_id": "tidecrest_passive_02",
+      "rage_skill_id": "tidecrest_rage_02",
+      "ultimate_card_id": "tide_prism_bastion"
+    },
+    {
+      "pet_id": "tidecrest",
+      "element": "water",
+      "passive_id": "tidecrest_passive",
+      "rage_skill_id": "tidecrest_rage",
+      "ultimate_card_id": "tide_sanctuary"
     }
   ]
 }

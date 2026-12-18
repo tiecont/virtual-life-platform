@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Tidecrest — Lưu Ly Hồi Giáp VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "frost_nova",
+    "board_style": "prism_aegis",
+    "primary_color": "#5CE1FF",
+    "secondary_color": "#FFE680",
+    "backdrop_tint": "#071929",
+    "blend_mode": "additive",
+    "rune_mode": "vertical_shield",
+    "projectile_count": 5,
+    "ribbon_count": 5,
+    "mote_count": 24,
+    "primary_scale": 295,
+    "impact_spin": 0.88,
+    "dramatic_dim": 0.44
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_tidecrest_prism_aegis/primary.png",
+      "sha256": "827eb75ee81c8407736410948768cb80fd4cd1947c4e973e2a1c30573c8f1ab2",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_tidecrest_prism_aegis/impact.png",
+      "sha256": "33a13a9582d4b54f003ff7fbf6b18523b83dba0f1328f0c541ead179720ff80d",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_tidecrest_prism_aegis/board_rune.png",
+      "sha256": "d6249ea8aba7074140cb98d2ed2f1ed9a2a6467d020f54b5b698640f6faa6377",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-00694acc",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_tidecrest_prism_aegis/v1.0.0-00694acc/",
+    "last_published_at": "2026-12-17T09:05:40.617Z"
+  }
+}

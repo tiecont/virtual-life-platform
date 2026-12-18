@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/earth_umbrahorn_02/concept_raw.jpg",
+    "sha256": "5cf02ada762b21e8b85f23673116ab3b7be17f5042fda2b4c7deb30400c5f1f1",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/earth_umbrahorn_02/core_body_raw.png",
+    "sha256": "eebda2c2709c32a5c1ac17cb4cd40e8a75387cbee6664a103628da70ac027901",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/earth_umbrahorn_02/card_art_raw.png",
+    "sha256": "25b99e2d1886771783794ded869bda0cdc788d4976fd99156ff0e5c57c19e68e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

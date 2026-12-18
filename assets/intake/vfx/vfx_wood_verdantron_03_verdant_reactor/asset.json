@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Verdantron — Cự Nhân Mộc Giáp VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "mecha",
+    "delivery": "worldtree_storm",
+    "board_style": "bio_circuit",
+    "primary_color": "#22C55E",
+    "secondary_color": "#67E8F9",
+    "backdrop_tint": "#071E12",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 7,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 321,
+    "impact_spin": 1.18,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_verdantron_03_verdant_reactor/primary.png",
+      "sha256": "49f674560cd01447b04f81acdcb49e24aeb3d586893b86ecd1e34310e9d9a605",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_verdantron_03_verdant_reactor/impact.png",
+      "sha256": "bf18718584f4194229381b4d4f0aabdb64e7a03237019081c02d341243c9b862",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_verdantron_03_verdant_reactor/board_rune.png",
+      "sha256": "bc3708883a9768b2517d52b0fa9a742069c8b44d6f43c49cd0275dbc9b1a58aa",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-8a2af18d",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_verdantron_03_verdant_reactor/v1.0.0-8a2af18d/",
+    "last_published_at": "2026-12-17T09:04:46.821Z"
+  }
+}

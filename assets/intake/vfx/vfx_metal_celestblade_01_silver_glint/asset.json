@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Silvia — Ngân Kiếm Trừ Tà VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "blade_shift",
+    "board_style": "silver_paladin",
+    "primary_color": "#E2EEFF",
+    "secondary_color": "#FFD970",
+    "backdrop_tint": "#121826",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 239,
+    "impact_spin": 0.42,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_celestblade_01_silver_glint/primary.png",
+      "sha256": "521d5e5f165d78c4aeae97cfecc25e4738759981e4717244636f926202755ffd",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_celestblade_01_silver_glint/impact.png",
+      "sha256": "3f8804a260bdc93731fd821ca1601162c6d0b1be60c4915f4336df47d9bbd6c7",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_celestblade_01_silver_glint/board_rune.png",
+      "sha256": "d9b22f9ad7ac92b2b602eacb81d00f2f42e7344753364d84ce0d184809788e76",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-9e3d1b65",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_celestblade_01_silver_glint/v1.0.0-9e3d1b65/",
+    "last_published_at": "2026-12-17T09:03:23.100Z"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_aetherwolf_02_spirit_fang/primary.png",
+    "sha256": "3f2ed9fbb39c659e6317378705f51fe4931868bf44927f6a9c8f9b0b6c71b0e5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_aetherwolf_02_spirit_fang/impact.png",
+    "sha256": "aed125ea0399b8c4c614fcbad6434ec45c7f0947bf8d0b589b482b31c7f64cbf",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_aetherwolf_02_spirit_fang/board_rune.png",
+    "sha256": "839c2ab9c8415f732ac0ce78852a871a4764d28570a04bd8f3c91ef7a413e941",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

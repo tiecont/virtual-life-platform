@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_draconis_02_aurel_breath/primary.png",
+    "sha256": "5db2afc97dc4ecded5cc064b73a5659e04af262dd54170c6c895c55ab4b12cbb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_draconis_02_aurel_breath/impact.png",
+    "sha256": "27d443d197e2c192ab0cf623c2b009f055a3407da9f6db648bd7b4b91f3c16b4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_draconis_02_aurel_breath/board_rune.png",
+    "sha256": "a952d9d89f995e873fec40f385215d32a0bc2333ce552172784b57c348036178",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

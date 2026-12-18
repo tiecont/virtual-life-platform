@@ -42,6 +42,7 @@ fn cast(state: &MatchState, config: &CombatConfig, slot_index: u8) -> TurnResolu
         CombatAction::UseCard {
             actor: state.active_side,
             slot_index,
+            target_cell: None,
         },
     )
     .unwrap()
@@ -524,7 +525,8 @@ fn rejected_actions_preserve_state_and_do_not_consume_rng() {
             &config,
             CombatAction::UseCard {
                 actor: Side::Player,
-                slot_index: 0
+                slot_index: 0,
+                target_cell: None,
             }
         ),
         Err(CombatError::InsufficientResources)
@@ -535,7 +537,8 @@ fn rejected_actions_preserve_state_and_do_not_consume_rng() {
             &config,
             CombatAction::UseCard {
                 actor: Side::Player,
-                slot_index: 4
+                slot_index: 4,
+                target_cell: None,
             }
         ),
         Err(CombatError::UnknownCard)
@@ -705,6 +708,7 @@ fn a_card_on_cooldown_and_a_prism_shift_without_shields_are_rejected() {
     let action = |slot_index| CombatAction::UseCard {
         actor: Side::Player,
         slot_index,
+        target_cell: None,
     };
     assert_eq!(
         apply_action(&state, &config, action(1)),
@@ -752,6 +756,13 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                         remaining_turns: 2,
                     }),
                 },
+                board_impact: None,
+                ultimate_rule: None,
+                cinema_style: None,
+                atk_scale_pm: None,
+                armor_pierce_pm: None,
+                heal_max_hp_pm: None,
+                bypass_shield: None,
             },
             LoadoutCard {
                 owner_pet_id: None,
@@ -772,6 +783,13 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                         remaining_turns: 2,
                     },
                 },
+                board_impact: None,
+                ultimate_rule: None,
+                cinema_style: None,
+                atk_scale_pm: None,
+                armor_pierce_pm: None,
+                heal_max_hp_pm: None,
+                bypass_shield: None,
             },
             LoadoutCard {
                 owner_pet_id: None,
@@ -789,6 +807,13 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                     rage_limit: 25,
                     transfer_pm: 500,
                 },
+                board_impact: None,
+                ultimate_rule: None,
+                cinema_style: None,
+                atk_scale_pm: None,
+                armor_pierce_pm: None,
+                heal_max_hp_pm: None,
+                bypass_shield: None,
             },
             LoadoutCard {
                 owner_pet_id: None,
@@ -805,6 +830,13 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                     from_gem: GemKind::Shield,
                     to_gem: GemKind::Elemental,
                 },
+                board_impact: None,
+                ultimate_rule: None,
+                cinema_style: None,
+                atk_scale_pm: None,
+                armor_pierce_pm: None,
+                heal_max_hp_pm: None,
+                bypass_shield: None,
             },
         ]
     };
@@ -908,6 +940,13 @@ fn four_layer_fixture() -> CombatConfig {
                     remaining_turns: 2,
                 },
             },
+            board_impact: None,
+            ultimate_rule: None,
+            cinema_style: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
     ]);
     config.side_rage_skills = Some([
@@ -926,6 +965,11 @@ fn four_layer_fixture() -> CombatConfig {
                     remaining_turns: 2,
                 }),
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
         Some(RageSkillConfig {
             id: "water_rage".into(),
@@ -938,6 +982,11 @@ fn four_layer_fixture() -> CombatConfig {
                 self_status: None,
                 target_status: None,
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
     ]);
 
@@ -960,6 +1009,7 @@ fn four_layer_combat_restricts_ultimate_cards_to_slot_zero_and_supports_rage_ski
             CombatAction::UseCard {
                 actor: Side::Player,
                 slot_index: 0,
+                target_cell: None,
             },
         ),
         Err(CombatError::UnknownCard)
@@ -1011,6 +1061,7 @@ fn four_layer_combat_restricts_ultimate_cards_to_slot_zero_and_supports_rage_ski
             CombatAction::UseCard {
                 actor: Side::Opponent,
                 slot_index: 1,
+                target_cell: None,
             },
         ),
         Err(CombatError::UnknownCard)
@@ -1022,6 +1073,7 @@ fn four_layer_combat_restricts_ultimate_cards_to_slot_zero_and_supports_rage_ski
         CombatAction::UseCard {
             actor: Side::Opponent,
             slot_index: 0,
+            target_cell: None,
         },
     )
     .unwrap();
@@ -1154,6 +1206,11 @@ fn passives_apply_at_turn_start_and_during_attacks() {
                 self_status: None,
                 target_status: None,
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
         None,
     ]);
@@ -1214,6 +1271,11 @@ fn passives_apply_at_turn_start_and_during_attacks() {
                 self_status: None,
                 target_status: None,
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
         None,
     ]);
@@ -1276,6 +1338,13 @@ fn passives_apply_at_turn_start_and_during_attacks() {
                 from_gem: GemKind::Shield,
                 to_gem: GemKind::Mana,
             },
+            board_impact: None,
+            ultimate_rule: None,
+            cinema_style: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
         std::array::from_fn(|_| LoadoutCard {
             owner_pet_id: None,
@@ -1288,12 +1357,464 @@ fn passives_apply_at_turn_start_and_during_attacks() {
                 from_gem: GemKind::Shield,
                 to_gem: GemKind::Mana,
             },
+            board_impact: None,
+            ultimate_rule: None,
+            cinema_style: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
     ]);
     assert_eq!(
         start_match(1, &combat_config),
         Err(CombatError::InvalidConfig)
     );
+}
+
+#[test]
+fn combinatorial_board_impact_shapes_and_rpg_multipliers_execute_deterministically() {
+    let all_shapes = [
+        BoardPatternShape::RowSweep,
+        BoardPatternShape::ColPierce,
+        BoardPatternShape::CrossPlus,
+        BoardPatternShape::XSlash,
+        BoardPatternShape::SlashMain,
+        BoardPatternShape::SlashAnti,
+        BoardPatternShape::DiamondBurst,
+        BoardPatternShape::SquareCrater,
+        BoardPatternShape::HollowRing,
+        BoardPatternShape::VChevron,
+        BoardPatternShape::CaretFang,
+        BoardPatternShape::CornerSigils,
+        BoardPatternShape::BorderVortex,
+        BoardPatternShape::CheckerWeb,
+        BoardPatternShape::SpiralCoil,
+        BoardPatternShape::MeteorRain,
+        BoardPatternShape::Starburst8,
+        BoardPatternShape::GemHunt,
+    ];
+    let mut cfg = four_layer_fixture();
+    cfg.pets[0].crit_rate_pm = 950;
+    cfg.pets[0].crit_dmg_pm = 2000;
+    cfg.pets[0].lifesteal_pm = 200;
+    cfg.pets[0].armor_pierce_pm = 250;
+    cfg.pets[1].thorns_pm = 150;
+    for (idx, &shape) in all_shapes.iter().enumerate() {
+        cfg.side_ultimate_cards = Some([
+            Some(LoadoutCard {
+                owner_pet_id: Some(cfg.pets[0].id.clone()),
+                id: format!("ult_{idx}"),
+                name: format!("Pattern {idx}"),
+                cost: Cost {
+                    mana: 20,
+                    rage: 0,
+                    elemental_charge: 0,
+                },
+                cooldown: 2,
+                ends_turn: true,
+                effect: LoadoutCardEffect::PowerStrike {
+                    base: 100,
+                    self_status: None,
+                    target_status: None,
+                },
+                board_impact: Some(BoardImpact {
+                    shape,
+                    anchor: BoardPatternAnchor::RichestGem,
+                    mode: match idx % 5 {
+                        0 => BoardPatternMode::Devour,
+                        1 => BoardPatternMode::DevourFocus,
+                        2 => BoardPatternMode::Transmute,
+                        3 => BoardPatternMode::DevourAndSeed,
+                        _ => BoardPatternMode::SiphonDevour,
+                    },
+                    focus_gem: GemKind::Elemental,
+                    radius: 2,
+                    count: 8,
+                    bonus_per_gem: 9,
+                }),
+                ultimate_rule: None,
+                cinema_style: None,
+                atk_scale_pm: Some(1200),
+                armor_pierce_pm: Some(200),
+                heal_max_hp_pm: Some(50),
+                bypass_shield: None,
+            }),
+            None,
+        ]);
+        let mut st = start(100 + idx as u64, &cfg);
+        st.pets[0].mana = 40;
+        st.pets[0].hp = st.pets[0].stats.max_hp - 200;
+        let res = apply_action(
+            &st,
+            &cfg,
+            CombatAction::UseCard {
+                actor: Side::Player,
+                slot_index: 0,
+                target_cell: None,
+            },
+        )
+        .unwrap();
+        assert!(res.events.iter().any(|e| matches!(
+            &e.event,
+            BattleEvent::BoardPatternResolved { cells, .. } if !cells.is_empty()
+        )));
+        // Determinism check: identical call produces identical hash.
+        let res2 = apply_action(
+            &st,
+            &cfg,
+            CombatAction::UseCard {
+                actor: Side::Player,
+                slot_index: 0,
+                target_cell: None,
+            },
+        )
+        .unwrap();
+        assert_eq!(res.state_hash, res2.state_hash);
+    }
+
+    // Verify Undying survives lethal One-Hit Boss strike & Silence blocks Ultimate.
+    let mut lethal_cfg = four_layer_fixture();
+    lethal_cfg.pets[0].atk = 5000;
+    lethal_cfg.pets[1].no_heal = true;
+    if let Some(r) = lethal_cfg
+        .side_rage_skills
+        .as_mut()
+        .and_then(|s| s[0].as_mut())
+        && let LoadoutCardEffect::PowerStrike { target_status, .. } = &mut r.effect
+    {
+        *target_status = None;
+    }
+    let mut st = start(55, &lethal_cfg);
+    st.pets[1].statuses.push(StatusInstance {
+        kind: StatusKind::Undying,
+        magnitude_pm: 1,
+        remaining_turns: 2,
+    });
+    st.pets[0].rage = 100;
+    let hit = apply_action(
+        &st,
+        &lethal_cfg,
+        CombatAction::UseRageSkill {
+            actor: Side::Player,
+        },
+    )
+    .unwrap();
+    assert_eq!(hit.next_state.pets[1].hp, 1);
+
+    // Frozen tile blocks direct swap.
+    let mut frozen_cfg = fixture();
+    frozen_cfg.initial_hazards = vec![(0, TileHazard::Frozen { durability: 1 })];
+    let st_frozen = start(7, &frozen_cfg);
+    let rej = apply_action(
+        &st_frozen,
+        &frozen_cfg,
+        CombatAction::Swap {
+            actor: Side::Player,
+            from: 0,
+            to: 1,
+        },
+    )
+    .unwrap();
+    assert!(rej.events.iter().any(|e| matches!(
+        &e.event,
+        BattleEvent::SwapRejected { reason, .. } if reason == "frozen_tile"
+    )));
+}
+
+#[test]
+fn rage_skill_deals_empowered_damage_without_mutating_board_cells() {
+    let mut cfg = four_layer_fixture();
+    // Even if a legacy config attaches a board_impact to Rage, the engine must ignore it and preserve every board gem.
+    if let Some(rage) = cfg.side_rage_skills.as_mut().and_then(|s| s[0].as_mut()) {
+        rage.board_impact = Some(BoardImpact {
+            shape: BoardPatternShape::CrossPlus,
+            anchor: BoardPatternAnchor::Center,
+            mode: BoardPatternMode::Devour,
+            focus_gem: GemKind::Sword,
+            radius: 2,
+            count: 9,
+            bonus_per_gem: 12,
+        });
+    }
+    let mut st = start(2026, &cfg);
+    st.pets[0].rage = st.pets[0].stats.max_rage;
+    let board_before = st.board;
+    let hp_before = st.pets[1].hp;
+
+    let res = apply_action(
+        &st,
+        &cfg,
+        CombatAction::UseRageSkill {
+            actor: Side::Player,
+        },
+    )
+    .expect("rage skill executes");
+
+    assert_eq!(
+        res.next_state.board, board_before,
+        "Rage skill must NEVER mutate or devour gems on the 8x8 board"
+    );
+    assert!(
+        res.next_state.pets[1].hp < hp_before,
+        "Rage skill must still deliver heavy empowered damage"
+    );
+    assert!(
+        !res.events.iter().any(|e| matches!(
+            &e.event,
+            BattleEvent::BoardPatternResolved { .. }
+                | BattleEvent::BoardGemsTransformed { .. }
+                | BattleEvent::MatchCleared { .. }
+        )),
+        "Rage skill must not emit any board-mutation events"
+    );
+}
+
+#[test]
+fn tactical_ultimate_rules_targeted_board_and_domain_inner_qi_work() {
+    // 1. SelectRow & SelectZone honor explicit target_cell and reject out-of-range cell >= 64.
+    let mut cfg = four_layer_fixture();
+    cfg.side_ultimate_cards = Some([
+        Some(LoadoutCard {
+            owner_pet_id: Some(cfg.pets[0].id.clone()),
+            id: "ult_row_test".into(),
+            name: "Hoành Trảm Hàng 8x8".into(),
+            cost: Cost {
+                mana: 20,
+                rage: 0,
+                elemental_charge: 0,
+            },
+            cooldown: 2,
+            ends_turn: true,
+            effect: LoadoutCardEffect::PowerStrike {
+                base: 90,
+                self_status: None,
+                target_status: None,
+            },
+            board_impact: Some(BoardImpact {
+                shape: BoardPatternShape::RowSweep,
+                anchor: BoardPatternAnchor::Center,
+                mode: BoardPatternMode::Devour,
+                focus_gem: GemKind::Sword,
+                radius: 1,
+                count: 1,
+                bonus_per_gem: 8,
+            }),
+            ultimate_rule: Some(UltimateRule::SelectRow),
+            cinema_style: Some("crescendo_multi_laser".into()),
+            atk_scale_pm: Some(1250),
+            armor_pierce_pm: Some(150),
+            heal_max_hp_pm: None,
+            bypass_shield: None,
+        }),
+        None,
+    ]);
+    let mut st = start(101, &cfg);
+    st.pets[0].mana = 40;
+    // Invalid target cell >= 64 fails closed.
+    assert_eq!(
+        apply_action(
+            &st,
+            &cfg,
+            CombatAction::UseCard {
+                actor: Side::Player,
+                slot_index: 0,
+                target_cell: Some(64),
+            }
+        ),
+        Err(CombatError::InvalidState)
+    );
+    // Explicitly targeting row 6 (cell 50 = row 6, col 2) clears cells 48..=55.
+    let row_res = apply_action(
+        &st,
+        &cfg,
+        CombatAction::UseCard {
+            actor: Side::Player,
+            slot_index: 0,
+            target_cell: Some(50),
+        },
+    )
+    .unwrap();
+    assert!(row_res.events.iter().any(|e| matches!(
+        &e.event,
+        BattleEvent::BoardPatternResolved { anchor_cell, cells, .. }
+            if *anchor_cell == 50 && cells == &(48..56).collect::<Vec<u8>>()
+    )));
+
+    // 2. InnerQiStance: zero board eat on cast, ends_turn: false, boosts charge & ATK,
+    //    and automatically unleashes Cataclysmic Finisher when stacks reach threshold!
+    let mut qi_cfg = four_layer_fixture();
+    qi_cfg.side_ultimate_cards = Some([
+        Some(LoadoutCard {
+            owner_pet_id: Some(qi_cfg.pets[0].id.clone()),
+            id: "ult_inner_qi_test".into(),
+            name: "Kiếm Ý Nội Năng".into(),
+            cost: Cost {
+                mana: 20,
+                rage: 0,
+                elemental_charge: 0,
+            },
+            cooldown: 3,
+            ends_turn: false,
+            effect: LoadoutCardEffect::GuardBuff {
+                shield: 60,
+                self_status: StatusInstance {
+                    kind: StatusKind::AtkUp,
+                    magnitude_pm: 150,
+                    remaining_turns: 3,
+                },
+            },
+            board_impact: None,
+            ultimate_rule: Some(UltimateRule::InnerQiStance {
+                favored_gem: GemKind::Sword,
+                alt_gem: GemKind::Elemental,
+                stacks_needed: 3,
+                atk_per_gem_pm: 100,
+                charge_boost_pm: 1500,
+                finisher_atk_pm: 2400,
+                finisher_pierce_pm: 250,
+                finisher_status: Some(StatusInstance {
+                    kind: StatusKind::Burn,
+                    magnitude_pm: 40,
+                    remaining_turns: 2,
+                }),
+                duration_turns: 4,
+            }),
+            cinema_style: Some("apocalypse_meteor_rain".into()),
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
+        }),
+        None,
+    ]);
+    let mut qi_st = start(202, &qi_cfg);
+    qi_st.pets[0].mana = 40;
+    let board_before = qi_st.board;
+    let act_res = apply_action(
+        &qi_st,
+        &qi_cfg,
+        CombatAction::UseCard {
+            actor: Side::Player,
+            slot_index: 0,
+            target_cell: None,
+        },
+    )
+    .unwrap();
+    // No board eat, same turn continues, active_domain installed.
+    assert_eq!(act_res.next_state.board, board_before);
+    assert_eq!(act_res.next_state.active_side, Side::Player);
+    assert!(act_res.next_state.pets[0].active_domain.is_some());
+    assert!(act_res.events.iter().any(|e| matches!(
+        &e.event,
+        BattleEvent::DomainRuleActivated { rule_kind, max_stacks: 3, .. }
+            if rule_kind == "inner_qi_stance"
+    )));
+    // Find a legal move that matches Sword or Elemental on the active board and trigger Finisher!
+    let st_with_qi = act_res.next_state;
+    let favored_move = st_with_qi
+        .board
+        .legal_moves()
+        .into_iter()
+        .find(|&(from, to)| {
+            st_with_qi.board.try_swap(from, to).ok().is_some_and(|b| {
+                b.find_matches()
+                    .iter()
+                    .any(|c| matches!(c.gem, GemKind::Sword | GemKind::Elemental))
+            })
+        })
+        .expect("board has sword or elemental move");
+    let fin_res = apply_action(
+        &st_with_qi,
+        &qi_cfg,
+        CombatAction::Swap {
+            actor: Side::Player,
+            from: favored_move.0,
+            to: favored_move.1,
+        },
+    )
+    .unwrap();
+    assert!(fin_res.events.iter().any(|e| matches!(
+        &e.event,
+        BattleEvent::DomainFinisherUnleashed { cinema_style, .. }
+            if cinema_style.as_deref() == Some("apocalypse_meteor_rain")
+    )));
+    assert!(fin_res.events.iter().any(|e| matches!(
+        &e.event,
+        BattleEvent::PetActionStarted {
+            action_kind: PetActionKind::CardCast,
+            ..
+        }
+    )));
+    assert!(fin_res.next_state.pets[0].active_domain.is_none());
+
+    // 3. AstralSeal detonates automatically when countdown hits 0 at turn end.
+    let mut seal_cfg = four_layer_fixture();
+    seal_cfg.side_ultimate_cards = Some([
+        Some(LoadoutCard {
+            owner_pet_id: Some(seal_cfg.pets[0].id.clone()),
+            id: "ult_seal_test".into(),
+            name: "Thiên Ấn Đếm Ngược".into(),
+            cost: Cost {
+                mana: 20,
+                rage: 0,
+                elemental_charge: 0,
+            },
+            cooldown: 3,
+            ends_turn: false,
+            effect: LoadoutCardEffect::PowerStrike {
+                base: 80,
+                self_status: None,
+                target_status: None,
+            },
+            board_impact: None,
+            ultimate_rule: Some(UltimateRule::AstralSeal {
+                favored_gem: GemKind::Mana,
+                stacks_needed: 12,
+                amplify_per_gem_pm: 120,
+                base_finisher_atk_pm: 1700,
+                finisher_pierce_pm: 200,
+                finisher_status: None,
+                countdown_turns: 1,
+            }),
+            cinema_style: Some("megiddo_water_lasers".into()),
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
+        }),
+        None,
+    ]);
+    let mut seal_st = start(303, &seal_cfg);
+    seal_st.pets[0].mana = 40;
+    let s1 = apply_action(
+        &seal_st,
+        &seal_cfg,
+        CombatAction::UseCard {
+            actor: Side::Player,
+            slot_index: 0,
+            target_cell: None,
+        },
+    )
+    .unwrap()
+    .next_state;
+    let (f, t) = s1.board.legal_moves()[0];
+    let s2 = apply_action(
+        &s1,
+        &seal_cfg,
+        CombatAction::Swap {
+            actor: Side::Player,
+            from: f,
+            to: t,
+        },
+    )
+    .unwrap();
+    assert!(s2.events.iter().any(|e| matches!(
+        &e.event,
+        BattleEvent::DomainFinisherUnleashed { cinema_style, .. }
+            if cinema_style.as_deref() == Some("megiddo_water_lasers")
+    )));
+    assert!(s2.next_state.pets[0].active_domain.is_none());
 }
 
 mod replay_properties {
@@ -1328,6 +1849,7 @@ mod replay_properties {
                 return CombatAction::UseCard {
                     actor,
                     slot_index: slots[choice % slots.len()],
+                    target_cell: None,
                 };
             }
         }

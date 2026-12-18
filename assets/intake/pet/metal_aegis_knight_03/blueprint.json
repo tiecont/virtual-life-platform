@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_aegis_knight_03",
     "name": "Kaiserion",
     "element": "metal",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_3",
+      "tier": "B",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_heavy",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "ancient_divine",
       "has_wings": false,
-      "seed": "Hiệp sĩ trưởng thành tối thượng mắt đỏ, mũ lam cao hai sừng bạc lớn và ngọc vàng cam, áo choàng trắng cổ cao viền vàng kim, đuôi giáp dài và đại kiếm bạc khảm ngọc đỏ."
+      "seed": "Hiệp sĩ trưởng thành tối thượng mắt đỏ, mũ lam cao hai sừng bạc lớn và ngọc vàng cam, áo choàng trắng cổ cao viền vàng kim, đuôi giáp dài và đại kiếm bạc khảm ngọc đỏ.",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1.04,
@@ -34,13 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1730,
-      "atk": 88,
+      "hp": 1582,
+      "atk": 79,
       "def": 52,
-      "speed": 112,
-      "max_shield": 580,
+      "speed": 114,
+      "max_shield": 567,
       "crit_rate": 0.18
-    }
+    },
+    "rank": "B",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "kaiserion_judgement_cross",
-      "name": "Thánh Kiếm Phán Quyết Trận",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "aegis_knight_rage_03",
+      "name": "Thánh Thuẫn Hộ Tâm",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_aegis_knight_03/cards/kaiserion_judgement_cross_art.png",
         "sha256": "39620023ae7ef3da2dd74cc8d12be05643d224d8c827c66aa1058930a814dabc",
@@ -149,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Thẻ Ultimate của Kaiserion: kích nổ ngọc Ngũ Hành giáng thập tự thánh kiếm phán quyết.",
+      "description": "Giáng trụ kiếm khí hoàng kim xuyên dọc một cột bàn cờ, thu gom ngọc Kiếm và hồi giáp thánh thuẫn.",
       "execution_sequence": [
         {
           "step": 1,

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Wispkit — Bạch Lang Thủy Kích VFX",
+  "metadata": {
+    "element": "water",
+    "material": "pure_energy",
+    "delivery": "bubble_jet",
+    "board_style": "azure_spirit",
+    "primary_color": "#58C8FF",
+    "secondary_color": "#E8FAFF",
+    "backdrop_tint": "#0A1629",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 223,
+    "impact_spin": 0.58,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_aetherwolf_01_azure_wisp/primary.png",
+      "sha256": "2713e4c87884030c1f5605ed3bef6b16fd719416094ac87ee831a133bd383a18",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_aetherwolf_01_azure_wisp/impact.png",
+      "sha256": "d78d35e3ec3ef83659fee0770681eb45b9df4cb68c8615d454856f7f88e8a038",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_aetherwolf_01_azure_wisp/board_rune.png",
+      "sha256": "3576a4decfec122f7e2ffbce59cd603dcfa2616c132d9ca985447b2b3f2c4fa4",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-7f377935",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_aetherwolf_01_azure_wisp/v1.0.0-7f377935/",
+    "last_published_at": "2026-12-17T09:02:55.422Z"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_cryodrake_02/concept_raw.png",
+    "sha256": "8736ca6309d45bb7c55c266c1568a68bbedfbf2996a5c9205b2271e56a6f713a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_cryodrake_02/core_body_raw.png",
+    "sha256": "1b46589eb0709f565ab4027c0bf39a5ee756b070b06fb29d277c6f7fc7a5e270",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_cryodrake_02/card_art_raw.png",
+    "sha256": "5deacead7a5bd907173fd2942fb07b639f47446f1b9ab061febfb22c167d23a7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

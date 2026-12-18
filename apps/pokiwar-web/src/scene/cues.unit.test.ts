@@ -1,6 +1,7 @@
 import { Container } from 'pixi.js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { freshTiming, playback } from '../combat/timing'
+import { CATALOG_CARDS_BY_ID } from '../combat/catalog'
 import type { EventOf } from '../combat/wire'
 import { Arena } from './arena'
 import { Cues } from './cues'
@@ -84,6 +85,19 @@ describe('cue filters', () => {
     const settings = freshTiming()
     const p = playback(settings, 1)
 
+    // Sub-S Rank B stays grounded (no sky-dome dramaticOverlay, gentle board focus alpha 0.25)
+    const subSWindup = cues.play(
+      { type: 'pet_action_started', actor: 'player', target: 'opponent', action_kind: 'rage_skill', element: 'fire', vfx_key: 'vfx_hac_viem_03_dragon_inferno' },
+      [],
+      p,
+    )
+    await vi.runAllTimersAsync()
+    await subSWindup
+    expect(arena.pieces.alpha).toBeCloseTo(0.25, 2)
+    expect(arena.dramaticOverlay.context.instructions.length).toBe(0)
+
+    // S+ Rank engages dramatic sky backdrop & deep board dim (0.08)
+    cues.setRankFeelPreview('S')
     const windup = cues.play(
       { type: 'pet_action_started', actor: 'player', target: 'opponent', action_kind: 'rage_skill', element: 'fire', vfx_key: 'vfx_hac_viem_03_dragon_inferno' },
       [],
@@ -125,17 +139,17 @@ describe('cue filters', () => {
 
 describe('PetRig facing and motion_rig behavior', () => {
   it('mirrors left-facing and right-facing source sprites properly on both sides and differentiates motion_rig poses', () => {
-    const rightOnPlayer = new PetRig('player', { id: 'earth_thach_long_01', element: 'earth', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
-    const rightOnOpponent = new PetRig('opponent', { id: 'earth_thach_long_01', element: 'earth', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
-    const leftOnPlayer = new PetRig('player', { id: 'fire_hac_viem_dao_02', element: 'fire', tier: 's', rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
-    const leftOnOpponent = new PetRig('opponent', { id: 'fire_hac_viem_dao_02', element: 'fire', tier: 's', rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
+    const rightOnPlayer = new PetRig('player', { id: 'earth_thach_long_01', element: 'earth', rank: 'C', form: 1, rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
+    const rightOnOpponent = new PetRig('opponent', { id: 'earth_thach_long_01', element: 'earth', rank: 'C', form: 1, rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
+    const leftOnPlayer = new PetRig('player', { id: 'fire_hac_viem_dao_02', element: 'fire', rank: 'C', form: 2, rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
+    const leftOnOpponent = new PetRig('opponent', { id: 'fire_hac_viem_dao_02', element: 'fire', rank: 'C', form: 2, rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
 
     expect(rightOnPlayer.pivot.scale.x).toBeGreaterThan(0)
     expect(rightOnOpponent.pivot.scale.x).toBeLessThan(0)
     expect(leftOnPlayer.pivot.scale.x).toBeLessThan(0)
     expect(leftOnOpponent.pivot.scale.x).toBeGreaterThan(0)
 
-    const heavy = new PetRig('player', { id: 'earth_thach_long_03', element: 'earth', tier: 'mega', rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_heavy' })
+    const heavy = new PetRig('player', { id: 'earth_thach_long_03', element: 'earth', rank: 'C', form: 3, rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_heavy' })
     const timing = freshTiming()
     rightOnPlayer.updateIdle(240, timing.pet_idle)
     heavy.updateIdle(240, timing.pet_idle)
@@ -385,33 +399,117 @@ describe('board timing and skill previews', () => {
     expect(arena.effects.children).toHaveLength(0)
   })
 
-  it('highlights only settled elemental cells and preserves the board, resources and visibility', async () => {
+  it('highlights only settled elemental cells for legacy board_surge cards and preserves the board', async () => {
     const { arena, cues, hud } = setup()
     const a = arena.add(4, 'elemental')
     const b = arena.add(14, 'mana')
     const c = arena.add(27, 'elemental')
     b.alpha = .8
-    const skill = cues.play({
-      type: 'card_cut_in_triggered', actor: 'opponent', slot: 0, card_id: 'geode_cataclysm',
-      card_name: 'Vạn Tinh Thiên Thạch Trận', element: 'earth',
-    }, [], playback(freshTiming(), 1))
-    await vi.advanceTimersByTimeAsync(320)
-    expect(arena.pieces.visible).toBe(true)
-    expect([a.alpha, c.alpha]).toEqual([1, 1])
-    expect(b.alpha).toBeLessThan(.4)
-    expect(arena.effects.children).toHaveLength(2)
-    await vi.advanceTimersByTimeAsync(300)
-    expect(arena.effects.children).toHaveLength(4)
+    const legacyId = '__test_legacy_board_surge'
+    CATALOG_CARDS_BY_ID.set(legacyId, {
+      id: legacyId,
+      name: 'Cộng Hưởng Thử Nghiệm',
+      owner_pet_id: 'tidecrest',
+      pet_rank: 'S',
+      pet_form: 3,
+      element: 'earth',
+      cost: { mana: 30, rage: 0, elemental_charge: 10 },
+      cooldown: 3,
+      ends_turn: true,
+      description: 'Legacy board surge fixture',
+      effect: { type: 'board_surge', base: 100, per_elemental: 18, target_status: null },
+    })
+    try {
+      const skill = cues.play({
+        type: 'card_cut_in_triggered', actor: 'opponent', slot: 0, card_id: legacyId,
+        card_name: 'Cộng Hưởng Thử Nghiệm', element: 'earth',
+      }, [], playback(freshTiming(), 1))
+      await vi.advanceTimersByTimeAsync(320)
+      expect(arena.pieces.visible).toBe(true)
+      expect([a.alpha, c.alpha]).toEqual([1, 1])
+      expect(b.alpha).toBeLessThan(.4)
+      expect(arena.effects.children).toHaveLength(2)
+      await vi.advanceTimersByTimeAsync(300)
+      expect(arena.effects.children).toHaveLength(4)
+      await vi.runAllTimersAsync()
+      await skill
+      expect(arena.cells.size).toBe(3)
+      expect(arena.cells.get(4)).toBe(a)
+      expect(arena.cells.get(14)).toBe(b)
+      expect(arena.cells.get(27)).toBe(c)
+      expect(b.alpha).toBeCloseTo(.8)
+      expect(hud.showResource).not.toHaveBeenCalled()
+      expect(hud.update).not.toHaveBeenCalled()
+      expect(arena.effects.children).toHaveLength(0)
+    } finally {
+      CATALOG_CARDS_BY_ID.delete(legacyId)
+    }
+  })
+
+  it('devours geometric 8x8 board_pattern_resolved cells and animates Domain Rule activation/finisher events', async () => {
+    const { arena, cues, hud } = setup()
+    arena.add(8, 'sword')
+    arena.add(9, 'mana')
+    arena.add(10, 'shield')
+    arena.add(20, 'rage')
+    const p = playback(freshTiming(), 1)
+    const patternPromise = cues.play({
+      type: 'board_pattern_resolved',
+      actor: 'player',
+      shape: 'row_sweep',
+      mode: 'devour',
+      anchor_cell: 9,
+      cells: [8, 9, 10],
+      focus_gem: 'sword',
+      eaten_gems: ['sword', 'mana', 'shield'],
+      bonus_value: 78,
+    }, [], p)
     await vi.runAllTimersAsync()
-    await skill
-    expect(arena.cells.size).toBe(3)
-    expect(arena.cells.get(4)).toBe(a)
-    expect(arena.cells.get(14)).toBe(b)
-    expect(arena.cells.get(27)).toBe(c)
-    expect(b.alpha).toBeCloseTo(.8)
-    expect(hud.showResource).not.toHaveBeenCalled()
-    expect(hud.update).not.toHaveBeenCalled()
-    expect(arena.effects.children).toHaveLength(0)
+    await patternPromise
+    expect(arena.cells.has(8)).toBe(false)
+    expect(arena.cells.has(9)).toBe(false)
+    expect(arena.cells.has(10)).toBe(false)
+    expect(arena.cells.has(20)).toBe(true)
+
+    const actPromise = cues.play({
+      type: 'domain_rule_activated',
+      actor: 'player',
+      card_id: 'geode_cataclysm',
+      rule_name: 'Thiên Ấn Nội Năng',
+      rule_kind: 'inner_qi_stance',
+      favored_gem: 'sword',
+      alt_gem: 'rage',
+      max_stacks: 4,
+      remaining_turns: 4,
+    }, [], p)
+    await vi.runAllTimersAsync()
+    await actPromise
+    expect(hud.update).toHaveBeenCalledWith(expect.objectContaining({ type: 'domain_rule_activated' }))
+
+    await cues.play({
+      type: 'domain_rule_progressed',
+      actor: 'player',
+      card_id: 'geode_cataclysm',
+      stacks: 2,
+      max_stacks: 4,
+      gained_stacks: 2,
+      bonus_atk_pm: 180,
+    }, [], p)
+    expect(hud.update).toHaveBeenCalledWith(expect.objectContaining({ type: 'domain_rule_progressed', stacks: 2 }))
+
+    const finPromise = cues.play({
+      type: 'domain_finisher_unleashed',
+      actor: 'player',
+      target: 'opponent',
+      card_id: 'geode_cataclysm',
+      rule_name: 'Thiên Ấn Nội Năng',
+      cinema_style: 'apocalypse_meteor_rain',
+      stacks_consumed: 4,
+      total_scale_pm: 1650,
+    }, [], p)
+    await vi.runAllTimersAsync()
+    await finPromise
+    expect(hud.update).toHaveBeenCalledWith(expect.objectContaining({ type: 'domain_finisher_unleashed' }))
   })
 
   it('holds later waves for the tuner pause before the pulse and complete burst', async () => {

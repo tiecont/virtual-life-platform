@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/earth_monolithox_01/concept_raw.jpg",
+    "sha256": "1ac45c574530d62308643c525ed250802dfcb46d0aa502e0b97fa060c6d2f80d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/earth_monolithox_01/core_body_raw.png",
+    "sha256": "e0dd566593f9f8d4ba83c302c5d4485240a63a4d004393b40f8b098f62d60c55",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/earth_monolithox_01/card_art_raw.png",
+    "sha256": "03434d01776ad7254f4726e385a1af5af16e049151cf3f56d486e8580f230f7f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Sylvamane — Rừng Già Thức Tỉnh VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "organic",
+    "delivery": "emerald_howl",
+    "board_style": "fern_grove",
+    "primary_color": "#4ADE80",
+    "secondary_color": "#BEF264",
+    "backdrop_tint": "#081F0E",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 6,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 313,
+    "impact_spin": 1.02,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylvamane_03_sylva_roar/primary.png",
+      "sha256": "a76f5c3568509f5534efa0b3f68b46a8b0c13d5b84ae16eb50f38ec9f9c1b639",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylvamane_03_sylva_roar/impact.png",
+      "sha256": "38baaa770375407849357fa222958ae084a5cc29703844335aeb502c6f641812",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylvamane_03_sylva_roar/board_rune.png",
+      "sha256": "c65fe129046c27f55d37b804a8b237621aeaf06b8094b5d217c99bde5f42d192",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-7ea36990",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_sylvamane_03_sylva_roar/v1.0.0-7ea36990/",
+    "last_published_at": "2026-12-17T09:05:33.477Z"
+  }
+}

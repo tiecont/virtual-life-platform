@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_kurokaiser_01/concept_raw.jpg",
+    "sha256": "8ded4746673392530f8d071c41cf517f2b83c94ff162b771102c0c50666d3044",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_kurokaiser_01/core_body_raw.png",
+    "sha256": "207de2b1514c93ea046ce0728bd9ad0183c386ab9e3545510b3b7b6c79123ae8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_kurokaiser_01/card_art_raw.png",
+    "sha256": "18bfed4d8ba5d7ab8b882a5dfa93e83ead08eee4caaada5eccfcef9c16ff80e0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

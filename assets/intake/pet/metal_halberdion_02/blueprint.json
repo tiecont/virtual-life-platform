@@ -1,0 +1,206 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_halberdion_02",
+    "name": "Lancehound",
+    "element": "metal",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "A",
+      "material": "armored_metal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "royal_celestial",
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Kỵ thú cơ khí bốn chân, thân trên giáp trắng xanh cổ vịt, mặt nạ một mắt tím, vai nhọn, các khớp tím, cầm duy nhất cây thương dài chéo xuống trái như mẫu. Cần hoàn thiện cả bốn chân giáp rõ ràng kể cả chân khuất trong ản",
+      "rank": "A",
+      "form": 2
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Lancehound từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_halberdion_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1553,
+      "atk": 78,
+      "def": 53,
+      "speed": 111,
+      "max_shield": 556,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_halberdion_02/concept_raw.jpg",
+      "sha256": "04878238ee2cf55ce2d21ab51c946d4b666ce906539d4e4937c93fba0e2a724d",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_halberdion_02/core_body_raw.png",
+      "sha256": "f2158632e3c0b65a6eee840ab8626963d1ad976dbe30dbc82ae7f217595ed0bd",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_halberdion_02/rig/df244d968f58dd17cd4d16300977b8f0d7478b7d046be35665f76ded12b2933f/pet-rig.json",
+        "sha256": "df244d968f58dd17cd4d16300977b8f0d7478b7d046be35665f76ded12b2933f"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_halberdion_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_halberdion_02/rig/7945a9052f9cf676464a01e8489747c1bfb5f60d23f68df2e39d6c6b6b46d0c5/parts/tail.png",
+          "sha256": "7945a9052f9cf676464a01e8489747c1bfb5f60d23f68df2e39d6c6b6b46d0c5"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_halberdion_02/rig/f693020a48158172e40e0912049fc97734bbd0014b5183613352295f99ced1a1/parts/body.png",
+          "sha256": "f693020a48158172e40e0912049fc97734bbd0014b5183613352295f99ced1a1"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_halberdion_02/rig/0c4d07dfb69a67fe42fe681fac405b06f7e7f19d45b948341fe53e03d00dd902/parts/head.png",
+          "sha256": "0c4d07dfb69a67fe42fe681fac405b06f7e7f19d45b948341fe53e03d00dd902"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_halberdion_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_halberdion_02/rig/0e5f08256940278d589b7aa9278adc2cb166c1bd38be61816da1dad6fff9fe0c/parts/front_fx.png",
+          "sha256": "0e5f08256940278d589b7aa9278adc2cb166c1bd38be61816da1dad6fff9fe0c"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_halberdion_02_twin_spear"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_halberdion_02_twin_spear",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#C084FC",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "halberdion_rage_02",
+      "name": "Kỵ Thương Đột Phá",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/metal_halberdion_02/card_art_raw.png",
+        "sha256": "196f7fcbc330b19937e7cdfe52297250ab5d4a1f6883759df1ccae8265c74709",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Phi nước đại đâm thương xuyên dọc cột bàn cờ, chuyển hóa ngọc thành Kiếm và tăng tốc công kích.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_halberdion_02_twin_spear",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_metal_halberdion_02_twin_spear",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_halberdion_02_twin_spear",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-5b1332fb",
+    "last_published_r2_prefix": "bundles/pet/metal_halberdion_02/v1.0.0-5b1332fb/",
+    "last_published_at": "2026-12-17T09:08:27.060Z"
+  }
+}

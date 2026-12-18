@@ -1,6 +1,13 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{Element, ElementRelation, GemKind, MatchShape, Side, StatusKind};
+use crate::{
+    BoardPatternMode, BoardPatternShape, Element, ElementRelation, GemKind, MatchShape, Side,
+    StatusKind,
+};
+
+fn is_zero_u32(value: &u32) -> bool {
+    *value == 0
+}
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct BattleEventEnvelope {
@@ -120,6 +127,45 @@ pub enum BattleEvent {
         actor: Side,
         changes: Vec<GemTransformChange>,
     },
+    BoardPatternResolved {
+        actor: Side,
+        shape: BoardPatternShape,
+        mode: BoardPatternMode,
+        anchor_cell: u8,
+        cells: Vec<u8>,
+        eaten_gems: Vec<GemKind>,
+        focus_gem: GemKind,
+        bonus_value: u32,
+    },
+    DomainRuleActivated {
+        actor: Side,
+        card_id: String,
+        rule_kind: String,
+        rule_name: String,
+        favored_gem: GemKind,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        alt_gem: Option<GemKind>,
+        max_stacks: u8,
+        remaining_turns: u8,
+    },
+    DomainRuleProgressed {
+        actor: Side,
+        card_id: String,
+        stacks: u8,
+        max_stacks: u8,
+        bonus_atk_pm: u16,
+        gained_stacks: u8,
+    },
+    DomainFinisherUnleashed {
+        actor: Side,
+        target: Side,
+        card_id: String,
+        rule_name: String,
+        stacks_consumed: u8,
+        total_scale_pm: u16,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        cinema_style: Option<String>,
+    },
     ResourceDrained {
         actor: Side,
         target: Side,
@@ -164,6 +210,12 @@ pub enum BattleEvent {
         vfx_key: String,
         hit_stop_tier: HitStopTier,
         combo_index: u8,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        is_crit: bool,
+        #[serde(default, skip_serializing_if = "is_zero_u32")]
+        lifesteal_heal: u32,
+        #[serde(default, skip_serializing_if = "is_zero_u32")]
+        thorns_damage: u32,
     },
     GemsFell {
         wave: u8,

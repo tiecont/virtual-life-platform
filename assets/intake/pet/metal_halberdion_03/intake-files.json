@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_halberdion_03/concept_raw.jpg",
+    "sha256": "8f12d320f6ef1f07dc1ab335f0b9860fe0331524651c0c57cddd73899ea1f417",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_halberdion_03/core_body_raw.png",
+    "sha256": "1bdb35dea91b442cf78b5515d76117c23d3d24a122a665cd678a2e3dea5915e8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_halberdion_03/card_art_raw.png",
+    "sha256": "5c51c6d94e0eea0bb0a376843f5e693e461d614edbe8d34952d26d6e1655044b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

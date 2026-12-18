@@ -1,12 +1,23 @@
 import { attackCadence, glide } from './attack-cadence'
-import { Graphics, type Container } from 'pixi.js'
+import { Container, Graphics } from 'pixi.js'
 import { animate, Arena, easeOut } from './arena'
 import { coords, elementHue, gems, H, label, PET_X, PET_Y, TILE, W } from './paint'
 import { cinderEcho, pressure, ribbon } from './performance-fx'
 import { playAttack, smooth } from './attack-motion'
 import { drawElementImpact, drawStatusAura, elementGlow, impactShader, ShaderVfx } from './vfx'
+import { hasCustomDeliveryAttack, paintDeliveryGuard, paintDeliveryImpact, resolveRankGameFeel } from './delivery-fx'
+import { getBespokePetEntry } from '../combat/bespoke-registry'
+import { isCompiledPerformance } from './skinned-pet-mesh'
 import { wait, type Playback } from '../combat/timing'
-import { CATALOG_CARDS_BY_ID, CATALOG_RAGE_SKILLS_BY_ID, getPet } from '../combat/catalog'
+import {
+  CATALOG_CARDS_BY_ID,
+  CATALOG_RAGE_SKILLS_BY_ID,
+  getPet,
+  getPetUltimateCard,
+  isSPlusRank,
+  type PetRank,
+} from '../combat/catalog'
+import { SHAPE_LABELS_VI, ULTIMATE_RULE_LABELS_VI } from '../combat/pet-specs'
 import type { BattleEvent, Element, EventOf, Gem, Resource, Side } from '../combat/wire'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import type { CombatAudio } from './audio'
@@ -20,13 +31,17 @@ interface CueHud {
   showResource(side: Side, resource: Resource, value: number): boolean
   point(side: Side, resource: Resource): Point
   flash(side: Side, resource: Resource, duration: number): Promise<void>
+  showQteCombo?(grade: 'good' | 'perfect', durationMs?: number): void
 }
 export class Cues {
   private attackElement: Element | null = null
   private charged = false
+  private activeCinemaStyle?: string
+  private finisherQuake = false
   private readonly skillSounds = new Map<Side, () => void>()
   private attackKind: EventOf<'pet_action_started'>['action_kind'] = 'sword_strike'
   private tail?: Promise<void>
+  private rankFeelPreview: PetRank | null = null
   readonly shaders = new ShaderVfx()
   constructor(
     private readonly arena: Arena,
@@ -35,6 +50,16 @@ export class Cues {
     private readonly cardCutIn: CardCutIn,
     private readonly assetResolver?: AssetManifestResolver,
   ) {}
+
+  setRankFeelPreview(rank: PetRank | null) {
+    this.rankFeelPreview = rank
+  }
+
+  private resolveEffectiveRank(side: Side): PetRank {
+    if (side === 'player' && this.rankFeelPreview) return this.rankFeelPreview
+    const spec = this.arena.rigs[side].spec
+    return spec.effectiveRank ?? spec.rank
+  }
 
   async play(event: BattleEvent, group: readonly BattleEvent[], p: Playback, _wave?: EventOf<'match_cleared'>) {
     const t = p.settings
@@ -47,6 +72,8 @@ export class Cues {
         }
         this.charged = false
         this.attackElement = null
+        this.activeCinemaStyle = undefined
+        this.finisherQuake = false
         this.arena.showBoard(true)
         this.arena.replace(event.cells)
         return
@@ -75,29 +102,89 @@ export class Cues {
       case 'rage_skill_triggered': {
         const card = event.type === 'card_cut_in_triggered'
         const key = card ? event.card_id : event.skill_id
-        const effect = (card ? CATALOG_CARDS_BY_ID : CATALOG_RAGE_SKILLS_BY_ID).get(key)?.effect
+        const cardSpec = card ? CATALOG_CARDS_BY_ID.get(key) : undefined
+        const rageSpec = !card ? CATALOG_RAGE_SKILLS_BY_ID.get(key) : undefined
+        const spec = cardSpec ?? rageSpec
+        const effect = spec?.effect
         const surge = effect?.type === 'board_surge'
-        this.arena.showBoard(surge || effect?.type === 'gem_transform')
+        const hasCustomBoardOrRule = Boolean(card && (cardSpec?.board_impact || cardSpec?.ultimate_rule))
+        if (card) this.activeCinemaStyle = cardSpec?.cinema_style ?? undefined
+        // Rage skills are pure empowered combat attacks (0 board mutation) -> keep board hidden for dramatic combat!
+        this.arena.showBoard(card && (hasCustomBoardOrRule || surge || effect?.type === 'gem_transform'))
         const petId = this.arena.rigs[event.actor].spec.id
         const profile = attackCadence(this.arena.rigs[event.actor].spec, card ? 'card_cast' : 'rage_skill')
         const clip = profile.soundSlot
           ? this.assetResolver?.resolveSharedAudio(profile.soundSlot)
           : this.assetResolver?.resolveSkillAudio(petId, key) ?? this.assetResolver?.resolveEffect('card')
-        const playSound = () => void this.audio.playClipOrCue(clip, 'card', t, 1, profile.sound)
+        const bespokeSkill = getBespokePetEntry(petId)
+        const skillTraj = card
+          ? (bespokeSkill?.vfx.ultimate?.trajectory ?? bespokeSkill?.vfx.rage.trajectory)
+          : bespokeSkill?.vfx.rage.trajectory
+        const playSound = () =>
+          void this.audio.playClipOrCue(clip, 'card', t, 1, profile.sound, {
+            trajectory: skillTraj,
+            element: this.arena.rigs[event.actor].spec.element,
+            actionKind: card ? 'card_cast' : 'rage_skill',
+          })
         this.skillSounds.delete(event.actor)
         const delayedGuard = profile.soundAt && effect?.type === 'guard_buff'
-        if (profile.soundAt && (surge || effect?.type === 'power_strike'))
+        if (profile.soundAt && (surge || effect?.type === 'power_strike' || hasCustomBoardOrRule))
           this.skillSounds.set(event.actor, playSound)
         else if (!delayedGuard) playSound()
         const art = this.assetResolver?.resolvePet(petId)
         const carry = !card && p.chain?.previous && this.arena.rigs[event.actor].performance
+        this.hud.showQteCombo?.(card ? 'perfect' : 'good', p.ms(card ? 920 : 760))
+        this.audio.playUiCue?.(card ? 'qte_perfect' : 'qte_good')
         await Promise.all([
           carry && animate(p.ms(120), q => carry.connect('rage_skill', .58*q)),
           card ? this.cardCutIn.show(event, p, art?.displayName ?? getPet(petId).name, art?.skillArt || art?.spriteUrl)
             : this.hud.flash(event.actor, 'rage', p.ms(120)),
-          surge && this.resonate(event.actor, p),
+          surge && !hasCustomBoardOrRule && this.resonate(event.actor, p),
           effect?.type === 'guard_buff' && this.guard(event.actor, p, profile, delayedGuard ? playSound : undefined),
         ])
+        return
+      }
+      case 'domain_rule_activated': {
+        this.cardCutIn.hide?.()
+        this.hud.update(event)
+        this.arena.showBoard(true)
+        const ruleInfo = ULTIMATE_RULE_LABELS_VI[event.rule_kind]
+        const aura = new Graphics()
+        aura.blendMode = 'add'
+        aura.position.set(PET_X[event.actor], PET_Y - 12)
+        this.arena.effects.addChild(aura)
+        const ringHue = gems[event.favored_gem]?.tone ?? 0xfacc15
+        try {
+          await Promise.all([
+            this.banner(`✨ ${event.rule_name} · ${ruleInfo?.title ?? 'Quy Luật Riêng'}`, p.ms(620), 114),
+            animate(p.ms(460), (q) => {
+              aura.clear()
+              const r = 38 + 112 * easeOut(q)
+              aura.circle(0, 0, r).stroke({ color: ringHue, width: 4 * (1 - q * 0.5), alpha: 0.9 * (1 - q) })
+              aura.circle(0, 0, r * 0.65).stroke({ color: 0xfef08a, width: 2.5, alpha: 0.95 * (1 - q) })
+            }),
+          ])
+        } finally {
+          aura.destroy()
+        }
+        return
+      }
+      case 'domain_rule_progressed': {
+        this.hud.update(event)
+        const msg = event.stacks >= event.max_stacks
+          ? `NỘI NĂNG ĐẦY (${event.stacks}/${event.max_stacks})!`
+          : `+${event.gained_stacks} NỘI NĂNG (${event.stacks}/${event.max_stacks})`
+        this.floatNumber(event.actor, msg, 0xfde047, p.ms(t.impact.damage_number_pop_ms * 1.4), 28)
+        return
+      }
+      case 'domain_finisher_unleashed': {
+        this.cardCutIn.hide?.()
+        this.hud.update(event)
+        this.activeCinemaStyle = event.cinema_style ?? undefined
+        this.finisherQuake = true
+        this.arena.showBoard(false)
+        this.arena.setDramaticBackdrop(0xf59e0b, 0.82)
+        await this.banner(`💥 NỘI NĂNG VIÊN MÃN · ${event.rule_name}!`, p.ms(520), 148)
         return
       }
       case 'passive_triggered':
@@ -106,6 +193,9 @@ export class Cues {
       case 'board_gems_transformed':
         this.arena.showBoard(true)
         return this.transform(event, p)
+      case 'board_pattern_resolved':
+        this.arena.showBoard(true)
+        return this.playBoardPattern(event, p)
       case 'resource_drained':
         return this.drain(event, p)
       case 'pet_action_started':
@@ -146,6 +236,8 @@ export class Cues {
         this.tail = undefined
         this.cardCutIn.hide?.()
         this.charged = false
+        this.activeCinemaStyle = undefined
+        this.finisherQuake = false
         this.arena.resetPose(event.side)
         this.arena.showBoard(!Object.values(this.arena.rigs).some(rig => rig.state === 'faint'))
         return wait(p.ms(t.turn.handoff_pause_ms))
@@ -217,6 +309,9 @@ export class Cues {
     if (event.wave > 1) await wait(p.ms(cascade.pause_between_waves_ms))
     const preview = beat.anticipate_pulse_ms
     void this.audio.playClipOrCue(this.assetResolver?.resolveEffect('match'), 'match', p.settings, event.combo_index)
+    if (event.combo_index >= 2) {
+      void this.banner(`LIÊN HOÀN ×${event.combo_index}!`, p.ms(beat.match4_banner_ms), 146)
+    }
     await Promise.all(event.clusters.map(async (cluster, index) => {
       if (index && beat.stagger_per_cluster_ms) await wait(p.ms(index * beat.stagger_per_cluster_ms))
       const pieces = cluster.cells.flatMap((cell) => this.arena.cells.get(cell) ?? [])
@@ -259,11 +354,14 @@ export class Cues {
   private async guard(side: Side, p: Playback, rhythm:ReturnType<typeof attackCadence>, onset?: () => void) {
     const hue = Number.parseInt(rhythm.tint.slice(1),16)
     const rig = this.arena.rigs[side]
+    const art = this.assetResolver?.resolvePet(rig.spec.id, rhythm.effect)
     const motion = rig.performance
     const clip = motion?.select('guard_buff')
     if(motion)motion.adjustments=rhythm.joints
-    const pulse = this.arena.effects.addChild(new Graphics())
-    pulse.alpha=rhythm.opacity
+    const backGuard = this.arena.lighting.addChild(new Container())
+    const frontGuard = this.arena.effects.addChild(new Container())
+    const pulse = frontGuard.addChild(new Graphics())
+    backGuard.alpha = frontGuard.alpha = rhythm.opacity
     const contact = (motion && clip ? 1000 * clip.contact / motion.data.fps : p.settings.card_cutin.enter_ms) * rhythm.load
     const total = contact + (motion?.recoveryMs ?? p.settings.card_cutin.hold_ms)*rhythm.recover
     try {
@@ -285,40 +383,25 @@ export class Cues {
         const centre = motion?.data.wingL && motion.joint(this.arena.world, 'body')
         const cx = centre?.x ?? PET_X[side], cy = centre?.y ?? PET_Y - 27
         rig.trackFlightShadow()
-        pulse.clear()
-        const light = smooth(rise) * (1 - smooth(fade))
-        const radius = 45 + 75 * smooth((rise - .55) / .45) + 16 * easeOut(fade)
-        if (motion?.data.wingL) {
-          const bloom = smooth((rise - .57) / .43)
-          for (let i = -3; i <= 3; i++) {
-            const x = cx + i * (17 + 16*bloom)
-            const y = cy + 87 - (187 - Math.abs(i)*27)*bloom
-            const w = 17 * bloom
-            pulse.poly([x-w,cy+64,x-w,y+32,x,y,x+w,y+32,x+w,cy+64,x,cy+87])
-              .fill({color:0x63ceff,alpha:light * (.07+.06*Math.abs(i))})
-              .stroke({color:0xc3faff,width:1.3,alpha:light*.6})
-            pulse.poly([x-w,y+32,x,y,x,cy+87]).fill({color:0xffffff,alpha:light*.1})
-          }
-        }
-        pulse.ellipse(cx, cy + 105, radius, radius * .19)
-          .stroke({color:hue, width:4, alpha:light})
-        for (let i = 0; i < 12; i++) {
-          const angle = Math.PI * i / 6 + .38 * rise + .15 * fade
-          const point = (a: number, r: number) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]
-          const a = angle - .247, b = angle + .247
-          const facet = [...point(a,radius), ...point(angle,radius+10), ...point(b,radius), ...point(angle,radius-26)]
-          pulse.poly(facet).fill({ color:hue, alpha:light * (.19 + .11 * Math.cos(9*t+i)) })
-            .stroke({color:0xc3faff, width:1.6, alpha:light * .9})
-          const [x,y] = point(angle, radius + 34 * fade)
-          const d = (i%3 === 0 ? 14 : 5) * light
-          pulse.poly([x-d,y,x-2,y-2,x,y-d*1.6,x+2,y-2,x+d,y,x+2,y+2,x,y+d*1.6,x-2,y+2])
-            .fill({color:0xfff7ce,alpha:light})
-          const [u,v] = point(angle + 1.8*t, 140 - 64 * rise + 90 * fade)
-          pulse.circle(u,v,2+i%3).fill({color:hue,alpha:light})
-        }
+        paintDeliveryGuard({
+          delivery: art?.delivery,
+          back: backGuard,
+          front: frontGuard,
+          gfx: pulse,
+          primaryTexture: this.arena.effectTexture(art?.primaryUrl),
+          runeTexture: this.arena.effectTexture(art?.runeUrl),
+          cx,
+          cy,
+          primary: art?.accent ?? hue,
+          secondary: art?.secondaryAccent ?? 0xc3faff,
+          rise,
+          fade,
+          t,
+        })
       })
     } finally {
-      pulse.destroy()
+      frontGuard.destroy({ children: true })
+      backGuard.destroy({ children: true })
       rig.resetAfterTurn()
     }
   }
@@ -421,7 +504,17 @@ export class Cues {
         ? this.assetResolver?.resolveSharedAudio(cue.soundSlot)
         : this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ??
           this.assetResolver?.resolveEffect('attack_normal', rig.spec.element)
-      onset = ()=>void this.audio.playClipOrCue(clip, 'card', p.settings,1,cue.sound)
+      const bespoke = getBespokePetEntry(rig.spec.id)
+      const traj =
+        event.action_kind === 'elemental_cast'
+          ? bespoke?.vfx.elemental.trajectory
+          : bespoke?.vfx.basic.trajectory
+      onset = () =>
+        void this.audio.playClipOrCue(clip, 'card', p.settings, 1, cue.sound, {
+          trajectory: traj,
+          element: rig.spec.element,
+          actionKind: event.action_kind,
+        })
     } else {
       onset = this.skillSounds.get(event.actor)
       this.skillSounds.delete(event.actor)
@@ -429,12 +522,26 @@ export class Cues {
     this.attackKind = event.action_kind
     this.attackElement = event.element ?? rig.spec.element
     this.charged = event.action_kind === 'rage_skill' || event.action_kind === 'card_cast'
+    const effectiveRank = this.resolveEffectiveRank(event.actor)
+    const rankFeel = resolveRankGameFeel(effectiveRank, rig.spec.form)
+    const allowRankPreviewUltimate =
+      event.actor === 'player' && Boolean(this.rankFeelPreview && isSPlusRank(this.rankFeelPreview))
     if (this.charged) {
-      this.arena.pieces.alpha = 0.08
-      this.arena.setDramaticBackdrop(elementHue[this.attackElement], 0.75)
+      const dim = rankFeel.actionDimAlpha(event.action_kind)
+      this.arena.pieces.alpha = dim > 0 ? 0.08 : 0.25
+      if (dim > 0) {
+        this.arena.setDramaticBackdrop(elementHue[this.attackElement], Math.min(0.85, dim * 1.15))
+      }
     }
     const artwork = this.assetResolver?.resolvePet(rig.spec.id,attackCadence(rig.spec,event.action_kind).effect)
-    const { tail } = await playAttack(this.arena, event, p, this.attackElement, artwork,onset)
+    const cinemaStyle =
+      event.action_kind === 'card_cast'
+        ? (this.activeCinemaStyle ?? getPetUltimateCard(rig.spec.id)?.cinema_style ?? undefined)
+        : undefined
+    const { tail } = await playAttack(this.arena, event, p, this.attackElement, artwork, onset, cinemaStyle, {
+      effectiveRank,
+      allowRankPreviewUltimate,
+    })
     this.tail = tail
   }
 
@@ -459,11 +566,55 @@ export class Cues {
       y: edge?.tip.y ?? PET_Y + (floorHit ? 21 : shoulder ? -4 : -31),
     }
     const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice ?? this.assetResolver?.resolveEffect('hit', charged ? this.attackElement ?? undefined : undefined)
-    void this.audio.playClipOrCue(hitClip, 'hit', p.settings,1,rhythm.sound)
+    const attackerBespoke = getBespokePetEntry(this.arena.rigs[event.actor].spec.id)
+    const impactTraj =
+      this.attackKind === 'card_cast'
+        ? (attackerBespoke?.vfx.ultimate?.trajectory ?? attackerBespoke?.vfx.rage.trajectory)
+        : this.attackKind === 'rage_skill'
+          ? attackerBespoke?.vfx.rage.trajectory
+          : this.attackKind === 'elemental_cast'
+            ? attackerBespoke?.vfx.elemental.trajectory
+            : attackerBespoke?.vfx.basic.trajectory
+    void this.audio.playClipOrCue(hitClip, 'hit', p.settings, 1, rhythm.sound, {
+      trajectory: impactTraj,
+      element: this.attackElement ?? this.arena.rigs[event.actor].spec.element,
+      actionKind: this.attackKind,
+    })
     this.hud.update(event)
     const lifetime = p.ms(impact.damage_number_pop_ms * 1.95)
-    if (event.shield_absorbed) this.floatNumber(event.target, `Khiên −${event.shield_absorbed}`, 0xffdf9e, lifetime, 25)
-    if (event.hp_damage) this.floatNumber(event.target, `−${event.hp_damage}`, 0xff7460, lifetime, charged ? 53 : 42)
+    if (event.shield_absorbed) {
+      const broken = event.target_shield_after === 0
+      this.floatNumber(
+        event.target,
+        broken ? `Phá khiên −${event.shield_absorbed}` : `Khiên −${event.shield_absorbed}`,
+        broken ? 0x9ef6ff : 0xffdf9e,
+        lifetime,
+        broken ? 26 : 25,
+      )
+    }
+    if (event.hp_damage) {
+      const baseText =
+        event.element_relation === 'advantage'
+          ? `−${event.hp_damage} KHẮC HỆ!`
+          : event.element_relation === 'disadvantage'
+            ? `−${event.hp_damage} Kháng`
+            : `−${event.hp_damage}`
+      const dmgLabel = event.is_crit ? `BẠO KÍCH! ${baseText}` : baseText
+      const dmgColor = event.is_crit
+        ? 0xffdf4d
+        : event.element_relation === 'advantage'
+          ? 0xffcf6b
+          : event.element_relation === 'disadvantage'
+            ? 0xd6a6a0
+            : 0xff7460
+      this.floatNumber(event.target, dmgLabel, dmgColor, lifetime, event.is_crit ? 56 : charged ? 53 : 42)
+    }
+    if (event.lifesteal_heal && event.lifesteal_heal > 0) {
+      this.floatNumber(event.actor, `+${event.lifesteal_heal} HP`, 0x4dff9e, lifetime, 34)
+    }
+    if (event.thorns_damage && event.thorns_damage > 0) {
+      this.floatNumber(event.actor, `PHẢN ĐÒN −${event.thorns_damage}`, 0xd88cff, lifetime, 34)
+    }
     const flash = new Graphics()
     const recoil = event.target === 'player' ? -1 : 1
     const rays = Array.from({ length: 24 }, (_, i) => {
@@ -477,10 +628,34 @@ export class Cues {
     const veil = new Graphics().rect(0, 0, W, H).fill(art?.backdropTint ?? 0x10172f)
     veil.alpha = (charged ? .1 : .04)*(rhythm.flash??1)
     this.arena.lighting.addChild(veil)
+    const backFlash = this.arena.lighting.addChild(new Graphics())
+    backFlash.blendMode = 'add'
     const next = emitter && !finisher && p.chain?.next ? emitter.data.clips[p.chain.next] : undefined
     const slip = !next && emitter?.clip.kind === 'dash' ? this.arena.lighting.addChild(new Graphics()) : undefined
     if (slip) slip.blendMode = 'add'
-    const burst = this.arena.effectSprite(art?.impactUrl)
+    const cinemaStyle =
+      this.attackKind === 'card_cast'
+        ? (this.activeCinemaStyle ?? getPetUltimateCard(this.arena.rigs[event.actor].spec.id)?.cinema_style ?? undefined)
+        : undefined
+    const isAuthoredWingChannel = Boolean(
+      emitter &&
+        !isCompiledPerformance(emitter.data) &&
+        emitter.data.emitter &&
+        emitter.data.wingL &&
+        emitter.data.wingR &&
+        emitter.clip.kind === 'wave',
+    )
+    const rawBespoke = getBespokePetEntry(this.arena.rigs[event.actor].spec.id)
+    const bespokeEntry =
+      rawBespoke && this.attackKind !== 'guard_buff' && !isAuthoredWingChannel
+        ? rawBespoke
+        : undefined
+    const customImpact =
+      hasCustomDeliveryAttack(art?.delivery) ||
+      (this.attackKind === 'card_cast' && Boolean(cinemaStyle)) ||
+      Boolean(bespokeEntry)
+    const impactBack = customImpact ? this.arena.lighting.addChild(new Container()) : undefined
+    const burst = customImpact ? undefined : this.arena.effectSprite(art?.impactUrl)
     burst?.position.copyFrom(point)
     if (burst) {
       burst.blendMode = 'screen'
@@ -489,17 +664,38 @@ export class Cues {
     }
     flash.position.copyFrom(point)
     flash.circle(0, 0, 19).fill({ color: 0xffffff, alpha: 0.9 })
-    this.arena.effects.addChild(flash)
+    this.arena.effects.addChildAt(flash, 0)
+    const impactFront = customImpact ? this.arena.effects.addChildAt(new Container(), 1) : undefined
     try {
-      // Keep the contact pose for hit stop, but let the light and idle layers run.
-      const hold = p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`] * (finisher ? 1.45 : 1))
+      // Keep the contact pose for hit stop, scaled strictly by (effectiveRank, form) game-feel budget.
       const source = this.arena.pets[event.actor]
       const sourceRig = this.arena.rigs[event.actor]
+      const effectiveRank = this.resolveEffectiveRank(event.actor)
+      const rankFeel = resolveRankGameFeel(effectiveRank, sourceRig.spec.form)
+      const allowRankPreviewUltimate =
+        event.actor === 'player' && Boolean(this.rankFeelPreview && isSPlusRank(this.rankFeelPreview))
+      const baseHoldMs = impact[`hit_stop_${event.hit_stop_tier}_ms`]
+      const rankHoldMs =
+        this.attackKind === 'card_cast'
+          ? Math.max(baseHoldMs, rankFeel.hitstopMs)
+          : Math.round(baseHoldMs * (0.65 + (rankFeel.hitstopMs / 80) * 0.45))
+      const hold = p.hitStop(rankHoldMs * (finisher ? 1.45 : 1))
       const origin = { x: source.x, y: source.y, angle: sourceRig.pivot.angle, offset: sourceRig.pivot.y }
       const target = this.arena.pets[event.target]
       const targetRig = this.arena.rigs[event.target]
       const targetHome = PET_X[event.target]
-      const amplitude = !this.arena.battleEffects ? 0 : rhythm.shake * impact[`shake_px_${event.hit_stop_tier}`]
+      const ultVisual =
+        this.attackKind === 'card_cast'
+          ? (bespokeEntry?.vfx.ultimate ?? (allowRankPreviewUltimate ? bespokeEntry?.rankPreviewUltimate : null))
+          : null
+      const bespokeQuake =
+        ultVisual?.quakeMul
+          ? Math.max(1, ultVisual.quakeMul)
+          : 1
+      const quakeBoost = (this.finisherQuake ? 1.65 : this.attackKind === 'card_cast' ? 1.25 : 1) * bespokeQuake
+      const amplitude = !this.arena.battleEffects
+        ? 0
+        : rhythm.shake * impact[`shake_px_${event.hit_stop_tier}`] * rankFeel.shakeMul * quakeBoost
       const vfx = rhythm.linger*Math.max(impact.hit_flash_ms, echo ? 450 : 0, impact.vfx_linger_ms * (finisher ? 3.2 : charged ? 1.55 : 1))
       const shaderDuration = Math.min(impact.hit_flash_ms, 130)
       const crossed = Math.abs(origin.x - PET_X[event.actor]) > 100
@@ -528,7 +724,7 @@ export class Cues {
       await Promise.all([
         this.tail,
         ...this.overlap.splice(0),
-        this.shaders.during(flash, () => shaderDuration > 0 ? impactShader(event) : undefined,
+        this.shaders.during(flash, () => shaderDuration > 0 ? impactShader(event, art?.delivery) : undefined,
           (release) => animate(p.ms(vfx), (q) => {
             const envelope = (1 - smooth(q)) * (charged ? .42 : .15)
             veil.alpha = envelope*(rhythm.flash??1)
@@ -542,9 +738,43 @@ export class Cues {
             if (elapsed >= shaderDuration) release()
             const flare = Math.max(0, 1 - elapsed / Math.max(1, impact.hit_flash_ms))
             targetRig.setHitFlash(flare)
-            if (!burst && !emitter?.data.wingL && !emitter?.data.offhand) drawElementImpact(flash, this.attackElement, q, flare, hue, origin.x - point.x, origin.y - point.y + 6)
-            else {
+            if (customImpact) {
+              paintDeliveryImpact({
+                delivery: art?.delivery,
+                bespokeEntry,
+                effectiveRank,
+                petForm: sourceRig.spec.form,
+                allowRankPreviewUltimate,
+                vfxOverrides: art?.vfxOverrides,
+                cinemaStyle,
+                actionKind: this.attackKind,
+                flash,
+                backFlash,
+                frontContainer: impactFront,
+                backContainer: impactBack,
+                primaryTexture: this.arena.effectTexture(art?.primaryUrl),
+                impactTexture: this.arena.effectTexture(art?.impactUrl),
+                runeTexture: this.arena.effectTexture(art?.runeUrl),
+                targetX: targetHome,
+                targetY: PET_Y - 30,
+                pointX: point.x,
+                pointY: point.y,
+                recoil,
+                primary: art?.accent ?? hue,
+                secondary: art?.secondaryAccent ?? 0xfff5d7,
+                q,
+                flare,
+                charged,
+                shieldAbsorbed: event.shield_absorbed,
+                hpDamage: event.hp_damage,
+                elementRelation: event.element_relation,
+              })
+            } else if (!burst && !emitter?.data.wingL && !emitter?.data.offhand) {
+              drawElementImpact(flash, this.attackElement, q, flare, hue, origin.x - point.x, origin.y - point.y + 6)
+            } else {
               flash.clear()
+              backFlash.clear()
+              if (charged) pressure(backFlash, targetHome, Math.min(1, q * 1.15), art?.accent ?? hue, 190)
               for (let i = 1; flare > 0 && i <= 6; i++) {
                 flash.circle(0, 0, (8 + 17 * i) * flare).fill({ color: 0xfff3d7, alpha: .18 * flare })
               }
@@ -592,9 +822,14 @@ export class Cues {
           const land = Math.sin(Math.PI * Math.max(0, (t - .8) * 5))
           const arc = 4 * travel * (1 - travel)
           const follow = Math.sin(Math.PI * Math.min(1, t * 3.4))
+          const rangedPlanted = !crossed && !next
           source.position.set(
-            origin.x + (settleAt - origin.x) * travel + recoil * (crossed || sourceRig.skeleton ? 0 : 6) * follow,
-            origin.y + (settleY - origin.y) * travel - (bank ? 8 * arc : 0) - (crossed || sourceRig.skeleton ? 0 : 9 * arc - 7 * land),
+            rangedPlanted
+              ? home
+              : origin.x + (settleAt - origin.x) * travel + recoil * (crossed || sourceRig.skeleton ? 0 : 6) * follow,
+            rangedPlanted
+              ? PET_Y
+              : origin.y + (settleY - origin.y) * travel - (bank ? 8 * arc : 0) - (crossed || sourceRig.skeleton ? 0 : 9 * arc - 7 * land),
           )
           if (slip && emitter) {
             slip.clear()
@@ -625,12 +860,19 @@ export class Cues {
       }
     } finally {
       this.tail = undefined
+      if (this.attackKind === 'card_cast') {
+        this.finisherQuake = false
+        this.activeCinemaStyle = undefined
+      }
       this.arena.shake(0, 1)
       this.arena.world.x = this.arena.world.y = 0
       this.arena.rigs[event.target].setHitFlash(0)
       this.arena.setDramaticBackdrop(null, 0)
       this.arena.pieces.alpha = 1
       slip?.destroy()
+      backFlash.destroy()
+      impactBack?.destroy({ children: true })
+      impactFront?.destroy({ children: true })
       veil.destroy()
       burst?.destroy()
       flash.destroy()
@@ -663,8 +905,79 @@ export class Cues {
     })
     await animate(p.ms(beat.bounce_settle_ms), q => {
       const lift = 5 * Math.sin(q * Math.PI) * (1 - q)
-      for (const { tile, dest } of entries) tile.y = dest.y - lift
+      const squash = Math.sin(q * Math.PI) * (1 - q) * 0.065
+      for (const { tile, dest } of entries) {
+        tile.y = dest.y - lift
+        if (q === 1) tile.scale.set(1, 1)
+        else tile.scale.set(1 + squash, 1 - squash)
+      }
     })
+  }
+
+  private async playBoardPattern(event: EventOf<'board_pattern_resolved'>, p: Playback) {
+    this.cardCutIn.hide?.()
+    this.arena.showBoard(true)
+    const hue = elementHue[this.arena.rigs[event.actor].spec.element]
+    const focusHue = gems[event.focus_gem]?.tone ?? hue
+    const devours = event.mode !== 'transmute'
+    const layer = new Graphics()
+    layer.blendMode = 'add'
+    this.arena.effects.addChild(layer)
+    const anchorPt = coords(event.anchor_cell)
+    const pts = event.cells.map((cell) => ({ cell, pt: coords(cell), piece: this.arena.cells.get(cell) }))
+    const shapeLabel = SHAPE_LABELS_VI[event.shape] ?? event.shape
+    const caption = this.arena.effects.addChild(label(`${shapeLabel} · ${event.cells.length} ngọc`, 22, focusHue))
+    caption.position.set(W / 2, 112)
+    const dur = p.ms(320)
+    try {
+      await animate(dur, (q) => {
+        layer.clear()
+        const fade = Math.sin(Math.PI * Math.min(1, q))
+        layer
+          .circle(anchorPt.x, anchorPt.y, 18 + 150 * easeOut(q))
+          .stroke({ color: hue, width: Math.max(1.5, 6 * (1 - q)), alpha: 0.88 * fade })
+        for (let idx = 0; idx < pts.length; idx++) {
+          const { pt, piece } = pts[idx]
+          const cellGem = event.eaten_gems?.[idx] ?? event.focus_gem
+          const cellHue = gems[cellGem]?.tone ?? focusHue
+          const half = TILE * (0.45 + 0.08 * Math.sin(q * Math.PI))
+          layer
+            .roundRect(pt.x - half, pt.y - half, half * 2, half * 2, 10)
+            .fill({ color: cellHue, alpha: 0.5 * fade })
+            .stroke({ color: 0xffffff, width: 2.2, alpha: 0.92 * fade })
+          if (q < 0.72) {
+            layer
+              .moveTo(anchorPt.x, anchorPt.y)
+              .lineTo(pt.x, pt.y)
+              .stroke({ color: hue, width: 1.8, alpha: 0.48 * (1 - q) })
+          }
+          if (devours && piece && !piece.destroyed) {
+            const shrink = smooth(Math.max(0, (q - 0.32) / 0.68))
+            piece.alpha = 1 - shrink
+            piece.scale.set(1.08 - 0.85 * shrink)
+          }
+        }
+      })
+      if (devours && pts.length > 0) {
+        this.arena.rigs[event.actor].absorption.start(event.focus_gem, pts.length, p.ms(1))
+        for (const { cell } of pts) {
+          this.arena.cells.get(cell)?.destroy({ children: true })
+          this.arena.cells.delete(cell)
+        }
+        const target = { x: PET_X[event.actor], y: PET_Y - 40 }
+        const orbMs = p.ms(Math.min(260, p.settings.energy_orb.flight_ms))
+        const arc = p.settings.energy_orb.arc_height_px
+        await Promise.all(
+          pts.slice(0, 12).map(({ pt }, idx) => {
+            const cellGem = event.eaten_gems?.[idx] ?? event.focus_gem
+            return this.orb(pt, target, gems[cellGem]?.tone ?? focusHue, orbMs, arc)
+          }),
+        )
+      }
+    } finally {
+      layer.destroy()
+      caption.destroy()
+    }
   }
 
   private async banner(content: string, duration: number, y = 220, x = W / 2) {

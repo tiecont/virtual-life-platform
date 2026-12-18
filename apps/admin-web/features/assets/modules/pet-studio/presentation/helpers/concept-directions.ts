@@ -1,6 +1,6 @@
 import type { MotionRig, PetElement } from '@aetheria/asset-manifest-core';
 import type { PetDesignAxes } from '@aetheria/pet-prompt-compiler';
-import { studioTier, type PokiwarStudioPet } from './pokiwar-catalog';
+import { studioRankAndForm, studioTier, type PokiwarStudioPet } from './pokiwar-catalog';
 
 interface ConceptDirection {
   id: string;
@@ -204,15 +204,18 @@ export function applyConceptDirection(
   const motionRig = flying
     ? (currentRig === 'radiant_emblem' ? currentRig : 'floating_hover')
     : (currentRig?.startsWith('grounded_') || currentRig === 'serpentine_coil' ? currentRig : 'grounded_agile');
+  const { rank, form } = studioRankAndForm(pet);
   const subject = {
-    basic: 'A compact young elemental creature',
-    s: 'A lithe fixed-form elemental champion with a longer silhouette and one dominant landmark',
-    mega: 'A commanding fixed-form elemental guardian with broad, weighty primary shapes',
-  }[pet.tier];
+    1: 'A compact Form 1 young elemental creature',
+    2: 'A lithe Form 2 awakened elemental champion with a longer silhouette and one dominant landmark',
+    3: 'A commanding Form 3 apex elemental guardian with broad, weighty primary shapes',
+  }[form];
 
   return {
     element: pet.element,
     tier: studioTier(pet),
+    rank,
+    form,
     entity_archetype: direction.archetype,
     motion_rig: motionRig,
     silhouette_anchor: direction.anchor,

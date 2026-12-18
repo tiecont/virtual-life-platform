@@ -1,0 +1,203 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "fire_solarius_02",
+    "name": "Pyrocrest",
+    "element": "fire",
+    "rank": "B",
+    "form": 2,
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "rank": "B",
+      "form": 2,
+      "tier": "B",
+      "material": "pure_energy",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial",
+        "mythic_ancient"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "fierce_agile",
+      "has_wings": true,
+      "seed": "Chim lửa trưởng thành cánh đỏ vàng xòe rộng, hai lông mào xanh lam vươn cao, giáp ngực vàng khảm ngọc đỏ và ba dải lông đuôi công đỏ xanh lam."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.92,
+    "acquisition": {
+      "methods": [
+        "campaign_milestone",
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Pyrocrest (Hạng B, Dạng 2) qua Chiến Dịch Pokiwar hoặc Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "boss_r3_ignisrex",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1335,
+      "atk": 70,
+      "def": 44,
+      "speed": 108,
+      "max_shield": 470,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "flyer"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_solarius_02/concept_raw.png",
+      "sha256": "6d12cbf1291a144612281cc6a09dcf4af571f87044e28f3d1abe9c00895f8240",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_solarius_02/core_body_raw.png",
+      "sha256": "6efd531d4bc3cab2459584976198ff5d367ab9a7258d506f9e6d0aaf060c8791",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_solarius_02/rig/688d262d12449d7f08222375b150c65486adb3dd5e4240f3654c7745db70411b/pet-rig.json",
+        "sha256": "688d262d12449d7f08222375b150c65486adb3dd5e4240f3654c7745db70411b"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_solarius_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_solarius_02/rig/b8eb343652fadd98f393491fcff501552daf899a7289fca672f7d4a1c026d3f0/parts/tail.png",
+          "sha256": "b8eb343652fadd98f393491fcff501552daf899a7289fca672f7d4a1c026d3f0"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_solarius_02/rig/1518a93cd7aacf1d0e424d64a8106ebda88e2aa79a83e01f311d3818355a49f5/parts/body.png",
+          "sha256": "1518a93cd7aacf1d0e424d64a8106ebda88e2aa79a83e01f311d3818355a49f5"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_solarius_02/rig/ed8f7c50533a6147110a0b35d289ff34e5908a5b8f0025d7676a83e01a72f659/parts/head.png",
+          "sha256": "ed8f7c50533a6147110a0b35d289ff34e5908a5b8f0025d7676a83e01a72f659"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_solarius_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_solarius_02/rig/99aa08509b942e8eae3c894aa576b63541f67321333ad861101fcf2665b7ae96/parts/front_fx.png",
+          "sha256": "99aa08509b942e8eae3c894aa576b63541f67321333ad861101fcf2665b7ae96"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/fire_solarius_02/rig/5bf2faa07fe06eb6a8b200c477053fc059c7427d2af2c551245628a8f1b6afa4/parts/wing_l.png",
+          "sha256": "5bf2faa07fe06eb6a8b200c477053fc059c7427d2af2c551245628a8f1b6afa4"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/fire_solarius_02/rig/2f3bc06fbb8a769742a9b2c974ab4fc337ccd772013f68407e000d23489da52f/parts/wing_r.png",
+          "sha256": "2f3bc06fbb8a769742a9b2c974ab4fc337ccd772013f68407e000d23489da52f"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_fire_solarius_02_solar_plume"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_fire_solarius_02_solar_plume",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#38BDF8",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "boss_solarius_rage_02",
+      "name": "Hồng Dực Xé Mây",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/fire_solarius_02/card_art_raw.png",
+        "sha256": "2397bec0a40062044efa005aee53e8c075d33dbadfb5984558a6bf05b180ca32",
+        "updated_at": "2026-12-18T05:09:35.048Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 95
+      },
+      "cooldown_turns": 0,
+      "description": "Sải cánh đỏ vàng tung chém chéo chữ X khắp bàn cờ, thiêu hủy ngọc Ngũ Hành và kích bộc Thiêu Đốt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.45,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 480
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.32",
+          "vfx": "vfx_fire_solarius_02_solar_plume",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_solarius_02_solar_plume",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-106e09a9",
+    "last_published_r2_prefix": "bundles/pet/fire_solarius_02/v1.0.0-106e09a9/",
+    "last_published_at": "2026-12-18T05:11:08.297Z"
+  }
+}

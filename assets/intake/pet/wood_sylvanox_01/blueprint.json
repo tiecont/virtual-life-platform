@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "wood_sylvanox_01",
+    "name": "Sprouthorn",
+    "element": "wood",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "B",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Thú trắng non bốn chân, một sừng vàng hình nón, đốm ngọc trên trán, má hồng và vây lá xanh đậm hai bên đầu. Mắt màu mật, móng trước vàng, đuôi xanh uốn móc và viên ngọc lam bay trước mặt. Vẽ lại sắc nét đúng Pet trong ản",
+      "rank": "B",
+      "form": 1
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Sprouthorn từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "wood_sylvanox_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1189,
+      "atk": 59,
+      "def": 39,
+      "speed": 98,
+      "max_shield": 421,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_sylvanox_01/concept_raw.png",
+      "sha256": "28e040c72ecf5f00f0c80f6e7304a66269571de9d80b440fc79011dd60d6e6bf",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_sylvanox_01/core_body_raw.png",
+      "sha256": "325fd5ba7a2da7ed83f79aa9ab7f70a5bbbca34c91278422ae433e4cc264ec6b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_sylvanox_01/rig/98da8e7bb78cbf11a2c9050ac9f8da3b1b133a6d011d029bd0ab7c9e2376a2b0/pet-rig.json",
+        "sha256": "98da8e7bb78cbf11a2c9050ac9f8da3b1b133a6d011d029bd0ab7c9e2376a2b0"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_sylvanox_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_sylvanox_01/rig/42083ae58705c459755046a6e49a84f06e86fcbaa291aa3b24ae2fa813a52e09/parts/tail.png",
+          "sha256": "42083ae58705c459755046a6e49a84f06e86fcbaa291aa3b24ae2fa813a52e09"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_sylvanox_01/rig/edab65aa673c6cf38a4b20ce848cc638fb4fe263ecc59af44862848678d22b7b/parts/body.png",
+          "sha256": "edab65aa673c6cf38a4b20ce848cc638fb4fe263ecc59af44862848678d22b7b"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_sylvanox_01/rig/22c1b1018620fbb100fd645aa6940f470fbc4a5b3d0b4156bda74c750b7d7ed4/parts/head.png",
+          "sha256": "22c1b1018620fbb100fd645aa6940f470fbc4a5b3d0b4156bda74c750b7d7ed4"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_sylvanox_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_sylvanox_01/rig/84fbb250c2dad13dbd7dc74243a033af038f0970b08ee7989323d2b9f2f61bea/parts/front_fx.png",
+          "sha256": "84fbb250c2dad13dbd7dc74243a033af038f0970b08ee7989323d2b9f2f61bea"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_wood_sylvanox_01_leaf_horn"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_sylvanox_01_leaf_horn",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFF199",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "sylvanox_rage_01",
+      "name": "Kim Giác Húc Phá · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/wood_sylvanox_01/card_art_raw.png",
+        "sha256": "523a5fc77489eedf31fe9fdbf1269a30f31ed90b3044c3e42d5f2bbf2c715b95",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Sprouthorn cúi sừng vàng lao thẳng tạo chấn động vuông trên bàn ngọc và nạp đầy Nộ khí.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_wood_sylvanox_01_leaf_horn",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_sylvanox_01_leaf_horn",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-de3b6f41",
+    "last_published_r2_prefix": "bundles/pet/wood_sylvanox_01/v1.0.0-de3b6f41/",
+    "last_published_at": "2026-12-17T09:06:21.782Z"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Starpip — Hiệp Sĩ Tinh Quang VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "crystal",
+    "delivery": "silver_slash",
+    "board_style": "star_edict",
+    "primary_color": "#FFE45E",
+    "secondary_color": "#7DD3FC",
+    "backdrop_tint": "#0F172A",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 223,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_novawarden_01_star_crest/primary.png",
+      "sha256": "fb66a2c028b9e37fa5b4732180e070dda49bb375daf4657ea930ba827db616ae",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_novawarden_01_star_crest/impact.png",
+      "sha256": "92eb04030c42e893b8327fc3a8540c90982ec6dc5a81521742feac052afdb975",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_novawarden_01_star_crest/board_rune.png",
+      "sha256": "256e4d10f0082b02a1704d9c69262341b1fe24052ce49564dafe152b5254edeb",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-4c2e91bb",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_novawarden_01_star_crest/v1.0.0-4c2e91bb/",
+    "last_published_at": "2026-12-17T09:03:46.127Z"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_wood_floracrown_02_rose_thorn/primary.png",
+    "sha256": "93bf1ba36eec788ffa103b5f7516f53a32177cc06b42e695ef01901e49834e90",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_wood_floracrown_02_rose_thorn/impact.png",
+    "sha256": "7e1f3308e68a6bf9f5d838e1d13d9c4d1944cd1bb788fa68138aaf7512ad3386",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_wood_floracrown_02_rose_thorn/board_rune.png",
+    "sha256": "985035d00280a65db78bea85a9e89385525e84c61fbf29f785b30e79b23cd2b4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

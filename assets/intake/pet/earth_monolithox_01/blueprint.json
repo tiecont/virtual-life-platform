@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_monolithox_01",
+    "name": "Boulderkid",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "ancient_stone",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "mythic_ancient"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Cho Pet này về Dạng 1 em bé chibi, đầu to tròn, mắt to long lanh, thân và chi ngắn xíu, đáng yêu, trang bị thu nhỏ. Giữ thú đá nâu bốn chân trụ thấp, vuốt trước đồ sộ, giáp sừng trắng vàng, tinh thạch hoàng kim sau lưng.",
+      "rank": "A",
+      "form": 1
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Boulderkid từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "earth_monolithox_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1328,
+      "atk": 65,
+      "def": 46,
+      "speed": 102,
+      "max_shield": 483,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_monolithox_01/concept_raw.jpg",
+      "sha256": "1ac45c574530d62308643c525ed250802dfcb46d0aa502e0b97fa060c6d2f80d",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_monolithox_01/core_body_raw.png",
+      "sha256": "e0dd566593f9f8d4ba83c302c5d4485240a63a4d004393b40f8b098f62d60c55",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_monolithox_01/rig/23edd13e94090e6a4d83d2c18290ad20796fc5b08ebab7e15a4dfa16fbcf9c54/pet-rig.json",
+        "sha256": "23edd13e94090e6a4d83d2c18290ad20796fc5b08ebab7e15a4dfa16fbcf9c54"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_monolithox_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_monolithox_01/rig/8646b9e267ce59b9dd829252896e0e20e144e9155941c2061d785410436ff0a9/parts/tail.png",
+          "sha256": "8646b9e267ce59b9dd829252896e0e20e144e9155941c2061d785410436ff0a9"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_monolithox_01/rig/92c7ee77603b365d5a68770d6912a489b8cc02a978fa8f705d89aa3d6da29751/parts/body.png",
+          "sha256": "92c7ee77603b365d5a68770d6912a489b8cc02a978fa8f705d89aa3d6da29751"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_monolithox_01/rig/4525ec93d0aa22be97908b5a7a77f3eb287d52df23c87943f905db0a294b32af/parts/head.png",
+          "sha256": "4525ec93d0aa22be97908b5a7a77f3eb287d52df23c87943f905db0a294b32af"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_monolithox_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_monolithox_01/rig/ec9aff6879807a59e45d6e41cc8f164625c6d27b97c5325498b1baa485e17ca8/parts/front_fx.png",
+          "sha256": "ec9aff6879807a59e45d6e41cc8f164625c6d27b97c5325498b1baa485e17ca8"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_earth_monolithox_01_crag_swipe"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_monolithox_01_crag_swipe",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FDE68A",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "ancient_stone"
+  },
+  "skill_cards": [
+    {
+      "id": "monolithox_rage_01",
+      "name": "Nham Thạch Chấn Địa · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_monolithox_01/card_art_raw.png",
+        "sha256": "03434d01776ad7254f4726e385a1af5af16e049151cf3f56d486e8580f230f7f",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Nện bàn tay giáp khổng lồ tạo hố đá hình thoi trên bàn cờ, thu gom ngọc Khiên và tăng sức chống chịu.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_earth_monolithox_01_crag_swipe",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_monolithox_01_crag_swipe",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-7c54d0bf",
+    "last_published_r2_prefix": "bundles/pet/earth_monolithox_01/v1.0.0-7c54d0bf/",
+    "last_published_at": "2026-12-17T09:10:17.701Z"
+  }
+}

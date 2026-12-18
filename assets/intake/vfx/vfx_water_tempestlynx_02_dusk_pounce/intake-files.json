@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_tempestlynx_02_dusk_pounce/primary.png",
+    "sha256": "d8b84d216dd16756cf987deec6d256bf8eee9a4d197927967ba878d24452c4c8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_tempestlynx_02_dusk_pounce/impact.png",
+    "sha256": "d2868af9f157e1bba2bf46401a6f45138c08ba905f67a641316571840e2e1633",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_tempestlynx_02_dusk_pounce/board_rune.png",
+    "sha256": "b13bdcea43d0d59b44e4e10618bd18f7114469ec5163d7e501564a1649f56fd5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

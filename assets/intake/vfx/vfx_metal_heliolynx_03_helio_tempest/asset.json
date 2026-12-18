@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Heliolynx — Thái Dương Lôi Sư VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "organic",
+    "delivery": "thunder_matrix",
+    "board_style": "gilded_sigil",
+    "primary_color": "#FFD54F",
+    "secondary_color": "#FFF6C4",
+    "backdrop_tint": "#1E1A08",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.02,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_heliolynx_03_helio_tempest/primary.png",
+      "sha256": "0162b786e92da1f6f5b8f30751d064d77a373c9e6a36bd15dadd7dac6682afa0",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_heliolynx_03_helio_tempest/impact.png",
+      "sha256": "26cd27967c83bfd6b3f2ce032adb11ea9fd43a1d2a82f2aa0c523bdb1bbdd0fb",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_heliolynx_03_helio_tempest/board_rune.png",
+      "sha256": "731e5dbaec3cd8ab628fd2b395da16ddd726b40ea8016ccdb2e2a573865e0613",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-2d81b479",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_heliolynx_03_helio_tempest/v1.0.0-2d81b479/",
+    "last_published_at": "2026-12-17T09:02:21.022Z"
+  }
+}

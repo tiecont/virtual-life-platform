@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Yetikid — Tuyết Sơn Bạo Kích VFX",
+  "metadata": {
+    "element": "water",
+    "material": "organic",
+    "delivery": "frost_paw",
+    "board_style": "tundra_quake",
+    "primary_color": "#38BDF8",
+    "secondary_color": "#FACC15",
+    "backdrop_tint": "#0A1926",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 223,
+    "impact_spin": 0.42,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_glaciatitan_01_snow_smash/primary.png",
+      "sha256": "c12d1eea8802bda01a45b36b386e41c987c13aea88bb4015a0de0b244f1f20f5",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_glaciatitan_01_snow_smash/impact.png",
+      "sha256": "155edc1d3f2ebb5d911d1cfa88213e7f55e478336868ab30c807cf20e1e1f739",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_glaciatitan_01_snow_smash/board_rune.png",
+      "sha256": "dde3a65676a60aa5750b3a209d64856034cddef8eb05f4f1b3e39c3c14182a98",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-299dfe95",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_glaciatitan_01_snow_smash/v1.0.0-299dfe95/",
+    "last_published_at": "2026-12-17T09:04:03.708Z"
+  }
+}

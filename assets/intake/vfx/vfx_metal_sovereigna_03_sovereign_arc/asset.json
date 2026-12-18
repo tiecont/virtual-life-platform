@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Sovereigna — Hoàng Kim Đế Ấn VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "sovereign_core",
+    "board_style": "imperial_silk",
+    "primary_color": "#60A5FA",
+    "secondary_color": "#FDE047",
+    "backdrop_tint": "#0C172B",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 8,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 329,
+    "impact_spin": 1.06,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_sovereigna_03_sovereign_arc/primary.png",
+      "sha256": "dc0736edca2727f75eb44539a4d88bda25d5976a3931f27746a8789c5494499f",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_sovereigna_03_sovereign_arc/impact.png",
+      "sha256": "c88f60181af1f61a40883366ab28d02ee24e9f66f024d2f4bf7806bd2dfc4752",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_sovereigna_03_sovereign_arc/board_rune.png",
+      "sha256": "a4468d934938126d8ca54e7f680b82edb92568f6fe79a1ecdffbf54e01ee038e",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-373f2481",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_sovereigna_03_sovereign_arc/v1.0.0-373f2481/",
+    "last_published_at": "2026-12-17T09:04:32.726Z"
+  }
+}

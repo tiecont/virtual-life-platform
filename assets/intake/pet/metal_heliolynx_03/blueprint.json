@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_heliolynx_03",
+    "name": "Heliolynx",
+    "element": "metal",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "B",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Thú trưởng thành bốn chân với bờm trắng, đuôi vàng xòe lớn, vây lông vàng cong về sau, vệt xoáy vàng trên ngực, chân lam có móng trắng. Giữ nguyên dáng trụ vững. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ nguyên d",
+      "rank": "B",
+      "form": 3
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Heliolynx từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1547,
+      "atk": 78,
+      "def": 51,
+      "speed": 115,
+      "max_shield": 547,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_heliolynx_03/concept_raw.png",
+      "sha256": "53e24926bb14777846ef86c31515b99e94b5a69f6abf4ebd58d789a2d9543de9",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_heliolynx_03/core_body_raw.png",
+      "sha256": "ae9e36a1c64425205f07a4fbb01ee1140b89879c68c04f51360ef8a24ea8f36c",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_heliolynx_03/rig/b498287aba3092c1a428a308d287c7e6d53154b854853ea8a4399af4a2e0a42f/pet-rig.json",
+        "sha256": "b498287aba3092c1a428a308d287c7e6d53154b854853ea8a4399af4a2e0a42f"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_heliolynx_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_heliolynx_03/rig/5d0126dcf37848e00a91047bae9e7f1c1c6121824f5cac31de1e6668e9b26240/parts/tail.png",
+          "sha256": "5d0126dcf37848e00a91047bae9e7f1c1c6121824f5cac31de1e6668e9b26240"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_heliolynx_03/rig/92ba805c8e2dad3277648bb70ccf9be03658b05ddb211f7994e6e1e93909923e/parts/body.png",
+          "sha256": "92ba805c8e2dad3277648bb70ccf9be03658b05ddb211f7994e6e1e93909923e"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_heliolynx_03/rig/635aeb5439d75821b57470a106b881e5d23ecb7cc614a8c993d562e31f6ad041/parts/head.png",
+          "sha256": "635aeb5439d75821b57470a106b881e5d23ecb7cc614a8c993d562e31f6ad041"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_heliolynx_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_heliolynx_03/rig/4c8dd7f5108c0f54d0eec61295681592822bc8ee50c577c565365dee001541d1/parts/front_fx.png",
+          "sha256": "4c8dd7f5108c0f54d0eec61295681592822bc8ee50c577c565365dee001541d1"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_heliolynx_03_helio_tempest"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_heliolynx_03_helio_tempest",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFF6C4",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "heliolynx_rage_03",
+      "name": "Hoàng Kim Lôi Sư Hống",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/metal_heliolynx_03/card_art_raw.png",
+        "sha256": "e9cfbaf0ce5f5b844d88572b6ab0be9015eaef59532d6f8ff1820d3d937cd4a7",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Bờm trăng lưỡi liềm khổng lồ bùng sáng, quét xoáy năng lượng mặt trời khắp bàn ngọc và tích tụ Nộ khí.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_heliolynx_03_helio_tempest",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_heliolynx_03_helio_tempest",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_heliolynx_03_helio_tempest",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-c7332143",
+    "last_published_r2_prefix": "bundles/pet/metal_heliolynx_03/v1.0.0-c7332143/",
+    "last_published_at": "2026-12-17T09:05:46.429Z"
+  }
+}

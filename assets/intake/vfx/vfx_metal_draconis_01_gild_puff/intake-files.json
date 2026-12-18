@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_draconis_01_gild_puff/primary.png",
+    "sha256": "94c5ec4ff065717fbda3d8d0032d72b316edcb32e1d0021b53972364752b0902",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_draconis_01_gild_puff/impact.png",
+    "sha256": "051d7418db049eb9b2f58fe783fa016a1984ccab9508ea23d378419a42934a7a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_draconis_01_gild_puff/board_rune.png",
+    "sha256": "a4f53768c36cd15414526d05a0fd96af7b89747f7ddd53b18fa0238a823f122a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

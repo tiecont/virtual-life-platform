@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_aurumguard_01/concept_raw.jpg",
+    "sha256": "e818645fff63c4f26f0b42f86c4538888ab89abf57020bacbb75b83f779c3e80",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_aurumguard_01/core_body_raw.png",
+    "sha256": "28572d0ffa14ccc9e7f6cd4b9d6e931a20ac54efdd289768036ee49fc6ce477f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_aurumguard_01/card_art_raw.png",
+    "sha256": "9c14ec385c2855731e8cb99c6c4a33bf9a389dfa4c9cb980d45146d5d5b1341a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

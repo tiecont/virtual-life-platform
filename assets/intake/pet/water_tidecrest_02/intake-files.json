@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_tidecrest_02/concept_raw.jpg",
+    "sha256": "18e32cef57878312f16771c6f1dac92c563295b7219f6ad854ad4508d76cd912",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_tidecrest_02/core_body_raw.png",
+    "sha256": "cae90ddd6553b16f062937856fdd700a5df15292b14e975fad25224a8aa5a08a",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_tidecrest_02/card_art_raw.png",
+    "sha256": "77fb6a7bc0f5fa5b520d4528f94290dab59f02bc5340aea552f1658e6e0c28eb",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

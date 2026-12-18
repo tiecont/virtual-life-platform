@@ -1,15 +1,18 @@
 use std::cmp::Ordering;
 
 use crate::{
-    BattleEvent, Board, CombatAction, CombatConfig, CombatError, Cost, Element, ElementRelation,
-    GemKind, HitStopTier, LoadoutCardEffect, MatchCluster, MatchEndReason, MatchPhase, MatchState,
-    PassiveEffect, PetActionKind, PetState, RageSkillConfig, ResourceKind, Side, StatusInstance,
-    StatusKind, TurnResolution,
-    board::SplitMix64,
-    config::ResolvedCard,
+    ActiveDomainState, BattleEvent, Board, BoardImpact, BoardPatternMode, CombatAction,
+    CombatConfig, CombatError, Cost, Element, ElementRelation, GemKind, HitStopTier,
+    LoadoutCardEffect, MatchCluster, MatchEndReason, MatchPhase, MatchState, PassiveEffect,
+    PetActionKind, PetState, RageSkillConfig, ResourceKind, Side, StatusInstance, StatusKind,
+    TileHazard, TurnResolution, UltimateRule,
+    board::{BOARD_CELLS, SplitMix64, square_3x3},
+    config::{ResolvedCard, SkillModifiers},
     damage::{
-        absorb_damage, apply_attack_passives, cluster_damage, mitigated_damage, nova_damage,
-        permille, power_strike_damage, to_u32,
+        absorb_damage, apply_attack_passives, cluster_damage, effective_crit_params,
+        effective_heal, effective_lifesteal_pm, effective_shield_gain, effective_thorns_pm,
+        mitigated_damage_with_pierce, nova_damage_scaled, permille, power_strike_damage_scaled,
+        to_u32,
     },
     element_relation,
     events::EventStream,
@@ -43,6 +46,7 @@ pub fn start_match(seed: u64, config: &CombatConfig) -> Result<TurnResolution, C
         turn_number: 1,
         extra_turn_streak: 0,
         phase: MatchPhase::Playing,
+        hazards: config.initial_hazards.clone(),
     };
     let mut turn = Turn::new(state, config);
     turn.events.barrier(BattleEvent::MatchStarted {
@@ -69,7 +73,13 @@ pub fn apply_action(
                 Err("wrong_actor")
             } else {
                 validate_playing_state(state, config)?;
-                state.board.try_swap(from, to)
+                if matches!(state.hazard_at(from), Some(TileHazard::Frozen { .. }))
+                    || matches!(state.hazard_at(to), Some(TileHazard::Frozen { .. }))
+                {
+                    Err("frozen_tile")
+                } else {
+                    state.board.try_swap(from, to)
+                }
             };
             match candidate {
                 Ok(board) => turn.swap(actor, from, to, board),
@@ -81,15 +91,22 @@ pub fn apply_action(
                 }),
             }
         }
-        CombatAction::UseCard { actor, slot_index } => {
+        CombatAction::UseCard {
+            actor,
+            slot_index,
+            target_cell,
+        } => {
             if !turn.playing() {
                 return Err(CombatError::MatchFinished);
             }
             if actor != state.active_side {
                 return Err(CombatError::WrongActor);
             }
+            if target_cell.is_some_and(|c| usize::from(c) >= BOARD_CELLS) {
+                return Err(CombatError::InvalidState);
+            }
             validate_playing_state(state, config)?;
-            turn.use_card(actor, slot_index)?;
+            turn.use_card(actor, slot_index, target_cell)?;
         }
         CombatAction::UseRageSkill { actor } => {
             if !turn.playing() {
@@ -196,6 +213,44 @@ impl<'a> Turn<'a> {
                 .iter()
                 .any(|cluster| cluster.shape.earns_extra_turn());
             self.state.board.clear(&clusters);
+            // Clear/detonate board hazards touched by matched cells.
+            if !self.state.hazards.is_empty() {
+                let mut bomb_cells = Vec::new();
+                for cell in clusters.iter().flat_map(|c| &c.cells) {
+                    if let Some(TileHazard::Bomb) = self.state.remove_hazard(*cell) {
+                        bomb_cells.extend(square_3x3(*cell));
+                    }
+                    // Thaw adjacent frozen tiles
+                    for neighbor in [
+                        cell.checked_sub(8),
+                        (cell + 8 < 64).then_some(cell + 8),
+                        (cell % 8 > 0).then_some(cell - 1),
+                        (cell % 8 < 7).then_some(cell + 1),
+                    ]
+                    .into_iter()
+                    .flatten()
+                    {
+                        if let Some(pos) = self.state.hazards.iter().position(|&(c, h)| {
+                            c == neighbor && matches!(h, TileHazard::Frozen { .. })
+                        }) && let TileHazard::Frozen { durability } =
+                            &mut self.state.hazards[pos].1
+                        {
+                            *durability = durability.saturating_sub(1);
+                            if *durability == 0 {
+                                self.state.hazards.remove(pos);
+                            }
+                        }
+                    }
+                }
+                if !bomb_cells.is_empty() {
+                    bomb_cells.sort_unstable();
+                    bomb_cells.dedup();
+                    let _ = self.state.board.clear_cells(&bomb_cells);
+                    for c in &bomb_cells {
+                        self.state.remove_hazard(*c);
+                    }
+                }
+            }
             self.events.barrier(BattleEvent::MatchCleared {
                 actor,
                 wave,
@@ -203,7 +258,33 @@ impl<'a> Turn<'a> {
                 clusters: clusters.iter().map(MatchCluster::event).collect(),
             });
             self.award_resources(actor, &clusters);
+            // ArcaneHarvest passive heals on cascade waves >= 2.
+            if wave >= 2
+                && let Some(passive) = self.config.passive_for(actor).cloned()
+                && let PassiveEffect::ArcaneHarvest {
+                    heal_on_cascade, ..
+                } = passive.effect
+                && heal_on_cascade > 0
+            {
+                let pet = self.state.pet_mut(actor);
+                let heal = effective_heal(u64::from(heal_on_cascade), pet);
+                if heal > 0 && pet.hp < pet.stats.max_hp {
+                    pet.hp = pet.hp.saturating_add(heal).min(pet.stats.max_hp);
+                    self.events.push(
+                        BattleEvent::PassiveTriggered {
+                            owner: actor,
+                            passive_id: passive.id,
+                            passive_name: passive.name,
+                        },
+                        false,
+                    );
+                }
+            }
             self.wave_damage(actor, wave, &clusters);
+            if !self.playing() {
+                return false;
+            }
+            self.progress_active_domain(actor, wave, &clusters);
             if !self.playing() {
                 return false;
             }
@@ -243,13 +324,42 @@ impl<'a> Turn<'a> {
         let before = Resources::read(pet);
         let mut current = before;
         let mut have_orbs = false;
+        let board_yield_pm = u64::from(pet.stats.board_yield_pm);
+        let mana_eff_pm = u64::from(pet.stats.mana_efficiency_pm);
+        let rage_eff_pm = u64::from(pet.stats.rage_efficiency_pm);
+        let domain_charge_boost = pet.active_domain.as_ref().and_then(|d| match d.rule {
+            UltimateRule::InnerQiStance {
+                favored_gem,
+                alt_gem,
+                charge_boost_pm,
+                ..
+            } => Some((favored_gem, alt_gem, u64::from(charge_boost_pm))),
+            _ => None,
+        });
         for cluster in clusters {
             let yield_ = cluster_yield(cluster, self.config);
+            let charge_boost_pm = match domain_charge_boost {
+                Some((fav, alt, boost)) if cluster.gem == fav || cluster.gem == alt => boost,
+                _ => 1000,
+            };
+            let shield_amt = effective_shield_gain(permille(yield_.shield, board_yield_pm), pet);
+            let mana_amt = permille(
+                permille(permille(yield_.mana, board_yield_pm), mana_eff_pm),
+                charge_boost_pm,
+            );
+            let rage_amt = permille(
+                permille(permille(yield_.rage, board_yield_pm), rage_eff_pm),
+                charge_boost_pm,
+            );
+            let el_amt = permille(
+                permille(permille(yield_.elemental, board_yield_pm), mana_eff_pm),
+                charge_boost_pm,
+            );
             for (resource, amount) in [
-                (ResourceKind::Shield, yield_.shield),
-                (ResourceKind::Mana, yield_.mana),
-                (ResourceKind::Rage, yield_.rage),
-                (ResourceKind::ElementalCharge, yield_.elemental),
+                (ResourceKind::Shield, shield_amt),
+                (ResourceKind::Mana, mana_amt),
+                (ResourceKind::Rage, rage_amt),
+                (ResourceKind::ElementalCharge, el_amt),
             ] {
                 if amount == 0 {
                     continue;
@@ -322,6 +432,8 @@ impl<'a> Turn<'a> {
                     vfx_key,
                     hit_stop_tier,
                     combo_index: wave,
+                    extra_armor_pierce_pm: 0,
+                    bypass_shield: false,
                 },
             );
             if !self.playing() {
@@ -335,19 +447,80 @@ impl<'a> Turn<'a> {
             return;
         }
         let target = actor.other();
-        let raw_damage = apply_attack_passives(
+        let mut raw_damage = apply_attack_passives(
             attack.raw,
             actor,
             self.state.pet(actor),
             attack.element,
             self.config,
         );
+        let (crit_rate_pm, crit_dmg_pm) = effective_crit_params(
+            actor,
+            self.state.pet(actor),
+            self.state.pet(target),
+            self.config,
+        );
+        let mut is_crit = false;
+        if crit_rate_pm > 0 {
+            let mut rng = SplitMix64(self.state.rng_state);
+            let roll = rng.next_pm();
+            self.state.rng_state = rng.0;
+            if roll < crit_rate_pm {
+                is_crit = true;
+                raw_damage = to_u32(permille(u64::from(raw_damage), u64::from(crit_dmg_pm)));
+            }
+        }
+        let total_pierce_pm = self
+            .state
+            .pet(actor)
+            .stats
+            .armor_pierce_pm
+            .saturating_add(attack.extra_armor_pierce_pm)
+            .min(750);
+        let lifesteal_pm = effective_lifesteal_pm(actor, self.state.pet(actor), self.config);
+        let thorns_pm = effective_thorns_pm(target, self.state.pet(target), self.config);
+
         let defender = self.state.pet_mut(target);
         let relation = attack.element.map_or(ElementRelation::Neutral, |element| {
             element_relation(element, defender.stats.element)
         });
-        let mitigated = mitigated_damage(raw_damage, target, defender, self.config);
-        let (shield_absorbed, hp_damage) = absorb_damage(defender, mitigated, false);
+        let mitigated = mitigated_damage_with_pierce(
+            raw_damage,
+            target,
+            defender,
+            total_pierce_pm,
+            self.config,
+        );
+        let (shield_absorbed, hp_damage) = absorb_damage(defender, mitigated, attack.bypass_shield);
+        let defender_hp_after = defender.hp;
+        let defender_shield_after = defender.shield;
+
+        // Lifesteal healing on attacker
+        let lifesteal_heal = if lifesteal_pm > 0 && hp_damage > 0 {
+            let attacker = self.state.pet_mut(actor);
+            let raw_ls = permille(u64::from(hp_damage), u64::from(lifesteal_pm));
+            let heal = effective_heal(raw_ls, attacker);
+            let before_hp = attacker.hp;
+            attacker.hp = attacker.hp.saturating_add(heal).min(attacker.stats.max_hp);
+            attacker.hp.saturating_sub(before_hp)
+        } else {
+            0
+        };
+
+        // Thorns reflection on attacker if defender survived or absorbed hit
+        let thorns_damage = if thorns_pm > 0 && mitigated > 0 {
+            let reflect = to_u32(permille(u64::from(mitigated), u64::from(thorns_pm)));
+            if reflect > 0 {
+                let attacker = self.state.pet_mut(actor);
+                let (_, reflected_hp) = absorb_damage(attacker, reflect, false);
+                reflected_hp
+            } else {
+                0
+            }
+        } else {
+            0
+        };
+
         self.events.barrier(BattleEvent::PetActionStarted {
             actor,
             target,
@@ -362,14 +535,24 @@ impl<'a> Turn<'a> {
             mitigated_damage: mitigated,
             shield_absorbed,
             hp_damage,
-            target_hp_after: defender.hp,
-            target_shield_after: defender.shield,
+            target_hp_after: defender_hp_after,
+            target_shield_after: defender_shield_after,
             element_relation: relation,
             vfx_key: attack.vfx_key.into(),
-            hit_stop_tier: attack.hit_stop_tier,
+            hit_stop_tier: if is_crit {
+                HitStopTier::Heavy
+            } else {
+                attack.hit_stop_tier
+            },
             combo_index: attack.combo_index,
+            is_crit,
+            lifesteal_heal,
+            thorns_damage,
         });
         self.check_knockout(target);
+        if self.playing() {
+            self.check_knockout(actor);
+        }
         if raw_damage != 0
             && self.playing()
             && attack.element.is_some()
@@ -388,7 +571,12 @@ impl<'a> Turn<'a> {
         }
     }
 
-    fn use_card(&mut self, actor: Side, slot: u8) -> Result<(), CombatError> {
+    fn use_card(
+        &mut self,
+        actor: Side,
+        slot: u8,
+        target_cell: Option<u8>,
+    ) -> Result<(), CombatError> {
         let index = usize::from(slot);
         let card = self
             .config
@@ -410,23 +598,361 @@ impl<'a> Turn<'a> {
         let card_name = card.name.to_owned();
         let card_effect = card.effect;
         let card_ends_turn = card.ends_turn;
+        let card_modifiers = card.modifiers;
+        let card_rule = card.ultimate_rule;
+        let card_cinema = card.cinema_style.map(str::to_owned);
         self.events.barrier(BattleEvent::CardCutInTriggered {
             actor,
             slot,
             card_id: card_id.clone(),
-            card_name,
+            card_name: card_name.clone(),
             element: pet.stats.element,
             mana_spent: mana,
             rage_spent: rage,
             elemental_spent: elemental_charge,
         });
         self.events.barrier(Resources::delta(actor, before, pet));
-        self.execute_skill_effect(actor, PetActionKind::CardCast, &card_id, card_effect);
+        if let Some(rule) = card_rule
+            && rule.is_domain_rule()
+        {
+            self.activate_domain_rule(
+                actor,
+                &card_id,
+                &card_name,
+                card_cinema,
+                rule,
+                card_effect,
+                card_modifiers,
+            );
+        } else {
+            self.execute_skill_effect(
+                actor,
+                PetActionKind::CardCast,
+                &card_id,
+                card_effect,
+                card_modifiers,
+                target_cell,
+            );
+        }
         self.trigger_full_rage(actor);
         if self.playing() && card_ends_turn {
             self.end_turn(false);
         }
         Ok(())
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn activate_domain_rule(
+        &mut self,
+        actor: Side,
+        card_id: &str,
+        card_name: &str,
+        cinema_style: Option<String>,
+        rule: UltimateRule,
+        effect: LoadoutCardEffect,
+        modifiers: SkillModifiers,
+    ) {
+        if let Some(heal_pm) = modifiers.heal_max_hp_pm
+            && heal_pm > 0
+        {
+            let pet = self.state.pet_mut(actor);
+            let raw = permille(u64::from(pet.stats.max_hp), u64::from(heal_pm));
+            let heal = effective_heal(raw, pet);
+            pet.hp = pet.hp.saturating_add(heal).min(pet.stats.max_hp);
+        }
+        // Grant opening defensive stance buff or shield if authored on the card.
+        match effect {
+            LoadoutCardEffect::GuardBuff {
+                shield,
+                self_status,
+            } => {
+                self.apply_status(actor, self_status, false);
+                if shield > 0 {
+                    let pet = self.state.pet_mut(actor);
+                    let before = Resources::read(pet);
+                    let mut after = before;
+                    let total_shield = effective_shield_gain(u64::from(shield), pet);
+                    after.add(ResourceKind::Shield, total_shield);
+                    after.write(pet);
+                    if pet.shield != before.shield as u32 {
+                        self.events.barrier(Resources::delta(actor, before, pet));
+                    }
+                }
+            }
+            LoadoutCardEffect::PowerStrike {
+                self_status: Some(status),
+                ..
+            } => {
+                self.apply_status(actor, status, false);
+            }
+            _ => {}
+        }
+
+        let (favored_gem, alt_gem, max_stacks, remaining_turns) = match rule {
+            UltimateRule::InnerQiStance {
+                favored_gem,
+                alt_gem,
+                stacks_needed,
+                duration_turns,
+                ..
+            }
+            | UltimateRule::RunicGemBounty {
+                favored_gem,
+                alt_gem,
+                stacks_needed,
+                duration_turns,
+                ..
+            } => (favored_gem, Some(alt_gem), stacks_needed, duration_turns),
+            UltimateRule::AstralSeal {
+                favored_gem,
+                stacks_needed,
+                countdown_turns,
+                ..
+            } => (favored_gem, None, stacks_needed, countdown_turns),
+            _ => return,
+        };
+
+        self.state.pet_mut(actor).active_domain = Some(ActiveDomainState {
+            card_id: card_id.to_owned(),
+            card_name: card_name.to_owned(),
+            cinema_style,
+            rule,
+            stacks: 0,
+            max_stacks,
+            bonus_atk_pm: 0,
+            remaining_turns,
+        });
+        self.events.barrier(BattleEvent::DomainRuleActivated {
+            actor,
+            card_id: card_id.to_owned(),
+            rule_kind: rule.kind_name().to_owned(),
+            rule_name: card_name.to_owned(),
+            favored_gem,
+            alt_gem,
+            max_stacks,
+            remaining_turns,
+        });
+    }
+
+    fn progress_active_domain(&mut self, actor: Side, wave: u8, clusters: &[MatchCluster]) {
+        let Some(domain) = self.state.pet(actor).active_domain.clone() else {
+            return;
+        };
+        let mut gained_stacks: u8 = 0;
+        let mut matched_favored_gems: u32 = 0;
+        match domain.rule {
+            UltimateRule::InnerQiStance {
+                favored_gem,
+                alt_gem,
+                ..
+            }
+            | UltimateRule::RunicGemBounty {
+                favored_gem,
+                alt_gem,
+                ..
+            } => {
+                for cluster in clusters {
+                    if cluster.gem == favored_gem || cluster.gem == alt_gem {
+                        let count = cluster.cells.len() as u32;
+                        matched_favored_gems = matched_favored_gems.saturating_add(count);
+                        let bonus = u8::from(cluster.shape.earns_extra_turn());
+                        gained_stacks = gained_stacks.saturating_add(
+                            (count.min(u32::from(u8::MAX)) as u8).saturating_add(bonus),
+                        );
+                    }
+                }
+            }
+            UltimateRule::AstralSeal { favored_gem, .. } => {
+                for cluster in clusters {
+                    if cluster.gem == favored_gem {
+                        let count = cluster.cells.len() as u32;
+                        matched_favored_gems = matched_favored_gems.saturating_add(count);
+                        gained_stacks =
+                            gained_stacks.saturating_add((count * 2).min(u32::from(u8::MAX)) as u8);
+                    } else {
+                        gained_stacks = gained_stacks.saturating_add(1);
+                    }
+                }
+            }
+            _ => return,
+        }
+
+        if gained_stacks == 0 {
+            return;
+        }
+
+        let (new_stacks, new_bonus_atk_pm, shield_gain, follow_up_pm) = match domain.rule {
+            UltimateRule::InnerQiStance { atk_per_gem_pm, .. } => {
+                let s = domain
+                    .stacks
+                    .saturating_add(gained_stacks)
+                    .min(domain.max_stacks);
+                let bonus = u16::from(s).saturating_mul(atk_per_gem_pm).min(1200);
+                (s, bonus, 0u64, 0u16)
+            }
+            UltimateRule::RunicGemBounty {
+                atk_per_gem_pm,
+                shield_per_gem,
+                follow_up_atk_pm,
+                ..
+            } => {
+                let s = domain
+                    .stacks
+                    .saturating_add(gained_stacks)
+                    .min(domain.max_stacks);
+                let bonus = u16::from(s).saturating_mul(atk_per_gem_pm).min(1200);
+                let sh = u64::from(matched_favored_gems) * u64::from(shield_per_gem);
+                (s, bonus, sh, follow_up_atk_pm)
+            }
+            UltimateRule::AstralSeal {
+                amplify_per_gem_pm, ..
+            } => {
+                let s = domain
+                    .stacks
+                    .saturating_add(gained_stacks)
+                    .min(domain.max_stacks);
+                let bonus = u16::from(s).saturating_mul(amplify_per_gem_pm).min(1800);
+                (s, bonus, 0u64, 0u16)
+            }
+            _ => return,
+        };
+
+        if let Some(active) = self.state.pet_mut(actor).active_domain.as_mut() {
+            active.stacks = new_stacks;
+            active.bonus_atk_pm = new_bonus_atk_pm;
+        }
+
+        self.events.barrier(BattleEvent::DomainRuleProgressed {
+            actor,
+            card_id: domain.card_id.clone(),
+            stacks: new_stacks,
+            max_stacks: domain.max_stacks,
+            bonus_atk_pm: new_bonus_atk_pm,
+            gained_stacks,
+        });
+
+        if shield_gain > 0 {
+            let pet = self.state.pet_mut(actor);
+            let before = Resources::read(pet);
+            let mut after = before;
+            let eff_sh = effective_shield_gain(shield_gain, pet);
+            after.add(ResourceKind::Shield, eff_sh);
+            after.write(pet);
+            if pet.shield != before.shield as u32 {
+                self.events.barrier(Resources::delta(actor, before, pet));
+            }
+        }
+
+        // RunicGemBounty fires an elemental follow-up strike while building toward the finisher.
+        if follow_up_pm > 0 && new_stacks < domain.max_stacks && self.playing() {
+            let target = actor.other();
+            let caster = self.state.pet(actor);
+            let raw = power_strike_damage_scaled(
+                caster,
+                self.state.pet(target),
+                20,
+                follow_up_pm,
+                0,
+                self.config,
+            );
+            self.attack(
+                actor,
+                Attack {
+                    kind: PetActionKind::ElementalCast,
+                    element: Some(caster.stats.element),
+                    raw,
+                    vfx_key: &domain.card_id,
+                    hit_stop_tier: HitStopTier::Medium,
+                    combo_index: wave,
+                    extra_armor_pierce_pm: 0,
+                    bypass_shield: false,
+                },
+            );
+            if !self.playing() {
+                return;
+            }
+        }
+
+        // Full Inner-Qi / Bounty / Seal threshold -> Unleash Cataclysmic Finisher!
+        if new_stacks >= domain.max_stacks
+            && self.playing()
+            && let Some(finished_domain) = self.state.pet_mut(actor).active_domain.take()
+        {
+            self.unleash_domain_finisher(actor, finished_domain);
+        }
+    }
+
+    fn unleash_domain_finisher(&mut self, actor: Side, domain: ActiveDomainState) {
+        let target = actor.other();
+        let (total_scale_pm, pierce_pm, finisher_status) = match domain.rule {
+            UltimateRule::InnerQiStance {
+                finisher_atk_pm,
+                finisher_pierce_pm,
+                finisher_status,
+                ..
+            } => (
+                finisher_atk_pm.saturating_add(domain.bonus_atk_pm / 2),
+                finisher_pierce_pm,
+                finisher_status,
+            ),
+            UltimateRule::RunicGemBounty {
+                finisher_atk_pm, ..
+            } => (
+                finisher_atk_pm.saturating_add(domain.bonus_atk_pm / 2),
+                200,
+                None,
+            ),
+            UltimateRule::AstralSeal {
+                base_finisher_atk_pm,
+                finisher_pierce_pm,
+                finisher_status,
+                ..
+            } => (
+                base_finisher_atk_pm.saturating_add(domain.bonus_atk_pm),
+                finisher_pierce_pm,
+                finisher_status,
+            ),
+            _ => return,
+        };
+
+        self.events.barrier(BattleEvent::DomainFinisherUnleashed {
+            actor,
+            target,
+            card_id: domain.card_id.clone(),
+            rule_name: domain.card_name.clone(),
+            stacks_consumed: domain.stacks,
+            total_scale_pm,
+            cinema_style: domain.cinema_style.clone(),
+        });
+
+        let caster = self.state.pet(actor);
+        let raw = power_strike_damage_scaled(
+            caster,
+            self.state.pet(target),
+            90,
+            total_scale_pm,
+            u32::from(domain.stacks) * 18,
+            self.config,
+        );
+        self.attack(
+            actor,
+            Attack {
+                kind: PetActionKind::CardCast,
+                element: Some(caster.stats.element),
+                raw,
+                vfx_key: &domain.card_id,
+                hit_stop_tier: HitStopTier::Heavy,
+                combo_index: 1,
+                extra_armor_pierce_pm: pierce_pm,
+                bypass_shield: false,
+            },
+        );
+        if raw != 0
+            && self.playing()
+            && let Some(status) = finisher_status
+        {
+            self.apply_status(target, status, true);
+        }
     }
 
     fn use_rage_skill(&mut self, actor: Side) -> Result<(), CombatError> {
@@ -448,7 +974,22 @@ impl<'a> Turn<'a> {
             rage_spent: skill.rage_cost,
         });
         self.events.barrier(Resources::delta(actor, before, pet));
-        self.execute_skill_effect(actor, PetActionKind::RageSkill, &skill.id, skill.effect);
+        // Rage is strictly an empowered combat strike/buff — it NEVER mutates or devours the 8x8 board.
+        let modifiers = SkillModifiers {
+            board_impact: None,
+            atk_scale_pm: skill.atk_scale_pm,
+            armor_pierce_pm: skill.armor_pierce_pm,
+            heal_max_hp_pm: skill.heal_max_hp_pm,
+            bypass_shield: skill.bypass_shield.unwrap_or(false),
+        };
+        self.execute_skill_effect(
+            actor,
+            PetActionKind::RageSkill,
+            &skill.id,
+            skill.effect,
+            modifiers,
+            None,
+        );
         Ok(())
     }
 
@@ -465,13 +1006,200 @@ impl<'a> Turn<'a> {
         }
     }
 
+    fn apply_board_impact(
+        &mut self,
+        actor: Side,
+        impact: BoardImpact,
+        is_card_cast: bool,
+        target_cell: Option<u8>,
+    ) -> u32 {
+        let mut rng = SplitMix64(self.state.rng_state);
+        let (anchor_cell, cells) =
+            self.state
+                .board
+                .resolve_impact_cells_targeted(impact, actor, target_cell, &mut rng);
+        self.state.rng_state = rng.0;
+        if cells.is_empty() {
+            return 0;
+        }
+        // Clear any hazards (Frozen, Bomb, CountdownBomb) inside the carved pattern.
+        for &c in &cells {
+            self.state.remove_hazard(c);
+        }
+
+        match impact.mode {
+            BoardPatternMode::Transmute => {
+                let eaten_gems: Vec<GemKind> = cells
+                    .iter()
+                    .filter_map(|&c| self.state.board.gem(c))
+                    .collect();
+                let changes = self.state.board.set_cells(&cells, impact.focus_gem);
+                let bonus_value = u32::from(impact.bonus_per_gem) * changes.len() as u32;
+                self.events.barrier(BattleEvent::BoardPatternResolved {
+                    actor,
+                    shape: impact.shape,
+                    mode: impact.mode,
+                    anchor_cell,
+                    cells,
+                    eaten_gems,
+                    focus_gem: impact.focus_gem,
+                    bonus_value,
+                });
+                if !changes.is_empty() {
+                    self.events
+                        .barrier(BattleEvent::BoardGemsTransformed { actor, changes });
+                    self.cascade(actor);
+                }
+                bonus_value
+            }
+            BoardPatternMode::Devour
+            | BoardPatternMode::DevourFocus
+            | BoardPatternMode::DevourAndSeed
+            | BoardPatternMode::SiphonDevour => {
+                let eaten_gems = self.state.board.clear_cells(&cells);
+                let focus_hits = eaten_gems
+                    .iter()
+                    .filter(|&&g| g == impact.focus_gem)
+                    .count() as u32;
+                let total_eaten = eaten_gems.len() as u32;
+                let bonus_value = match impact.mode {
+                    BoardPatternMode::DevourFocus => {
+                        u32::from(impact.bonus_per_gem) * (total_eaten + focus_hits)
+                    }
+                    _ => u32::from(impact.bonus_per_gem) * total_eaten,
+                };
+                self.events.barrier(BattleEvent::BoardPatternResolved {
+                    actor,
+                    shape: impact.shape,
+                    mode: impact.mode,
+                    anchor_cell,
+                    cells: cells.clone(),
+                    eaten_gems: eaten_gems.clone(),
+                    focus_gem: impact.focus_gem,
+                    bonus_value,
+                });
+
+                // Harvest scaled resources from devoured gems (bounded so cards don't self-infinite).
+                let pet = self.state.pet_mut(actor);
+                let before = Resources::read(pet);
+                let mut current = before;
+                let mut mana_gain = 0u64;
+                let mut rage_gain = 0u64;
+                let mut shield_gain = 0u64;
+                let mut el_gain = 0u64;
+                for &gem in &eaten_gems {
+                    match gem {
+                        GemKind::Shield => {
+                            shield_gain += u64::from(self.config.shield_per_gem) / 2;
+                        }
+                        GemKind::Mana => mana_gain += u64::from(self.config.mana_per_gem) / 2,
+                        GemKind::Rage => rage_gain += u64::from(self.config.rage_per_gem) / 2,
+                        GemKind::Elemental => {
+                            el_gain += u64::from(self.config.elemental_charge_per_gem) / 2;
+                        }
+                        GemKind::Sword => {}
+                    }
+                }
+                if impact.mode == BoardPatternMode::SiphonDevour {
+                    shield_gain += u64::from(bonus_value);
+                }
+                if is_card_cast {
+                    mana_gain = mana_gain.min(12);
+                } else {
+                    rage_gain = 0;
+                }
+                let final_shield = effective_shield_gain(shield_gain, pet);
+                let final_mana = permille(mana_gain, u64::from(pet.stats.mana_efficiency_pm));
+                let final_rage = permille(rage_gain, u64::from(pet.stats.rage_efficiency_pm));
+                let final_el = permille(el_gain, u64::from(pet.stats.mana_efficiency_pm));
+                current.add(ResourceKind::Shield, final_shield);
+                current.add(ResourceKind::Mana, final_mana);
+                current.add(ResourceKind::Rage, final_rage);
+                current.add(ResourceKind::ElementalCharge, final_el);
+                if impact.mode == BoardPatternMode::SiphonDevour && bonus_value > 0 {
+                    let heal = effective_heal(u64::from(bonus_value / 2), pet);
+                    pet.hp = pet.hp.saturating_add(heal).min(pet.stats.max_hp);
+                }
+                current.write(pet);
+                if pet.shield != before.shield as u32
+                    || pet.mana != before.mana as u16
+                    || pet.rage != before.rage as u16
+                    || pet.elemental_charge != before.elemental as u16
+                {
+                    self.events.barrier(Resources::delta(actor, before, pet));
+                }
+
+                // Gravity refill & spawn
+                let mut refill_rng = SplitMix64(self.state.rng_state);
+                let (moves, spawns) = self.state.board.refill(&mut refill_rng);
+                self.state.rng_state = refill_rng.0;
+                self.events
+                    .push(BattleEvent::GemsFell { wave: 1, moves }, false);
+                self.events
+                    .barrier(BattleEvent::GemsSpawned { wave: 1, spawns });
+
+                // Optional seed stamp at pattern core for DevourAndSeed
+                if impact.mode == BoardPatternMode::DevourAndSeed {
+                    let seed_cells: Vec<u8> = cells
+                        .iter()
+                        .copied()
+                        .take(usize::from(impact.count.clamp(1, 5)))
+                        .collect();
+                    let changes = self.state.board.set_cells(&seed_cells, impact.focus_gem);
+                    if !changes.is_empty() {
+                        self.events
+                            .barrier(BattleEvent::BoardGemsTransformed { actor, changes });
+                    }
+                }
+
+                if self.playing() {
+                    self.cascade(actor);
+                }
+                bonus_value
+            }
+        }
+    }
+
     fn execute_skill_effect(
         &mut self,
         actor: Side,
         action_kind: PetActionKind,
         vfx_key: &str,
         effect: LoadoutCardEffect,
+        modifiers: SkillModifiers,
+        target_cell: Option<u8>,
     ) {
+        let board_bonus = if let Some(impact) = modifiers.board_impact {
+            let bonus = self.apply_board_impact(
+                actor,
+                impact,
+                action_kind == PetActionKind::CardCast,
+                target_cell,
+            );
+            if !self.playing() {
+                return;
+            }
+            if impact.mode == BoardPatternMode::SiphonDevour {
+                bonus / 2
+            } else {
+                bonus
+            }
+        } else {
+            0
+        };
+
+        if let Some(heal_pm) = modifiers.heal_max_hp_pm
+            && heal_pm > 0
+        {
+            let pet = self.state.pet_mut(actor);
+            let raw = permille(u64::from(pet.stats.max_hp), u64::from(heal_pm));
+            let heal = effective_heal(raw, pet);
+            pet.hp = pet.hp.saturating_add(heal).min(pet.stats.max_hp);
+        }
+
+        let pierce_pm = modifiers.armor_pierce_pm.unwrap_or(0);
+        let bypass_shield = modifiers.bypass_shield;
+
         match effect {
             LoadoutCardEffect::BoardSurge {
                 base,
@@ -480,12 +1208,14 @@ impl<'a> Turn<'a> {
             } => {
                 let target = actor.other();
                 let caster = self.state.pet(actor);
-                let raw = nova_damage(
+                let raw = nova_damage_scaled(
                     caster,
                     self.state.pet(target),
                     base,
                     per_elemental,
                     gem_count(&self.state.board, GemKind::Elemental),
+                    modifiers.atk_scale_pm.unwrap_or(0),
+                    board_bonus,
                     self.config,
                 );
                 self.attack(
@@ -497,6 +1227,8 @@ impl<'a> Turn<'a> {
                         vfx_key,
                         hit_stop_tier: HitStopTier::Heavy,
                         combo_index: 1,
+                        extra_armor_pierce_pm: pierce_pm,
+                        bypass_shield,
                     },
                 );
                 if raw != 0
@@ -514,7 +1246,9 @@ impl<'a> Turn<'a> {
                 let pet = self.state.pet_mut(actor);
                 let before = Resources::read(pet);
                 let mut after = before;
-                after.add(ResourceKind::Shield, u64::from(shield));
+                let total_shield =
+                    effective_shield_gain(u64::from(shield) + u64::from(board_bonus), pet);
+                after.add(ResourceKind::Shield, total_shield);
                 after.write(pet);
                 self.events.barrier(Resources::delta(actor, before, pet));
             }
@@ -542,7 +1276,14 @@ impl<'a> Turn<'a> {
                 }
                 let target = actor.other();
                 let caster = self.state.pet(actor);
-                let raw = power_strike_damage(caster, self.state.pet(target), base, self.config);
+                let raw = power_strike_damage_scaled(
+                    caster,
+                    self.state.pet(target),
+                    base,
+                    modifiers.atk_scale_pm.unwrap_or(1000),
+                    board_bonus,
+                    self.config,
+                );
                 self.attack(
                     actor,
                     Attack {
@@ -552,6 +1293,8 @@ impl<'a> Turn<'a> {
                         vfx_key,
                         hit_stop_tier: HitStopTier::Heavy,
                         combo_index: 1,
+                        extra_armor_pierce_pm: pierce_pm,
+                        bypass_shield,
                     },
                 );
                 if raw != 0
@@ -618,13 +1361,35 @@ impl<'a> Turn<'a> {
             return;
         };
         match passive.effect {
-            PassiveEffect::TurnStartShield { amount } if amount > 0 => {
+            PassiveEffect::TurnStartShield { amount }
+            | PassiveEffect::BastionReflect {
+                start_shield: amount,
+                ..
+            } if amount > 0 => {
                 let pet = self.state.pet_mut(side);
                 let before = Resources::read(pet);
                 let mut after = before;
-                after.add(ResourceKind::Shield, u64::from(amount));
+                after.add(
+                    ResourceKind::Shield,
+                    effective_shield_gain(u64::from(amount), pet),
+                );
                 after.write(pet);
                 if pet.shield != before.shield as u32 {
+                    self.events.barrier(BattleEvent::PassiveTriggered {
+                        owner: side,
+                        passive_id: passive.id,
+                        passive_name: passive.name,
+                    });
+                    self.events.barrier(Resources::delta(side, before, pet));
+                }
+            }
+            PassiveEffect::ArcaneHarvest { mana_bonus, .. } if mana_bonus > 0 => {
+                let pet = self.state.pet_mut(side);
+                let before = Resources::read(pet);
+                let mut after = before;
+                after.add(ResourceKind::Mana, u64::from(mana_bonus));
+                after.write(pet);
+                if pet.mana != before.mana as u16 {
                     self.events.barrier(BattleEvent::PassiveTriggered {
                         owner: side,
                         passive_id: passive.id,
@@ -664,6 +1429,52 @@ impl<'a> Turn<'a> {
     fn end_turn(&mut self, earns_extra_turn: bool) {
         let side = self.state.active_side;
         self.advance_statuses(side, false);
+        // Advance active Domain Rule duration; AstralSeal detonates when countdown hits 0.
+        if let Some(mut domain) = self.state.pet_mut(side).active_domain.take() {
+            domain.remaining_turns = domain.remaining_turns.saturating_sub(1);
+            if domain.remaining_turns == 0 {
+                if matches!(domain.rule, UltimateRule::AstralSeal { .. }) && self.playing() {
+                    self.unleash_domain_finisher(side, domain);
+                    if !self.playing() {
+                        return;
+                    }
+                }
+            } else {
+                self.state.pet_mut(side).active_domain = Some(domain);
+            }
+        }
+        // Tick CountdownBomb hazards on active player's turn end.
+        if side == Side::Player && !self.state.hazards.is_empty() {
+            let mut exploded_dmg = 0u32;
+            let mut idx = 0;
+            while idx < self.state.hazards.len() {
+                if let TileHazard::CountdownBomb { turns, damage } = &mut self.state.hazards[idx].1
+                {
+                    *turns = turns.saturating_sub(1);
+                    if *turns == 0 {
+                        exploded_dmg = exploded_dmg.saturating_add(*damage);
+                        self.state.hazards.remove(idx);
+                        continue;
+                    }
+                }
+                idx += 1;
+            }
+            if exploded_dmg > 0 {
+                let pet = self.state.pet_mut(side);
+                let (_, hp_dmg) = absorb_damage(pet, exploded_dmg, false);
+                let hp_after = pet.hp;
+                self.events.barrier(BattleEvent::StatusTicked {
+                    target: side,
+                    kind: StatusKind::Burn,
+                    damage: hp_dmg,
+                    target_hp_after: hp_after,
+                });
+                self.check_knockout(side);
+                if !self.playing() {
+                    return;
+                }
+            }
+        }
         let at_turn_limit = self.state.turn_number >= self.config.max_turns_per_match;
         let mut next_side = side.other();
         if !at_turn_limit
@@ -744,15 +1555,20 @@ impl<'a> Turn<'a> {
             }
             StatusKind::ShieldRegen => {
                 let mut after = before;
-                after.add(ResourceKind::Shield, scale(pet.stats.max_shield));
+                let gain = effective_shield_gain(scale(pet.stats.max_shield), pet);
+                after.add(ResourceKind::Shield, gain);
                 after.write(pet);
+            }
+            StatusKind::HpRegen => {
+                let heal = effective_heal(scale(pet.stats.max_hp), pet);
+                pet.hp = pet.hp.saturating_add(heal).min(pet.stats.max_hp);
             }
             _ => unreachable!("only start-of-turn statuses can tick"),
         }
         self.events.barrier(BattleEvent::StatusTicked {
             target: side,
             kind: status.kind,
-            damage: hp_before - pet.hp,
+            damage: hp_before.saturating_sub(pet.hp),
             target_hp_after: pet.hp,
         });
         if pet.shield != before.shield as u32 {
@@ -797,6 +1613,9 @@ pub(crate) fn check_card(
     card: &ResolvedCard<'_>,
 ) -> Result<(), CombatError> {
     let pet = state.pet(state.active_side);
+    if pet.status_pm(StatusKind::Silence) > 0 {
+        return Err(CombatError::Silenced);
+    }
     if pet.cards[index].cooldown_remaining != 0 {
         return Err(CombatError::CardOnCooldown);
     }
@@ -836,6 +1655,8 @@ struct Attack<'a> {
     vfx_key: &'a str,
     hit_stop_tier: HitStopTier,
     combo_index: u8,
+    extra_armor_pierce_pm: u16,
+    bypass_shield: bool,
 }
 
 #[derive(Clone, Copy)]

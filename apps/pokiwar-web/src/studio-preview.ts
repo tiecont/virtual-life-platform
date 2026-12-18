@@ -9,7 +9,15 @@ import { CombatAudio } from './scene/audio'
 import { CardCutIn } from './ui/card-cutin'
 import { AssetManifestResolver } from './assets/manifest-resolver'
 import { Cues } from './scene/cues'
-import { buildCatalogMatchConfig, getPet, CATALOG_CARDS_BY_ID, CATALOG_RAGE_SKILLS_BY_ID } from './combat/catalog'
+import {
+  buildCatalogMatchConfig,
+  getPet,
+  isPetRank,
+  isSPlusRank,
+  CATALOG_CARDS_BY_ID,
+  CATALOG_RAGE_SKILLS_BY_ID,
+  type PetRank,
+} from './combat/catalog'
 import { WasmCombatAdapter } from './combat/adapter'
 import { BattleDirector } from './combat/director'
 import { playback } from './combat/timing'
@@ -77,7 +85,9 @@ let shown = '',
 interface Preview {
   type: 'pokiwar-preview'
   id: string
+  opponent?: string
   action: 'idle' | 'board' | EventOf<'pet_action_started'>['action_kind']
+  rankFeelPreview?: PetRank | null
   profile: StudioConfig['profiles'][string]
   timing: StudioConfig['timing']
   board: string
@@ -126,7 +136,13 @@ function rigInfo() {
         clips: Object.fromEntries(
           Object.entries(data.clips).map(([name, clip]) => [
             name,
-            { frames: clip.frames.length, wind: clip.wind, contact: clip.contact },
+            {
+              frames: clip.frames.length,
+              wind: clip.wind,
+              release: clip.release,
+              contact: clip.contact,
+              kind: clip.kind,
+            },
           ]),
         ),
       }
@@ -156,18 +172,22 @@ function simulate(config: string, action: Action, seed: number) {
   }
   throw Error('Không có nước đi phù hợp. Hãy đổi seed.')
 }
-async function play({ id, profile, timing, action, board, catalog, frames, seed }: Preview) {
+async function play({ id, opponent, profile, timing, action, rankFeelPreview, board, catalog, frames, seed }: Preview) {
   const pet = getPet(id)
+  const activeTarget = opponent ? getPet(opponent) : target
+  const previewRank: PetRank | null = rankFeelPreview && isPetRank(rankFeelPreview) ? rankFeelPreview : null
+  cues.setRankFeelPreview(previewRank)
   studio.profiles[id] = profile
   studio.timing = timing
   studio.frames = frames
   const resetBoard = !shown || studio.board !== board
   studio.board = board
+  const opponentChanged = shown !== '' && arena.rigs.opponent.spec.id !== activeTarget.id
   if (!shown) {
     // Match the backing buffer to the displayed (object-fit: contain) area,
     // including when the operator expands the preview after opening it.
     const scale = () => Math.min(2, Math.max(0.55, devicePixelRatio * Math.min(root.clientWidth / W, root.clientHeight / H)))
-    await arena.open(root, () => studio.timing.pet_idle, { player: pet, opponent: target }, 'default', scale())
+    await arena.open(root, () => studio.timing.pet_idle, { player: pet, opponent: activeTarget }, 'default', scale())
     const fit = () => {
       const next = scale()
       if (arena.app.renderer.resolution !== next) arena.app.renderer.resize(W, H, next)
@@ -175,17 +195,42 @@ async function play({ id, profile, timing, action, board, catalog, frames, seed 
     }
     fit()
     new ResizeObserver(fit).observe(root)
-  } else if (arena.rigs.opponent.state === 'faint' || arena.rigs.player.state === 'faint') {
-    await arena.setPets(pet, target)
-  } else if (shown !== id + ':' + board) {
+  } else if (opponentChanged || arena.rigs.opponent.state === 'faint' || arena.rigs.player.state === 'faint') {
+    await arena.setPets(pet, activeTarget)
+    arena.rigs.opponent.fixedIdleRate = studio.profiles[activeTarget.id]?.idle ?? 1
+  } else if (shown !== id + ':' + activeTarget.id + ':' + board) {
     await arena.setPreviewPet(pet, resetBoard)
   } else await arena.preloadEffects(id)
-  shown = id + ':' + board
+  arena.rigs.player.spec.effectiveRank = previewRank ?? pet.rank
+  shown = id + ':' + activeTarget.id + ':' + board
   root.dataset.pet = id
   root.dataset.target = arena.rigs.opponent.spec.id
   reset()
-  if (action === 'idle' && !resetBoard) return
-  const config = buildCatalogMatchConfig(id, target.id, catalog)
+  if (action === 'idle' && !resetBoard && !opponentChanged) return
+  let config = buildCatalogMatchConfig(id, activeTarget.id, catalog)
+  // Non-destructive Rank Feel preview: allow previewing S..Ancient Ultimate VFX on Sub-S Pets in Studio only!
+  if (action === 'card_cast' && previewRank && isSPlusRank(previewRank)) {
+    const parsed = JSON.parse(config) as { side_ultimate_cards?: [Record<string, unknown> | null, Record<string, unknown> | null] }
+    if (!parsed.side_ultimate_cards?.[0]) {
+      const previewCard = {
+        id: 'studio_rank_preview_ult',
+        owner_pet_id: id,
+        name: `${pet.name} · Preview ${previewRank.toUpperCase()}`,
+        cost: { mana: 40, rage: 0, elemental_charge: 0 },
+        cooldown: 3,
+        ends_turn: true,
+        effect: {
+          type: 'power_strike',
+          base: 185,
+          self_status: null,
+          target_status: null,
+        },
+        atk_scale_pm: 1650,
+      }
+      parsed.side_ultimate_cards = [previewCard, parsed.side_ultimate_cards?.[1] ?? null]
+      config = JSON.stringify(parsed)
+    }
+  }
   let before: ViewState
   let result: Resolution
   if (action === 'idle' || action === 'board') {

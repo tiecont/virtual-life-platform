@@ -24,8 +24,8 @@ const canonicalPaths = [
   [process.env.RUSTUP_HOME ?? join(homedir(), '.rustup'), '/rustup'],
 ]
 const rustFlags = canonicalPaths.flatMap(([local, canonical]) => ['--remap-path-prefix', `${local}=${canonical}`])
-execFileSync('cargo', ['build', '--locked', '--release', '--target', 'wasm32-unknown-unknown',
+execFileSync('cargo', ['build', '--locked', '--profile', 'wasm-release', '--target', 'wasm32-unknown-unknown',
   '--target-dir', target, '-p', 'pokiwar-combat-wasm'], { cwd: root, stdio: 'inherit', env: { ...process.env, CARGO_ENCODED_RUSTFLAGS: rustFlags.join('\x1f') } })
 mkdirSync(out, { recursive: true })
 execFileSync(bindgen, ['--target', 'web', '--out-dir', out, '--out-name', 'pokiwar',
-  join(target, 'wasm32-unknown-unknown', 'release', 'pokiwar_combat_wasm.wasm')], { stdio: 'inherit' })
+  join(target, 'wasm32-unknown-unknown', 'wasm-release', 'pokiwar_combat_wasm.wasm')], { stdio: 'inherit' })

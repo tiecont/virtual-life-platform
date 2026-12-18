@@ -6,7 +6,33 @@ import type { PvpMode, TeamBattleView } from '../pvp/perspective'
 
 export type ScreenMode = 'auth' | 'hub' | 'battle'
 export type BackendMode = 'server' | 'local'
-export type BattleKind = 'pve' | 'pvp' | 'world_boss' | 'sandbox' | 'replay'
+export type BattleKind = 'pve' | 'pvp' | 'world_boss' | 'tower' | 'coop' | 'sandbox' | 'replay'
+
+export interface ActiveTowerMatch {
+  matchId: string | null
+  towerId: string
+  floor: number
+  playerPetId: string
+  seed: bigint
+  backend: BackendMode
+  recorded: boolean
+}
+
+export interface ActiveCoopMatch {
+  matchId: string
+  roomId: string
+  bossName: string
+  playerPetId: string
+  seed: bigint
+  recorded: boolean
+}
+
+export interface MaterialReturnContext {
+  petId: string
+  petName: string
+  resourceLabel: string
+  petSubTab: 'overview' | 'level' | 'evolve' | 'cards' | 'runes' | 'squad'
+}
 
 export interface ActiveWorldBossMatch {
   matchId: string
@@ -49,6 +75,9 @@ export interface AppState {
   activePveMatch: ActivePveMatch | null
   activePvpMatch: ActivePvpMatch | null
   activeWorldBossMatch: ActiveWorldBossMatch | null
+  activeTowerMatch: ActiveTowerMatch | null
+  activeCoopMatch: ActiveCoopMatch | null
+  materialReturnContext: MaterialReturnContext | null
   activeReplayMatchId: string | null
   lastCompletedMatchId: string | null
   pvpAnimChain: Promise<void>
@@ -73,6 +102,9 @@ export function createInitialAppState(): AppState {
     activePveMatch: null,
     activePvpMatch: null,
     activeWorldBossMatch: null,
+    activeTowerMatch: null,
+    activeCoopMatch: null,
+    materialReturnContext: null,
     activeReplayMatchId: null,
     lastCompletedMatchId: null,
     pvpAnimChain: Promise.resolve(),

@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "water_pelagios_01",
+    "name": "Wavelet",
+    "element": "water",
+    "tier": "C",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "C",
+      "material": "pure_energy",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "ethereal_dreamy",
+      "has_wings": false,
+      "seed": "Cho Pet này ở Dạng 1 chibi chiến đấu Pokiwar, nhỏ đáng yêu, đầu lớn thân gọn, lơ lửng lao tới, vây tai xòe thủ thế, mắt tập trung, một giọt nước phép bay sát bên. Giữ tinh linh nước đầu lớn xanh ngọc, mắt lam, hai vây ta",
+      "rank": "C",
+      "form": 1
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Wavelet từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_pelagios_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1040,
+      "atk": 51,
+      "def": 33,
+      "speed": 94,
+      "max_shield": 364,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "C",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_pelagios_01/concept_raw.jpg",
+      "sha256": "5907ce53bf2cd7a2c4f409628f0107d8368e8e6a78652d573005e00a59a5423c",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_pelagios_01/core_body_raw.png",
+      "sha256": "1ba163c8b44e1dce37d15522bd06cf5da4033a5440ccde4d42a8df4f2ca55fc8",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_pelagios_01/rig/02bf58395af57a93835948a3b92902c0e7920ab455e688fc858205566ea0c233/pet-rig.json",
+        "sha256": "02bf58395af57a93835948a3b92902c0e7920ab455e688fc858205566ea0c233"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_pelagios_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_pelagios_01/rig/db407e86b73a7d915f8c3f987d6398679c4947d211f42c74ddbe645c39e1229b/parts/tail.png",
+          "sha256": "db407e86b73a7d915f8c3f987d6398679c4947d211f42c74ddbe645c39e1229b"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_pelagios_01/rig/a10c5548bc784fb6f13b31fcba273dd80bd5f55c340e68a5f9bbd9d715272879/parts/body.png",
+          "sha256": "a10c5548bc784fb6f13b31fcba273dd80bd5f55c340e68a5f9bbd9d715272879"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_pelagios_01/rig/990da98cf3edde93fd5d840cd82ce6d16cd192570b42df5f0aa6e62b38c90b4e/parts/head.png",
+          "sha256": "990da98cf3edde93fd5d840cd82ce6d16cd192570b42df5f0aa6e62b38c90b4e"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_pelagios_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_pelagios_01/rig/5d2a981a92a186041011384d070d86ca68651645a4ea96dac1b82d00f4259589/parts/front_fx.png",
+          "sha256": "5d2a981a92a186041011384d070d86ca68651645a4ea96dac1b82d00f4259589"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_water_pelagios_01_ripple_jet"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_pelagios_01_ripple_jet",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#A5F3FC",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "pelagios_rage_01",
+      "name": "Thanh Ba Thủy Cầu · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "C",
+      "card_art": {
+        "r2_key": "intake/pet/water_pelagios_01/card_art_raw.png",
+        "sha256": "5d3df4b0005a5324e69140a9a75ba0992e61c1bd394e780e41f44cfc33ba0350",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Wavelet đẩy quả cầu nước phép nổ tung thành sóng vòng ngang bàn cờ, thu gom ngọc Mana và gia tăng sức mạnh phép Thủy.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_water_pelagios_01_ripple_jet",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_pelagios_01_ripple_jet",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-a1e9b52a",
+    "last_published_r2_prefix": "bundles/pet/water_pelagios_01/v1.0.0-a1e9b52a/",
+    "last_published_at": "2026-12-17T09:11:39.297Z"
+  }
+}

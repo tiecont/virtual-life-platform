@@ -1,0 +1,209 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_astralpegasus_03",
+    "name": "Astralpegasus",
+    "element": "metal",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "A",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "regal_mystic",
+      "has_wings": true,
+      "seed": "Cho kỳ lân này lên Dạng 3 nhé. Dáng bay nhanh ngang sang phải, hạ đầu dẫn sừng, hai chân trước vươn dài, hai chân sau duỗi về sau. Một cặp cánh lông vũ trắng lớn xòe cao và rộng. Mũ giáp vương miện vàng trắng khảm ngọc đ",
+      "rank": "A",
+      "form": 3
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Astralpegasus từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1746,
+      "atk": 90,
+      "def": 58,
+      "speed": 121,
+      "max_shield": 621,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "flyer",
+    "rank": "A",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_astralpegasus_03/concept_raw.jpg",
+      "sha256": "a50ab9886d17cd852a80106eb2810806e664260584fdcd3954b621fe10e98226",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_astralpegasus_03/core_body_raw.png",
+      "sha256": "106d2c0d9ca5d4f7f4c5f417d623d2ed20253195bbe331945951f0293a45f526",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_astralpegasus_03/rig/da9a1da8eb82dde5f2f97986a985f4f70a10cfc754eec26869fff4a9ac67ab08/pet-rig.json",
+        "sha256": "da9a1da8eb82dde5f2f97986a985f4f70a10cfc754eec26869fff4a9ac67ab08"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_astralpegasus_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_astralpegasus_03/rig/48a56e56f92726c16e9420cd2e49f4fcf234066de0fbc9fa28c05d55f397446e/parts/tail.png",
+          "sha256": "48a56e56f92726c16e9420cd2e49f4fcf234066de0fbc9fa28c05d55f397446e"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_astralpegasus_03/rig/d2418ef8e718325dc2880c687411320608bf5c3b73f11816eac1dd95de69916e/parts/body.png",
+          "sha256": "d2418ef8e718325dc2880c687411320608bf5c3b73f11816eac1dd95de69916e"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_astralpegasus_03/rig/b9fc1f61cc19671294ce05e51f4ceead7228fee837f542afba180b144d8d7d96/parts/head.png",
+          "sha256": "b9fc1f61cc19671294ce05e51f4ceead7228fee837f542afba180b144d8d7d96"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_astralpegasus_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_astralpegasus_03/rig/0c58d1348de23638590697f92b1ac34c1f32b7b6a06024917b35d8fd9d8952f5/parts/front_fx.png",
+          "sha256": "0c58d1348de23638590697f92b1ac34c1f32b7b6a06024917b35d8fd9d8952f5"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/metal_astralpegasus_03/rig/02a3bf9004e437921358659e33af979e63fe1a53bb674965356a2120b57a4bb7/parts/wing_l.png",
+          "sha256": "02a3bf9004e437921358659e33af979e63fe1a53bb674965356a2120b57a4bb7"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/metal_astralpegasus_03/rig/cf331a151ac8f2dc8401751983a4cd4ee56401f32d54d1a05cc7cd1f79f2d2fe/parts/wing_r.png",
+          "sha256": "cf331a151ac8f2dc8401751983a4cd4ee56401f32d54d1a05cc7cd1f79f2d2fe"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_astralpegasus_03_pegasus_meteor"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_astralpegasus_03_pegasus_meteor",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FB7185",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "astralpegasus_rage_03",
+      "name": "Thiên Mã Lưu Quang",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/metal_astralpegasus_03/card_art_raw.png",
+        "sha256": "ef498a99a375a1a750bea2c85b33c093c03b9fdc6fdb7e8ab33ff7985bee3974",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Phi thân hạ sừng lăng kính rải mưa lưu tinh khắp bàn cờ, chuyển hóa ngọc thành Mana và tăng tốc thiên mã.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_astralpegasus_03_pegasus_meteor",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_astralpegasus_03_pegasus_meteor",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_astralpegasus_03_pegasus_meteor",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-7a1eda1f",
+    "last_published_r2_prefix": "bundles/pet/metal_astralpegasus_03/v1.0.0-7a1eda1f/",
+    "last_published_at": "2026-12-17T09:10:16.314Z"
+  }
+}

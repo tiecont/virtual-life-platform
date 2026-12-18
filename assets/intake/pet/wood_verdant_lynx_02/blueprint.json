@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_verdant_lynx_02",
     "name": "Shinryoku",
     "element": "wood",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_2",
+      "tier": "A",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Võ sĩ linh miêu rừng xanh đứng hai chân thế quyền, lông trắng giáp vai lá xanh xòe lưng, hai cánh tay bọc băng giáp vàng cam, mắt xanh lam sắc bén, đuôi lá xòe dày."
+      "seed": "Võ sĩ linh miêu rừng xanh đứng hai chân thế quyền, lông trắng giáp vai lá xanh xòe lưng, hai cánh tay bọc băng giáp vàng cam, mắt xanh lam sắc bén, đuôi lá xòe dày.",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.92,
@@ -33,18 +35,21 @@
     },
     "evolution": {
       "next_pet_id": "wood_verdant_lynx_03",
-      "min_level": 35,
-      "stone_cost": 50
+      "min_level": 20,
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1440,
-      "atk": 73,
-      "def": 41,
-      "speed": 113,
-      "max_shield": 480,
+      "hp": 1542,
+      "atk": 78,
+      "def": 51,
+      "speed": 111,
+      "max_shield": 541,
       "crit_rate": 0.16
-    }
+    },
+    "rank": "A",
+    "form": 2,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +143,10 @@
   },
   "skill_cards": [
     {
-      "id": "shinryoku_thorn_flurry",
-      "name": "Kinh Cức Loạn Quyền",
-      "type": "active_card",
-      "rarity": "S",
+      "id": "verdant_lynx_rage_02",
+      "name": "Lâm Phong Hoán Ngọc",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/wood_verdant_lynx_02/cards/shinryoku_thorn_flurry_art.png",
         "sha256": "b935f1f6df9dea13306a092667089e51e48a0e4e46c34866175a3edb422f4e81",
@@ -153,7 +158,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Thẻ Ultimate của Shinryoku: tung liên hoàn kinh cức quyền và gây Trúng Độc 32‰ trong 2 lượt.",
+      "description": "Tung quyền quét ngang hàng bàn cờ cuốn bay ngọc Kiếm, tăng tốc độ ra đòn và khuếch đại sát thương độc.",
       "execution_sequence": [
         {
           "step": 1,

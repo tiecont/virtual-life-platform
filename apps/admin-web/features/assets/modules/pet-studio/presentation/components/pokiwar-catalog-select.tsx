@@ -27,9 +27,9 @@ export default function PokiwarCatalogSelect({ pets, selected, disabled, onSelec
       </select>
       {selected?.ultimate && (
         <span>
-          <strong>{selected.name} · Tuyệt kỹ riêng · {selected.ultimate.name}</strong>
+          <strong>{selected.name} · Tuyệt kỹ Ultimate · {selected.ultimate.name}</strong>
           <br />{selected.ultimate.description}
-          <br />{selected.ultimate.ends_turn ? 'Kết thúc lượt' : 'Giữ lượt'} · Hình thái cố định
+          <br />{selected.ultimate.ends_turn ? 'Kết thúc lượt' : 'Giữ lượt'} · Bậc {selected.rank} · Dạng {selected.form} (3 dạng tiến hóa)
         </span>
       )}
     </label>

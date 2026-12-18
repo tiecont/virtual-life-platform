@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "wood_verdant_lynx_01",
     "name": "Konoha",
     "element": "wood",
-    "tier": "common_1",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "wood",
-      "tier": "common_1",
+      "tier": "A",
       "material": "organic",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "low_predator_coil",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Tiểu linh miêu lá xanh lông trắng bốn chân nhỏ, tai dài nhọn chóp vàng cam, mào lá xanh lục nhiều tầng trên trán, đôi mắt xanh sapphire to tròn long lanh, đuôi mầm lá kép."
+      "seed": "Tiểu linh miêu lá xanh lông trắng bốn chân nhỏ, tai dài nhọn chóp vàng cam, mào lá xanh lục nhiều tầng trên trán, đôi mắt xanh sapphire to tròn long lanh, đuôi mầm lá kép.",
+      "rank": "A",
+      "form": 1
     },
     "attack_style": "melee",
     "scale_ratio": 0.78,
@@ -32,18 +34,21 @@
     },
     "evolution": {
       "next_pet_id": "wood_verdant_lynx_02",
-      "min_level": 15,
+      "min_level": 10,
       "stone_cost": 25
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1190,
-      "atk": 61,
-      "def": 34,
-      "speed": 106,
-      "max_shield": 405,
+      "hp": 1316,
+      "atk": 65,
+      "def": 44,
+      "speed": 103,
+      "max_shield": 474,
       "crit_rate": 0.14
-    }
+    },
+    "rank": "A",
+    "form": 1,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -135,8 +140,8 @@
     {
       "id": "konoha_rage_01",
       "name": "Phi Diệp Đột Kích",
-      "type": "active_card",
-      "rarity": "common_1",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/wood_verdant_lynx_01/cards/konoha_rage_01_art.png",
         "sha256": "4ace7a2414f06fc7d29c882077bcf51e16fa61bb611d746587a73970c1364932",
@@ -147,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Tiêu 100 Nộ phóng phi diệp sắc bén gây Trúng Độc 26‰ trong 2 lượt.",
+      "description": "Tiêu 100 Nộ phóng loạt phi diệp hình chữ V cắt qua bàn cờ, gom ngọc Ngũ Hành và gây Trúng Độc.",
       "execution_sequence": [
         {
           "step": 1,

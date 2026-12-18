@@ -74,7 +74,7 @@ impl PvpManager {
         &self,
         player_id: &str,
         display_name: &str,
-        tx: mpsc::UnboundedSender<ServerWsMessage>,
+        tx: mpsc::Sender<ServerWsMessage>,
     ) -> Uuid {
         let conn_id = Uuid::new_v4();
         let mut resume_payload: Option<(ServerWsMessage, Option<(String, ServerWsMessage)>)> = None;
@@ -122,14 +122,14 @@ impl PvpManager {
             }
         }
 
-        let _ = tx.send(ServerWsMessage::Connected {
+        let _ = tx.try_send(ServerWsMessage::Connected {
             player_id: player_id.to_string(),
             display_name: display_name.to_string(),
             active_match_id,
         });
 
         if let Some((resume_msg, opp_notify)) = resume_payload {
-            let _ = tx.send(resume_msg);
+            let _ = tx.try_send(resume_msg);
             if let Some((opp_id, opp_msg)) = opp_notify {
                 self.send_to_player(&opp_id, opp_msg).await;
             }
@@ -879,7 +879,7 @@ impl PvpManager {
                 .map(|entry| entry.tx.clone())
         };
         if let Some(tx) = tx {
-            let _ = tx.send(msg);
+            let _ = tx.try_send(msg);
         }
     }
 

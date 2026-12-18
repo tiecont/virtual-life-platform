@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "wood_sylvamane_01",
+    "name": "Seedling",
+    "element": "wood",
+    "tier": "D",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "D",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Vẽ sprite chiến đấu anime 2D thời game Flash Pokiwar. Ưu tiên hình bóng và nét bút. Viền ngoài đậm theo màu địa phương, nét trong thanh gọn vuốt nhọn. Mỗi vùng màu lớn dùng màu nền và một mảng bóng cel cắt cạnh dứt khoát",
+      "rank": "D",
+      "form": 1
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Seedling từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "wood_sylvamane_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 942,
+      "atk": 46,
+      "def": 29,
+      "speed": 91,
+      "max_shield": 325,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "D",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_sylvamane_01/concept_raw.jpg",
+      "sha256": "02eb641e76186892d4ab72c94d7dcae80ae96988858fdd1eb58a968c77e96c02",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_sylvamane_01/core_body_raw.png",
+      "sha256": "f99f09493940036e47dfd41763097deee72bcb4c22b47df24b23f5a70762462e",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_sylvamane_01/rig/70765411bcf215e3ad154819f232c2102bd20ac40a41bc2d8ce36d1889fd3168/pet-rig.json",
+        "sha256": "70765411bcf215e3ad154819f232c2102bd20ac40a41bc2d8ce36d1889fd3168"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_sylvamane_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_sylvamane_01/rig/228df9109cb68f1bc1635e53d57fe5fdf0f3844ecbfc4a98c668936c8208e1a9/parts/tail.png",
+          "sha256": "228df9109cb68f1bc1635e53d57fe5fdf0f3844ecbfc4a98c668936c8208e1a9"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_sylvamane_01/rig/065aa05163c05658635465e5dc7e0ca726d6bb08ebfdd2889d5f8a57ff7c6fbf/parts/body.png",
+          "sha256": "065aa05163c05658635465e5dc7e0ca726d6bb08ebfdd2889d5f8a57ff7c6fbf"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_sylvamane_01/rig/3a509929b0ac03c359c5ea43fb3b5166a97d39b184be076c474cde68296e3c93/parts/head.png",
+          "sha256": "3a509929b0ac03c359c5ea43fb3b5166a97d39b184be076c474cde68296e3c93"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_sylvamane_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_sylvamane_01/rig/a59d217375f1baf940e3e4800aaa1e9ff2b323f112a2d95318f968cedb8ecbee/parts/front_fx.png",
+          "sha256": "a59d217375f1baf940e3e4800aaa1e9ff2b323f112a2d95318f968cedb8ecbee"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_wood_sylvamane_01_seed_flutter"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_sylvamane_01_seed_flutter",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#BEF264",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "sylvamane_rage_01",
+      "name": "Phiến Lá Xoáy Gió · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "D",
+      "card_art": {
+        "r2_key": "intake/pet/wood_sylvamane_01/card_art_raw.png",
+        "sha256": "9e419282b5012b529e19ad958569fe7280156fc20eb0912f122918fd33bfca74",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Seedling xoay tròn phóng chùm lá sắc cắt chéo bàn cờ, thu gom ngọc Hệ Mộc và gia tăng Công.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_wood_sylvamane_01_seed_flutter",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_sylvamane_01_seed_flutter",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-18de0901",
+    "last_published_r2_prefix": "bundles/pet/wood_sylvamane_01/v1.0.0-18de0901/",
+    "last_published_at": "2026-12-17T09:12:29.997Z"
+  }
+}

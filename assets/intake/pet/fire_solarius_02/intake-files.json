@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/fire_solarius_02/concept_raw.png",
+    "sha256": "6d12cbf1291a144612281cc6a09dcf4af571f87044e28f3d1abe9c00895f8240",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/fire_solarius_02/core_body_raw.png",
+    "sha256": "6efd531d4bc3cab2459584976198ff5d367ab9a7258d506f9e6d0aaf060c8791",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/fire_solarius_02/card_art_raw.png",
+    "sha256": "2397bec0a40062044efa005aee53e8c075d33dbadfb5984558a6bf05b180ca32",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "water_fubukirex_03",
     "name": "Fubukirex",
     "element": "water",
-    "tier": "common_3",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "common_3",
+      "tier": "A",
       "material": "crystalline",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "heavy_mantle",
       "vibe": "ancient_divine",
       "has_wings": false,
-      "seed": "Cự thú băng giá sừng sững phủ dải tinh thể lam bích vĩnh cửu cùng hàn phong bão tuyết gầm vang."
+      "seed": "Cự thú băng giá sừng sững phủ dải tinh thể lam bích vĩnh cửu cùng hàn phong bão tuyết gầm vang.",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1.05,
@@ -34,13 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1735,
-      "atk": 87,
-      "def": 51,
-      "speed": 114,
-      "max_shield": 565,
+      "hp": 1722,
+      "atk": 90,
+      "def": 57,
+      "speed": 121,
+      "max_shield": 603,
       "crit_rate": 0.18
-    }
+    },
+    "rank": "A",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "fubukirex_blizzard_fang",
-      "name": "Bão Tuyết Tuyệt Đỉnh",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "frost_fang_rage_03",
+      "name": "Băng Vực Khải Hoàn",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/water_fubukirex_03/cards/fubukirex_blizzard_fang_art.png",
         "sha256": "d5cf4421360247be15b4eb9f1fcf38eed6edd784d272dab5a8ff3104c3fb99fd",
@@ -149,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Fubukirex: Bão Tuyết Tuyệt Đỉnh.",
+      "description": "Gầm vang xé toạc chữ thập băng giá trên bàn cờ, gom ngọc Kiếm và nghiền nát lớp phòng thủ địch.",
       "execution_sequence": [
         {
           "step": 1,

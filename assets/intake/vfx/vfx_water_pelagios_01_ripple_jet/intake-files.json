@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_pelagios_01_ripple_jet/primary.png",
+    "sha256": "e2e14a48820873c66ad58063e19ce0757585a8a33239432ed396ba835d850faa",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_pelagios_01_ripple_jet/impact.png",
+    "sha256": "a8dbb1a9e2dcde90d483bc70017d7680094e00a3c1b6f836847cce6193b3cb7f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_pelagios_01_ripple_jet/board_rune.png",
+    "sha256": "966e238d2481fb999002064e496d5b890efea9a7d909fd120d58829947d6274d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -5,9 +5,15 @@ export function apply_action_json(state_json: string, config_json: string | null
 
 export function choose_ai_action_json(state_json: string, config_json?: string | null): string;
 
+export function preview_board_impact_json(state_json: string, impact_json: string, actor_side: string): string;
+
 export function progression_build_pve_match_json(catalog_json: string, profile_json: string, stage_id: string, player_pet_id: string): string;
 
 export function progression_claim_quest_json(catalog_json: string, profile_json: string, quest_id: string, now_epoch_secs: number): string;
+
+export function progression_commercial_mutate_json(catalog_json: string, profile_json: string, action_json: string, seed: bigint, now_epoch_secs: number): string;
+
+export function progression_commercial_query_json(catalog_json: string, profile_json: string, query_json: string, now_epoch_secs: number): string;
 
 export function progression_craft_card_json(catalog_json: string, profile_json: string, card_id: string): string;
 
@@ -45,29 +51,33 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
-    readonly apply_action_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
-    readonly choose_ai_action_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
-    readonly progression_build_pve_match_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number, number];
-    readonly progression_claim_quest_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
-    readonly progression_craft_card_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
-    readonly progression_equip_card_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number, number];
-    readonly progression_evolve_pet_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
-    readonly progression_level_up_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
-    readonly progression_list_quests_json: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
-    readonly progression_merge_blueprints_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
-    readonly progression_new_starter_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
-    readonly progression_open_orb_json: (a: number, b: number, c: number, d: number, e: number, f: bigint) => [number, number, number, number];
-    readonly progression_record_victory_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number, number];
-    readonly progression_unequip_card_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
-    readonly progression_update_squads_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
-    readonly progression_upgrade_card_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
-    readonly rehearse_json: (a: bigint, b: number, c: number, d: number, e: number) => [number, number, number, number];
-    readonly start_match_json: (a: bigint, b: number, c: number) => [number, number, number, number];
+    readonly apply_action_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+    readonly choose_ai_action_json: (a: number, b: number, c: number, d: number, e: number) => void;
+    readonly preview_board_impact_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+    readonly progression_build_pve_match_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
+    readonly progression_claim_quest_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
+    readonly progression_commercial_mutate_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: bigint, i: number) => void;
+    readonly progression_commercial_query_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
+    readonly progression_craft_card_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+    readonly progression_equip_card_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
+    readonly progression_evolve_pet_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+    readonly progression_level_up_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+    readonly progression_list_quests_json: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+    readonly progression_merge_blueprints_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+    readonly progression_new_starter_json: (a: number, b: number, c: number, d: number, e: number) => void;
+    readonly progression_open_orb_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: bigint) => void;
+    readonly progression_record_victory_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
+    readonly progression_unequip_card_json: (a: number, b: number, c: number, d: number, e: number) => void;
+    readonly progression_update_squads_json: (a: number, b: number, c: number, d: number, e: number) => void;
+    readonly progression_upgrade_card_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+    readonly rehearse_json: (a: number, b: bigint, c: number, d: number, e: number, f: number) => void;
+    readonly start_match_json: (a: number, b: bigint, c: number, d: number) => void;
     readonly __wbindgen_externrefs: WebAssembly.Table;
-    readonly __wbindgen_malloc: (a: number, b: number) => number;
-    readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
-    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
-    readonly __externref_table_dealloc: (a: number) => void;
+    readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
+    readonly __wbindgen_export: (a: number, b: number) => number;
+    readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_export3: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_export4: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }
 

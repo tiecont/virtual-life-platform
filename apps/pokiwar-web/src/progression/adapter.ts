@@ -21,11 +21,23 @@ import {
   ELEMENT_LABELS,
   getCatalogBundleJson,
   getPet,
+  scaleEvolutionRecipeForRank,
   type CatalogEvolutionRecipe,
   type CatalogPet,
   type CatalogStage,
+  type PetForm,
+  type PetRank,
 } from '../combat/catalog'
 import type { Element } from '../combat/wire'
+import type {
+  BannerPityState,
+  OwnedRune,
+  PullHistoryEntry,
+  SanctuaryState,
+  TowerProgressState,
+} from './commercial-types'
+
+export * from './commercial-types'
 
 export interface ElementStoneInventory {
   metal: number
@@ -46,6 +58,8 @@ export interface OwnedPet {
   level: number
   exp: number
   equipped_card_id?: string | null
+  star_rank?: number
+  equipped_runes?: Record<string, string>
 }
 
 export interface OwnedCard {
@@ -80,6 +94,19 @@ export interface PlayerProfile {
   stage_progress: Record<string, StageProgress>
   active_pet_id: string | null
   orb_rolls_count: number
+  exp_books?: number
+  astral_tickets?: number
+  arena_medals?: number
+  tower_emblems?: number
+  friendship_points?: number
+  universal_shards_s?: number
+  universal_shards_mega?: number
+  runes?: Record<string, OwnedRune>
+  banner_pity?: Record<string, BannerPityState>
+  pull_history?: PullHistoryEntry[]
+  shop_purchases?: Record<string, number>
+  tower_progress?: TowerProgressState
+  sanctuary?: SanctuaryState
 }
 
 export type PetGrantOutcome =
@@ -117,8 +144,9 @@ export interface LevelUpOutcome {
 export interface EvolutionOutcome {
   from_pet_id: string
   to_pet_id: string
-  from_tier: 'basic' | 's' | 'mega'
-  to_tier: 'basic' | 's' | 'mega'
+  rank: PetRank
+  from_form: PetForm
+  to_form: PetForm
   level_preserved: number
   element_stones_spent: number
   spirit_essence_spent: number
@@ -402,6 +430,35 @@ export class WasmProgressionAdapter {
       outcome: unknown
     }
   }
+
+  async commercialQuery<T>(
+    profile: PlayerProfile,
+    query: Record<string, unknown>,
+    nowEpochSecs = Math.floor(Date.now() / 1000),
+  ): Promise<T> {
+    await this.#ready
+    const fn = Reflect.get(pokiwarWasm, 'progression_commercial_query_json') as
+      | ((cat: string, prof: string, q: string, now: number) => string)
+      | undefined
+    if (typeof fn !== 'function') throw new Error('WASM commercial query unavailable')
+    return JSON.parse(fn(getCatalogBundleJson(), JSON.stringify(profile), JSON.stringify(query), nowEpochSecs)) as T
+  }
+
+  async commercialMutate<T>(
+    profile: PlayerProfile,
+    action: Record<string, unknown>,
+    seed = BigInt(Date.now()),
+    nowEpochSecs = Math.floor(Date.now() / 1000),
+  ): Promise<ProgressionMutation<T>> {
+    await this.#ready
+    const fn = Reflect.get(pokiwarWasm, 'progression_commercial_mutate_json') as
+      | ((cat: string, prof: string, act: string, seed: bigint, now: number) => string)
+      | undefined
+    if (typeof fn !== 'function') throw new Error('WASM commercial mutate unavailable')
+    return JSON.parse(
+      fn(getCatalogBundleJson(), JSON.stringify(profile), JSON.stringify(action), seed, nowEpochSecs),
+    ) as ProgressionMutation<T>
+  }
 }
 
 function lookupOptionalWasmFn(name: string): ((...args: string[]) => string) | null {
@@ -418,16 +475,14 @@ export function nextEvolutionTarget(
   petId: string,
 ): { target: CatalogPet; recipe: CatalogEvolutionRecipe } | null {
   const current = CATALOG_PETS.find((pet) => pet.id === petId)
-  if (!current || current.fixed_legendary || current.progression_type === 'fixed_legendary') return null
+  if (!current || current.form >= 3) return null
   const target = CATALOG_PETS.find((pet) => pet.evolves_from === petId)
   if (!target) return null
-  const recipe = CATALOG_PROGRESSION.evolutions.find(
-    (entry) =>
-      (entry.from_tier !== undefined && entry.from_tier === current.tier && entry.to_tier === target.tier) ||
-      (entry.from_form !== undefined && current.form != null && entry.from_form === current.form && entry.to_form === target.form),
+  const baseRecipe = CATALOG_PROGRESSION.evolutions.find(
+    (entry) => entry.from_form === current.form && entry.to_form === target.form,
   )
-  if (!recipe) return null
-  return { target, recipe }
+  if (!baseRecipe) return null
+  return { target, recipe: scaleEvolutionRecipeForRank(baseRecipe, current.rank) }
 }
 
 function petDisplayName(petId: string): string {

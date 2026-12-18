@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_selenor_03_eclipse_seal/primary.png",
+    "sha256": "f8996da0342867af2e503fb27399a863e07bc39478af1c7427be7edc28ab42fe",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_selenor_03_eclipse_seal/impact.png",
+    "sha256": "d6768cb014f08da3e945df07e5feae622667d911fa992fa448810259fbc28d75",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_selenor_03_eclipse_seal/board_rune.png",
+    "sha256": "04d945a1dbecab76d95d1dc6f469676fa0e09bea07419e7456c44e0d83568357",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

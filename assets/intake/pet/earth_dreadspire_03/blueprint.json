@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_dreadspire_03",
+    "name": "Dreadspire",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "armored_metal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "mythic_ancient"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Long thú xanh đêm bốn chân gầm lao về phải, giáp mặt nhiều lớp lam bạc, hai chùm gai giáp vươn ngược sau vai, ngọc lam, chân to có móng và đuôi phân nhánh sáng xanh. Bỏ khung góc và cảnh sàn. Hãy minh họa mới từ đầu một ",
+      "rank": "A",
+      "form": 3
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Dreadspire từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1791,
+      "atk": 88,
+      "def": 60,
+      "speed": 117,
+      "max_shield": 631,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_dreadspire_03/concept_raw.jpg",
+      "sha256": "d778d4a4aab4878a16615027a6d9e2c8f238f784f5776501e289a537d55b7f11",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_dreadspire_03/core_body_raw.png",
+      "sha256": "6d8acb1721b61a85b866613096d568eb59c7cb9454524997db64907d21840fb3",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_dreadspire_03/rig/6c080baffb674c308278b33c26580f4c0fb44ee5620a8a6569c6702340ff61dc/pet-rig.json",
+        "sha256": "6c080baffb674c308278b33c26580f4c0fb44ee5620a8a6569c6702340ff61dc"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_dreadspire_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_dreadspire_03/rig/6aaba901e9cbe10382f2c89fc9fa9c3c9990a4366cd65d3ded0fbf20f7b1d3eb/parts/tail.png",
+          "sha256": "6aaba901e9cbe10382f2c89fc9fa9c3c9990a4366cd65d3ded0fbf20f7b1d3eb"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_dreadspire_03/rig/de7f8f648c7dda91431a4b6086975254d3a884920bf6d9b2d53e316ecdacd54d/parts/body.png",
+          "sha256": "de7f8f648c7dda91431a4b6086975254d3a884920bf6d9b2d53e316ecdacd54d"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_dreadspire_03/rig/edadc7351f8e4c20e1f60903a450c5f6b4b1b3a590f65a953d651290effa4937/parts/head.png",
+          "sha256": "edadc7351f8e4c20e1f60903a450c5f6b4b1b3a590f65a953d651290effa4937"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_dreadspire_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_dreadspire_03/rig/a9743f48be44cdeb11bd8f980b6400531b0a9c2c99b5b47703802af76c142821/parts/front_fx.png",
+          "sha256": "a9743f48be44cdeb11bd8f980b6400531b0a9c2c99b5b47703802af76c142821"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_earth_dreadspire_03_dread_cataclysm"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_dreadspire_03_dread_cataclysm",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#93C5FD",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "dreadspire_rage_03",
+      "name": "Cự Gai Xé Đất",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_dreadspire_03/card_art_raw.png",
+        "sha256": "c1c107f8b4b67c00fd1071592e1d50e04612ddbabcf2868b8dd9ae8e38811e49",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Gầm vang giải phóng chùm gai xanh đêm bùng nổ hình thoi trên bàn cờ, chuyển hóa ngọc thành Kiếm và tăng áp lực công.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_earth_dreadspire_03_dread_cataclysm",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_dreadspire_03_dread_cataclysm",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-156ce4e5",
+    "last_published_r2_prefix": "bundles/pet/earth_dreadspire_03/v1.0.0-156ce4e5/",
+    "last_published_at": "2026-12-17T09:08:43.847Z"
+  }
+}

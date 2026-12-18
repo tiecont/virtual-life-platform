@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Glacia — Hàn Băng Kết Giới VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "frost_paw",
+    "board_style": "frost_mandala",
+    "primary_color": "#60EFFF",
+    "secondary_color": "#E0F7FF",
+    "backdrop_tint": "#081829",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 239,
+    "impact_spin": 0.54,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_cryosaphira_01_frost_wand/primary.png",
+      "sha256": "982836653fedef4aae440322790d233eee6827f9a815a581afe17e99d206155c",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_cryosaphira_01_frost_wand/impact.png",
+      "sha256": "ae490f7d09f216e43db6ae13def0df8f49e4bc0c81ba4c42a90782a2a19e6137",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_cryosaphira_01_frost_wand/board_rune.png",
+      "sha256": "eb484554a463363110b3cf0effe1c71e5a45f94f89918d29100a2e3e64329304",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-2474a7b5",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_cryosaphira_01_frost_wand/v1.0.0-2474a7b5/",
+    "last_published_at": "2026-12-17T09:03:56.629Z"
+  }
+}

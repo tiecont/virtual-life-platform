@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_wood_sylvarion_01_horn_gleam/primary.png",
+    "sha256": "4a2ed1422257ba3c5055f2a4b1cdf64a62a7538135e3f6638ffd375af33d0405",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_wood_sylvarion_01_horn_gleam/impact.png",
+    "sha256": "ab0935ed52f403d3a8f0d33d495756335bc5cce2638b04618b16b0bdf905e04a",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_wood_sylvarion_01_horn_gleam/board_rune.png",
+    "sha256": "2aab199542b10840989efe21c7ffcf65e33496afd647806935c25ad1a9222e77",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "boss_r3_ignisrex",
     "name": "Solarius",
     "element": "fire",
-    "tier": "mega",
-    "progression_type": "fixed_legendary",
+    "tier": "B",
+    "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "mega",
+      "tier": "B",
       "material": "pure_energy",
       "entity_archetype": "beast_mythic",
       "motion_rig": "floating_hover",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "winged_majesty",
       "vibe": "ancient_divine",
       "has_wings": true,
-      "seed": "Phượng hoàng thái dương lửa đỏ cam, mào vàng khảm ngọc lam, đôi cánh kiếm hoàng kim xòe nhiều tầng và dải lửa đuôi rực cháy."
+      "seed": "Phượng hoàng thái dương lửa đỏ cam, mào vàng khảm ngọc lam, đôi cánh kiếm hoàng kim xòe nhiều tầng và dải lửa đuôi rực cháy.",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "ranged",
     "scale_ratio": 1.08,
@@ -32,26 +34,18 @@
       "album_hint": "Chạm trán và chinh phục Boss Vùng tại Chiến Dịch Pokiwar."
     },
     "evolution": null,
-    "fixed_upgrade": {
-      "max_stars": 5,
-      "breakthrough_levels": [
-        25,
-        45,
-        65
-      ],
-      "aura_vfx_by_star": {
-        "3": "vfx_boss_solarius_solar_cataclysm",
-        "5": "vfx_boss_solarius_solar_cataclysm"
-      }
-    },
+    "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1960,
-      "atk": 96,
-      "def": 52,
-      "speed": 120,
-      "max_shield": 610,
+      "hp": 1593,
+      "atk": 80,
+      "def": 51,
+      "speed": 114,
+      "max_shield": 557,
       "crit_rate": 0.2
-    }
+    },
+    "rank": "B",
+    "form": 3,
+    "rig_archetype": "flyer"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -153,10 +147,10 @@
   },
   "skill_cards": [
     {
-      "id": "solarius_corona_judgement",
-      "name": "Nhật Viêm Thánh Phán",
-      "type": "active_card",
-      "rarity": "mega",
+      "id": "boss_ignisrex_rage",
+      "name": "Thái Dương Bộc Phát",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/boss_r3_ignisrex/cards/solarius_corona_judgement_art.png",
         "sha256": "282b6e5ed46cdf18833db1dd57643a771a98dbd6302cac47961b95bbe6e8cd7a",
@@ -168,7 +162,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Thẻ Ultimate của Boss Solarius: kích nổ toàn bộ ngọc Ngũ Hành giáng cột hỏa diễm thái dương và Thiêu Đốt 35‰.",
+      "description": "Xòe đôi cánh kiếm hoàng kim tạo vụ nổ tám hướng trên bàn cờ, thu gom ngọc Ngũ Hành và thiêu rụi chiến trường.",
       "execution_sequence": [
         {
           "step": 1,

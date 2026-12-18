@@ -5,36 +5,41 @@
       "id": "region_1",
       "order": 1,
       "name": "Đảo Ngũ Hành Khởi Nguyên",
-      "recommended_tier": "basic",
-      "description": "Vùng đất sơ khai nơi 5 linh thú Cơ Bản rèn luyện kỹ năng trước Boss Raijinken."
+      "description": "Vùng đất sơ khai dành cho đội hình Hạng D Dạng 1 rèn luyện trước Boss Raijinken.",
+      "recommended_rank": "D",
+      "recommended_form": 1
     },
     {
       "id": "region_2",
       "order": 2,
       "name": "Thung Lũng Huyền Tinh",
-      "recommended_tier": "s",
-      "description": "Chiến trường dành cho đội hình bậc S thu thập Linh Thể, Hồn Hộ Vệ và đối đầu Boss Glacivern."
+      "description": "Chiến trường Hạng C Dạng 2 thu thập Linh Thể, Hồn Hộ Vệ và đối đầu Boss Glacivern.",
+      "recommended_rank": "C",
+      "recommended_form": 2
     },
     {
       "id": "region_3",
       "order": 3,
       "name": "Đỉnh Thần Vực Ngũ Hành",
-      "recommended_tier": "mega",
-      "description": "Đỉnh cao PvE nơi 5 Thần Thú Mega giao tranh và khiêu chiến Boss Chí Tôn Solarius."
+      "description": "Đỉnh Ngũ Hành nơi các chiến binh Hạng B Dạng 2 giao tranh và khiêu chiến Boss Solarius.",
+      "recommended_rank": "B",
+      "recommended_form": 2
     },
     {
       "id": "region_4",
       "order": 4,
       "name": "Thánh Địa Cổ Thụ",
-      "recommended_tier": "s",
-      "description": "Đấu trường rừng thiêng nơi các chiến binh bậc S Thế Hệ II rèn luyện trước Thánh Thú Sylvarion."
+      "description": "Thánh địa rừng thiêng dành cho đội hình Hạng A Dạng 3 trước Thánh Thú Sylvarion.",
+      "recommended_rank": "A",
+      "recommended_form": 3
     },
     {
       "id": "region_5",
       "order": 5,
       "name": "Thâm Uyên Đăng Hồn",
-      "recommended_tier": "mega",
-      "description": "Tầng địa mạch tận cùng nơi các Thần Thú Mega Thế Hệ II chạm trán Cự Long Hắc Nham Necrodraxx."
+      "description": "Tầng địa mạch tận cùng nơi đội hình Hạng S Dạng 3 chạm trán Cự Long Hắc Nham Necrodraxx.",
+      "recommended_rank": "S",
+      "recommended_form": 3
     }
   ],
   "stages": [
@@ -183,7 +188,7 @@
       "enemy_level": 12,
       "required_wins": 5,
       "unlock_after_stage_id": "r1_s5",
-      "milestone_pet_id": "boss_r1_raijin",
+      "milestone_pet_id": "metal_raijin_01",
       "per_win_rewards": {
         "beri": 240,
         "exp": 100,
@@ -210,7 +215,7 @@
       "enemy_level": 13,
       "required_wins": 4,
       "unlock_after_stage_id": "r1_s6",
-      "milestone_pet_id": "earth_thach_long_02",
+      "milestone_pet_id": "earth_thach_long_01",
       "per_win_rewards": {
         "beri": 260,
         "exp": 115,
@@ -237,7 +242,7 @@
       "enemy_level": 15,
       "required_wins": 4,
       "unlock_after_stage_id": "r2_s1",
-      "milestone_pet_id": "fire_hac_viem_dao_02",
+      "milestone_pet_id": "fire_hac_viem_dao_01",
       "per_win_rewards": {
         "beri": 280,
         "exp": 125,
@@ -264,7 +269,7 @@
       "enemy_level": 17,
       "required_wins": 4,
       "unlock_after_stage_id": "r2_s2",
-      "milestone_pet_id": "metal_aegis_knight_02",
+      "milestone_pet_id": "metal_aegis_knight_01",
       "per_win_rewards": {
         "beri": 300,
         "exp": 135,
@@ -291,7 +296,7 @@
       "enemy_level": 19,
       "required_wins": 4,
       "unlock_after_stage_id": "r2_s3",
-      "milestone_pet_id": "wood_verdant_lynx_02",
+      "milestone_pet_id": "wood_verdant_lynx_01",
       "per_win_rewards": {
         "beri": 320,
         "exp": 145,
@@ -318,7 +323,7 @@
       "enemy_level": 20,
       "required_wins": 4,
       "unlock_after_stage_id": "r2_s4",
-      "milestone_pet_id": "water_tidal_spirit_02",
+      "milestone_pet_id": "water_tidal_spirit_01",
       "per_win_rewards": {
         "beri": 340,
         "exp": 155,
@@ -345,7 +350,7 @@
       "enemy_level": 22,
       "required_wins": 5,
       "unlock_after_stage_id": "r2_s5",
-      "milestone_pet_id": "boss_r2_hyorin",
+      "milestone_pet_id": "water_glacivern_01",
       "per_win_rewards": {
         "beri": 480,
         "exp": 220,
@@ -372,7 +377,7 @@
       "enemy_level": 23,
       "required_wins": 5,
       "unlock_after_stage_id": "r2_s6",
-      "milestone_pet_id": "earth_thach_long_03",
+      "milestone_pet_id": "earth_thach_long_01",
       "per_win_rewards": {
         "beri": 460,
         "exp": 210,
@@ -399,7 +404,7 @@
       "enemy_level": 25,
       "required_wins": 5,
       "unlock_after_stage_id": "r3_s1",
-      "milestone_pet_id": "fire_hac_viem_dao_03",
+      "milestone_pet_id": "fire_hac_viem_dao_01",
       "per_win_rewards": {
         "beri": 490,
         "exp": 225,
@@ -426,7 +431,7 @@
       "enemy_level": 26,
       "required_wins": 5,
       "unlock_after_stage_id": "r3_s2",
-      "milestone_pet_id": "metal_aegis_knight_03",
+      "milestone_pet_id": "metal_aegis_knight_01",
       "per_win_rewards": {
         "beri": 520,
         "exp": 240,
@@ -453,7 +458,7 @@
       "enemy_level": 28,
       "required_wins": 5,
       "unlock_after_stage_id": "r3_s3",
-      "milestone_pet_id": "wood_verdant_lynx_03",
+      "milestone_pet_id": "wood_verdant_lynx_01",
       "per_win_rewards": {
         "beri": 550,
         "exp": 255,
@@ -480,7 +485,7 @@
       "enemy_level": 29,
       "required_wins": 5,
       "unlock_after_stage_id": "r3_s4",
-      "milestone_pet_id": "water_tidal_spirit_03",
+      "milestone_pet_id": "water_tidal_spirit_01",
       "per_win_rewards": {
         "beri": 580,
         "exp": 270,
@@ -507,7 +512,7 @@
       "enemy_level": 30,
       "required_wins": 5,
       "unlock_after_stage_id": "r3_s5",
-      "milestone_pet_id": "boss_r3_ignisrex",
+      "milestone_pet_id": "fire_solarius_01",
       "per_win_rewards": {
         "beri": 800,
         "exp": 360,
@@ -534,7 +539,7 @@
       "enemy_level": 24,
       "required_wins": 4,
       "unlock_after_stage_id": "r3_s6",
-      "milestone_pet_id": "metal_raikozan_02",
+      "milestone_pet_id": "metal_voltfang_01",
       "per_win_rewards": {
         "beri": 600,
         "exp": 280,
@@ -561,7 +566,7 @@
       "enemy_level": 25,
       "required_wins": 4,
       "unlock_after_stage_id": "r4_s1",
-      "milestone_pet_id": "water_hyogamaru_02",
+      "milestone_pet_id": "water_yukiko_01",
       "per_win_rewards": {
         "beri": 620,
         "exp": 290,
@@ -588,7 +593,7 @@
       "enemy_level": 25,
       "required_wins": 4,
       "unlock_after_stage_id": "r4_s2",
-      "milestone_pet_id": "fire_gouken_02",
+      "milestone_pet_id": "fire_rekka_01",
       "per_win_rewards": {
         "beri": 640,
         "exp": 300,
@@ -615,7 +620,7 @@
       "enemy_level": 26,
       "required_wins": 4,
       "unlock_after_stage_id": "r4_s3",
-      "milestone_pet_id": "earth_obsidrak_02",
+      "milestone_pet_id": "earth_terrakid_01",
       "per_win_rewards": {
         "beri": 660,
         "exp": 310,
@@ -642,7 +647,7 @@
       "enemy_level": 26,
       "required_wins": 4,
       "unlock_after_stage_id": "r4_s4",
-      "milestone_pet_id": "wood_midoriel_02",
+      "milestone_pet_id": "wood_sylphira_01",
       "per_win_rewards": {
         "beri": 680,
         "exp": 320,
@@ -669,7 +674,7 @@
       "enemy_level": 27,
       "required_wins": 5,
       "unlock_after_stage_id": "r4_s5",
-      "milestone_pet_id": "boss_r2_sylvarion",
+      "milestone_pet_id": "wood_sylvarion_01",
       "per_win_rewards": {
         "beri": 880,
         "exp": 400,
@@ -696,7 +701,7 @@
       "enemy_level": 28,
       "required_wins": 5,
       "unlock_after_stage_id": "r4_s6",
-      "milestone_pet_id": "metal_thoraxis_03",
+      "milestone_pet_id": "metal_voltfang_01",
       "per_win_rewards": {
         "beri": 740,
         "exp": 340,
@@ -723,7 +728,7 @@
       "enemy_level": 28,
       "required_wins": 5,
       "unlock_after_stage_id": "r5_s1",
-      "milestone_pet_id": "water_fubukirex_03",
+      "milestone_pet_id": "water_yukiko_01",
       "per_win_rewards": {
         "beri": 760,
         "exp": 350,
@@ -750,7 +755,7 @@
       "enemy_level": 29,
       "required_wins": 5,
       "unlock_after_stage_id": "r5_s2",
-      "milestone_pet_id": "fire_ryujinken_03",
+      "milestone_pet_id": "fire_rekka_01",
       "per_win_rewards": {
         "beri": 780,
         "exp": 360,
@@ -777,7 +782,7 @@
       "enemy_level": 29,
       "required_wins": 5,
       "unlock_after_stage_id": "r5_s3",
-      "milestone_pet_id": "earth_sapphirax_03",
+      "milestone_pet_id": "earth_terrakid_01",
       "per_win_rewards": {
         "beri": 800,
         "exp": 370,
@@ -804,7 +809,7 @@
       "enemy_level": 30,
       "required_wins": 5,
       "unlock_after_stage_id": "r5_s4",
-      "milestone_pet_id": "wood_eldrosia_03",
+      "milestone_pet_id": "wood_sylphira_01",
       "per_win_rewards": {
         "beri": 840,
         "exp": 385,
@@ -831,7 +836,7 @@
       "enemy_level": 30,
       "required_wins": 5,
       "unlock_after_stage_id": "r5_s5",
-      "milestone_pet_id": "boss_r4_necrodraxx",
+      "milestone_pet_id": "earth_necrodraxx_01",
       "per_win_rewards": {
         "beri": 1000,
         "exp": 450,

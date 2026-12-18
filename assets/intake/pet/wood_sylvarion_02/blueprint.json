@@ -1,0 +1,195 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "wood_sylvarion_02",
+    "name": "Sylvalup",
+    "element": "wood",
+    "rank": "A",
+    "form": 2,
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "rank": "A",
+      "form": 2,
+      "tier": "A",
+      "material": "living_flora",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "elemental_crown",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Sói kỳ lân thiếu niên xám tím vằn tối, sừng vàng dài sắc giữa hai sừng tinh thể lam, giáp vai cánh ngọc bích khảm ngọc hồng và vòng cổ trái tim ruby."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.92,
+    "acquisition": {
+      "methods": [
+        "campaign_milestone",
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Sylvalup (Hạng A, Dạng 2) qua Chiến Dịch Pokiwar hoặc Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "boss_r2_sylvarion",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1540,
+      "atk": 77,
+      "def": 52,
+      "speed": 111,
+      "max_shield": 545,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_sylvarion_02/concept_raw.jpg",
+      "sha256": "837bf224201ee9afaff0332fd6c985538095daf5e2cbbba26e73709b15f1fac4",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_sylvarion_02/core_body_raw.png",
+      "sha256": "d85e81cefc81ce9b5ac9cab80118932e3d0e994f4f85d74e4a09cfff0862c6d2",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_sylvarion_02/rig/b14729f1c4c18bea6a839703c0cc29b8c258a620ca98739cdf639589f20b9042/pet-rig.json",
+        "sha256": "b14729f1c4c18bea6a839703c0cc29b8c258a620ca98739cdf639589f20b9042"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_sylvarion_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_sylvarion_02/rig/f8e3ebc5aa2589241d99be27f41e7bc9942fcea5fc08f57a2014c23b26a30791/parts/tail.png",
+          "sha256": "f8e3ebc5aa2589241d99be27f41e7bc9942fcea5fc08f57a2014c23b26a30791"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_sylvarion_02/rig/c21631bebbbb13248f084e2604eb0a0c2663b5e841c3ab7f101ba822625ac9e1/parts/body.png",
+          "sha256": "c21631bebbbb13248f084e2604eb0a0c2663b5e841c3ab7f101ba822625ac9e1"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_sylvarion_02/rig/d8d6fa41743b4581ec7df2f2413e55f763d5247220ca532298190e0b3abd1d4b/parts/head.png",
+          "sha256": "d8d6fa41743b4581ec7df2f2413e55f763d5247220ca532298190e0b3abd1d4b"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_sylvarion_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_sylvarion_02/rig/8b455e502536f2555e105de9aa8187f9d1a43a1de3452c62c4f0071489b9ca38/parts/front_fx.png",
+          "sha256": "8b455e502536f2555e105de9aa8187f9d1a43a1de3452c62c4f0071489b9ca38"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_wood_sylvarion_02_jade_fang"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_sylvarion_02_jade_fang",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FACC15",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "living_flora"
+  },
+  "skill_cards": [
+    {
+      "id": "boss_sylvarion_rage_02",
+      "name": "Bích Giác Toàn Phong",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/wood_sylvarion_02/card_art_raw.png",
+        "sha256": "5d92b8d18188f7ade449824fe0461dcf3922cedb4019c9b2f5e63e456450fd12",
+        "updated_at": "2026-12-18T05:09:35.048Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 95
+      },
+      "cooldown_turns": 0,
+      "description": "Vồ tới phóng luồng gai ngọc bích chém chéo qua bàn cờ, gom ngọc Ngũ Hành và gây Trúng Độc sâu.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.45,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 480
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.32",
+          "vfx": "vfx_wood_sylvarion_02_jade_fang",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_sylvarion_02_jade_fang",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-f050b8b3",
+    "last_published_r2_prefix": "bundles/pet/wood_sylvarion_02/v1.0.0-f050b8b3/",
+    "last_published_at": "2026-12-18T05:11:19.845Z"
+  }
+}

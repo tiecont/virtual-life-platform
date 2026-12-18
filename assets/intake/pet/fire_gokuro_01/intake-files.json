@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/fire_gokuro_01/concept_raw.jpg",
+    "sha256": "c43c04591d7a098124c0317a2721e368647e84acfcd347370af0491ca5eb82ce",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/fire_gokuro_01/core_body_raw.png",
+    "sha256": "787038be4638bf9c8f500976626f6c8580976bafd1e49a96fa9ae0a64247b9a8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/fire_gokuro_01/card_art_raw.png",
+    "sha256": "23f9822afb33b8d36c1a358a3698711fc97c2409dc611be41c4ae291d98b93fb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

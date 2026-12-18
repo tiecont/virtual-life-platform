@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Amethorn — Tử Đằng Hoàng Gia VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "organic",
+    "delivery": "bloom_alchemy",
+    "board_style": "royal_petal",
+    "primary_color": "#D47EFF",
+    "secondary_color": "#7CF59A",
+    "backdrop_tint": "#1B0D24",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 268,
+    "impact_spin": 0.76,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_floracrown_02_rose_thorn/primary.png",
+      "sha256": "93bf1ba36eec788ffa103b5f7516f53a32177cc06b42e695ef01901e49834e90",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_floracrown_02_rose_thorn/impact.png",
+      "sha256": "7e1f3308e68a6bf9f5d838e1d13d9c4d1944cd1bb788fa68138aaf7512ad3386",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_floracrown_02_rose_thorn/board_rune.png",
+      "sha256": "985035d00280a65db78bea85a9e89385525e84c61fbf29f785b30e79b23cd2b4",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-76d6dfbb",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_floracrown_02_rose_thorn/v1.0.0-76d6dfbb/",
+    "last_published_at": "2026-12-17T09:02:43.997Z"
+  }
+}

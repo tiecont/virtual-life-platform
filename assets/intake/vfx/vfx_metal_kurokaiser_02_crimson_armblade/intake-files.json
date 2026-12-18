@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_kurokaiser_02_crimson_armblade/primary.png",
+    "sha256": "42a3f3bef68743c3ac24dcd0d165c9b4f32dab235e41f96c1470e19a1794ff9b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_kurokaiser_02_crimson_armblade/impact.png",
+    "sha256": "ff06ba37ec843169912f7769df33ef845886651b945277b798f0fb702b002f00",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_kurokaiser_02_crimson_armblade/board_rune.png",
+    "sha256": "4244431e4ae537dd72a006ea1ebb73f0260871366dc038f64b153ebb5c10524a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

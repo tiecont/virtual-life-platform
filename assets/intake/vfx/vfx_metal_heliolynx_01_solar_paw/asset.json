@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Solpup — Hoàng Kim Phá Trận VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "organic",
+    "delivery": "spark_bite",
+    "board_style": "gilded_sigil",
+    "primary_color": "#FFD54F",
+    "secondary_color": "#FFF6C4",
+    "backdrop_tint": "#1E1A08",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 215,
+    "impact_spin": 0.42,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_heliolynx_01_solar_paw/primary.png",
+      "sha256": "c285b4bd8b0b7e91d766f655599a7a9e0f9895b467fa68c1ed596d359f854bc4",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_heliolynx_01_solar_paw/impact.png",
+      "sha256": "a620f98be5b4d625786d8c0044d6857d206f5a44670c343158cfe35b317987a6",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_heliolynx_01_solar_paw/board_rune.png",
+      "sha256": "8fdb078a67a180c0194a5c5ecf8ba8df22fd915c915ccd3b1bbad31b37fb953f",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-e649f12a",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_heliolynx_01_solar_paw/v1.0.0-e649f12a/",
+    "last_published_at": "2026-12-17T09:02:20.980Z"
+  }
+}

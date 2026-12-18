@@ -36,6 +36,28 @@ function encodePath(value) {
   return value.split('/').map((seg) => encodeURIComponent(seg)).join('/');
 }
 
+function encodeRfc3986(value) {
+  return encodeURIComponent(value).replace(
+    /[!'()*]/g,
+    (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`,
+  );
+}
+
+function canonicalizeQuery(query) {
+  if (!query) return '';
+  const entries = [...new URLSearchParams(query).entries()].sort(([ak, av], [bk, bv]) =>
+    ak < bk ? -1 : ak > bk ? 1 : av < bv ? -1 : av > bv ? 1 : 0,
+  );
+  return entries.map(([k, v]) => `${encodeRfc3986(k)}=${encodeRfc3986(v)}`).join('&');
+}
+
+function decodeXmlEntities(value) {
+  return value.replace(
+    /&(amp|lt|gt|quot|apos);/g,
+    (_, entity) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" })[entity],
+  );
+}
+
 function assertSafeR2Key(key) {
   assert(
     typeof key === 'string' &&
@@ -59,7 +81,8 @@ function signedR2Request({
   const pathPart = key
     ? `/${encodePath(target.bucket)}/${encodePath(key)}`
     : `/${encodePath(target.bucket)}`;
-  const url = new URL(`${target.endpoint}${pathPart}${query ? `?${query}` : ''}`);
+  const canonicalQuery = canonicalizeQuery(query);
+  const url = new URL(`${target.endpoint}${pathPart}${canonicalQuery ? `?${canonicalQuery}` : ''}`);
   const stamp = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
   const date = stamp.slice(0, 8);
   const payloadHash = createHash('sha256').update(body).digest('hex');
@@ -78,7 +101,7 @@ function signedR2Request({
   const canonicalRequest = [
     method,
     url.pathname,
-    query,
+    canonicalQuery,
     canonicalHeaders,
     signedHeaders,
     payloadHash,
@@ -200,24 +223,24 @@ async function uploadImmutableBundleObject(
   }
 }
 
-async function listR2Keys(target, prefix) {
+async function listR2Keys(target, prefix, requestFactory = https.request) {
   const keys = [];
   let continuationToken = '';
   for (;;) {
     const params = new URLSearchParams({ 'list-type': '2', prefix });
     if (continuationToken) params.set('continuation-token', continuationToken);
     const req = signedR2Request({ target, method: 'GET', query: params.toString() });
-    const res = await sendR2Request(req);
+    const res = await sendR2Request(req, undefined, requestFactory);
     if (res.status < 200 || res.status >= 300) {
       throw new Error(`R2 ListObjectsV2 failed with status ${res.status}`);
     }
     const xml = res.body.toString('utf8');
     for (const match of xml.matchAll(/<Key>([^<]+)<\/Key>/g)) {
-      keys.push(match[1]);
+      keys.push(decodeXmlEntities(match[1]));
     }
     const tokenMatch = /<NextContinuationToken>([^<]+)<\/NextContinuationToken>/.exec(xml);
     if (!tokenMatch) break;
-    continuationToken = tokenMatch[1];
+    continuationToken = decodeXmlEntities(tokenMatch[1]);
   }
   return keys;
 }

@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/fire_astralhare_03/concept_raw.jpg",
+    "sha256": "cd17a63b9c2f3943ae939142238e81edfd31f7c8831e427d42a0a1557b7d3df9",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/fire_astralhare_03/core_body_raw.png",
+    "sha256": "322e53838bdc957b23130619fd18f2e7745f93a8abf1574cc7793b6b701e402f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/fire_astralhare_03/card_art_raw.png",
+    "sha256": "c253576537605cc7b85f3ab47f17b05a7a784804b63afe02101dc9f84f8dc27a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

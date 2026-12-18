@@ -6,14 +6,14 @@
   "bones": [
     {
       "name": "backFoot",
-      "parent": "root",
+      "parent": "spine",
       "pivot": [230, 396],
       "depth": 1,
       "contour": [194, 386, 252, 386, 250, 444, 198, 444]
     },
     {
       "name": "leadFoot",
-      "parent": "root",
+      "parent": "spine",
       "pivot": [266, 394],
       "depth": 2,
       "contour": [250, 386, 304, 386, 302, 444, 252, 444]

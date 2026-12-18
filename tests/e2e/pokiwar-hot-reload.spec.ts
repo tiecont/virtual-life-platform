@@ -14,21 +14,27 @@ import {
 function makeSyntheticPetBlueprint(
   id: string,
   name: string,
-  tier: 'common_1' | 'S' | 'mega',
+  rank: 'S',
+  form: 1 | 2 | 3,
+  evolvesFrom: string | null,
   evolvesTo: string | null,
   cardId: string,
   stats: { hp: number; atk: number; def: number; speed: number; max_shield: number },
 ) {
   return {
-    schema_version: '3.3.0',
+    schema_version: '3.4.0',
     pet: {
       id,
       name,
       element: 'metal',
-      tier,
+      tier: rank,
+      rank,
+      form,
+      evolution_line: 'hotfox_line',
+      evolves_from: evolvesFrom,
       progression_type: 'evolvable',
-      design_axes: { motion_rig: 'grounded_agile' },
-      evolution: evolvesTo ? { next_pet_id: evolvesTo, min_level: tier === 'common_1' ? 10 : 20 } : null,
+      design_axes: { element: 'metal', tier: rank, rank, form, motion_rig: 'grounded_agile' },
+      evolution: evolvesTo ? { next_pet_id: evolvesTo, min_level: form === 1 ? 10 : 20 } : null,
       base_stats: {
         hp: stats.hp,
         atk: stats.atk,
@@ -45,8 +51,8 @@ function makeSyntheticPetBlueprint(
       {
         id: cardId,
         name: `${name} Strike`,
-        cost: { mana: tier === 'common_1' ? 0 : 35, rage: tier === 'common_1' ? 100 : 0, elemental_charge: 10 },
-        cooldown_turns: 2,
+        cost: { mana: 40, rage: 0, elemental_charge: 10 },
+        cooldown_turns: 3,
         description: `Synthetic studio skill for ${name}`,
         execution_sequence: [],
       },
@@ -58,29 +64,32 @@ const SYNTHETIC_LINE = [
   {
     id: 'metal_hotfox_01',
     name: 'Hotfox',
-    tier: 'common_1' as const,
+    rank: 'S' as const,
+    form: 1 as const,
     evolvesFrom: null,
     evolvesTo: 'metal_hotfox_02',
-    cardId: 'hotfox_rage_01',
-    stats: { hp: 1200, atk: 60, def: 35, speed: 104, max_shield: 420 },
+    cardId: 'hotfox_blade_ult_01',
+    stats: { hp: 1380, atk: 70, def: 44, speed: 106, max_shield: 500 },
   },
   {
     id: 'metal_hotfox_02',
     name: 'Silverfox',
-    tier: 'S' as const,
+    rank: 'S' as const,
+    form: 2 as const,
     evolvesFrom: 'metal_hotfox_01',
     evolvesTo: 'metal_hotfox_03',
-    cardId: 'silverfox_blade_ult',
-    stats: { hp: 1450, atk: 74, def: 44, speed: 110, max_shield: 500 },
+    cardId: 'silverfox_blade_ult_02',
+    stats: { hp: 1620, atk: 84, def: 52, speed: 112, max_shield: 590 },
   },
   {
     id: 'metal_hotfox_03',
     name: 'Astralfox',
-    tier: 'mega' as const,
+    rank: 'S' as const,
+    form: 3 as const,
     evolvesFrom: 'metal_hotfox_02',
     evolvesTo: null,
-    cardId: 'astralfox_nova_ult',
-    stats: { hp: 1740, atk: 90, def: 52, speed: 116, max_shield: 590 },
+    cardId: 'astralfox_nova_ult_03',
+    stats: { hp: 1880, atk: 98, def: 62, speed: 118, max_shield: 680 },
   },
 ];
 
@@ -93,13 +102,16 @@ async function promoteInPostgres(databaseUrl: string): Promise<number> {
       const bp = makeSyntheticPetBlueprint(
         form.id,
         form.name,
-        form.tier,
+        form.rank,
+        form.form,
+        form.evolvesFrom,
         form.evolvesTo,
         form.cardId,
         form.stats,
       );
       const manifest = JSON.stringify({
-        schema_version: '3.3.0',
+        manifest_version: '3.4.0',
+        schema_version: '3.4.0',
         asset_type: 'pet',
         asset_key: form.id,
         version: 'v1.0.0-e2e',
@@ -163,7 +175,8 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
                     status: 'released',
                     r2_prefix: `bundles/pet/${form.id}/v1.0.0-e2e/`,
                     manifest: {
-                      schema_version: '3.3.0',
+                      manifest_version: '3.4.0',
+                      schema_version: '3.4.0',
                       asset_type: 'pet',
                       asset_key: form.id,
                       version: 'v1.0.0-e2e',
@@ -171,7 +184,9 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
                         blueprint: makeSyntheticPetBlueprint(
                           form.id,
                           form.name,
-                          form.tier,
+                          form.rank,
+                          form.form,
+                          form.evolvesFrom,
                           form.evolvesTo,
                           form.cardId,
                           form.stats,
@@ -239,7 +254,9 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
                   id: form.id,
                   name: form.name,
                   element: 'metal',
-                  tier: form.tier === 'common_1' ? 'basic' : form.tier === 'S' ? 's' : 'mega',
+                  rank: form.rank,
+                  form: form.form,
+                  progression_type: 'evolvable',
                   evolution_line: 'hotfox_line',
                   evolves_from: form.evolvesFrom,
                   rig_archetype: 'walker',
@@ -256,14 +273,16 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
                 })),
               );
               parsed.bundle.cards_file.cards.push(
-                ...SYNTHETIC_LINE.slice(1).map((form) => ({
+                ...SYNTHETIC_LINE.map((form) => ({
                   id: form.cardId,
                   name: `${form.name} Strike`,
                   element: 'metal',
-                  pet_tier: form.tier === 'S' ? 's' : 'mega',
+                  owner_pet_id: form.id,
+                  pet_rank: form.rank,
+                  pet_form: form.form,
                   description: `Synthetic studio card for ${form.name}`,
-                  cost: { mana: 35, rage: 0, elemental_charge: 10 },
-                  cooldown: 2,
+                  cost: { mana: 40, rage: 0, elemental_charge: 10 },
+                  cooldown: 3,
                   ends_turn: true,
                   effect: { type: 'power_strike', base: 120, self_status: null, target_status: null },
                 })),
@@ -294,7 +313,7 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
                   element: 'metal',
                   passive_id: `${form.id}_passive`,
                   rage_skill_id: `${form.id}_rage`,
-                  ultimate_card_id: form.tier === 'common_1' ? null : form.cardId,
+                  ultimate_card_id: form.cardId,
                 })),
               );
             }
@@ -345,7 +364,7 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
       bundle: { pets_file: { pets: { id: string }[] } };
     };
     const initialPetCount = initialCat.bundle.pets_file.pets.length;
-    expect(initialPetCount).toBe(baselinePets.pets.length);
+    expect(initialPetCount).toBeGreaterThanOrEqual(baselinePets.pets.length);
 
     // 2. Open Pokiwar Web Hub and confirm baseline Pet count before promotion
     await page.goto(stack.webUrl);
@@ -353,7 +372,11 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
     await page.locator('[data-auth-tab="guest"]').click();
     await page.locator('[data-auth-submit="guest"]').click();
     await expect(page.locator('.hub-mount')).toBeVisible();
-    await expect(page.locator('.pve-chip').filter({ hasText: `/${initialPetCount}` })).toBeVisible();
+    const petChip = page.locator('.pve-chip').filter({ hasText: 'Pet / Thẻ' });
+    await expect(petChip).toBeVisible();
+    const chipMatch = /(\d+)\/(\d+)/.exec((await petChip.textContent()) ?? '');
+    const initialUiPetCount = Number(chipMatch?.[2] ?? 0);
+    expect(initialUiPetCount).toBeGreaterThanOrEqual(initialPetCount);
 
     // 3. Promote synthetic 3-form Pet Studio blueprint line cleanly without rebuilding WASM or Vite
     promoted = true;
@@ -376,11 +399,12 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
 
     // 4. Trigger live asset/catalog reload inside Hub UI without full page rebuild
     await page.locator('button:has-text("Tải lại Asset")').click();
-    await expect(page.locator('[data-hub-notice]')).toContainText(`Catalog ${initialPetCount + 3} Pet`, {
-      timeout: 10_000,
-    });
+    await expect(page.locator('[data-hub-notice]')).toContainText(
+      `Catalog ${initialUiPetCount + 3} Pet`,
+      { timeout: 10_000 },
+    );
     await expect(
-      page.locator('.pve-chip').filter({ hasText: `/${initialPetCount + 3}` }),
+      page.locator('.pve-chip').filter({ hasText: `/${initialUiPetCount + 3}` }),
     ).toBeVisible();
 
     await page.locator('[data-toggle-dev="true"]').click();

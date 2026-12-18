@@ -5,11 +5,17 @@ import {
   ENTITY_ARCHETYPES,
   MOTION_RIGS,
   PET_ELEMENTS,
+  PET_FORMS,
+  PET_RANKS,
+  isPetForm,
+  normalizePetRank,
   type CompositionGeometry,
   type CulturalMotif,
   type EntityArchetype,
   type MotionRig,
   type PetElement,
+  type PetForm,
+  type PetRank,
   type PetTier,
 } from '@aetheria/asset-manifest-core';
 import {
@@ -50,7 +56,9 @@ export function buildDeconstructorSystemPrompt(
     'Return strictly a valid JSON object matching this exact schema:',
     '{',
     `  "element": one of [${PET_ELEMENTS.join(', ')}],`,
-    `  "tier": one of [${ALL_PET_TIERS.join(', ')}],`,
+    `  "rank": one of [${PET_RANKS.join(', ')}],`,
+    `  "form": one of [${PET_FORMS.join(', ')}] (all 11 ranks evolve 1 -> 2 -> 3),`,
+    `  "tier": same as "rank" (canonical 11-rank id),`,
     `  "material": one of [${DESIGN_MATERIALS.join(', ')}],`,
     `  "entity_archetype": one of [${ENTITY_ARCHETYPES.join(', ')}],`,
     `  "motion_rig": one of [${MOTION_RIGS.join(', ')}],`,
@@ -159,7 +167,17 @@ function sanitizeParsedOutput(
   suggestedNewTraits: SuggestedNewTrait[];
 } {
   const element = pickEnum<PetElement>(parsed.element, PET_ELEMENTS, 'light');
-  const tier = pickEnum<PetTier>(parsed.tier, ALL_PET_TIERS, 'S');
+  const rawTier = pickEnum<PetTier>(parsed.tier, ALL_PET_TIERS, 'S');
+  const rank: PetRank =
+    normalizePetRank(parsed.rank) ?? normalizePetRank(rawTier) ?? 'S';
+  const form: PetForm = isPetForm(parsed.form)
+    ? parsed.form
+    : rawTier === 'common_1'
+      ? 1
+      : rawTier === 'common_2'
+        ? 2
+        : 3;
+  const tier: PetTier = rank;
   const material = pickEnum<DesignMaterial>(parsed.material, DESIGN_MATERIALS, 'crystal');
   const entity_archetype = pickEnum<EntityArchetype>(
     parsed.entity_archetype,
@@ -285,6 +303,8 @@ function sanitizeParsedOutput(
     axes: {
       element,
       tier,
+      rank,
+      form,
       material,
       entity_archetype,
       motion_rig,

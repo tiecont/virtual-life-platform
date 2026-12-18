@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_wood_sylvamane_01_seed_flutter/primary.png",
+    "sha256": "05c3c1de3bb27f3c61d3e21a475f5744e8ce2b8ead67584c5e6186d93eb02d2e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_wood_sylvamane_01_seed_flutter/impact.png",
+    "sha256": "d8c94bf6de1a3b0315d4d4b24ba7f172f0cdd13f2e087d9ea7cb72e03b3ef06c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_wood_sylvamane_01_seed_flutter/board_rune.png",
+    "sha256": "741e874a4f38773b75b7bbdc740736f850d28681010f0b688b428b3ca48c82b3",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

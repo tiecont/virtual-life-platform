@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Prismclaw — Lõi Quang Khúc Xạ VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "crystal",
+    "delivery": "volt_siphon",
+    "board_style": "crystal_prism",
+    "primary_color": "#E2E8F0",
+    "secondary_color": "#38D9FF",
+    "backdrop_tint": "#0F172A",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 5,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 252,
+    "impact_spin": 0.88,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_argentis_02_refract_core/primary.png",
+      "sha256": "62ff3254fb7c0971141993ec176eb026e61947b76797ad4c8f5b43456a14b55d",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_argentis_02_refract_core/impact.png",
+      "sha256": "636bcbe1a52c7597e0424f267b4baecfa36ec55299e31b99a0f9d701025ba448",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_argentis_02_refract_core/board_rune.png",
+      "sha256": "1e87b87e8fc2cb4761e5e561424c6d54f315720075cf3ab363d371db84f0e9d5",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-d68b5ba0",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_argentis_02_refract_core/v1.0.0-d68b5ba0/",
+    "last_published_at": "2026-12-17T09:05:27.905Z"
+  }
+}

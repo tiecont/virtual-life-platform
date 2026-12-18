@@ -29,6 +29,8 @@ pub const MIGRATION_SQL: &str = concat!(
     "\n",
     include_str!("../../../migrations/0003_pokiwar_world_boss.sql"),
     "\n",
+    include_str!("../../../migrations/0004_pokiwar_commercial_systems.sql"),
+    "\n",
     include_str!(
         "../../../../platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql"
     ),

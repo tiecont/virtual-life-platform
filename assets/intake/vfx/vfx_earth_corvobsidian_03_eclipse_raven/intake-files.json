@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_corvobsidian_03_eclipse_raven/primary.png",
+    "sha256": "efba035fae500ba2c594858d2c696e3dab1ea64f09632741ab3367daec7e06b2",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_corvobsidian_03_eclipse_raven/impact.png",
+    "sha256": "3f2a887f24a63a72bac8462f60b67fe998421db970e7c80b52b64a887233f781",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_corvobsidian_03_eclipse_raven/board_rune.png",
+    "sha256": "d0f832932a795b8fff90f455477b5bc7b4486cccac6fb38169b81c96ec5b4b3e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

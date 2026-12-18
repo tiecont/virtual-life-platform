@@ -1,0 +1,194 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_solvalkyr_01",
+    "name": "Lumina",
+    "element": "metal",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "B",
+      "material": "crystal",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan",
+        "royal_celestial"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Pet vàng tí hon đầu chóp tinh thể lam vàng, mắt xanh, khăn choàng đỏ dài vắt sang phải, hai vòng tròn vàng ở hai bên. Giữ thân tròn nhỏ và tư thế bay. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ nguyên dáng, tỉ lệ,",
+      "rank": "B",
+      "form": 1
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Lumina từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_solvalkyr_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1163,
+      "atk": 60,
+      "def": 38,
+      "speed": 100,
+      "max_shield": 415,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_solvalkyr_01/concept_raw.png",
+      "sha256": "af37a850c70c731489785f63517fd679a9673bc680121a363948e3e6df184818",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_solvalkyr_01/core_body_raw.png",
+      "sha256": "44f331ad7366e930b821e73a46796faf3114dcbee5b732f89e261cb4e4658947",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_solvalkyr_01/rig/f2d289cfdbfe2e21bc667614c9b4e69017f319c0e697d69cce5abd15e8139de1/pet-rig.json",
+        "sha256": "f2d289cfdbfe2e21bc667614c9b4e69017f319c0e697d69cce5abd15e8139de1"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_solvalkyr_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_solvalkyr_01/rig/fa61948ba759d5d88f9a2bedc8a573653c04412aa06c061788b8baa281f08c12/parts/tail.png",
+          "sha256": "fa61948ba759d5d88f9a2bedc8a573653c04412aa06c061788b8baa281f08c12"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_solvalkyr_01/rig/888b6d6b74e13c1bc414b59d3d24fb88907fd9797c2e299edefd007f473a8328/parts/body.png",
+          "sha256": "888b6d6b74e13c1bc414b59d3d24fb88907fd9797c2e299edefd007f473a8328"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_solvalkyr_01/rig/21dbbe62473355d4696096c841d81aaa9ecc252bc9de0277d040ccc517c0c241/parts/head.png",
+          "sha256": "21dbbe62473355d4696096c841d81aaa9ecc252bc9de0277d040ccc517c0c241"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_solvalkyr_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_solvalkyr_01/rig/3806df511cbc54bb8f7a36040c91b4bdb8f14cfe75e9a7b5a4525cbd3f3b1037/parts/front_fx.png",
+          "sha256": "3806df511cbc54bb8f7a36040c91b4bdb8f14cfe75e9a7b5a4525cbd3f3b1037"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_solvalkyr_01_prism_scarf"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_solvalkyr_01_prism_scarf",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#6CE5FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "solvalkyr_rage_01",
+      "name": "Quang Hoàn Tỏa Sáng · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/metal_solvalkyr_01/card_art_raw.png",
+        "sha256": "fc0db24a3881ea2095ddc9b4b3cd8cdcc3132ff08c813ffb210596d29dbf7e81",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Lumina phóng luồng quang cầu từ vòng đồng tâm tỏa tám tia khúc xạ khắp bàn ngọc, gom Năng Lượng.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_solvalkyr_01_prism_scarf",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_solvalkyr_01_prism_scarf",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-ca5d138e",
+    "last_published_r2_prefix": "bundles/pet/metal_solvalkyr_01/v1.0.0-ca5d138e/",
+    "last_published_at": "2026-12-17T09:05:58.892Z"
+  }
+}

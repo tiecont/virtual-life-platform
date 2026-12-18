@@ -2,6 +2,18 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import {
+  PET_RANKS,
+  RANK_VISUAL_TIERS,
+  isSPlusRank,
+  normalizePetRank,
+  type PetRank,
+} from '@aetheria/asset-manifest-core';
+import { useAdminSession } from '../../../features/operations/modules/shell/presentation/admin-session-context';
+import {
+  getAdminCache,
+  setAdminCache,
+} from '../../../features/operations/modules/shell/presentation/admin-query-cache';
 import type { Workspace } from './pokiwar/model';
 import { DockIcon } from '../../../features/operations/modules/shell/presentation/admin-icons';
 
@@ -12,35 +24,92 @@ const versionActions: Record<string, string> = {
   seed: 'Khởi tạo',
 };
 
+const RANK_SHORT: Record<PetRank, string> = {
+  D: 'D',
+  C: 'C',
+  B: 'B',
+  A: 'A',
+  S: 'S',
+  legendary: 'Legendary',
+  mega: 'Mega',
+  mega_s: 'Mega S',
+  galaxy: 'Galaxy',
+  titan: 'Titan',
+  ancient: 'Ancient',
+};
+
+const elementLabels: Record<string, string> = {
+  metal: 'Kim',
+  wood: 'Mộc',
+  water: 'Thủy',
+  fire: 'Hỏa',
+  earth: 'Thổ',
+};
+
+const roleLabels: Record<string, string> = {
+  vanguard: 'Tiên Phong',
+  striker: 'Đấu Sĩ',
+  assassin: 'Sát Thủ',
+  arcanist: 'Pháp Sư',
+  controller: 'Khống Chế',
+  warden: 'Hộ Vệ',
+  vampiric: 'Huyết Chiến',
+  juggernaut: 'Hủy Diệt',
+};
+
+function resolveRank(pet: { tier?: string; rank?: string }): PetRank {
+  return normalizePetRank(pet.rank) ?? normalizePetRank(pet.tier) ?? 'B';
+}
+
+function formatRank(rank: PetRank) {
+  return RANK_SHORT[rank];
+}
+
+function formatRankVi(rank: PetRank) {
+  return RANK_VISUAL_TIERS[rank].labelVi;
+}
+
+function formatElement(element: string) {
+  return elementLabels[element] ?? element;
+}
+
 export default function StudioOverview({ game }: { game: string }) {
-  const [data, setData] = useState<Workspace>();
+  const { adminFetch } = useAdminSession();
+  const [data, setData] = useState<Workspace | undefined>(() =>
+    getAdminCache<Workspace>('pokiwar-workspace'),
+  );
   const [failed, setFailed] = useState(false);
   const [attempt, reload] = useState(0);
   const [filter, setFilter] = useState('');
+  const [rankFilter, setRankFilter] = useState('');
   const [term, search] = useState('');
   useEffect(() => {
     const abort = new AbortController();
     setFailed(false);
     const timer = window.setTimeout(() => {
-      void fetch('/api/admin/pokiwar', {
-        cache: 'no-store',
+      void adminFetch('/api/admin/pokiwar', {
         signal: abort.signal,
       })
         .then(async (res) => {
           if (!res.ok) throw Error();
           const workspace: Workspace = await res.json();
           if (!workspace.body) throw Error();
-          if (!abort.signal.aborted) setData(workspace);
+          if (!abort.signal.aborted) {
+            setAdminCache('pokiwar-workspace', workspace);
+            setData(workspace);
+          }
         })
         .catch(() => {
-          if (!abort.signal.aborted) setFailed(true);
+          if (!abort.signal.aborted && !getAdminCache<Workspace>('pokiwar-workspace')) {
+            setFailed(true);
+          }
         });
     }, 0);
     return () => {
       window.clearTimeout(timer);
       abort.abort();
     };
-  }, [attempt]);
+  }, [adminFetch, attempt]);
   const catalog = data?.body?.catalog.pets_file.pets ?? [];
   const bundles = new Map(data?.assets?.filter((a) => a.type === 'pet').map((a) => [a.key, a]));
   const matched = catalog.filter((p) => bundles.has(p.id));
@@ -56,34 +125,71 @@ export default function StudioOverview({ game }: { game: string }) {
   });
   const scale = Math.max(1, ...groups.map((g) => g.count));
   const roster = catalog
-    .filter(
-      (p) =>
+    .filter((p) => {
+      const r = resolveRank(p);
+      return (
         (!filter || p.element === filter) &&
-        (p.name + ' ' + p.rank + ' ' + p.element).toLowerCase().includes(term.toLowerCase().trim()),
-    )
+        (!rankFilter || r === rankFilter) &&
+        (p.name + ' ' + r + ' ' + formatRank(r) + ' ' + formatRankVi(r) + ' dang ' + (p.form ?? 1) + ' ' + p.element + ' ' + formatElement(p.element))
+          .toLowerCase()
+          .includes(term.toLowerCase().trim())
+      );
+    })
     .sort((a, b) => Number(bundles.has(b.id)) - Number(bundles.has(a.id)));
+  const sPlusCount = catalog.filter((p) => isSPlusRank(resolveRank(p))).length;
+  const audioCount = data?.assets?.filter((a) => a.type === 'audio').length ?? 0;
+  const arenaCount = data?.assets?.filter((a) => a.type === 'arena').length ?? 0;
+  const vfxCount = data?.assets?.filter((a) => a.type === 'vfx').length ?? 0;
+  const totalAssets = data?.assets?.length ?? 0;
+  const missingCount = catalog.length - matched.length;
+  const cards = data?.body?.catalog.cards_file.cards ?? [];
+  const rageSkills = data?.body?.catalog.skills_file.rage_skills ?? [];
+  const passives = data?.body?.catalog.skills_file.passives ?? [];
+  const roleDistribution = Object.entries(roleLabels).map(([key, label]) => ({
+    key,
+    label,
+    count: catalog.filter((p) => (p.combat_role ?? 'striker') === key).length,
+  }));
+  const uniqueUltPatterns = new Set(
+    cards
+      .filter((c) => c.board_impact)
+      .map((c) => JSON.stringify(c.board_impact)),
+  ).size;
+  const uniqueRagePatterns = new Set(
+    rageSkills
+      .filter((r) => r.board_impact)
+      .map((r) => JSON.stringify(r.board_impact)),
+  ).size;
+  const passiveTypes = new Set(passives.map((p) => p.effect?.type).filter(Boolean)).size;
   const tiles = [
     {
       label: 'Pet có gói R2',
       value: matched.length,
-      hint: ratio + '% catalog',
+      hint: ratio + '% catalog (' + totalAssets + ' gói R2)',
       icon: 'overview',
     },
-    {
-      label: 'Thiếu gói R2',
-      value: catalog.length - matched.length,
-      hint: 'Cần bổ sung',
-      icon: 'audit',
-    },
+    missingCount > 0
+      ? {
+          label: 'Thiếu gói R2',
+          value: missingCount,
+          hint: 'Cần bổ sung',
+          icon: 'audit' as const,
+        }
+      : {
+          label: 'Audio & Arena',
+          value: audioCount + ' / ' + arenaCount,
+          hint: 'SFX · Đấu trường R2',
+          icon: 'audit' as const,
+        },
     {
       label: 'Thẻ Ultimate',
-      value: data?.body?.catalog.cards_file.cards.length,
+      value: data?.body?.catalog.cards_file.cards.length ?? 0,
       hint: 'Trong catalog',
       icon: 'gameplay',
     },
     {
-      label: 'Hiệu ứng',
-      value: data?.assets?.filter((a) => a.type === 'vfx').length ?? 0,
+      label: 'Hiệu ứng VFX',
+      value: vfxCount,
       hint: 'Gói đang dùng',
       icon: 'runtime',
     },
@@ -115,17 +221,20 @@ export default function StudioOverview({ game }: { game: string }) {
             </div>
             <strong>{catalog.length} Pet</strong>
             <p>
-              {elements.length} hệ · {new Set(catalog.map((p) => p.rank)).size} bậc
+              {elements.length} hệ · {Math.round(catalog.length / 3)} dòng 3 dạng · {new Set(catalog.map((p) => resolveRank(p))).size}/11 bậc · {sPlusCount} S+ · {audioCount} SFX ·{' '}
+              {arenaCount} đấu trường
             </p>
             <nav aria-label="Workspaces">
-              <Link href="/admin/pokiwar">Combat Studio&#x3000;↗</Link>
-              <Link href="/admin/pet-studio">Pet Studio&#x3000;↗</Link>
+              <Link href="/admin/pokiwar">Combat Studio&#x2009;↗</Link>
+              <Link href="/admin/pet-studio">Pet Studio&#x2009;↗</Link>
+              <Link href="/admin/pet-studio?tab=review">Duyệt Pet&#x2009;↗</Link>
             </nav>
             <div className="spotlight">
               <span>Xem chuyển động</span>
               <div>
                 {matched.slice(0, 3).map((p) => {
                   const key = bundles.get(p.id)?.portrait;
+                  const rank = resolveRank(p);
                   return (
                     <Link prefetch={false} key={p.id} href={link(p.id)}>
                       <span className="pet-bust">
@@ -135,6 +244,8 @@ export default function StudioOverview({ game }: { game: string }) {
                             alt=""
                             width="36"
                             height="36"
+                            loading="lazy"
+                            decoding="async"
                             src={game + '/api/catalog/media/' + key}
                             onError={(e) => {
                               e.currentTarget.hidden = true;
@@ -144,7 +255,7 @@ export default function StudioOverview({ game }: { game: string }) {
                       </span>
                       <b>{p.name}</b>
                       <small>
-                        {p.rank} · {p.element}
+                        {formatRank(rank)} · D{p.form ?? 1} · {formatElement(p.element)}
                       </small>
                     </Link>
                   );
@@ -259,6 +370,42 @@ export default function StudioOverview({ game }: { game: string }) {
               <Link href="/admin/assets">Quản lý tài nguyên ↗</Link>
             </section>
           </div>
+          <section className="aetheria-card liveops-card" data-testid="admin-liveops-control-tower">
+            <div className="liveops-head">
+              <div>
+                <h2>LiveOps &amp; Hệ Thống Thương Mại</h2>
+                <p>Phủ 18 chỉ số RPG, bàn cờ 8×8 độc bản và các hệ thống vận hành trực tiếp.</p>
+              </div>
+              <div className="liveops-kpis">
+                <span>
+                  <b>{uniqueUltPatterns} / {cards.length}</b>
+                  <small>Ultimate 8×8 độc bản</small>
+                </span>
+                <span>
+                  <b>{uniqueRagePatterns} / {rageSkills.length}</b>
+                  <small>Kỹ năng Nộ 8×8 độc bản</small>
+                </span>
+                <span>
+                  <b>{passiveTypes} / 10</b>
+                  <small>Nhóm Bị động</small>
+                </span>
+              </div>
+            </div>
+            <div className="liveops-roles">
+              {roleDistribution.map((r) => (
+                <div key={r.key} className="role-chip">
+                  <span>{r.label}</span>
+                  <b>{r.count}</b>
+                </div>
+              ))}
+            </div>
+            <div className="liveops-systems">
+              <span>5 Banner Gacha · Soft Pity 55 / Hard 75 / Spark 100</span>
+              <span>5 Tiệm Đa Tiền Tệ · Mua Nhanh 1 Chạm</span>
+              <span>Tháp 30 Tầng + 5 Tháp Hệ · Boss 1-Hit no_heal</span>
+              <span>5 Boss Co-op Chiến Tích · Giới Hạn +15%</span>
+            </div>
+          </section>
           <section className="catalog-card aetheria-card">
             <div className="card-heading">
               <h2>
@@ -274,6 +421,14 @@ export default function StudioOverview({ game }: { game: string }) {
                   onChange={(e) => search(e.target.value)}
                 />
               </label>
+              <select aria-label="Lọc Pet theo bậc" value={rankFilter} onChange={(e) => setRankFilter(e.target.value)}>
+                <option value="">Tất cả 11 bậc</option>
+                {PET_RANKS.map((r) => (
+                  <option key={r} value={r}>
+                    {formatRank(r)} · {formatRankVi(r)}
+                  </option>
+                ))}
+              </select>
               <select aria-label="Lọc Pet theo hệ" value={filter} onChange={(e) => setFilter(e.target.value)}>
                 <option value="">Tất cả hệ</option>
                 {elements.map((el) => (
@@ -289,6 +444,7 @@ export default function StudioOverview({ game }: { game: string }) {
                   <tr>
                     <th>Pet</th>
                     <th>Hệ</th>
+                    <th>Vai trò</th>
                     <th>Bậc</th>
                     <th>Gói R2</th>
                     <th>Phiên bản</th>
@@ -297,6 +453,7 @@ export default function StudioOverview({ game }: { game: string }) {
                 <tbody>
                   {roster.map((p) => {
                     const asset = bundles.get(p.id);
+                    const rank = resolveRank(p);
                     return (
                       <tr key={p.id}>
                         <td>
@@ -320,8 +477,21 @@ export default function StudioOverview({ game }: { game: string }) {
                             {p.name}
                           </Link>
                         </td>
-                        <td>{p.element}</td>
-                        <td>{p.rank}</td>
+                        <td>
+                          <span className="element-pill" data-element={p.element}>
+                            {formatElement(p.element)}
+                          </span>
+                        </td>
+                        <td>
+                          <span className="role-pill">
+                            {roleLabels[p.combat_role ?? 'striker'] ?? 'Đấu Sĩ'}
+                          </span>
+                        </td>
+                        <td>
+                          <span className="tier-badge" data-rank={rank}>
+                            {formatRank(rank)} · D{p.form ?? 1}
+                          </span>
+                        </td>
                         <td>
                           <span className={asset ? 'ready' : 'missing'}>{asset ? 'Đã có' : 'Còn thiếu'}</span>
                         </td>

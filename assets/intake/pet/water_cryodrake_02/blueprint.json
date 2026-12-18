@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "water_cryodrake_02",
+    "name": "Glaciovex",
+    "element": "water",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "B",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Đây là 2 ảnh của cùng một Pet lúc nhỏ và trưởng thành. Hãy tạo dạng trung gian, giữ nguyên chất fantasy, da và lông theo mẫu, cơ thể cách điệu biết chiến đấu. Thú bốn chân xanh trắng mai phục sắp bật tới. Giáp X xanh viề",
+      "rank": "B",
+      "form": 2
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Glaciovex từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_cryodrake_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1325,
+      "atk": 70,
+      "def": 44,
+      "speed": 108,
+      "max_shield": 464,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_cryodrake_02/concept_raw.png",
+      "sha256": "8736ca6309d45bb7c55c266c1568a68bbedfbf2996a5c9205b2271e56a6f713a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_cryodrake_02/core_body_raw.png",
+      "sha256": "1b46589eb0709f565ab4027c0bf39a5ee756b070b06fb29d277c6f7fc7a5e270",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_cryodrake_02/rig/1b5cda0174917f64faa1b0c4796c2918abefbaae9c6f24a9e2fe5156276757d6/pet-rig.json",
+        "sha256": "1b5cda0174917f64faa1b0c4796c2918abefbaae9c6f24a9e2fe5156276757d6"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_cryodrake_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_cryodrake_02/rig/6b2f19fc1b5e815453736fd4ecfab219c35d784e6c04808ad59af6d4b3faf66c/parts/tail.png",
+          "sha256": "6b2f19fc1b5e815453736fd4ecfab219c35d784e6c04808ad59af6d4b3faf66c"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_cryodrake_02/rig/e4738db8c57e012d4076d4b07f61dfe8c01456fea6a0533ca555edc3d43c9849/parts/body.png",
+          "sha256": "e4738db8c57e012d4076d4b07f61dfe8c01456fea6a0533ca555edc3d43c9849"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_cryodrake_02/rig/d7faa353abc6e5a93be4d4f1482276c5309fea1b6c2f582e9d70068ee6e814a0/parts/head.png",
+          "sha256": "d7faa353abc6e5a93be4d4f1482276c5309fea1b6c2f582e9d70068ee6e814a0"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_cryodrake_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_cryodrake_02/rig/01d8302a02b73ed90ec8e0c288e94cc173800f7d076b74e6ae12278c1fd5cb56/parts/front_fx.png",
+          "sha256": "01d8302a02b73ed90ec8e0c288e94cc173800f7d076b74e6ae12278c1fd5cb56"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_water_cryodrake_02_ice_xblade"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_cryodrake_02_ice_xblade",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#B8F6FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "cryodrake_rage_02",
+      "name": "Hàn Kiếm Chữ Thập",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/water_cryodrake_02/card_art_raw.png",
+        "sha256": "5deacead7a5bd907173fd2942fb07b639f47446f1b9ab061febfb22c167d23a7",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Glaciovex chém chéo chữ X từ lõi băng trước ngực, phá vỡ đội hình ngọc và dựng giáp băng kiên cố.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_water_cryodrake_02_ice_xblade",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_cryodrake_02_ice_xblade",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-5d61629c",
+    "last_published_r2_prefix": "bundles/pet/water_cryodrake_02/v1.0.0-5d61629c/",
+    "last_published_at": "2026-12-17T09:06:33.310Z"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_monocrown_02_crimson_gaze/primary.png",
+    "sha256": "1b701758828481f243b4cd56b8231a7a1135e1aded60b1b05f8f71ac87f3b568",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_monocrown_02_crimson_gaze/impact.png",
+    "sha256": "82911845b16703d6b20d6bc4df709905eb6e877273d3facab74a7370765b2001",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_monocrown_02_crimson_gaze/board_rune.png",
+    "sha256": "5040163a9f41aa2592e0c77d5840bb78c9e38fe43acd6c3b09de4e1379e96dea",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

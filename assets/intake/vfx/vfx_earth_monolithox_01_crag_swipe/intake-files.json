@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_monolithox_01_crag_swipe/primary.png",
+    "sha256": "318f7cee374c39157fe90bc9048aeb887b9c37dfa45d66fa858a4534ce949ccb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_monolithox_01_crag_swipe/impact.png",
+    "sha256": "3cf72c71a22d1ed08774c69ba14b7d0f7d6fad96b2e687af018aca4cb7efc38e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_monolithox_01_crag_swipe/board_rune.png",
+    "sha256": "7d3afe8070bae972e07e5422226baf6cc59acc6b031d3ae6cfc1ff5d230fdb22",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

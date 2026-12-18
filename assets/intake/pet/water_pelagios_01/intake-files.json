@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_pelagios_01/concept_raw.jpg",
+    "sha256": "5907ce53bf2cd7a2c4f409628f0107d8368e8e6a78652d573005e00a59a5423c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_pelagios_01/core_body_raw.png",
+    "sha256": "1ba163c8b44e1dce37d15522bd06cf5da4033a5440ccde4d42a8df4f2ca55fc8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_pelagios_01/card_art_raw.png",
+    "sha256": "5d3df4b0005a5324e69140a9a75ba0992e61c1bd394e780e41f44cfc33ba0350",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

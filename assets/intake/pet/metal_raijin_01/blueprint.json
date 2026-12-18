@@ -1,0 +1,195 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_raijin_01",
+    "name": "Raikid",
+    "element": "metal",
+    "rank": "A",
+    "form": 1,
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "rank": "A",
+      "form": 1,
+      "tier": "A",
+      "material": "mecha",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "cyber_mecha",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Kỵ sĩ máy chibi giáp trắng lam viền vàng, mũ tròn gắn tia sét vàng và ngọc trán lam, mắt hổ phách sáng, lõi hồng ngọc trước ngực và áo choàng xanh thẫm."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "campaign_milestone",
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Raikid (Hạng A, Dạng 1) qua Chiến Dịch Pokiwar hoặc Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "metal_raijin_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1300,
+      "atk": 68,
+      "def": 44,
+      "speed": 104,
+      "max_shield": 465,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_raijin_01/concept_raw.jpg",
+      "sha256": "b115ab8f210ba2e1dfcb8d5babab1f4a83e145d989f945014df33d542cb34b6a",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_raijin_01/core_body_raw.png",
+      "sha256": "3e37e67b79faba694a58d1dd65c31446152dd0f9a4b8a182ebe9b8a9e892c5f0",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_raijin_01/rig/c6af4ab4bae393843913796d6929c7d693aa3de297b9d0f9925a8deadb94b91e/pet-rig.json",
+        "sha256": "c6af4ab4bae393843913796d6929c7d693aa3de297b9d0f9925a8deadb94b91e"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_raijin_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_raijin_01/rig/700c973f395b4b994cca6cc7dec9f32336dfd4e74278f69d910d3b11103a0cf8/parts/tail.png",
+          "sha256": "700c973f395b4b994cca6cc7dec9f32336dfd4e74278f69d910d3b11103a0cf8"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_raijin_01/rig/c81f6de9d7615ac71f72e1952d86ce0ca9bac184ea7edf3f663375bc574b6a78/parts/body.png",
+          "sha256": "c81f6de9d7615ac71f72e1952d86ce0ca9bac184ea7edf3f663375bc574b6a78"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_raijin_01/rig/85ed97c61afed8b3fc6b85ad494bf6071bb0b71f415534babc1299b5582bc49f/parts/head.png",
+          "sha256": "85ed97c61afed8b3fc6b85ad494bf6071bb0b71f415534babc1299b5582bc49f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_raijin_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_raijin_01/rig/70ee78a0adf8a3f59264ebd46dd771d58f2e73046440da0eaa72a3d880f0616f/parts/front_fx.png",
+          "sha256": "70ee78a0adf8a3f59264ebd46dd771d58f2e73046440da0eaa72a3d880f0616f"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_raijin_01_volt_spark"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_raijin_01_volt_spark",
+      "hit_stop_ms": 65,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#3BD9FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "boss_raijin_rage_01",
+      "name": "Tia Sét Khoanh Tay",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/metal_raijin_01/card_art_raw.png",
+        "sha256": "61a4bacfc557d54983aab86927af0d9eb1300e975fa68760ef0d56fd86863b54",
+        "updated_at": "2026-12-18T05:09:35.048Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 90
+      },
+      "cooldown_turns": 0,
+      "description": "Phóng luồng điện hình thoi từ lõi ngực xuống bàn cờ, hút ngọc Kiếm và tăng Công cho đòn kế tiếp.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.35,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 480
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_raijin_01_volt_spark",
+          "hit_stop_ms": 60,
+          "camera_shake": "light"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_raijin_01_volt_spark",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-9a909d20",
+    "last_published_r2_prefix": "bundles/pet/metal_raijin_01/v1.0.0-9a909d20/",
+    "last_published_at": "2026-12-18T05:11:08.289Z"
+  }
+}

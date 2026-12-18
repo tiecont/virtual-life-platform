@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_terragard_03",
+    "name": "Terragard",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "ancient_stone",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Cho Pet này lên Dạng 3 nhé, trưởng thành mạnh mẽ hơn, đổi thế chiến đấu, giữ nguyên cách di chuyển. Giữ thú xanh bụng sẫm, giáp đầu vàng kem, móng đen, đứng hai chân. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, ",
+      "rank": "A",
+      "form": 3
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Terragard từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1779,
+      "atk": 87,
+      "def": 60,
+      "speed": 118,
+      "max_shield": 638,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_terragard_03/concept_raw.jpg",
+      "sha256": "8864084557aa46c059a0ae9fc7772e96a4b5778b6d415b67331b0fa35b0174e9",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_terragard_03/core_body_raw.png",
+      "sha256": "6ce0ab2a03f45911931e677656eec26acb32e005ade8046f68dc756cd783977a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_terragard_03/rig/da9ba8268508a60a907afde0d49c9114dff99415c06be0f1224ff776d3075ddd/pet-rig.json",
+        "sha256": "da9ba8268508a60a907afde0d49c9114dff99415c06be0f1224ff776d3075ddd"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_terragard_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_terragard_03/rig/0ac4e55fa6cbde1bfb21907e58d514d4b1e5d035f87a1dd450d9dbab63f67d6e/parts/tail.png",
+          "sha256": "0ac4e55fa6cbde1bfb21907e58d514d4b1e5d035f87a1dd450d9dbab63f67d6e"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_terragard_03/rig/f8c8e6f20633dc47b8d0a4d4c033d2b0d1a1961a18b12e5bc408b4826853a7dc/parts/body.png",
+          "sha256": "f8c8e6f20633dc47b8d0a4d4c033d2b0d1a1961a18b12e5bc408b4826853a7dc"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_terragard_03/rig/600f1f1d730acb850f4b5edf443562dcab8d8aab1bded2d338a679d08adee873/parts/head.png",
+          "sha256": "600f1f1d730acb850f4b5edf443562dcab8d8aab1bded2d338a679d08adee873"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_terragard_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_terragard_03/rig/e8bf70969e84cd2edd24a508da7d38a070d48286ced46da8a03585f6cbd4c617/parts/front_fx.png",
+          "sha256": "e8bf70969e84cd2edd24a508da7d38a070d48286ced46da8a03585f6cbd4c617"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_earth_terragard_03_terra_fortress"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_terragard_03_terra_fortress",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FBBF24",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "ancient_stone"
+  },
+  "skill_cards": [
+    {
+      "id": "terragard_rage_03",
+      "name": "Địa Liệt Cự Trảo",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_terragard_03/card_art_raw.png",
+        "sha256": "daccc6e40f6f5ac1b884c55057501782ae63599a0fe344711d45915493f7a3fc",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Gầm rống đập tan một khối vuông trung tâm bàn cờ, chuyển hóa ngọc thành Khiên và khuếch đại sức tàn phá.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_earth_terragard_03_terra_fortress",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_terragard_03_terra_fortress",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-8f62994d",
+    "last_published_r2_prefix": "bundles/pet/earth_terragard_03/v1.0.0-8f62994d/",
+    "last_published_at": "2026-12-17T09:09:15.851Z"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Kurokaiser — Hắc Đế Hủy Diệt VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "mecha",
+    "delivery": "thunder_matrix",
+    "board_style": "cyber_grid",
+    "primary_color": "#FF3B5C",
+    "secondary_color": "#CBD5E1",
+    "backdrop_tint": "#18090F",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.06,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_kurokaiser_03_kaiser_overdrive/primary.png",
+      "sha256": "ecd216ff00655773432be6f58a5130f82919044fce99d1b8fb6d044fd04aa6cf",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_kurokaiser_03_kaiser_overdrive/impact.png",
+      "sha256": "f9168d8c2c413029c55dc4ee273c235ccce06a2d023f6cc0f4edaf0f7c78c984",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_kurokaiser_03_kaiser_overdrive/board_rune.png",
+      "sha256": "e704f78456f5b79d2d97687f6ddf1b145ea49ad72ea52ad20b7a7e0bca60f6de",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-54354b94",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_kurokaiser_03_kaiser_overdrive/v1.0.0-54354b94/",
+    "last_published_at": "2026-12-17T09:03:28.645Z"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "water_glaciatitan_03",
+    "name": "Glaciatitan",
+    "element": "water",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "A",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Vẽ lại đúng Pet Dạng 3 này, giữ nguyên tư thế và ngoại hình. Giữ quái thú lông xanh băng, hai tay lớn, sừng vàng, vòng đầu lâu, đứng hai chân. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp chất liệu, đổ b",
+      "rank": "A",
+      "form": 3
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Glaciatitan từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1790,
+      "atk": 87,
+      "def": 60,
+      "speed": 119,
+      "max_shield": 644,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_glaciatitan_03/concept_raw.jpg",
+      "sha256": "5b52dd0fc5542645a00bb47cff361c25b908d8a1000cfdb0c64fba669b0528c3",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_glaciatitan_03/core_body_raw.png",
+      "sha256": "814ef06e7637b182370f5506b601e7bc535437327c2019d01955b6511454d417",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_glaciatitan_03/rig/43dd46690ad068c03ce05095f396a806d78f281759ef26b5f3979989b570decb/pet-rig.json",
+        "sha256": "43dd46690ad068c03ce05095f396a806d78f281759ef26b5f3979989b570decb"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_glaciatitan_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_glaciatitan_03/rig/9e88a6845f95d44c916e0e09bd58bd246c8c579e04e931fa25d705d5a5a37554/parts/tail.png",
+          "sha256": "9e88a6845f95d44c916e0e09bd58bd246c8c579e04e931fa25d705d5a5a37554"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_glaciatitan_03/rig/47a69c3ecd73d6a86eda9614ba6b37f91ebafd9ce5bef18192efa48f8e357639/parts/body.png",
+          "sha256": "47a69c3ecd73d6a86eda9614ba6b37f91ebafd9ce5bef18192efa48f8e357639"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_glaciatitan_03/rig/4aaa2af13d87fc0969d29fd192cee46aed87f41c7b5745e53e228d2b51af2cdb/parts/head.png",
+          "sha256": "4aaa2af13d87fc0969d29fd192cee46aed87f41c7b5745e53e228d2b51af2cdb"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_glaciatitan_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_glaciatitan_03/rig/e90a75484c40b518eeab37d9cf383e7d8b1ee334c086b71b8ba1bcde5c4b2e69/parts/front_fx.png",
+          "sha256": "e90a75484c40b518eeab37d9cf383e7d8b1ee334c086b71b8ba1bcde5c4b2e69"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_water_glaciatitan_03_glacier_avalanche"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_glaciatitan_03_glacier_avalanche",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FACC15",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "glaciatitan_rage_03",
+      "name": "Lôi Búa Phá Băng",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/water_glaciatitan_03/card_art_raw.png",
+        "sha256": "f055237d00d2953cc2ec1abe6126ab8ea468e38d34b18ccd5c92b698e6e1c780",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Giáng song quyền tuyết sơn kết hợp tia sét búa lùn đánh nứt viền bàn cờ, chuyển hóa ngọc thành Khiên hộ thể.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_water_glaciatitan_03_glacier_avalanche",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_glaciatitan_03_glacier_avalanche",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-76c595c8",
+    "last_published_r2_prefix": "bundles/pet/water_glaciatitan_03/v1.0.0-76c595c8/",
+    "last_published_at": "2026-12-17T09:09:40.394Z"
+  }
+}

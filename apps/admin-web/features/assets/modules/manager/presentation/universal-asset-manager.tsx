@@ -14,6 +14,10 @@ import {
 } from '@aetheria/asset-manifest-core';
 import type { WingQuotaReport } from '@aetheria/pet-prompt-compiler';
 import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
+import {
+  getAdminCache,
+  setAdminCache,
+} from '../../../../operations/modules/shell/presentation/admin-query-cache';
 import type { AdminAssetMode } from '../../../../../server/asset-mode';
 import type { LocalAssetSummary, LocalOverviewResult } from '../../../../../server/local-studio';
 
@@ -59,13 +63,17 @@ function fileToBase64(file: File): Promise<string> {
 }
 
 export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }) {
-  const { session, setNotice } = useAdminSession();
+  const { session, adminFetch, setNotice } = useAdminSession();
   const [filterType, setFilterType] = useState<'all' | AssetType>('all');
   const [busy, setBusy] = useState<boolean>(false);
 
   // Local Studio state
-  const [localOverview, setLocalOverview] = useState<LocalOverviewResult | null>(null);
-  const [registries, setRegistries] = useState<EngineCapabilities | null>(null);
+  const [localOverview, setLocalOverview] = useState<LocalOverviewResult | null>(
+    () => getAdminCache<LocalOverviewResult>('local-overview') ?? null,
+  );
+  const [registries, setRegistries] = useState<EngineCapabilities | null>(
+    () => getAdminCache<EngineCapabilities>('registries') ?? null,
+  );
   const [buildLogs, setBuildLogs] = useState<string[]>([]);
   const [buildingKey, setBuildingKey] = useState<string | null>(null);
   const [semverInput, setSemverInput] = useState<string>('1.0.0');
@@ -81,8 +89,12 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
     POKIWAR_AUDIO_SLOTS.some((slot) => slot === newKey);
 
   // Production Control Tower state
-  const [queueData, setQueueData] = useState<ReleaseQueueResponse | null>(null);
-  const [catalogData, setCatalogData] = useState<ReleaseCatalogResponse | null>(null);
+  const [queueData, setQueueData] = useState<ReleaseQueueResponse | null>(
+    () => getAdminCache<ReleaseQueueResponse>('prod-queue') ?? null,
+  );
+  const [catalogData, setCatalogData] = useState<ReleaseCatalogResponse | null>(
+    () => getAdminCache<ReleaseCatalogResponse>('prod-catalog') ?? null,
+  );
   const [filterText, setFilterText] = useState('');
   const query = useDeferredValue(filterText).trim().toLowerCase();
   const [selectedBatch, setSelectedBatch] = useState<Record<string, boolean>>({});
@@ -94,64 +106,82 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
     versions: VersionRecord[];
   } | null>(null);
 
-  const loadLocal = useCallback(async () => {
+  const loadLocal = useCallback(async (silent = false) => {
     if (!session) return;
-    setBusy(true);
+    if (!silent) setBusy(true);
     try {
       const [ovRes, regRes] = await Promise.all([
-        fetch('/api/admin/assets/local-overview', { cache: 'no-store', credentials: 'same-origin' }),
-        fetch('/api/admin/assets/registries', { cache: 'no-store', credentials: 'same-origin' }),
+        adminFetch('/api/admin/assets/local-overview'),
+        adminFetch('/api/admin/assets/registries'),
       ]);
       const ovJson = (await ovRes.json()) as LocalOverviewResult & { message?: string };
       if (!ovRes.ok) throw new Error(ovJson.message ?? 'Failed to load local overview');
+      setAdminCache('local-overview', ovJson);
       setLocalOverview(ovJson);
       if (regRes.ok) {
-        setRegistries((await regRes.json()) as EngineCapabilities);
+        const regJson = (await regRes.json()) as EngineCapabilities;
+        setAdminCache('registries', regJson);
+        setRegistries(regJson);
       }
-      setNotice(
-        `Local workspace scanned: ${ovJson.assets.length} asset(s), wing ratio ${ovJson.wing_quota.ratioPercent}%`,
-      );
+      if (!silent) {
+        setNotice(
+          `Local workspace scanned: ${ovJson.assets.length} asset(s), wing ratio ${ovJson.wing_quota.ratioPercent}%`,
+        );
+      }
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : 'Unable to load local studio overview');
+      if (!silent) {
+        setNotice(err instanceof Error ? err.message : 'Unable to load local studio overview');
+      }
     } finally {
-      setBusy(false);
+      if (!silent) setBusy(false);
     }
-  }, [session, setNotice]);
+  }, [adminFetch, session, setNotice]);
 
-  const loadProduction = useCallback(async () => {
+  const loadProduction = useCallback(async (silent = false) => {
     if (!session) return;
-    setBusy(true);
+    if (!silent) setBusy(true);
     try {
       const [qRes, cRes] = await Promise.all([
-        fetch('/api/admin/releases/queue', { cache: 'no-store', credentials: 'same-origin' }),
-        fetch('/api/admin/releases/catalog', { cache: 'no-store', credentials: 'same-origin' }),
+        adminFetch('/api/admin/releases/queue'),
+        adminFetch('/api/admin/releases/catalog'),
       ]);
       const qJson = (await qRes.json()) as ReleaseQueueResponse & { message?: string };
       const cJson = (await cRes.json()) as ReleaseCatalogResponse & { message?: string };
       if (!qRes.ok) throw new Error(qJson.message ?? `Queue request failed (${qRes.status})`);
       if (!cRes.ok) throw new Error(cJson.message ?? `Catalog request failed (${cRes.status})`);
+      setAdminCache('prod-queue', qJson);
+      setAdminCache('prod-catalog', cJson);
       setQueueData(qJson);
       setCatalogData(cJson);
-      setNotice(
-        `Production Control Tower synced at catalog_version=${cJson.catalog_version} (${qJson.queue.length} queued bundle(s)).`,
-      );
+      if (!silent) {
+        setNotice(
+          `Production Control Tower synced at catalog_version=${cJson.catalog_version} (${qJson.queue.length} queued bundle(s)).`,
+        );
+      }
     } catch (err) {
-      setNotice(
-        err instanceof Error ? err.message : 'Unable to load Production Control Tower',
-      );
+      if (!silent) {
+        setNotice(
+          err instanceof Error ? err.message : 'Unable to load Production Control Tower',
+        );
+      }
     } finally {
-      setBusy(false);
+      if (!silent) setBusy(false);
     }
-  }, [session, setNotice]);
+  }, [adminFetch, session, setNotice]);
 
   const mounted = useRef(false);
   useEffect(() => {
     if (!session || mounted.current) return;
     mounted.current = true;
     if (mode === 'local') {
-      void loadLocal();
+      void loadLocal(Boolean(getAdminCache<LocalOverviewResult>('local-overview')));
     } else {
-      void loadProduction();
+      void loadProduction(
+        Boolean(
+          getAdminCache<ReleaseQueueResponse>('prod-queue') &&
+            getAdminCache<ReleaseCatalogResponse>('prod-catalog'),
+        ),
+      );
     }
   }, [mode, loadLocal, loadProduction,session]);
 
@@ -192,14 +222,12 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
     setBuildingKey(coord);
     setBuildLogs([`Starting local build for ${coord}...`]);
     try {
-      const res = await fetch(
+      const res = await adminFetch(
         `/api/admin/assets/${encodeURIComponent(asset.asset_type)}/${encodeURIComponent(asset.asset_key)}/build`,
         {
           method: 'POST',
-          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
           },
           body: JSON.stringify({ allowMissingRaw: true }),
         },
@@ -243,14 +271,12 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
     setBusy(true);
     setNotice(`Publishing ${asset.asset_type}:${asset.asset_key} v${semverInput}...`);
     try {
-      const res = await fetch(
+      const res = await adminFetch(
         `/api/admin/assets/${encodeURIComponent(asset.asset_type)}/${encodeURIComponent(asset.asset_key)}/publish`,
         {
           method: 'POST',
-          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
           },
           body: JSON.stringify({ semver: semverInput, dryRun: dryRunPublish }),
         },
@@ -290,14 +316,12 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
             },
           ]
         : [];
-      const res = await fetch(
+      const res = await adminFetch(
         `/api/admin/assets/${encodeURIComponent(newType)}/${encodeURIComponent(newKey.trim())}/intake`,
         {
           method: 'POST',
-          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
           },
           body: JSON.stringify({
             assetConfig: {
@@ -336,12 +360,10 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
   async function handleExecuteRelease(items: Array<{ asset_type: AssetType; asset_key: string; version: string }>): Promise<void> {
     setBusy(true);
     try {
-      const res = await fetch('/api/admin/releases/execute', {
+      const res = await adminFetch('/api/admin/releases/execute', {
         method: 'POST',
-        credentials: 'same-origin',
         headers: {
           'content-type': 'application/json',
-          ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
         },
         body: JSON.stringify({ items, release_notes: releaseNotes.trim() || undefined }),
       });
@@ -361,9 +383,8 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
   async function handleOpenTimeline(asset: ActiveAssetRecord): Promise<void> {
     setBusy(true);
     try {
-      const res = await fetch(
+      const res = await adminFetch(
         `/api/admin/releases/${encodeURIComponent(asset.asset_type)}/${encodeURIComponent(asset.asset_key)}/versions`,
-        { cache: 'no-store', credentials: 'same-origin' },
       );
       const data = (await res.json()) as { versions?: VersionRecord[]; message?: string };
       if (!res.ok) throw new Error(data.message ?? 'Failed to fetch version timeline');
@@ -383,14 +404,12 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
   async function handleRollback(assetType: AssetType, assetKey: string, targetVersion: string): Promise<void> {
     setBusy(true);
     try {
-      const res = await fetch(
+      const res = await adminFetch(
         `/api/admin/releases/${encodeURIComponent(assetType)}/${encodeURIComponent(assetKey)}/rollback`,
         {
           method: 'POST',
-          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
           },
           body: JSON.stringify({ target_version: targetVersion, reason: 'Operator Control Tower rollback' }),
         },
@@ -411,14 +430,12 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
     const nextStatus = asset.status === 'released' ? 'disabled' : 'released';
     setBusy(true);
     try {
-      const res = await fetch(
+      const res = await adminFetch(
         `/api/admin/releases/${encodeURIComponent(asset.asset_type)}/${encodeURIComponent(asset.asset_key)}/status`,
         {
           method: 'POST',
-          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
           },
           body: JSON.stringify({ status: nextStatus, reason: `Operator toggled to ${nextStatus}` }),
         },

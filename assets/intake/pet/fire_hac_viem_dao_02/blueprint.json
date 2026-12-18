@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "fire_hac_viem_dao_02",
     "name": "Enjinmaru",
     "element": "fire",
-    "tier": "common_2",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "fire",
-      "tier": "common_2",
+      "tier": "B",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Chiến binh giáp hắc kim sắc bén mắt ruby đỏ rực, giáp má lưỡi đao bạc, đuôi gai cong, tay cầm cự đao trăng khuyết đen bạc viền huyết diễm"
+      "seed": "Chiến binh giáp hắc kim sắc bén mắt ruby đỏ rực, giáp má lưỡi đao bạc, đuôi gai cong, tay cầm cự đao trăng khuyết đen bạc viền huyết diễm",
+      "rank": "B",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -33,16 +35,21 @@
     },
     "evolution": {
       "next_pet_id": "fire_hac_viem_dao_03",
-      "min_level": 25,
-      "stone_cost": 50
+      "min_level": 20,
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1450,
-      "atk": 76,
-      "def": 39,
-      "crit_rate": 0.16
-    }
+      "hp": 1316,
+      "atk": 70,
+      "def": 43,
+      "crit_rate": 0.16,
+      "speed": 109,
+      "max_shield": 459
+    },
+    "rank": "B",
+    "form": 2,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -136,10 +143,10 @@
   },
   "skill_cards": [
     {
-      "id": "obsidian_crescent_rend",
-      "name": "Huyết Viêm Đoạt Nhận",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "hac_viem_rage_02",
+      "name": "Viêm Nhận Hoán Kiếm",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/fire_hac_viem_dao_02/cards/obsidian_crescent_rend_art.png",
         "sha256": "b960b4c051f8c28c7d66bd259ae4d8b210a741645462d6c5334f26e0afaac8e0",
@@ -151,7 +158,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Lao nhanh vung cự đao trăng khuyết đen đỏ chém xé không gian và gây Thiêu Đốt 35‰ trong 2 lượt.",
+      "description": "Lướt thấp tung nhát chém chéo huyết diễm dọc đường chéo bàn cờ, cường hóa ngọc Kiếm và thiêu cháy giáp địch.",
       "execution_sequence": [
         {
           "step": 1,

@@ -1,5 +1,5 @@
 // Run from the repository root with node --import tsx. Default is export only.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { Pool } from 'pg';
 import { PostgresAssetReleaseStore } from '../../apps/platform-api/src/features/gameplay/modules/asset-releases/infrastructure/store';
 import { UniversalAssetReleaseService } from '../../apps/platform-api/src/features/gameplay/modules/asset-releases/application/service';
@@ -27,6 +27,16 @@ async function main() {
     ...Object.values(frames).filter((f): f is string => Boolean(f)).map((f) => 'ui/' + f),
     ...pets.map((id) => 'pet/' + id),
   ]);
+  for (const extraType of ['audio', 'arena'] as const) {
+    try {
+      const entries = await readdir('assets/runtime/' + extraType, { withFileTypes: true });
+      for (const entry of entries) {
+        if (entry.isDirectory()) assets.add(extraType + '/' + entry.name);
+      }
+    } catch {
+      // Optional runtime audio/arena cache directories.
+    }
+  }
   for (const pet of catalog.pets_file.pets) {
     const path = 'assets/runtime/pet/' + pet.id;
     const rig = pets.includes(pet.id)
@@ -49,9 +59,24 @@ async function main() {
           .primary_color
       : colors[pet.element as keyof typeof colors];
     const profile: Record<string, unknown> = { idle: 1 };
+    const elementSfx = 'sfx_' + pet.element;
     for (const kind of ['sword_strike', 'elemental_cast', 'rage_skill', 'card_cast', 'guard_buff'] as const) {
       const cadence = seedCadence(pet, kind, !!rig?.offhand, !!rig?.emitter);
-      profile[kind] = { ...cadence, tint, effect, opacity: 1, linger: 1, shake: 1 };
+      const soundSlot =
+        kind === 'card_cast'
+          ? 'sfx_card'
+          : ['sfx_fire', 'sfx_water', 'sfx_wood', 'sfx_metal', 'sfx_earth'].includes(elementSfx)
+            ? elementSfx
+            : undefined;
+      profile[kind] = {
+        ...cadence,
+        tint,
+        effect,
+        opacity: 1,
+        linger: 1,
+        shake: 1,
+        ...(assets.has('audio/' + soundSlot) && soundSlot ? { soundSlot } : {}),
+      };
     }
     profiles[pet.id] = profile;
   }
@@ -119,7 +144,7 @@ async function main() {
       console.log(await service.executeRelease({ items, actor: 'local-studio-import' }));
       return;
     }
-    if (expected) {
+    if (expected && !process.argv.includes('--reseed-local')) {
       // Upgrade the original studio snapshot once. Retain operator edits.
       const old = (
         await pool.query(

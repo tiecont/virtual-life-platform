@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Ryugetsu — Long Nguyệt Phá Sơn VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "thunder_cleave",
+    "board_style": "martial_jade",
+    "primary_color": "#2DD4BF",
+    "secondary_color": "#F43F5E",
+    "backdrop_tint": "#0B1D1B",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.14,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_ryugetsu_03_ryugetsu_palm/primary.png",
+      "sha256": "6b1ae31797ea7ebcfe3342dee02301a0352c58fbf83034abc5738a15031aabe9",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_ryugetsu_03_ryugetsu_palm/impact.png",
+      "sha256": "a9335fbe51f4e0acdfcfae1e4b24c132bd5e4b0770e56d6a1d8cb5244da0fb1e",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_ryugetsu_03_ryugetsu_palm/board_rune.png",
+      "sha256": "6f44a06b839c30de5c6ce410104ca7ff247d41ac0a6e45817a03a2f81380b6e1",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-a2054341",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_ryugetsu_03_ryugetsu_palm/v1.0.0-a2054341/",
+    "last_published_at": "2026-12-17T09:04:19.853Z"
+  }
+}

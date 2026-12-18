@@ -135,11 +135,11 @@ export class OperatorService {
  async auditEvents(token:string){return this.transaction(async(tx,operator)=>{if(!operator)throw denied();await this.active(tx,operator,token,undefined,true);return {events:(await tx.query('SELECT sequence,action,outcome,occurred_at,before_version,after_version,previous_hash,event_hash FROM identity_operator_audit ORDER BY sequence DESC LIMIT 100')).rows};});}
  // Trusted server ports only: auth, effects and audit share the same transaction.
  // Recheck at the end so lock waits/work cannot outlive fresh elevation.
- async controlRead<T>(token:string,work:(tx:PoolClient,subject:string,seal:(purpose:string,value:unknown)=>string)=>Promise<T>,csrf?:string){
-  return this.transaction(async(tx,operator)=>{if(!operator)throw denied();await this.active(tx,operator,token,csrf,true);
+ async controlRead<T>(token:string,work:(tx:PoolClient,subject:string,seal:(purpose:string,value:unknown)=>string)=>Promise<T>,csrf?:string,fresh=true){
+  return this.transaction(async(tx,operator)=>{if(!operator)throw denied();await this.active(tx,operator,token,csrf,fresh);
    const result=await work(tx,operator.subject,(purpose,value)=>this.keyed('operator:control:'+purpose+':v1:'+JSON.stringify(value)));
-   await this.active(tx,operator,token,undefined,true);return result;
+   await this.active(tx,operator,token,undefined,fresh);return result;
   },true);
  }
- async controlWrite<T>(token:string,csrf:unknown,work:(tx:PoolClient,subject:string,seal:(purpose:string,value:unknown)=>string)=>Promise<T>){this.requireCsrf(csrf);return this.controlRead(token,work,csrf);}
+ async controlWrite<T>(token:string,csrf:unknown,work:(tx:PoolClient,subject:string,seal:(purpose:string,value:unknown)=>string)=>Promise<T>,options?:{fresh?:boolean}){this.requireCsrf(csrf);return this.controlRead(token,work,csrf,options?.fresh??true);}
 }

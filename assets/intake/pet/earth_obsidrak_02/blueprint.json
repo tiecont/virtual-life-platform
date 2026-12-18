@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_obsidrak_02",
     "name": "Obsidrak",
     "element": "earth",
-    "tier": "common_2",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_2",
+      "tier": "C",
       "material": "crystalline",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "elemental_crown",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Chiến nhện hắc diện thạch giáp gai lam ngọc bén ngót cùng luồng tinh độc thạch anh."
+      "seed": "Chiến nhện hắc diện thạch giáp gai lam ngọc bén ngót cùng luồng tinh độc thạch anh.",
+      "rank": "C",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.92,
@@ -34,17 +36,20 @@
     "evolution": {
       "next_pet_id": "earth_sapphirax_03",
       "min_level": 20,
-      "stone_cost": 35
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1525,
-      "atk": 76,
-      "def": 49,
-      "speed": 106,
-      "max_shield": 525,
+      "hp": 1211,
+      "atk": 61,
+      "def": 40,
+      "speed": 102,
+      "max_shield": 425,
       "crit_rate": 0.15
-    }
+    },
+    "rank": "C",
+    "form": 2,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +143,10 @@
   },
   "skill_cards": [
     {
-      "id": "obsidrak_venom_crystal",
-      "name": "Hắc Ngọc Độc Châm",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "sapphire_arachne_rage_02",
+      "name": "Lam Ngọc Chuyển Nguyên",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/earth_obsidrak_02/cards/obsidrak_venom_crystal_art.png",
         "sha256": "a58876f94c01f74dd6702f415605f4b20c22a641f427b6636d669cbffa14e668",
@@ -153,7 +158,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Obsidrak: Hắc Ngọc Độc Châm.",
+      "description": "Giăng mạng lưới ô cờ tinh thể khắp bàn cờ, thu gom ngọc Ngũ Hành và kích độc lan truyền.",
       "execution_sequence": [
         {
           "step": 1,

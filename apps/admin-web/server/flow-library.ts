@@ -62,7 +62,19 @@ const record = z.object({
 export type FlowAsset = z.output<typeof record>;
 export type FlowAssetClassification = z.output<typeof classification>;
 export type FlowAssetRow = FlowAsset & { storageSynced: boolean };
-export type FlowLibraryListing = Awaited<ReturnType<typeof listFlowAssets>>;
+export interface FlowLibraryListing {
+  assets: FlowAssetRow[];
+  pets: Array<{ name: string; forms: string[] }>;
+  storage: { configured: boolean; bucket: string | null };
+}
+
+const FLOW_LIST_CACHE_TTL_MS = 4_000;
+const flowListCache = new Map<string, { value: FlowLibraryListing; expiresAt: number }>();
+const inflightFlowList = new Map<string, Promise<FlowLibraryListing>>();
+
+export function invalidateFlowListCache(): void {
+  flowListCache.clear();
+}
 
 const CONTENT_TYPES = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' } as const;
 
@@ -146,6 +158,7 @@ export async function addFlowAsset(
   await mkdir(dir, { recursive: true, mode: 0o700 });
   await atomicWrite(path.join(dir, 'original.' + asset.extension), bytes, 'keep');
   const created = await atomicWrite(path.join(dir, 'asset.json'), metadata(asset), 'keep');
+  invalidateFlowListCache();
   return { sha256: asset.sha256, created };
 }
 
@@ -154,6 +167,7 @@ export async function updateFlowAsset(root: string, id: string, input: unknown) 
   if (!current) return undefined;
   const asset = { ...current, classification: classification.parse(input) };
   await atomicWrite(path.join(directory(root, id), 'asset.json'), metadata(asset), 'replace');
+  invalidateFlowListCache();
   return asset;
 }
 
@@ -174,36 +188,56 @@ function receiptPath(root: string, asset: FlowAsset, target: StorageTarget) {
   return path.join(directory(root, asset.sha256), `sync-${targetId}-${sha(metadata(asset))}`);
 }
 
-export async function listFlowAssets(root: string, env = process.env) {
+export async function listFlowAssets(root: string, env = process.env): Promise<FlowLibraryListing> {
   const target = resolveR2Target(env);
-  const base = path.join(root, '.asset-cache', PREFIX);
-  const entries = (await optional(readdir(base, { withFileTypes: true }))) ?? [];
-  const assets: FlowAssetRow[] = [];
-  const petForms = new Map<string, Set<string>>();
-  const rows = await readInBatches(entries, 16, async entry => {
-    if (!entry.isDirectory() || !digest.safeParse(entry.name).success) return;
-    const asset = await readFlowAsset(root, entry.name);
-    if (!asset) return;
-    const receipt = target && await optional(readFile(receiptPath(root, asset, target)));
-    return { ...asset, storageSynced: Boolean(receipt) };
-  });
-  for (const asset of rows) {
-    if (asset) {
-      assets.push(asset);
-      const { petName, form } = asset.classification;
-      if (petName) {
-        const forms = petForms.get(petName) ?? new Set<string>();
-        if (form) forms.add(form);
-        petForms.set(petName, forms);
+  const cacheKey = `${root}:${target?.endpoint ?? ''}:${target?.bucket ?? ''}`;
+  const now = Date.now();
+  const cached = flowListCache.get(cacheKey);
+  if (cached && cached.expiresAt > now) {
+    return cached.value;
+  }
+  const existing = inflightFlowList.get(cacheKey);
+  if (existing) {
+    return existing;
+  }
+
+  const job = (async (): Promise<FlowLibraryListing> => {
+    const base = path.join(root, '.asset-cache', PREFIX);
+    const entries = (await optional(readdir(base, { withFileTypes: true }))) ?? [];
+    const assets: FlowAssetRow[] = [];
+    const petForms = new Map<string, Set<string>>();
+    const rows = await readInBatches(entries, 16, async entry => {
+      if (!entry.isDirectory() || !digest.safeParse(entry.name).success) return;
+      const asset = await readFlowAsset(root, entry.name);
+      if (!asset) return;
+      const receipt = target && await optional(readFile(receiptPath(root, asset, target)));
+      return { ...asset, storageSynced: Boolean(receipt) };
+    });
+    for (const asset of rows) {
+      if (asset) {
+        assets.push(asset);
+        const { petName, form } = asset.classification;
+        if (petName) {
+          const forms = petForms.get(petName) ?? new Set<string>();
+          if (form) forms.add(form);
+          petForms.set(petName, forms);
+        }
       }
     }
-  }
-  return {
-    assets: assets.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
-    pets: [...petForms].sort(([a], [b]) => a.localeCompare(b, 'vi'))
-      .map(([name, forms]) => ({ name, forms: [...forms].sort() })),
-    storage: { configured: Boolean(target), bucket: target?.bucket ?? null },
-  };
+    const result: FlowLibraryListing = {
+      assets: assets.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+      pets: [...petForms].sort(([a], [b]) => a.localeCompare(b, 'vi'))
+        .map(([name, forms]) => ({ name, forms: [...forms].sort() })),
+      storage: { configured: Boolean(target), bucket: target?.bucket ?? null },
+    };
+    flowListCache.set(cacheKey, { value: result, expiresAt: Date.now() + FLOW_LIST_CACHE_TTL_MS });
+    return result;
+  })().finally(() => {
+    inflightFlowList.delete(cacheKey);
+  });
+
+  inflightFlowList.set(cacheKey, job);
+  return job;
 }
 
 export async function syncFlowAsset(root: string, id: string, env = process.env) {
@@ -221,5 +255,6 @@ export async function syncFlowAsset(root: string, id: string, env = process.env)
     target, prefix + '/metadata/' + sha(document) + '.json', document, 'application/json',
   );
   await atomicWrite(receipt, new Date().toISOString(), 'keep');
+  invalidateFlowListCache();
   return { alreadySynced: false };
 }

@@ -527,10 +527,14 @@ it('reads the tint and rune from the linked VFX manifest and rejects invalid col
   const pet = makeValidRecord('pet', 'solpyreon', ['sprite.webp'], {
     payload: { runtime_meta: { vfx_profile: 'ember' } },
   })
-  const effect = makeValidRecord('vfx', 'ember', ['board_rune.webp'], {
+  const effect = makeValidRecord('vfx', 'ember', ['board_rune.webp', 'primary.webp', 'impact.webp'], {
     payload: {
-      local_urls: { 'board_rune.webp': '/fx/rune.webp' },
-      runtime_meta: { metadata: { backdrop_tint: '#180d3a', primary_color: '#f0xx00' } },
+      local_urls: {
+        'board_rune.webp': '/fx/rune.webp',
+        'primary.webp': '/fx/primary.webp',
+        'impact.webp': '/fx/impact.webp',
+      },
+      runtime_meta: { metadata: { delivery: 'crescent_rend', backdrop_tint: '#180d3a', primary_color: '#f0xx00' } },
     },
   })
   const resolver = new AssetManifestResolver({
@@ -538,10 +542,15 @@ it('reads the tint and rune from the linked VFX manifest and rejects invalid col
     fetchImpl: async () => jsonResponse({ local_runtime_assets: [pet, effect] }),
   })
   await resolver.load()
-  const art = resolver.resolvePet('solpyreon')
-  expect(art.runeUrl).toBe('/fx/rune.webp?v=1')
-  expect(art.backdropTint).toBe(0x180d3a)
-  expect(art.accent).toBeUndefined()
+  for (const override of [undefined, null, ''] as const) {
+    const art = resolver.resolvePet('solpyreon', override)
+    expect(art.delivery).toBe('crescent_rend')
+    expect(art.primaryUrl).toBe('/fx/primary.webp?v=1')
+    expect(art.impactUrl).toBe('/fx/impact.webp?v=1')
+    expect(art.runeUrl).toBe('/fx/rune.webp?v=1')
+    expect(art.backdropTint).toBe(0x180d3a)
+    expect(art.accent).toBeUndefined()
+  }
 })
 
 it('keeps the audition opt-in and selects an elemental hit before the shared one', () => {
@@ -613,4 +622,38 @@ it('requires the approved atlas digest for every animated region of a local spri
   atlasMotion.hashes.head = atlasHash
   atlasMotion.pieces[1].uv[0] = -1
   expect(resolve).toThrow(/Invalid motion piece/)
+})
+
+it('preserves local_urls when live_assets override local_runtime_assets without VITE_R2_PUBLIC_URL and falls back to /api/catalog/media', async () => {
+  const localRec = makeValidRecord('pet', 'earth_thach_long_01', ['sprite.webp', 'portrait_128.webp'], {
+    payload: {
+      local_urls: {
+        'sprite.webp': '/__pokiwar_assets/runtime/pet/earth_thach_long_01/sprite.webp',
+        'portrait_128.webp': '/__pokiwar_assets/runtime/pet/earth_thach_long_01/portrait_128.webp',
+      },
+    },
+  })
+  const liveRec = makeValidRecord('pet', 'earth_thach_long_01', ['sprite.webp', 'portrait_128.webp'])
+  const liveOnlyRec = makeValidRecord('pet', 'water_tidecrest_01', ['sprite.webp', 'portrait_128.webp'])
+
+  const resolver = new AssetManifestResolver({
+    catalogManifestUrl: null,
+    devManifestUrl: '/__pokiwar_assets/manifest.json',
+    r2PublicBaseUrl: '',
+    fetchImpl: async () =>
+      jsonResponse({
+        catalog_version: 12,
+        local_runtime_assets: [localRec],
+        live_assets: [liveRec, liveOnlyRec],
+      }),
+  })
+  await resolver.load()
+
+  const ameton = resolver.resolvePet('earth_thach_long_01')
+  expect(ameton.spriteUrl).toBe('/__pokiwar_assets/runtime/pet/earth_thach_long_01/sprite.webp?v=1')
+  expect(ameton.portraitUrl).toBe('/__pokiwar_assets/runtime/pet/earth_thach_long_01/portrait_128.webp?v=1')
+
+  const tidelet = resolver.resolvePet('water_tidecrest_01')
+  expect(tidelet.spriteUrl).toBe(`/api/catalog/media/${liveOnlyRec.active_r2_prefix}sprite.webp?v=1`)
+  expect(tidelet.portraitUrl).toBe(`/api/catalog/media/${liveOnlyRec.active_r2_prefix}portrait_128.webp?v=1`)
 })

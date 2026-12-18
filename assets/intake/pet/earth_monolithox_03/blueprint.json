@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_monolithox_03",
+    "name": "Monolithox",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "ancient_stone",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "mythic_ancient"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Vẽ mới thật chi tiết Pet này Dạng 3 tối thượng uy nghi theo chuẩn Pokiwar. Giữ thú đá nâu bốn chân trụ thấp, vuốt trước đồ sộ, giáp sừng trắng vàng, tinh thạch hoàng kim sau lưng, giáp vát cạnh óng vàng, mắt hổ rực rõ dư",
+      "rank": "A",
+      "form": 3
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Monolithox từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1793,
+      "atk": 88,
+      "def": 60,
+      "speed": 117,
+      "max_shield": 631,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_monolithox_03/concept_raw.jpg",
+      "sha256": "94f89e1c2775258adcffeb5898f6dd3af9b8fe745d25be147bbd315e51562628",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_monolithox_03/core_body_raw.png",
+      "sha256": "45ca2c03a88ff6a310060152841aa8a10eb7a3b5e622422b7ac712cfc29e1bb9",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_monolithox_03/rig/429315aa0ecd70ddc5a5ba463cb71a161d9216d1b1e2a366d80fb3760c7c4c20/pet-rig.json",
+        "sha256": "429315aa0ecd70ddc5a5ba463cb71a161d9216d1b1e2a366d80fb3760c7c4c20"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_monolithox_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_monolithox_03/rig/46613a8dff9f27f5c40574dbf52652f91019c429494be2a2543a2813cef8909d/parts/tail.png",
+          "sha256": "46613a8dff9f27f5c40574dbf52652f91019c429494be2a2543a2813cef8909d"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_monolithox_03/rig/c6bcc010d36979c2f506a5dc6d71a20192ea1a721e80a9a94c213c8b888b77da/parts/body.png",
+          "sha256": "c6bcc010d36979c2f506a5dc6d71a20192ea1a721e80a9a94c213c8b888b77da"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_monolithox_03/rig/427f1d3549f311826a98bfa336e02217d2b8572edcc3d29156eee629859311bd/parts/head.png",
+          "sha256": "427f1d3549f311826a98bfa336e02217d2b8572edcc3d29156eee629859311bd"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_monolithox_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_monolithox_03/rig/fde127be760d0f642f4ce18fb38ab905a7fc1ea59195a21bfdc5073422477a17/parts/front_fx.png",
+          "sha256": "fde127be760d0f642f4ce18fb38ab905a7fc1ea59195a21bfdc5073422477a17"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_earth_monolithox_03_monolith_crush"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_monolithox_03_monolith_crush",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FDE68A",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "ancient_stone"
+  },
+  "skill_cards": [
+    {
+      "id": "monolithox_rage_03",
+      "name": "Cự Long Phá Nham",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_monolithox_03/card_art_raw.png",
+        "sha256": "af29d3802b554a0839428f74e5d29beab19fc6736575c204b3e47e26e30fe26d",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Triệu hồi bàn tay pha lê hoàng kim đập sụp khối vuông giữa bàn cờ, chuyển hóa ngọc thành Khiên và dồn chấn lực.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_earth_monolithox_03_monolith_crush",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_monolithox_03_monolith_crush",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-370857e6",
+    "last_published_r2_prefix": "bundles/pet/earth_monolithox_03/v1.0.0-370857e6/",
+    "last_published_at": "2026-12-17T09:10:28.221Z"
+  }
+}

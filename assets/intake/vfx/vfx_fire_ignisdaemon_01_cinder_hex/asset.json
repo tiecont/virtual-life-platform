@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Impkid — Xích Sừng Bạo Viêm VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "shadow_cloth",
+    "delivery": "ember_cut",
+    "board_style": "abyss_ember",
+    "primary_color": "#FF4D4D",
+    "secondary_color": "#FFB36B",
+    "backdrop_tint": "#26080E",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 223,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_fire_ignisdaemon_01_cinder_hex/primary.png",
+      "sha256": "509934d11064b9abbfe9b2cf3ba97c4e5e5f30fd2b9d355ed442c3f4ae64ce4b",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_ignisdaemon_01_cinder_hex/impact.png",
+      "sha256": "3b701436db7c8c39a057f9eda5a73f4c4d5047d82a535c3b6c867c164baa971a",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_ignisdaemon_01_cinder_hex/board_rune.png",
+      "sha256": "c3ff3652907f38b4e7fe56e07a1c440e27d0e8f6d4fc0768654467e5f2c1dbdf",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-6a86553b",
+    "last_published_r2_prefix": "bundles/vfx/vfx_fire_ignisdaemon_01_cinder_hex/v1.0.0-6a86553b/",
+    "last_published_at": "2026-12-17T09:02:20.984Z"
+  }
+}

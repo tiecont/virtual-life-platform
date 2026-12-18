@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_raijin_02_arc_blade/primary.png",
+    "sha256": "5027e8498c03d3cc1b17e27ec3efdce63a13fd8f4d83758a8d53a0ecd11306f4",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_raijin_02_arc_blade/impact.png",
+    "sha256": "eaa8df5541d88a73243063212431eae42d343df4ac89970aea7a0c44abe6f6ba",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_raijin_02_arc_blade/board_rune.png",
+    "sha256": "21f4941c825162506c9bfb97051c653fb84cbdd64d98572b36315ec36abeecf1",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

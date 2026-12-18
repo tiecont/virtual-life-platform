@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_novawarden_02/concept_raw.jpg",
+    "sha256": "4f1cfe4f4459eb3310ae506b00aab1baf67b2b81f9fb53ef72b7bfcc049be766",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_novawarden_02/core_body_raw.png",
+    "sha256": "c5a9f37b15af38d9429ee19e64f207351fd102e08de86dcf4fba117e549efbd3",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_novawarden_02/card_art_raw.png",
+    "sha256": "464316ea703e46485decd8d8c119c3c60e0e3078867118c939ca13e85e7eb9bf",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_iridescorn_01_prism_trot/primary.png",
+    "sha256": "db8c6e73c0f2272563757f2b98809504464ee01409708334697fa2c608239e7e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_iridescorn_01_prism_trot/impact.png",
+    "sha256": "df7fda8e825fd8d4b955babe974fb09731831eeda855ab77fe45e59eeb051b8d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_iridescorn_01_prism_trot/board_rune.png",
+    "sha256": "022a9ea5429bbc9b029822ca21bc00fea51a7ce3a0a18363c1f9a49499823936",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

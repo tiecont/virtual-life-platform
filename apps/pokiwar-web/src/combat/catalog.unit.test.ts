@@ -17,6 +17,7 @@ import {
   CATALOG_RAGE_SKILLS,
   CATALOG_REGIONS,
   CATALOG_STAGES,
+  PET_RANKS,
   applyMergedBlueprintJson,
   buildCatalogMatchConfig,
   getCardPresentation,
@@ -28,6 +29,7 @@ import {
   getPetRageSkill,
   getPetUltimateCard,
   getStagesForRegion,
+  petHasUltimate,
   resetCatalogToBaseline,
   subscribeCatalog,
 } from './catalog'
@@ -37,17 +39,19 @@ afterEach(() => {
 })
 
 describe('pokiwar-web catalog bridge', () => {
-  it('loads multi-line pets, passives/rage skills, S+ ultimate cards, and progression rules dynamically', () => {
-    const evolvablePets = CATALOG_PETS.filter((p) => !p.fixed_legendary)
-    const evolvableLines = new Set(evolvablePets.map((p) => p.evolution_line))
-    expect(CATALOG_PETS).toHaveLength(35)
-    expect(evolvablePets.length % 3).toBe(0)
+  it('loads 64 3-form lines (192 pets), passives/rage skills, S+ ultimate cards, and 11-rank progression rules', () => {
+    const evolvableLines = new Set(CATALOG_PETS.map((p) => p.evolution_line))
+    expect(CATALOG_PETS).toHaveLength(192)
+    expect(evolvableLines.size).toBe(64)
+    expect(CATALOG_PETS.every((p) => p.progression_type === 'evolvable')).toBe(true)
     expect(CATALOG_PASSIVES).toHaveLength(CATALOG_PETS.length)
     expect(CATALOG_RAGE_SKILLS).toHaveLength(CATALOG_PETS.length)
-    const nonBasicCount = CATALOG_PETS.filter((p) => p.tier !== 'basic').length
-    expect(CATALOG_CARDS).toHaveLength(nonBasicCount)
+    const sPlusCount = CATALOG_PETS.filter((p) => petHasUltimate(p.rank)).length
+    expect(sPlusCount).toBe(33)
+    expect(CATALOG_CARDS).toHaveLength(sPlusCount)
     expect(CATALOG_LOADOUTS).toHaveLength(CATALOG_PETS.length)
-    expect(getEvolutionLineTrios()).toHaveLength(evolvableLines.size)
+    expect(getEvolutionLineTrios()).toHaveLength(64)
+    expect(PET_RANKS).toHaveLength(11)
     expect(CATALOG_REGIONS).toHaveLength(5)
     expect(CATALOG_STAGES).toHaveLength(30)
     expect(CATALOG_STAGES.filter((s) => s.stage_kind === 'boss')).toHaveLength(5)
@@ -108,12 +112,12 @@ describe('pokiwar-web catalog bridge', () => {
     expect(() => buildCatalogMatchConfig(left.id, left.id, draft)).toThrow('Thiếu luật')
   })
 
-  it('projects one Ultimate for every S+ pet and none for basic forms', () => {
+  it('enforces SOP v3.4 Ultimate Gate: 1 Ultimate for every S+ pet and 0 for Sub-S (D..A)', () => {
     for (const pet of CATALOG_PETS) {
       const cfg = JSON.parse(buildCatalogMatchConfig(pet.id, pet.id))
       const expectedCard = getPetUltimateCard(pet.id)
       for (const slot of cfg.side_ultimate_cards) {
-        if (pet.tier === 'basic') {
+        if (!petHasUltimate(pet.rank)) {
           expect(slot).toBeNull()
           expect(expectedCard).toBeNull()
         } else {
@@ -126,59 +130,71 @@ describe('pokiwar-web catalog bridge', () => {
     }
   })
 
-  it('builds valid 4-layer duel config: Basic=0 cards, S+=1 Ultimate Card + Rage Skill + Passive', () => {
-    const basicPet = getPet('fire_hac_viem_dao_01')
-    const megaFire = getPet('fire_hac_viem_dao_03')
-    const megaEarth = getPet('earth_thach_long_03')
-    expect(megaFire.rig_archetype).toBe('walker')
-    expect(megaEarth.rig_archetype).toBe('walker')
+  it('builds valid 4-layer duel config: Sub-S=0 Ultimate cards, S+=1 Ultimate Card + Rage Skill + Passive', () => {
+    const subS = getPet('fire_hac_viem_dao_01')
+    const subSForm3 = getPet('earth_thach_long_03')
+    const rankSPet = getPet('tidecrest')
+    expect(subS.rank).toBe('B')
+    expect(subSForm3.rank).toBe('B')
+    expect(rankSPet.rank).toBe('S')
+    expect(rankSPet.form).toBe(3)
 
     expect(getPetUltimateCard('fire_hac_viem_dao_01')).toBeNull()
-    expect(getLoadoutCards(basicPet)).toHaveLength(0)
+    expect(getPetUltimateCard('earth_thach_long_03')).toBeNull()
+    expect(getLoadoutCards(subS)).toHaveLength(0)
+    expect(getLoadoutCards(subSForm3)).toHaveLength(0)
     expect(getPetRageSkill('fire_hac_viem_dao_01').id).toBe('hac_viem_rage_01')
     expect(getPetPassive('fire_hac_viem_dao_01').id).toBe('hac_viem_passive_01')
 
-    expect(getLoadoutCards(megaFire).map((c) => c.id)).toEqual(['dragon_inferno_cross'])
-    expect(getLoadoutCards(megaEarth).map((c) => c.id)).toEqual(['geode_cataclysm'])
+    expect(getLoadoutCards(rankSPet).map((c) => c.id)).toEqual(['tide_sanctuary'])
 
-    const parsed = JSON.parse(buildCatalogMatchConfig('fire_hac_viem_dao_01', 'earth_thach_long_03'))
+    const parsed = JSON.parse(buildCatalogMatchConfig('fire_hac_viem_dao_01', 'tidecrest'))
     expect(parsed.pets).toHaveLength(2)
     expect(parsed.pets[0].id).toBe('fire_hac_viem_dao_01')
-    expect(parsed.pets[1].id).toBe('earth_thach_long_03')
+    expect(parsed.pets[1].id).toBe('tidecrest')
     expect(parsed.side_loadouts).toBeNull()
     expect(parsed.side_ultimate_cards[0]).toBeNull()
-    expect(parsed.side_ultimate_cards[1].id).toBe('geode_cataclysm')
+    expect(parsed.side_ultimate_cards[1].id).toBe('tide_sanctuary')
     expect(parsed.side_rage_skills[0].id).toBe('hac_viem_rage_01')
-    expect(parsed.side_rage_skills[1].id).toBe('thach_long_rage_03')
     expect(parsed.side_passives[0].id).toBe('hac_viem_passive_01')
-    expect(parsed.side_passives[1].id).toBe('thach_long_passive_03')
     expect(parsed.second_actor_bonus_mana).toBe(20)
     expect(parsed.second_actor_bonus_shield).toBe(110)
     expect(parsed.second_actor_bonus_rage).toBe(20)
+    expect(parsed.pets[1].crit_rate_pm).toBeGreaterThan(0)
+    expect(parsed.pets[1].normal_atk_pm).toBeGreaterThan(0)
+    expect(parsed.side_ultimate_cards[1].effect.type).toBe('guard_buff')
+    expect(parsed.side_ultimate_cards[1].effect.shield).toBe(55)
+    expect(getPetUltimateCard('tidecrest')?.pet_rank).toBe('S')
+    expect(getPetUltimateCard('tidecrest')?.pet_form).toBe(3)
+    expect(parsed.side_rage_skills[0].board_impact).toBeUndefined()
   })
 
-  it('hot-reloads a newly released 3-form Pet Studio line into live catalog & compiled WASM without rebuilding WASM', () => {
+  it('hot-reloads a newly released 3-form SOP v3.4 Pet Studio line into live catalog & compiled WASM without rebuilding WASM', () => {
     const mkBlueprint = (
       id: string,
       name: string,
+      form: 1 | 2 | 3,
+      evolvesFrom: string | null,
       nextPetId: string | null,
       hp: number,
       atk: number,
       def: number,
       cardId: string,
-      mana: number,
-      rage: number,
     ) => ({
-      schema_version: '3.3.0',
+      schema_version: '3.4.0',
       pet: {
         id,
         name,
         element: 'metal',
-        tier: 'common_1',
+        rank: 'S',
+        form,
+        tier: 'S',
+        evolution_line: 'metal_aegis_hotload_line',
+        evolves_from: evolvesFrom,
         progression_type: 'evolvable',
         design_axes: { motion_rig: 'grounded_agile' },
-        evolution: nextPetId ? { next_pet_id: nextPetId, min_level: 10 } : null,
-        base_stats: { hp, atk, def, speed: 100, max_shield: 430 },
+        evolution: nextPetId ? { next_pet_id: nextPetId, min_level: form === 1 ? 10 : 20 } : null,
+        base_stats: { hp, atk, def, speed: 105 + form * 5, max_shield: 520 + form * 70 },
       },
       choreography: {
         motion_rig: 'grounded_agile',
@@ -187,10 +203,11 @@ describe('pokiwar-web catalog bridge', () => {
       skill_cards: [
         {
           id: cardId,
-          name: `${name} Technique`,
-          cost: { mana, rage, elemental_charge: 10 },
+          name: `${name} Ultimate`,
+          type: 'ultimate',
+          cost: { mana: 40, rage: 0, elemental_charge: 10 },
           cooldown_turns: 3,
-          description: `Kỹ năng của ${name}`,
+          description: `Tuyệt kỹ của ${name}`,
           execution_sequence: [],
         },
       ],
@@ -205,11 +222,11 @@ describe('pokiwar-web catalog bridge', () => {
     })
 
     const blueprints = [
-      mkBlueprint('metal_aegis_01', 'Ferron', 'metal_aegis_02', 1210, 60, 36, 'ferron_rage_01', 0, 90),
-      mkBlueprint('metal_aegis_02', 'Aegiron', 'metal_aegis_03', 1580, 75, 46, 'aegis_steel_flash', 34, 0),
-      mkBlueprint('metal_aegis_03', 'Chronometal', null, 1990, 94, 58, 'chrono_blade_storm', 38, 0),
+      mkBlueprint('metal_aegis_01', 'Ferron', 1, null, 'metal_aegis_02', 1480, 76, 51, 'ferron_ult_01'),
+      mkBlueprint('metal_aegis_02', 'Aegiron', 2, 'metal_aegis_01', 'metal_aegis_03', 1730, 88, 58, 'aegis_steel_flash'),
+      mkBlueprint('metal_aegis_03', 'Chronometal', 3, 'metal_aegis_02', null, 2000, 102, 67, 'chrono_blade_storm'),
       // 1-form incomplete draft must be ignored cleanly.
-      mkBlueprint('water_draft_01', 'Drafty', null, 1200, 55, 35, 'draft_rage', 0, 90),
+      mkBlueprint('water_draft_01', 'Drafty', 1, null, null, 1200, 55, 35, 'draft_ult'),
     ]
 
     const baselinePetCount = CATALOG_PETS.length
@@ -231,7 +248,7 @@ describe('pokiwar-web catalog bridge', () => {
     unsubscribe()
 
     expect(CATALOG_PETS).toHaveLength(baselinePetCount + 3)
-    expect(CATALOG_CARDS).toHaveLength(baselineCardCount + 2)
+    expect(CATALOG_CARDS).toHaveLength(baselineCardCount + 3)
     expect(() => getPet('metal_aegis_01')).not.toThrow()
     expect(() => getPet('water_draft_01')).toThrow()
 

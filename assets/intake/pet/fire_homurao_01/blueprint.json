@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "fire_homurao_01",
+    "name": "Blazekit",
+    "element": "fire",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "A",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Cho Pet này về Dạng 1 em bé chibi, đầu to tròn, mắt to long lanh, thân và chi ngắn xíu, đáng yêu, trang bị thu nhỏ. Giữ linh thú lửa cam đỏ lao tới bằng bốn chân, bờm trắng, vuốt bạc, vây lửa cầu vồng và đuôi lửa vàng tr",
+      "rank": "A",
+      "form": 1
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Blazekit từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_homurao_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1305,
+      "atk": 67,
+      "def": 44,
+      "speed": 104,
+      "max_shield": 458,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_homurao_01/concept_raw.jpg",
+      "sha256": "5c3e23f2212858f08d2d5d13ea087424c20940a5da1c4febf57fd3aaedb32507",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_homurao_01/core_body_raw.png",
+      "sha256": "b5fe80f4b2f4ef9a31c49d328599b10c16206afc37d0f1334dd4da92531841a1",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_homurao_01/rig/859cac094abe15016f2cb421acd078de1afa4f2e7e09a890d69452534982b3ec/pet-rig.json",
+        "sha256": "859cac094abe15016f2cb421acd078de1afa4f2e7e09a890d69452534982b3ec"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_homurao_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_homurao_01/rig/10b596270d068cf05513c67b5f5ce9dbaeb09e2b01532139f6691f265bdfd0f0/parts/tail.png",
+          "sha256": "10b596270d068cf05513c67b5f5ce9dbaeb09e2b01532139f6691f265bdfd0f0"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_homurao_01/rig/d1e86af27957e6b04b439c44962550c37cb0d7e3a4ed7874f76ec3351bb4f4c6/parts/body.png",
+          "sha256": "d1e86af27957e6b04b439c44962550c37cb0d7e3a4ed7874f76ec3351bb4f4c6"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_homurao_01/rig/3e32db28bf1e3c73f276a37058b5a51024546a5a7b3e8534ecb358bd6f5d1476/parts/head.png",
+          "sha256": "3e32db28bf1e3c73f276a37058b5a51024546a5a7b3e8534ecb358bd6f5d1476"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_homurao_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_homurao_01/rig/73ca69f53fe7c538919840ac53c8f47092fd7ee68d9cd2d4509c9f5c991dbd4a/parts/front_fx.png",
+          "sha256": "73ca69f53fe7c538919840ac53c8f47092fd7ee68d9cd2d4509c9f5c991dbd4a"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_fire_homurao_01_ember_tail"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_homurao_01_ember_tail",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFF0B3",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "homurao_rage_01",
+      "name": "Vây Lửa Cầu Vồng · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/fire_homurao_01/card_art_raw.png",
+        "sha256": "a482982a84be68706108f1dec924db8276a160ac5346f73172e4277f18d7a2ea",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Blazekit bật nhảy tung vuốt bạc kéo theo vây lửa ngũ sắc xé hình chữ V trên bàn cờ, ưu tiên tụ ngọc Kiếm và gia cường Công.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_fire_homurao_01_ember_tail",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_homurao_01_ember_tail",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-327faa73",
+    "last_published_r2_prefix": "bundles/pet/fire_homurao_01/v1.0.0-327faa73/",
+    "last_published_at": "2026-12-17T09:10:40.603Z"
+  }
+}

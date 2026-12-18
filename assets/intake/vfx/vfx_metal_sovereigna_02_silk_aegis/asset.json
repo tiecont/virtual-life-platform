@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Ribbonpaladin — Hiệp Sĩ Thiên Lụa VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "aegis_cleave",
+    "board_style": "imperial_silk",
+    "primary_color": "#60A5FA",
+    "secondary_color": "#FDE047",
+    "backdrop_tint": "#0C172B",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 276,
+    "impact_spin": 0.76,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_sovereigna_02_silk_aegis/primary.png",
+      "sha256": "231b3ca5830c7430117570bf6ae62024cd404d0bebd9065b5cc21a3c72c4b915",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_sovereigna_02_silk_aegis/impact.png",
+      "sha256": "be704bd97e9947eca32f90e8dab5c8346363d43fa84923d8bde5ae6ed724b057",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_sovereigna_02_silk_aegis/board_rune.png",
+      "sha256": "fbb3d718cd3aedb13b9b2bb38aeb4829bd08698cff5d5e3f6432a7d5d6dd3dbc",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-64b1ac2e",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_sovereigna_02_silk_aegis/v1.0.0-64b1ac2e/",
+    "last_published_at": "2026-12-17T09:04:31.648Z"
+  }
+}

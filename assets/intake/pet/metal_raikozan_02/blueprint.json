@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_raikozan_02",
     "name": "Raikozan",
     "element": "metal",
-    "tier": "common_2",
+    "tier": "A",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_2",
+      "tier": "A",
       "material": "mecha",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "elemental_crown",
       "vibe": "mystic_ethereal",
       "has_wings": false,
-      "seed": "Chiến báo lôi giáp bạc-lam sắc bén với bờm lưỡi điện vàng rực và vuốt phóng hồ quang cao áp."
+      "seed": "Chiến báo lôi giáp bạc-lam sắc bén với bờm lưỡi điện vàng rực và vuốt phóng hồ quang cao áp.",
+      "rank": "A",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.92,
@@ -33,17 +35,20 @@
     "evolution": {
       "next_pet_id": "metal_thoraxis_03",
       "min_level": 20,
-      "stone_cost": 35
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1440,
-      "atk": 76,
-      "def": 42,
-      "speed": 116,
-      "max_shield": 470,
+      "hp": 1531,
+      "atk": 79,
+      "def": 51,
+      "speed": 113,
+      "max_shield": 531,
       "crit_rate": 0.18
-    }
+    },
+    "rank": "A",
+    "form": 2,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -137,10 +142,10 @@
   },
   "skill_cards": [
     {
-      "id": "raikozan_volt_siphon",
-      "name": "Lôi Nha Hấp Tinh",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "thunder_drake_rage_02",
+      "name": "Lôi Quang Biến Ngọc",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/metal_raikozan_02/cards/raikozan_volt_siphon_art.png",
         "sha256": "ee40375e6cde0e0b292bea06cc87e636bdf813045822b9b556189ac45d81734f",
@@ -152,7 +157,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Raikozan: Lôi Nha Hấp Tinh.",
+      "description": "Nện quyền vàng phóng tia sét dọc một cột bàn cờ, hút ngọc Kiếm và dẫn điện cao áp xuyên giáp.",
       "execution_sequence": [
         {
           "step": 1,

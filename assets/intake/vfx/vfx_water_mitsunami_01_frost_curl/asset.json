@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Frosmi — Song Lãng Cuộn Sóng VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "bubble_jet",
+    "board_style": "triple_wave",
+    "primary_color": "#38E4FF",
+    "secondary_color": "#818CF8",
+    "backdrop_tint": "#081629",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 231,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_mitsunami_01_frost_curl/primary.png",
+      "sha256": "0dd0b1e17bad3cbcecaf6c836e6696db825faed415074ed9df39c015efa90bec",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_mitsunami_01_frost_curl/impact.png",
+      "sha256": "726a1817d3f782b7de6e297e358b42818de184dd84ee1ad7ac4edb9e31615664",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_mitsunami_01_frost_curl/board_rune.png",
+      "sha256": "db329867d1ac82c68c07f849c6efc4a033e0f826c06d0aaefe46cf2b3fa7c8f7",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-a9a924d9",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_mitsunami_01_frost_curl/v1.0.0-a9a924d9/",
+    "last_published_at": "2026-12-17T09:05:35.504Z"
+  }
+}

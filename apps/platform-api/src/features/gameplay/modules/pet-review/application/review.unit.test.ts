@@ -23,11 +23,18 @@ describe('Pet review', () => {
     ]) {
       expect(reviewCommand.safeParse(request).success).toBe(false);
     }
+    for (const request of [
+      { items: [items[0]], status: 'rejected' },
+      { items: items.slice(0, 2), status: 'rejected' },
+      { items, status: 'rejected' },
+    ]) {
+      expect(reviewCommand.safeParse(request).success).toBe(true);
+    }
   });
-  it('rejects stale, mixed, archived, missing and revision-requested families before writes', async () => {
+  it('rejects stale, mixed, archived and missing families before writes', async () => {
     for (const rows of [
       images.slice(1),
-      ...[{ revision: 1 }, { pet: '9999' }, { batch: 'other' }, { status: 'revise' }].map((change) => [
+      ...[{ revision: 1 }, { pet: '9999' }, { batch: 'other' }].map((change) => [
         { ...images[0], ...change },
         ...images.slice(1),
       ]),
@@ -37,6 +44,13 @@ describe('Pet review', () => {
       await expect(currentImages({ query }, cmd)).rejects.toMatchObject({ status: 409 });
       expect(query).toHaveBeenCalledOnce();
     }
+  });
+  it('allows batch-approving an active 3-form family even when a form was previously marked revise', async () => {
+    const withRevise = [{ ...images[0], status: 'revise', note: 'Chỉnh màu mắt' }, ...images.slice(1)];
+    const query = vi.fn().mockResolvedValueOnce({ rows: withRevise }).mockResolvedValue({ rowCount: 1 });
+    const keys = new Map(withRevise.map((r) => [r.sha256, reviewKey(r, 'approved', 'png')]));
+    await expect(decide({ query }, 'actor', cmd, keys)).resolves.toEqual({ saved: 3 });
+    expect(query).toHaveBeenCalledTimes(4);
   });
   it('locks all three and records each actor, revision and immutable path', async () => {
     const query = vi.fn().mockResolvedValueOnce({ rows: images }).mockResolvedValue({ rowCount: 1 });
@@ -49,13 +63,26 @@ describe('Pet review', () => {
       expect(values).toEqual([r.sha256, 'approved', '', keys.get(r.sha256), 2, 'actor']);
     }
   });
+  it('allows batch-rejecting an active family without notes and records da-bo keys', async () => {
+    const rejectCmd = reviewCommand.parse({ items, status: 'rejected' });
+    const query = vi.fn().mockResolvedValueOnce({ rows: images }).mockResolvedValue({ rowCount: 1 });
+    const keys = new Map(images.map((r) => [r.sha256, reviewKey(r, 'rejected', 'png')]));
+    await expect(decide({ query }, 'actor', rejectCmd, keys)).resolves.toEqual({ saved: 3 });
+    expect(query).toHaveBeenCalledTimes(4);
+    for (const [i, r] of images.entries()) {
+      const [sql, values] = query.mock.calls[i + 1];
+      expect(sql).toContain('INSERT INTO pet_review_history');
+      expect(values).toEqual([r.sha256, 'rejected', '', keys.get(r.sha256), 2, 'actor']);
+      expect(keys.get(r.sha256)).toContain('/da-bo/');
+    }
+  });
   it('keeps private status prefixes separate and rejects path traversal', () => {
     const r = images[0];
     expect(
-      ['pending', 'approved', 'revise'].map(
-        (s) => reviewKey(r, s as 'pending' | 'approved' | 'revise', 'jpg').split('/')[2],
+      ['pending', 'approved', 'revise', 'rejected'].map(
+        (s) => reviewKey(r, s as 'pending' | 'approved' | 'revise' | 'rejected', 'jpg').split('/')[2],
       ),
-    ).toEqual(['chua-duyet', 'da-duyet', 'can-sua']);
+    ).toEqual(['chua-duyet', 'da-duyet', 'can-sua', 'da-bo']);
     expect(() => reviewKey({ ...r, batch: '../b' }, 'approved', 'png')).toThrow();
   });
 });

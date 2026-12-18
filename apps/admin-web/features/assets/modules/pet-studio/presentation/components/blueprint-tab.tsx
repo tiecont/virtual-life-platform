@@ -31,7 +31,7 @@ export default function BlueprintTab({
       <div className="studio-section-header">
         <h2>Bước 3 · Biên Tập Blueprint (Khóa Registry Engine)</h2>
         <span className="studio-section-badge">
-          Schema {blueprint?.schema_version ?? '3.3.0'}
+          Schema {blueprint?.schema_version ?? '3.4.0'}
         </span>
       </div>
 
@@ -47,7 +47,8 @@ export default function BlueprintTab({
               {blueprintCheck?.valid ? `Blueprint ${blueprint.schema_version} Hợp Lệ` : 'Lỗi Schema'}
             </span>
             <span className="sample-status fresh">
-              progression_type: {blueprint.pet.progression_type} (SOP Law 3)
+              {blueprint.pet.rank ? `Bậc ${blueprint.pet.rank}` : `Tier ${blueprint.pet.tier}`}
+              {blueprint.pet.form ? ` · Dạng ${blueprint.pet.form}/3` : ''} · {blueprint.pet.progression_type}
             </span>
             <span className="sample-status fresh">
               battle_entry: {blueprint.choreography.battle_entry} (SOP Law 2)

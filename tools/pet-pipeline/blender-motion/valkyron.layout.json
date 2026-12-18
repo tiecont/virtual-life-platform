@@ -52,11 +52,7 @@
       "parent": "spine",
       "pivot": [292, 206],
       "depth": 6,
-      "contour": [284, 188, 356, 188, 356, 264, 284, 264],
-      "socket": {
-        "name": "offhand",
-        "point": [324, 208]
-      }
+      "contour": [284, 188, 356, 188, 356, 264, 284, 264]
     },
     {
       "name": "upperArm",

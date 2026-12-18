@@ -1,0 +1,205 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "wood_sylvanox_02",
+    "name": "Verdantus",
+    "element": "wood",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "B",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Tạo Dạng 2 trung gian của Pet trong ảnh, lớn hơn dạng non một chút, đã biết chiến đấu. Vẫn đáng yêu, thân và phụ kiện gọn, chưa trưởng thành hoàn toàn. Thú bốn chân thân trắng, vây lá má xanh, sừng vàng hình nón hơi dài,",
+      "rank": "B",
+      "form": 2
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Verdantus từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "wood_sylvanox_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1352,
+      "atk": 68,
+      "def": 45,
+      "speed": 107,
+      "max_shield": 479,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_sylvanox_02/concept_raw.png",
+      "sha256": "f7bab173c49f054edbdff1c84fbe5133a7bb569f12fd597c4a5fe8391a3ce09c",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_sylvanox_02/core_body_raw.png",
+      "sha256": "111f7339799eb09a1902eae57540bae4473967d0e24ae6be94edfba5bc729743",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_sylvanox_02/rig/87ea56f0e364d8dc6b7816f9d44a3761f12d20030dd60dec0c2b0ba79b05c309/pet-rig.json",
+        "sha256": "87ea56f0e364d8dc6b7816f9d44a3761f12d20030dd60dec0c2b0ba79b05c309"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_sylvanox_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_sylvanox_02/rig/313555139731252d7eeb420b917ff621b8b6702df7c74e8165c03d964999158e/parts/tail.png",
+          "sha256": "313555139731252d7eeb420b917ff621b8b6702df7c74e8165c03d964999158e"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_sylvanox_02/rig/be96a0c804ebd7a09030433aaa6434462df58e95766e1be07462716ca7ec004e/parts/body.png",
+          "sha256": "be96a0c804ebd7a09030433aaa6434462df58e95766e1be07462716ca7ec004e"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_sylvanox_02/rig/2ef42293b4cdf683df040c44fb62828a7bc954f8b24ccb843b3e3f85be742fcb/parts/head.png",
+          "sha256": "2ef42293b4cdf683df040c44fb62828a7bc954f8b24ccb843b3e3f85be742fcb"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_sylvanox_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_sylvanox_02/rig/fa50a78bc1211cb71f7657c09e701032399b5b61a1ac57485c83d6f18f850621/parts/front_fx.png",
+          "sha256": "fa50a78bc1211cb71f7657c09e701032399b5b61a1ac57485c83d6f18f850621"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_wood_sylvanox_02_jade_charge"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_sylvanox_02_jade_charge",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFF199",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "sylvanox_rage_02",
+      "name": "Tứ Giác Diệp Ấn",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/wood_sylvanox_02/card_art_raw.png",
+        "sha256": "179deedf7c51418d9ade5dbe6a06c27bf04803bc3cfa7e9fa5c0cf01b6919788",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Verdantus phóng linh châu kích hoạt bốn ấn góc trên bàn cờ, gom ngọc Hệ Mộc để ép thế trận.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "earth",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_wood_sylvanox_02_jade_charge",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_wood_sylvanox_02_jade_charge",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_sylvanox_02_jade_charge",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-45aa0840",
+    "last_published_r2_prefix": "bundles/pet/wood_sylvanox_02/v1.0.0-45aa0840/",
+    "last_published_at": "2026-12-17T09:06:22.566Z"
+  }
+}

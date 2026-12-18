@@ -1,0 +1,202 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "water_tidecrest_02",
+    "name": "Prismdrake",
+    "element": "water",
+    "rank": "S",
+    "form": 2,
+    "tier": "S",
+    "studio_key": "1756-D2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "rank": "S",
+      "form": 2,
+      "tier": "S",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "regal_mystic",
+      "has_wings": true,
+      "seed": "Rồng lưu ly thiếu niên vảy trắng lam thu mình chuẩn bị lao về phải, hai sừng vàng cong, bốn cánh băng pha lê lục giác xếp ngược, ngọc lam trán và ngực cùng đuôi mũi thương vàng."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "campaign_milestone",
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Prismdrake (Hạng S, Dạng 2) qua Chiến Dịch Pokiwar hoặc Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "tidecrest",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1765,
+      "atk": 86,
+      "def": 60,
+      "speed": 116,
+      "max_shield": 635,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "flyer"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_tidecrest_02/concept_raw.jpg",
+      "sha256": "18e32cef57878312f16771c6f1dac92c563295b7219f6ad854ad4508d76cd912",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_tidecrest_02/core_body_raw.png",
+      "sha256": "cae90ddd6553b16f062937856fdd700a5df15292b14e975fad25224a8aa5a08a",
+      "updated_at": "2026-12-18T05:09:35.048Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_tidecrest_02/rig/26a43edb99dd9f84d68210283afd35d746b2dcf0430861ee4347ee61cae48d00/pet-rig.json",
+        "sha256": "26a43edb99dd9f84d68210283afd35d746b2dcf0430861ee4347ee61cae48d00"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_tidecrest_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_tidecrest_02/rig/2bd05c695dd473fc603baabaf2dac53ee2c01c4951c7b4c3bca6e2754bc83554/parts/tail.png",
+          "sha256": "2bd05c695dd473fc603baabaf2dac53ee2c01c4951c7b4c3bca6e2754bc83554"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_tidecrest_02/rig/becf61a851ae3788466150da748c5ce42edb3da2a1f74b5dabe2299a0e9f5128/parts/body.png",
+          "sha256": "becf61a851ae3788466150da748c5ce42edb3da2a1f74b5dabe2299a0e9f5128"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_tidecrest_02/rig/2683004531ce36bebeb8346770a94b51c32c42cba64a4730fc3fa28f1cabf6ed/parts/head.png",
+          "sha256": "2683004531ce36bebeb8346770a94b51c32c42cba64a4730fc3fa28f1cabf6ed"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_tidecrest_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_tidecrest_02/rig/d3decf32e05140f6f3fec2da6b934e98dce497d24564f2f0d29d74de0c33393c/parts/front_fx.png",
+          "sha256": "d3decf32e05140f6f3fec2da6b934e98dce497d24564f2f0d29d74de0c33393c"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/water_tidecrest_02/rig/6c5c914d6c46d2877c2121333d9b01148f96dc8e2ed9069c0db2671f4ce4ef18/parts/wing_l.png",
+          "sha256": "6c5c914d6c46d2877c2121333d9b01148f96dc8e2ed9069c0db2671f4ce4ef18"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/water_tidecrest_02/rig/af8d31007414b927e031ccc3a40b5197747ee58500932fe9c430bdc20aa41da4/parts/wing_r.png",
+          "sha256": "af8d31007414b927e031ccc3a40b5197747ee58500932fe9c430bdc20aa41da4"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_water_tidecrest_02_prism_bastion"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_tidecrest_02_prism_bastion",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFE680",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "type": "ultimate",
+      "rarity": "S",
+      "id": "tide_prism_bastion",
+      "name": "Lưu Ly Lăng Kính Thành",
+      "element": "water",
+      "owner_pet_id": "water_tidecrest_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Nhận 48 Khiên và giữ lượt. Hồi 8,5% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 12
+      },
+      "cooldown": 4,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 48,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 85,
+          "remaining_turns": 2
+        }
+      },
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_tidecrest_02_prism_bastion",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-32617c53",
+    "last_published_r2_prefix": "bundles/pet/water_tidecrest_02/v1.0.0-32617c53/",
+    "last_published_at": "2026-12-18T05:11:33.106Z"
+  }
+}

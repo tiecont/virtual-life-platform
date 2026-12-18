@@ -1,0 +1,1 @@
+BiRefNet alpha matting + edge defringe from approved lo-04/1841-D1 (71022d0585ba8305d493dd86278139c63e0b149676c7024eeb6ef2fb217621b1).

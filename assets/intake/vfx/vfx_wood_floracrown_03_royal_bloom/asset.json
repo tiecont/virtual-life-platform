@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Floracrown — Thánh Hoa Vĩnh Lạc VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "organic",
+    "delivery": "canopy_sanctuary",
+    "board_style": "royal_petal",
+    "primary_color": "#D47EFF",
+    "secondary_color": "#7CF59A",
+    "backdrop_tint": "#1B0D24",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 7,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 321,
+    "impact_spin": 1.06,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_floracrown_03_royal_bloom/primary.png",
+      "sha256": "50e214806c84e7e49de5abbbb35d4f214dc25624322aadf9c0cfc24d838dc606",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_floracrown_03_royal_bloom/impact.png",
+      "sha256": "11848eaf6f2cc421e0dc8ce2da9b27d570135bf152c6b03fc195a141dae6a8e4",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_floracrown_03_royal_bloom/board_rune.png",
+      "sha256": "2991c70874b842f1d8c2ca09f1b648567278cadd8e4c972dbecab6caccfc9a8c",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-77e8c465",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_floracrown_03_royal_bloom/v1.0.0-77e8c465/",
+    "last_published_at": "2026-12-17T09:02:48.698Z"
+  }
+}

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "metal_aegis_knight_02",
     "name": "Valduron",
     "element": "metal",
-    "tier": "common_2",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "metal",
-      "tier": "common_2",
+      "tier": "B",
       "material": "armored_metal",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "oversized_weapon",
       "vibe": "fierce_agile",
       "has_wings": false,
-      "seed": "Hiệp sĩ thiếu niên mắt đỏ, mũ lam hai sừng bạc và ngọc trán vàng cam, khăn choàng trắng tung bay, áo choàng xẻ tà xanh vàng, đuôi giáp vây vàng và kiếm bạc tỏa khí lam."
+      "seed": "Hiệp sĩ thiếu niên mắt đỏ, mũ lam hai sừng bạc và ngọc trán vàng cam, khăn choàng trắng tung bay, áo choàng xẻ tà xanh vàng, đuôi giáp vây vàng và kiếm bạc tỏa khí lam.",
+      "rank": "B",
+      "form": 2
     },
     "attack_style": "melee",
     "scale_ratio": 0.9,
@@ -33,18 +35,21 @@
     },
     "evolution": {
       "next_pet_id": "metal_aegis_knight_03",
-      "min_level": 35,
-      "stone_cost": 50
+      "min_level": 20,
+      "stone_cost": 60
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1440,
-      "atk": 73,
-      "def": 44,
-      "speed": 107,
-      "max_shield": 490,
+      "hp": 1368,
+      "atk": 68,
+      "def": 46,
+      "speed": 106,
+      "max_shield": 488,
       "crit_rate": 0.16
-    }
+    },
+    "rank": "B",
+    "form": 2,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -138,10 +143,10 @@
   },
   "skill_cards": [
     {
-      "id": "valduron_aegis_cleave",
-      "name": "Thánh Thuẫn Liệt Trảm",
-      "type": "active_card",
-      "rarity": "common_2",
+      "id": "aegis_knight_rage_02",
+      "name": "Thánh Huy Chuyển Ngọc",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/metal_aegis_knight_02/cards/valduron_aegis_cleave_art.png",
         "sha256": "53cbf6e8fcf37f18af4bcc10aa415a2a4460de5ca9e4707cb446888763843405",
@@ -153,7 +158,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Thẻ Ultimate của Valduron: tung kiếm khí lam vàng chấn nát phòng tuyến và tăng 18% Công trong 2 lượt.",
+      "description": "Chém chữ thập thánh quang giữa bàn cờ, thu thập ngọc Khiên và khuếch đại sức công phá cho lưỡi kiếm bạc.",
       "execution_sequence": [
         {
           "step": 1,

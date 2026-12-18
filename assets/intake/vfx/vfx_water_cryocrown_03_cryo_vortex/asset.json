@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Cryocrown — Vương Miện Cực Băng VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "frost_nova",
+    "board_style": "ice_crown",
+    "primary_color": "#38E4FF",
+    "secondary_color": "#E0F2FE",
+    "backdrop_tint": "#071826",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.06,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_cryocrown_03_cryo_vortex/primary.png",
+      "sha256": "51f5de34fe0252b4e8f2b118b30836adad24c34324e86d3592934b2cdd5fddb0",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_cryocrown_03_cryo_vortex/impact.png",
+      "sha256": "2235eb415cab3f4820314d5629b1316bca90ba0930874182deb6a3e994d8467e",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_cryocrown_03_cryo_vortex/board_rune.png",
+      "sha256": "bf81cc18b6365961a473a665c12db8ac0c590664974048e17e1fccfd839d2166",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-8ad22b15",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_cryocrown_03_cryo_vortex/v1.0.0-8ad22b15/",
+    "last_published_at": "2026-12-17T09:04:54.292Z"
+  }
+}

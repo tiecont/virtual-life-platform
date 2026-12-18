@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "fire_ignisdaemon_02",
+    "name": "Pyrefiend",
+    "element": "fire",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "B",
+      "material": "shadow_cloth",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "mischievous_dark",
+      "has_wings": false,
+      "seed": "Tạo Dạng 2 trung gian của Pet trong ảnh, lớn hơn dạng non một chút, đã biết chiến đấu. Vẫn đáng yêu, thân và phụ kiện gọn, chưa trưởng thành hoàn toàn. Tiểu quỷ xanh tím mặt trắng mắt đỏ, vệt vàng và hai sừng đỏ hơi dài ",
+      "rank": "B",
+      "form": 2
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Pyrefiend từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_ignisdaemon_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1341,
+      "atk": 69,
+      "def": 44,
+      "speed": 108,
+      "max_shield": 462,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_ignisdaemon_02/concept_raw.png",
+      "sha256": "f4b4909d454490e5fec62ad6a4c2deb1b3a525296802fd8197a5135473c188d4",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_ignisdaemon_02/core_body_raw.png",
+      "sha256": "fe15ea0ed4154d831b450e2681daf723433991ce59e7225f3847a58f494d37d4",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_ignisdaemon_02/rig/08ac912fc7859c83888b347bd524579a7b08f91db18677c7f3f593cbdd7df539/pet-rig.json",
+        "sha256": "08ac912fc7859c83888b347bd524579a7b08f91db18677c7f3f593cbdd7df539"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_ignisdaemon_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_ignisdaemon_02/rig/0fce0fb19f4b04a323d1127ecaa560fe97a4889b78ae7de704f8f02c6a8ed35a/parts/tail.png",
+          "sha256": "0fce0fb19f4b04a323d1127ecaa560fe97a4889b78ae7de704f8f02c6a8ed35a"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_ignisdaemon_02/rig/c2274aeef5ab56aa42c2692a8143bf989b7861f303b3319e358c725f60d53d52/parts/body.png",
+          "sha256": "c2274aeef5ab56aa42c2692a8143bf989b7861f303b3319e358c725f60d53d52"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_ignisdaemon_02/rig/b17019286a10118316f3b31d938a8a0a46af907ca6543d75e9ead5e095c8a478/parts/head.png",
+          "sha256": "b17019286a10118316f3b31d938a8a0a46af907ca6543d75e9ead5e095c8a478"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_ignisdaemon_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_ignisdaemon_02/rig/ee2c416225fe913f4eb1819050f14d07838bf1292b91320eda7595a6b4d93671/parts/front_fx.png",
+          "sha256": "ee2c416225fe913f4eb1819050f14d07838bf1292b91320eda7595a6b4d93671"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_fire_ignisdaemon_02_crimson_horn"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_fire_ignisdaemon_02_crimson_horn",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFB36B",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "shadow_cloth"
+  },
+  "skill_cards": [
+    {
+      "id": "ignisdaemon_rage_02",
+      "name": "Xích Sừng Ma Quyền",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/fire_ignisdaemon_02/card_art_raw.png",
+        "sha256": "be6c84a4faa867d90a89e3340b8a2b8514cd66c462e653a41079a68e55b54f7a",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Pyrefiend tung liên hoàn đấm cùng cú quất đuôi xích tiễn tạo hình nanh nhọn đốt cháy bàn ngọc.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_fire_ignisdaemon_02_crimson_horn",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_ignisdaemon_02_crimson_horn",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-b84ab9ce",
+    "last_published_r2_prefix": "bundles/pet/fire_ignisdaemon_02/v1.0.0-b84ab9ce/",
+    "last_published_at": "2026-12-17T09:05:58.026Z"
+  }
+}

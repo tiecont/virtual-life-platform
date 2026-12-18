@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "fire_astralhare_03",
+    "name": "Astralhare",
+    "element": "fire",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "B",
+      "material": "pure_energy",
+      "entity_archetype": "duo_swarm",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Vẽ mới Dạng 3 trưởng thành của Pet thỏ cam cưỡi trăng trong mẫu, phong cách game Pokiwar anime fantasy 2D Flash vector trau chuốt. Giữ đúng cơ thể thỏ chibi tròn, lưng trơn chỉ có lông cam, hai tai dài với ngôi sao xanh ",
+      "rank": "B",
+      "form": 3
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Astralhare từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1535,
+      "atk": 79,
+      "def": 50,
+      "speed": 115,
+      "max_shield": 541,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_astralhare_03/concept_raw.jpg",
+      "sha256": "cd17a63b9c2f3943ae939142238e81edfd31f7c8831e427d42a0a1557b7d3df9",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_astralhare_03/core_body_raw.png",
+      "sha256": "322e53838bdc957b23130619fd18f2e7745f93a8abf1574cc7793b6b701e402f",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_astralhare_03/rig/1ea8bce6029b95c01c10ac7a7d6c1160a43efc237fb974f95083f7d48049d0c2/pet-rig.json",
+        "sha256": "1ea8bce6029b95c01c10ac7a7d6c1160a43efc237fb974f95083f7d48049d0c2"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_astralhare_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_astralhare_03/rig/2a4f1028fb5e29f0ce5b75f097beef6bc7e47423c4db48874cf81fd823bc2c42/parts/tail.png",
+          "sha256": "2a4f1028fb5e29f0ce5b75f097beef6bc7e47423c4db48874cf81fd823bc2c42"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_astralhare_03/rig/8c170574fac2efe7475cbccdc4abc891761d2c839063fa2113634ab18f65af80/parts/body.png",
+          "sha256": "8c170574fac2efe7475cbccdc4abc891761d2c839063fa2113634ab18f65af80"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_astralhare_03/rig/f5990ba3c044b511e77801062046ef8f66fe32c4cc366624f11e4f4ff7d0fdf4/parts/head.png",
+          "sha256": "f5990ba3c044b511e77801062046ef8f66fe32c4cc366624f11e4f4ff7d0fdf4"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_astralhare_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_astralhare_03/rig/f5a4bce4682538398a122e41bac509076cf1c3bf79af734faac2551223e8dda4/parts/front_fx.png",
+          "sha256": "f5a4bce4682538398a122e41bac509076cf1c3bf79af734faac2551223e8dda4"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_fire_astralhare_03_celestial_burst"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_fire_astralhare_03_celestial_burst",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFE875",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "astralhare_rage_03",
+      "name": "Tứ Tinh Hội Nguyệt",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/fire_astralhare_03/card_art_raw.png",
+        "sha256": "c253576537605cc7b85f3ab47f17b05a7a784804b63afe02101dc9f84f8dc27a",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Astralhare phóng bốn ngôi sao pha lê trấn giữ bốn góc bàn ngọc, gom trọn Năng Lượng cho tuyệt kỹ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_fire_astralhare_03_celestial_burst",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_astralhare_03_celestial_burst",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-4f5e2950",
+    "last_published_r2_prefix": "bundles/pet/fire_astralhare_03/v1.0.0-4f5e2950/",
+    "last_published_at": "2026-12-17T09:07:23.442Z"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_dreadspire_01",
+    "name": "Nyxclaw",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "armored_metal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "mythic_ancient"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Thú đêm non màu xanh navy, bốn chân nhỏ trong tư thế chồm, mắt hổ phách to, một mầm sừng cong lam ngọc hướng lên, bờm tối và đuôi ngắn có chóp lam. Hãy minh họa mới từ đầu một Pet Dạng 1 của game Pokiwar, chất lượng tran",
+      "rank": "A",
+      "form": 1
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Nyxclaw từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "earth_dreadspire_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1292,
+      "atk": 67,
+      "def": 44,
+      "speed": 104,
+      "max_shield": 463,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_dreadspire_01/concept_raw.jpg",
+      "sha256": "71022d0585ba8305d493dd86278139c63e0b149676c7024eeb6ef2fb217621b1",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_dreadspire_01/core_body_raw.png",
+      "sha256": "b9f34b0e1c1f449822a808ea7b9000f305cf1e8000d1c2485c183d9dfaba9dfa",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_dreadspire_01/rig/67f08d0f2dd07afc66fd16b28c2be119de38aadfd4767527fe0e9bfd91efbbad/pet-rig.json",
+        "sha256": "67f08d0f2dd07afc66fd16b28c2be119de38aadfd4767527fe0e9bfd91efbbad"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_dreadspire_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_dreadspire_01/rig/522c8b90f92cc8c9d87fdefc02ea408a831a868ec7c4a1396974a35683cc3c93/parts/tail.png",
+          "sha256": "522c8b90f92cc8c9d87fdefc02ea408a831a868ec7c4a1396974a35683cc3c93"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_dreadspire_01/rig/caea339c22f3c58fbedb4815a57420b55ea96c35446285c3baaf07db3d8ee872/parts/body.png",
+          "sha256": "caea339c22f3c58fbedb4815a57420b55ea96c35446285c3baaf07db3d8ee872"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_dreadspire_01/rig/772b20a3a2249b67367fc6eda2e80c8d1d896ed9ad43c4dc9077d09ce2540384/parts/head.png",
+          "sha256": "772b20a3a2249b67367fc6eda2e80c8d1d896ed9ad43c4dc9077d09ce2540384"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_dreadspire_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_dreadspire_01/rig/557c68704ec5fb0c82ce66e46b9d9bee35000d3cdf1f19810131c60f24cc1a62/parts/front_fx.png",
+          "sha256": "557c68704ec5fb0c82ce66e46b9d9bee35000d3cdf1f19810131c60f24cc1a62"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_earth_dreadspire_01_indigo_fang"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_dreadspire_01_indigo_fang",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#93C5FD",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "dreadspire_rage_01",
+      "name": "Trùng Gai Địa Chấn · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_dreadspire_01/card_art_raw.png",
+        "sha256": "dbc57748c33fba8d73fd0fabe57a1ab59e3b251e31e84a5e1518689e309cd362",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Húc mạnh sừng tinh thạch lam gây nứt mặt đất hình mũi nanh, thu nạp ngọc Ngũ Hành để kích nổ xung chấn.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_earth_dreadspire_01_indigo_fang",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_dreadspire_01_indigo_fang",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-a723f83f",
+    "last_published_r2_prefix": "bundles/pet/earth_dreadspire_01/v1.0.0-a723f83f/",
+    "last_published_at": "2026-12-17T09:08:40.881Z"
+  }
+}

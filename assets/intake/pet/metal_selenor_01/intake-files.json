@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_selenor_01/concept_raw.png",
+    "sha256": "42528398dd5c5684571d0944678754ff3da7724298851126f2182e4d6c2c4c00",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_selenor_01/core_body_raw.png",
+    "sha256": "9628a88c0faf953be792c7bf5d638fccd3a00c2c5c82f170c281332d423df14a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_selenor_01/card_art_raw.png",
+    "sha256": "bbc84527a884268e0b7b897c60f4b45397178d0317c7db503942a9eb21281bc4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

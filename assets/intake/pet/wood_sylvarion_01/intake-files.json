@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/wood_sylvarion_01/concept_raw.jpg",
+    "sha256": "d1a54ec1556f440512c3377c2779a5ad7990d669d027509a861249eff126c0ea",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/wood_sylvarion_01/core_body_raw.png",
+    "sha256": "f608f0afe97d35e62ae7e2993215d1ef9edefe8579ce59cb9398646e5ac6046d",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/wood_sylvarion_01/card_art_raw.png",
+    "sha256": "c1e47bb367d05f11c2ab5ab9bfc32e355b3d25e06761df65d142dd69e0becaef",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

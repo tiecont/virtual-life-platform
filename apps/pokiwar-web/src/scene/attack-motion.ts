@@ -1,4 +1,4 @@
-import { attackCadence, glide } from './attack-cadence'
+import { attackCadence } from './attack-cadence'
 import { Container, Graphics } from 'pixi.js'
 import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import type { Playback } from '../combat/timing'
@@ -8,6 +8,10 @@ import { H, PET_X, PET_Y, W } from './paint'
 import { breath, wingCascade, leafVortex } from './signature-fx'
 import { pressure, ribbon } from './performance-fx'
 import { drawElementActionChannel } from './vfx'
+import { hasCustomDeliveryAttack, paintDeliveryAttack, resolveRankGameFeel } from './delivery-fx'
+import { getBespokePetEntry, parseBespokeHex } from '../combat/bespoke-registry'
+import type { PetRank } from '../combat/catalog'
+import { isCompiledPerformance } from './skinned-pet-mesh'
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t))
 export function smooth(t: number) {
@@ -65,6 +69,8 @@ function sweep(g: Graphics, samples: Sample[], now: number, color: number) {
 export async function playAttack(
   arena: Arena, event: EventOf<'pet_action_started'>, playback: Playback,
   element: Element, art: ResolvedPetAssets | undefined, onset?:()=>void,
+  cinemaStyle?: string,
+  rankFeelOptions?: { effectiveRank?: PetRank; allowRankPreviewUltimate?: boolean },
 ) {
   const beat = playback.settings.pet_action
   const pet = arena.pets[event.actor], rig = arena.rigs[event.actor]
@@ -103,13 +109,24 @@ export async function playAttack(
   let castOrigin: Location | undefined
   const path = (q: number): Location => {
     if (dash) {
-      // Finish the slide before the arm crosses the target. The feet and
-      // torso supply the vertical motion while the root stays on the floor.
-      const approach = clip
-        ? glide(q, motion?.data.offhand ? .86 : .94)
-        : smooth(q / (articulated?.art.tip ? .76 : .93))
-      return { x: launch + (home + dir * travelDistance - launch) * approach,
-        y: launchY + (PET_Y-launchY)*approach }
+      // Original Pokiwar 2-phase anime flash-step:
+      // 0..0.48: explosive quartic burst covering 92% of distance with athletic predator leap arc;
+      // 0.48..1.0: planted deceleration into close-range stance while weapon/arm snaps through contact!
+      const sprintEnd = motion?.data.offhand ? 0.46 : 0.5
+      let approach: number
+      let leapArc = 0
+      if (q <= sprintEnd) {
+        const u = clamp(q / sprintEnd)
+        approach = (1 - Math.pow(1 - u, 3.6)) * 0.92
+        leapArc = Math.sin(u * Math.PI) * (motion?.data.wingL ? 26 : 18)
+      } else {
+        const u = clamp((q - sprintEnd) / Math.max(0.01, 1 - sprintEnd))
+        approach = 0.92 + 0.08 * smooth(u)
+      }
+      return {
+        x: launch + (home + dir * travelDistance - launch) * approach,
+        y: launchY + (PET_Y - launchY) * approach - leapArc,
+      }
     }
     if (castOrigin) {
       return {
@@ -124,22 +141,56 @@ export async function playAttack(
     }
   }
 
+  // Preserve hand-authored Blender winged emitter channels (e.g. wingCascade) untouched,
+  // 100% data-driven without Pet-ID branching (SOP v3.3 Rule 7).
+  const isAuthoredWingChannel = Boolean(
+    motion &&
+      !isCompiledPerformance(motion.data) &&
+      motion.data.emitter &&
+      motion.data.wingL &&
+      motion.data.wingR &&
+      clip?.kind === 'wave',
+  )
+  const rawBespoke = getBespokePetEntry(rig.spec.id)
+  const bespokeEntry =
+    rawBespoke && event.action_kind !== 'guard_buff' && !isAuthoredWingChannel
+      ? rawBespoke
+      : undefined
+  const customDelivery =
+    hasCustomDeliveryAttack(art?.delivery) ||
+    (event.action_kind === 'card_cast' && Boolean(cinemaStyle)) ||
+    Boolean(bespokeEntry)
   const back = arena.lighting.addChild(new Container())
   const front = arena.effects.addChild(new Container())
   front.alpha=back.alpha=rhythm.opacity
-  const tint = back.addChild(new Graphics().rect(0, 0, W, H).fill(art?.backdropTint ?? 0x131935))
-  const rune = charged && arena.effectSprite(art?.runeUrl, back)
+  const effectiveRank = rankFeelOptions?.effectiveRank ?? rig.spec.effectiveRank ?? rig.spec.rank
+  const petForm = rig.spec.form
+  const allowRankPreviewUltimate = Boolean(rankFeelOptions?.allowRankPreviewUltimate)
+  const rankFeel = resolveRankGameFeel(effectiveRank, petForm)
+  const ultVisualSpec =
+    event.action_kind === 'card_cast'
+      ? (bespokeEntry?.vfx.ultimate ?? (allowRankPreviewUltimate ? bespokeEntry?.rankPreviewUltimate : null))
+      : null
+  const backdropTint =
+    ultVisualSpec?.skyBackdropTint
+      ? parseBespokeHex(ultVisualSpec.skyBackdropTint, art?.backdropTint ?? 0x131935)
+      : (art?.backdropTint ?? 0x131935)
+  const tint = back.addChild(new Graphics().rect(0, 0, W, H).fill(backdropTint))
+  const rune = (charged || customDelivery) && arena.effectSprite(art?.runeUrl, back)
   const trail = back.addChild(new Graphics())
   const accents = front.addChild(new Graphics())
   accents.blendMode = 'add'
   trail.blendMode = 'add'
-  const skid = dash && back.addChild(new Graphics())
+  const skid = dash && !customDelivery && back.addChild(new Graphics())
   if (skid) skid.blendMode = 'add'
-  const channel = motion?.data.emitter && clip?.kind === 'wave'
+  const channel = !customDelivery && motion?.data.emitter && clip?.kind === 'wave'
+    && (element === 'water' || Boolean(motion?.data.wingL && motion?.data.wingR))
   const shards = back.addChild(new Graphics())
+  if (customDelivery) shards.blendMode = 'add'
   const echoes: { image: Container, birth: number }[] = []
-  const crest = channel || motion?.data.offhand || motion?.data.claw ? undefined : arena.effectSprite(art?.primaryUrl, front)
-  const spikes = ground ? Array.from({ length: event.action_kind === 'rage_skill' ? 6 : 4 },
+  const deliveryPrimary = customDelivery ? arena.effectSprite(art?.primaryUrl, front) : undefined
+  const crest = customDelivery || channel || (motion?.data.offhand && element === 'wood') || motion?.data.claw ? undefined : arena.effectSprite(art?.primaryUrl, front)
+  const spikes = ground && !customDelivery ? Array.from({ length: event.action_kind === 'rage_skill' ? 6 : 4 },
     () => arena.effectSprite(art?.primaryUrl, back)) : []
   if (crest) crest.blendMode = ground ? 'normal' : 'screen'
   const startPose = { y: rig.pivot.y, angle: rig.pivot.angle }
@@ -156,7 +207,61 @@ export async function playAttack(
     const point = path(clamp(emitted))
     const energy = wind * (1 - smooth(decay))
     const contactBeat = clip ? (clip.release - clip.wind) / (clip.contact - clip.wind) : .63
-    tint.alpha = energy * (charged ? .46 : .16) * (1 - smooth(q) * .17)
+    if (customDelivery) {
+      // Continue sampling live weapon & offhand sockets so melee/blade Pets get
+      // true UV-textured blade-wake ribbons locked to their moving rig sockets.
+      const life = 0.34
+      while (samples.length && time - samples[0].time > life) samples.shift()
+      while (offhand.length && time - offhand[0].time > life) offhand.shift()
+      if (articulated?.art.tip && !decay && (dash ? q > 0.14 : q > 0.1)) {
+        const edge = articulated.edge(arena.world)
+        if (edge) samples.push({ ...edge, time })
+      }
+      if (motion?.data.offhand && !decay && q > 0.04) {
+        const left = motion.edge(arena.world, 'offhand')
+        if (left) offhand.push({ ...left, time })
+      }
+      paintDeliveryAttack({
+        delivery: art?.delivery,
+        bespokeEntry,
+        effectiveRank,
+        petForm,
+        allowRankPreviewUltimate,
+        vfxOverrides: art?.vfxOverrides,
+        boardStyle: art?.boardStyle,
+        cinemaStyle,
+        actionKind: event.action_kind,
+        world: arena.world,
+        back,
+        front,
+        backGfx: trail,
+        frontGfx: accents,
+        groundGfx: shards,
+        primarySprite: deliveryPrimary,
+        runeSprite: rune || undefined,
+        primaryTexture: arena.effectTexture(art?.primaryUrl),
+        impactTexture: arena.effectTexture(art?.impactUrl),
+        runeTexture: arena.effectTexture(art?.runeUrl),
+        weaponSamples: samples,
+        offhandSamples: offhand,
+        motion,
+        homeX: home,
+        targetX: target,
+        dir,
+        primary: art?.accent ?? hue,
+        secondary: art?.secondaryAccent ?? 0xfff5d7,
+        backdropTint,
+        wind,
+        q,
+        decay,
+        emitted,
+        time,
+        echoes,
+        tintOverlay: tint,
+      })
+      return
+    }
+    tint.alpha = energy * rankFeel.actionDimAlpha(event.action_kind) * (1 - smooth(q) * .17)
     if (rune) {
       rune.position.set(home, PET_Y - 35)
       rune.angle = dir * (wind * 26 + time * 42)
@@ -187,20 +292,21 @@ export async function playAttack(
       }
     }
     if (motion && dash && motion.data.offhand) {
-      if (event.action_kind === 'elemental_cast' && q > .38)
+      if (element === 'wood' && event.action_kind === 'elemental_cast' && q > .38)
         leafVortex(shards, {x: target-dir*40, y: PET_Y-33}, dir, q, decay)
       if (event.action_kind === 'card_cast') {
         if (q > .28 + echoes.length*.13 && echoes.length < 4 && !decay)
           echoes.push({ image: motion.echo(back), birth: time })
         for (const { image, birth } of echoes) image.alpha = .67 * (1-smooth((time-birth)/.7))
-        leafVortex(shards, {x:target,y:PET_Y-45}, dir, q, decay)
+        if (element === 'wood') leafVortex(shards, {x:target,y:PET_Y-45}, dir, q, decay)
       }
       if (passThrough && q > .61) {
+        const offAccent = element === 'wood' ? 0xf1ffb8 : (art?.secondaryAccent ?? 0xfff5d7)
         for (let i=0; i<3; i++) {
           const t = smooth((q - .61 + decay*.58 - .11*i)/.24)
           const opacity = t * (1-smooth((decay-.09*i)/.77))
           ribbon(accents, target-dir*176, PET_Y-77+55*i, dir*289*t, (89-78*i)*t,
-            i===1 ? 14 : -22, 11, i===1 ? 0xf1ffb8 : hue, opacity)
+            i===1 ? 14 : -22, 11, i===1 ? offAccent : hue, opacity)
         }
       }
     }
@@ -269,7 +375,8 @@ export async function playAttack(
         if (!hand) continue
         const { tip, grip } = hand
         const dx = tip.x - grip.x, dy = tip.y - grip.y
-        const tint = hand === left ? 0xafff67 : hue
+        const offTint = element === 'wood' ? 0xafff67 : (art?.secondaryAccent ?? 0xfff5d7)
+        const tint = hand === left ? offTint : hue
         ribbon(accents, grip.x, grip.y, dx, dy, (hand === left ? -1 : 1) * dir * 5,
           charged ? 12 : 7, tint, light * .85)
         const size = (charged ? 12 : 7) * light * (.85 + .15 * Math.sin(12 * time))
@@ -281,8 +388,9 @@ export async function playAttack(
         const f = smooth((q-.68)/.32), fade = f * (1-smooth(decay))
         const x = target - dir * (124 - 80*decay)
         const reverse = event.action_kind === 'card_cast'
+        const revTint = element === 'wood' ? 0xcaff73 : (art?.secondaryAccent ?? 0xfff5d7)
         ribbon(accents, x, PET_Y + 64, dir * (185 + decay*88), -195*f, -68, 23, hue, .97*fade)
-        if (reverse) ribbon(accents, x, PET_Y - 131, dir * (190 + decay*85), 186*f, 48, 16, 0xcaff73, .92*fade)
+        if (reverse) ribbon(accents, x, PET_Y - 131, dir * (190 + decay*85), 186*f, 48, 16, revTint, .92*fade)
       }
     }
     if (articulated?.art.tip && (dash ? q > .21 : q > .12)) {
@@ -383,7 +491,23 @@ export async function playAttack(
       if (onset && t >= (rhythm.soundAt??0)) {onset();onset=undefined}
       const wind = split ? smooth(t / split) : 1
       const q = split === 1 ? Number(t === 1) : clamp((t - split) / (1 - split))
-      if (dash) pet.position.copyFrom(path(q))
+      if (dash) {
+        if (q <= 0) {
+          // Beat 1: coiled anticipation pull-back on home magic circle before the flash-step burst
+          pet.position.set(launch - dir * 14 * wind, launchY)
+        } else {
+          pet.position.copyFrom(path(q))
+          // Spawn 2 crisp short-lived speed-afterimages during peak dash velocity (ends static PNG sliding!)
+          if (motion && arena.battleEffects && q > 0.08 && q < 0.42 && echoes.length < 2) {
+            if (echoes.length === 0 || q > 0.23) {
+              echoes.push({ image: motion.echo(back), birth: q })
+            }
+          }
+          for (const e of echoes) {
+            e.image.alpha = Math.max(0, 0.36 * (1 - smooth((q - e.birth) / 0.34)))
+          }
+        }
+      }
       // The wing stroke, forward surge and recoil are in the animated
       // spine. Keep its takeoff point stable during a linked ranged cast.
       else if (continuing) pet.position.set(launch, launchY)

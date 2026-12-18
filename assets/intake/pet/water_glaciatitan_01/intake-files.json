@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_glaciatitan_01/concept_raw.jpg",
+    "sha256": "ee372499165d515397aba835cdb2f0e7a23f3bd0b63693fd03ea9f484ee4d681",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_glaciatitan_01/core_body_raw.png",
+    "sha256": "59bd6e66f79311a6763a5da5a14c8521ec62930a8e29d134a7ee0aabb149b9ae",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_glaciatitan_01/card_art_raw.png",
+    "sha256": "5038bfd50be358461df4d5005b052af9274d57377f3406d2d5a6f1d59ec0cffc",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

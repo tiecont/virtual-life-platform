@@ -2,8 +2,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  FIXED_LEGENDARY_TIERS,
+  PET_FORMS,
+  PET_RANKS,
+  SUB_S_RANKS,
+  S_PLUS_RANKS,
+  isSPlusRank,
   validatePetBlueprintV33,
+  validatePetBlueprintV34,
 } from '@aetheria/asset-manifest-core';
 import {
   ANCHOR_FORMS,
@@ -42,7 +47,7 @@ const BASE_AXES: PetDesignAxes = {
   seed: 'Bọ ngựa tinh thể ngọc bích rừng cổ với 1 càng lưỡi liềm khổng lồ bất đối xứng',
 };
 
-describe('pet-prompt-compiler (SOP v3.3)', () => {
+describe('pet-prompt-compiler (SOP v3.4)', () => {
   it('injects NO WINGS dynamically for all non-winged silhouette anchors and omits it only for winged_majesty', () => {
     for (const anchor of SILHOUETTE_ANCHORS) {
       const negative = buildDynamicNegative({ ...BASE_AXES, silhouette_anchor: anchor });
@@ -75,23 +80,72 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
     expect(over.ratioPercent).toBeGreaterThan(25);
   });
 
-  it('enforces fixed_legendary, simultaneous_idle, and null 03_evolution.txt for all S+ tiers', () => {
-    for (const tier of FIXED_LEGENDARY_TIERS) {
-      const bundle = compilePetPrompts(
-        { ...BASE_AXES, tier },
-        { petId: `test_${tier.toLowerCase()}`, petName: `Pet ${tier}` },
-      );
-      expect(bundle.progressionType).toBe('fixed_legendary');
-      expect(bundle.prompts['03_evolution.txt']).toBeNull();
-      expect(bundle.blueprintDraft.schema_version).toBe('3.3.0');
-      expect(bundle.blueprintDraft.pet.progression_type).toBe('fixed_legendary');
-      expect(bundle.blueprintDraft.pet.evolution).toBeNull();
-      expect(bundle.blueprintDraft.choreography.battle_entry).toBe('simultaneous_idle');
-      expect(bundle.blueprintDraft.choreography.motion_rig).toBe('grounded_agile');
-      expect(validatePetBlueprintV33(bundle.blueprintDraft)).toEqual({
-        valid: true,
-        errors: [],
-      });
+  it('enforces SOP v3.4 3-form evolvable compilation, Ultimate gate, and rank-tiered budgets across ALL 11 ranks × 3 forms', () => {
+    for (const rank of PET_RANKS) {
+      let prevHp = 0;
+      for (const form of PET_FORMS) {
+        const bundle = compilePetPrompts(
+          { ...BASE_AXES, tier: rank, rank, form },
+          { petId: `test_${rank.toLowerCase()}_0${form}`, petName: `Pet ${rank} F${form}` },
+        );
+        expect(bundle.rank).toBe(rank);
+        expect(bundle.form).toBe(form);
+        expect(bundle.hasUltimate).toBe(isSPlusRank(rank));
+        expect(bundle.progressionType).toBe('evolvable');
+        expect(bundle.blueprintDraft.schema_version).toBe('3.4.0');
+        expect(bundle.blueprintDraft.pet.rank).toBe(rank);
+        expect(bundle.blueprintDraft.pet.form).toBe(form);
+        expect(bundle.blueprintDraft.pet.progression_type).toBe('evolvable');
+        expect(bundle.blueprintDraft.choreography.battle_entry).toBe('simultaneous_idle');
+        expect(bundle.blueprintDraft.choreography.motion_rig).toBe('grounded_agile');
+
+        if (form === 1) {
+          expect(bundle.prompts['03_evolution.txt']).toContain('Form 1 -> Form 2 at Lv 10');
+          expect(bundle.blueprintDraft.pet.evolution).toMatchObject({ min_level: 10 });
+        } else if (form === 2) {
+          expect(bundle.prompts['03_evolution.txt']).toContain('Form 2 -> Form 3 apex form at Lv 20');
+          expect(bundle.blueprintDraft.pet.evolution).toMatchObject({ min_level: 20 });
+        } else {
+          expect(bundle.prompts['03_evolution.txt']).toBeNull();
+          expect(bundle.blueprintDraft.pet.evolution).toBeNull();
+        }
+
+        if (isSPlusRank(rank)) {
+          expect(bundle.blueprintDraft.skill_cards.length).toBeGreaterThanOrEqual(1);
+          expect(bundle.blueprintDraft.skill_cards[0]?.type).toBe('ultimate');
+        } else {
+          expect(bundle.blueprintDraft.skill_cards).toEqual([]);
+          expect(bundle.negativePrompt).toContain('no cosmic sky-dome backdrop');
+        }
+
+        expect(bundle.blueprintDraft.pet.base_stats.hp).toBeGreaterThan(prevHp);
+        prevHp = bundle.blueprintDraft.pet.base_stats.hp;
+
+        expect(validatePetBlueprintV34(bundle.blueprintDraft)).toEqual({
+          valid: true,
+          errors: [],
+        });
+        expect(validatePetBlueprintV33(bundle.blueprintDraft)).toEqual({
+          valid: true,
+          errors: [],
+        });
+      }
+    }
+
+    // Verify humble Sub-S vs divine S+ visual budgets explicitly
+    for (const subRank of SUB_S_RANKS) {
+      const subBundle = compilePetPrompts({ ...BASE_AXES, tier: subRank, rank: subRank, form: 2 });
+      expect(subBundle.prompts['06_back_aura.txt']).toBeNull();
+      expect(subBundle.hasUltimate).toBe(false);
+    }
+    for (const highRank of S_PLUS_RANKS) {
+      const apex = compilePetPrompts({ ...BASE_AXES, tier: highRank, rank: highRank, form: 3 });
+      expect(apex.hasUltimate).toBe(true);
+      if (highRank === 'S') {
+        expect(apex.prompts['06_back_aura.txt']).toBeNull();
+      } else {
+        expect(apex.prompts['06_back_aura.txt']).toContain('#000000');
+      }
     }
   });
 

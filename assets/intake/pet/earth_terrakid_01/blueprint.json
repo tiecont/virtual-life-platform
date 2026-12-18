@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_terrakid_01",
     "name": "Terrakid",
     "element": "earth",
-    "tier": "common_1",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_1",
+      "tier": "C",
       "material": "ancient_stone",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_small",
@@ -19,7 +19,9 @@
       "silhouette_anchor": "elemental_crown",
       "vibe": "playful_bright",
       "has_wings": false,
-      "seed": "Tiểu nhện đá ngọc bích lưng gắn cụm tinh thể lam tím lấp lánh và chân nhọn chắc khỏe."
+      "seed": "Tiểu nhện đá ngọc bích lưng gắn cụm tinh thể lam tím lấp lánh và chân nhọn chắc khỏe.",
+      "rank": "C",
+      "form": 1
     },
     "attack_style": "melee",
     "scale_ratio": 0.78,
@@ -33,17 +35,20 @@
     "evolution": {
       "next_pet_id": "earth_obsidrak_02",
       "min_level": 10,
-      "stone_cost": 15
+      "stone_cost": 25
     },
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1245,
-      "atk": 59,
-      "def": 40,
-      "speed": 99,
-      "max_shield": 450,
+      "hp": 1047,
+      "atk": 52,
+      "def": 34,
+      "speed": 95,
+      "max_shield": 368,
       "crit_rate": 0.13
-    }
+    },
+    "rank": "C",
+    "form": 1,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -136,7 +141,7 @@
       "id": "terrakid_rage_01",
       "name": "Tinh Thạch Đột Kích",
       "type": "rage_skill",
-      "rarity": "common_1",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/earth_terrakid_01/cards/terrakid_rage_01_art.png",
         "sha256": "9889e065f18b82d4872ff1c99e7db7fcc93f720763e50e01861eb49a75e10280",
@@ -147,7 +152,7 @@
         "rage": 100
       },
       "cooldown_turns": 0,
-      "description": "Kỹ năng đặc trưng của Terrakid: Tinh Thạch Đột Kích.",
+      "description": "Tiêu 100 Nộ dựng gai tinh thạch hình thoi trên bàn cờ, gom ngọc Khiên và giam chân mục tiêu.",
       "execution_sequence": [
         {
           "step": 1,

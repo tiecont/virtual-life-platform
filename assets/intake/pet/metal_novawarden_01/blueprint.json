@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_novawarden_01",
+    "name": "Starpip",
+    "element": "metal",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "A",
+      "material": "crystal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Tinh linh sao non tí hon màu trắng lơ lửng, mắt xanh đen, hai tai lớn trắng vàng, ngôi sao vàng trên trán, hai tay trắng, thân thuôn, đuôi vàng chóp lam phía sau. Bỏ vòng tròn sàn. Hãy minh họa mới từ đầu một Pet Dạng 1 ",
+      "rank": "A",
+      "form": 1
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Starpip từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_novawarden_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1346,
+      "atk": 65,
+      "def": 46,
+      "speed": 102,
+      "max_shield": 488,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_novawarden_01/concept_raw.jpg",
+      "sha256": "0de21c579eb8c2b8219213a1725fb6102a66ce0f88eb70878d71af4f2aec5233",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_novawarden_01/core_body_raw.png",
+      "sha256": "7b92e94a686f4e9dd1413ba935ce44ae5a1224f5ab5cb08eb1da878df94b78d8",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_novawarden_01/rig/b7524b958b3e06b5f16b3dd40f2d8465c7cfbc730efad0a26ddc9f367475ac06/pet-rig.json",
+        "sha256": "b7524b958b3e06b5f16b3dd40f2d8465c7cfbc730efad0a26ddc9f367475ac06"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_novawarden_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_novawarden_01/rig/a428a392247165b21eb1aa1eae143877c0104c011760665cbee2bbbb4860703e/parts/tail.png",
+          "sha256": "a428a392247165b21eb1aa1eae143877c0104c011760665cbee2bbbb4860703e"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_novawarden_01/rig/165d18c915e7adc56cab1726287228860cc15b98eba2adbfa628d6bcd30de689/parts/body.png",
+          "sha256": "165d18c915e7adc56cab1726287228860cc15b98eba2adbfa628d6bcd30de689"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_novawarden_01/rig/2abb8f369c96f11abdaa9b892ef96dd8610695c20540ab38c33c88aa276a513f/parts/head.png",
+          "sha256": "2abb8f369c96f11abdaa9b892ef96dd8610695c20540ab38c33c88aa276a513f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_novawarden_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_novawarden_01/rig/b33adc855f2d06e59b078e09de64e1f25667b86aa6150e0749b752e525301b22/parts/front_fx.png",
+          "sha256": "b33adc855f2d06e59b078e09de64e1f25667b86aa6150e0749b752e525301b22"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_novawarden_01_star_crest"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_novawarden_01_star_crest",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#7DD3FC",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "novawarden_rage_01",
+      "name": "Hiệp Sĩ Tinh Quang · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/metal_novawarden_01/card_art_raw.png",
+        "sha256": "3195884af1b8fca54b02adab97cbfb33dae2c5770638c0c9eb2f632b29869486",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Vung đuôi tinh thể lam tạo dấu cộng ánh sao giữa bàn cờ, gặt ngọc Khiên và tăng sức mạnh xung kích.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_novawarden_01_star_crest",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_novawarden_01_star_crest",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-e80e7471",
+    "last_published_r2_prefix": "bundles/pet/metal_novawarden_01/v1.0.0-e80e7471/",
+    "last_published_at": "2026-12-17T09:08:55.649Z"
+  }
+}

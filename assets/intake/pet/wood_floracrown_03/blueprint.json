@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "wood_floracrown_03",
+    "name": "Floracrown",
+    "element": "wood",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "B",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Thú tím nhỏ trưởng thành lướt chéo trong không trung, lông cổ trắng xếp tầng, tai dài ngọn lông trắng, mắt",
+      "rank": "B",
+      "form": 3
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Floracrown từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1544,
+      "atk": 80,
+      "def": 51,
+      "speed": 114,
+      "max_shield": 548,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_floracrown_03/concept_raw.png",
+      "sha256": "36af48478f67a271b70f6a55419e606c393dee36d18ffd3f6d8bca03be0ef8ad",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_floracrown_03/core_body_raw.png",
+      "sha256": "7da12f5f85bb4d0d926d8ae2d06d7b035e3dc9d35cb7242c00b172e2690404e3",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_floracrown_03/rig/534ebb54c6a23bb37215ab82625382d28999d42d9199f874c447b5d7a7719765/pet-rig.json",
+        "sha256": "534ebb54c6a23bb37215ab82625382d28999d42d9199f874c447b5d7a7719765"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_floracrown_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_floracrown_03/rig/52a956a3de2c543553c786a3ee8e68eedbfc5b03ac14f01c8f6a5f98ec9afd3e/parts/tail.png",
+          "sha256": "52a956a3de2c543553c786a3ee8e68eedbfc5b03ac14f01c8f6a5f98ec9afd3e"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_floracrown_03/rig/08cdd4e10617eb0db072b4a41f2d8d23c6f98e5942589df4d4aaa2ca62b68144/parts/body.png",
+          "sha256": "08cdd4e10617eb0db072b4a41f2d8d23c6f98e5942589df4d4aaa2ca62b68144"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_floracrown_03/rig/d62d8996218b2248fd4f067486df3d7320563596fe884f4fa251131e4971505a/parts/head.png",
+          "sha256": "d62d8996218b2248fd4f067486df3d7320563596fe884f4fa251131e4971505a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_floracrown_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_floracrown_03/rig/6450cd6e9ae2af0d42fb93c81370e1dc7b58c8e4dd73c790df93ed1076ae9810/parts/front_fx.png",
+          "sha256": "6450cd6e9ae2af0d42fb93c81370e1dc7b58c8e4dd73c790df93ed1076ae9810"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_wood_floracrown_03_royal_bloom"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_wood_floracrown_03_royal_bloom",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7CF59A",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "floracrown_rage_03",
+      "name": "Ngũ Bảo Hoa Ấn",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/wood_floracrown_03/card_art_raw.png",
+        "sha256": "242ae72560e847118594f0963f7f73383a2aa7f68e3d35b8a016e60a61e6c795",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Floracrown trải mạn đà la hoa hoàng kim kết tinh bốn góc bàn ngọc, hội tụ toàn bộ ngọc Hệ Mộc.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "earth",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_wood_floracrown_03_royal_bloom",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_wood_floracrown_03_royal_bloom",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_floracrown_03_royal_bloom",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-1d81f355",
+    "last_published_r2_prefix": "bundles/pet/wood_floracrown_03/v1.0.0-1d81f355/",
+    "last_published_at": "2026-12-17T09:06:45.967Z"
+  }
+}

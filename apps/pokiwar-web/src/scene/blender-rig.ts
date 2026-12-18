@@ -2,6 +2,7 @@ import { Container, Matrix, MeshSimple, type Texture } from 'pixi.js'
 import type {ActionProfile} from '../studio-config'
 import type { GemResponse } from './gem-response'
 import { PET_ARENA_FRAME, type MotionCue, type Performance, type PetPose, type RigRole } from '@aetheria/pet-layer-rig'
+import { createPerformanceSkinController, type PerformanceSkinController } from './skinned-pet-mesh'
 
 // Sample the exported orthographic transforms. No asset-specific pose logic
 // lives here. The state machine still owns the moment when damage commits.
@@ -28,11 +29,12 @@ export class BlenderRig {
   private readonly blendTarget: number[] = []
   private readonly eyes?: MeshSimple
   private readonly head: number
+  readonly skin?: PerformanceSkinController
   get clip() { return this.data.clips[this.cue] }
   get recoveryMs() { return (this.clip.frames.length - 1 - this.clip.contact) * 1000 / this.data.fps }
   get hitMs() { return this.data.clips.hit.contact * 1000 / this.data.fps }
 
-  constructor(readonly data: Performance, textures: ReadonlyMap<RigRole, Texture>) {
+  constructor(readonly data: Performance, textures: ReadonlyMap<RigRole, Texture>, wholeSprite?: Texture) {
     this.root.zIndex = 20
     this.root.position.set(-512 * PET_ARENA_FRAME.artAnchorX, -512 * PET_ARENA_FRAME.artAnchorY)
     this.art = { tip: data.edge?.tip }
@@ -48,6 +50,7 @@ export class BlenderRig {
       })
       mesh.label = part.name
       mesh.autoUpdate = false
+      if (wholeSprite) mesh.renderable = false
       return this.root.addChild(mesh)
     })
     // The eye layer is transparent except for the lids. Keep the face under it.
@@ -58,7 +61,12 @@ export class BlenderRig {
         uvs: Float32Array.from(head.uv, v => v / 512), indices: Uint32Array.from(head.triangles),
       })
       this.eyes.autoUpdate = this.eyes.visible = false
+      if (wholeSprite) this.eyes.renderable = false
       this.root.addChildAt(this.eyes, this.head + 1)
+    }
+    if (wholeSprite) {
+      this.skin = createPerformanceSkinController(data, textures, wholeSprite)
+      this.root.addChild(this.skin.skin.root)
     }
     this.draw(0)
   }
@@ -147,6 +155,11 @@ export class BlenderRig {
   echo(parent: Container) {
     const ghost = parent.addChild(new Container())
     const inverse = parent.getGlobalTransform().invert()
+    if (this.skin) {
+      const image = ghost.addChild(this.skin.skin.cloneDeformedMesh(0x69ffab))
+      image.setFromMatrix(inverse.clone().append(this.root.getGlobalTransform()))
+      return ghost
+    }
     this.meshes.forEach((mesh, i) => {
       const part = this.data.pieces[i]
       const image = ghost.addChild(new MeshSimple({
@@ -231,6 +244,7 @@ export class BlenderRig {
       mesh.setFromMatrix(this.matrix.set(row[j],row[j+1],row[j+2],row[j+3],row[j+4],row[j+5]))
       if (this.eyes && i === this.head) this.eyes.setFromMatrix(this.matrix)
     })
+    this.skin?.update(row, Boolean(this.eyes?.visible))
     return row[0]
   }
 }

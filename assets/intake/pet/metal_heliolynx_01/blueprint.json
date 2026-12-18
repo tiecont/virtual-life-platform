@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_heliolynx_01",
+    "name": "Solpup",
+    "element": "metal",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "B",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Thú non xanh đậm bốn chân, mắt xanh ngọc, tai lớn đầu trắng vàng, vệt xoáy vàng trên trán, má trắng và hai chùm lông vàng hai bên, thân thấp, đuôi xù. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ nguyên dáng, tỉ lệ,",
+      "rank": "B",
+      "form": 1
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Solpup từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_heliolynx_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1176,
+      "atk": 59,
+      "def": 39,
+      "speed": 99,
+      "max_shield": 414,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_heliolynx_01/concept_raw.png",
+      "sha256": "165aff80a97bbdebc6011c322fa297c6458b41cc8e50184190e39fd84d5ef273",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_heliolynx_01/core_body_raw.png",
+      "sha256": "453ba406606776429d291d0df4bbd8314a53bed3a3a1924a53db7114964711f1",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_heliolynx_01/rig/b8bfc8322438caad39bd1df1b09c8ccdeb8c6c2860c073c5c6297e63c6f05e35/pet-rig.json",
+        "sha256": "b8bfc8322438caad39bd1df1b09c8ccdeb8c6c2860c073c5c6297e63c6f05e35"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_heliolynx_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_heliolynx_01/rig/7cdc6c4c3e688cc6d0df1b459e001b39eb20c79a922cd2476d88c84103485b9d/parts/tail.png",
+          "sha256": "7cdc6c4c3e688cc6d0df1b459e001b39eb20c79a922cd2476d88c84103485b9d"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_heliolynx_01/rig/ee712ef56b60d7030ce425b7a2ca57730640379fcaba974ae4153072611ef39f/parts/body.png",
+          "sha256": "ee712ef56b60d7030ce425b7a2ca57730640379fcaba974ae4153072611ef39f"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_heliolynx_01/rig/5dd346d5f2e60a82c2b58c98ebe16aa880dbe25d21b21e44bf7ec813cb992269/parts/head.png",
+          "sha256": "5dd346d5f2e60a82c2b58c98ebe16aa880dbe25d21b21e44bf7ec813cb992269"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_heliolynx_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_heliolynx_01/rig/336f0fe07f8493661a8a9d195379c7af65d8bce50a31f4cc691edd4fa5361a5e/parts/front_fx.png",
+          "sha256": "336f0fe07f8493661a8a9d195379c7af65d8bce50a31f4cc691edd4fa5361a5e"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_heliolynx_01_solar_paw"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_heliolynx_01_solar_paw",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFF6C4",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "heliolynx_rage_01",
+      "name": "Nhật Trảo Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/metal_heliolynx_01/card_art_raw.png",
+        "sha256": "c2ae6e6507a20d866bd82d02b35cc36be23ab5f677f23e8d76cf5d6ec960c612",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Solpup phóng tới tung vuốt quang kim kéo theo vệt cầu lửa vàng từ hai chùm lông vai, phá ngọc theo hình chữ V.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_heliolynx_01_solar_paw",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_heliolynx_01_solar_paw",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-bf99bd7b",
+    "last_published_r2_prefix": "bundles/pet/metal_heliolynx_01/v1.0.0-bf99bd7b/",
+    "last_published_at": "2026-12-17T09:05:46.429Z"
+  }
+}

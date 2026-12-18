@@ -8,6 +8,7 @@ import { AssetManifestResolver } from '../assets/manifest-resolver'
 import { applyLiveCatalogBundle, getCatalogVersion, subscribeCatalog } from '../combat/catalog'
 import { ProfileStore, WasmProgressionAdapter } from '../progression/adapter'
 import { ServerProgressionClient } from '../progression/server-client'
+import { SettingsModal, type PlayerSettingsState } from '../ui/settings-modal'
 import { Tuner } from '../ui/tuner'
 
 const root = document.querySelector<HTMLElement>('#app')!
@@ -23,6 +24,23 @@ const serverClient = new ServerProgressionClient()
 let battleRuntime: BattleRuntime | null = null
 let battleRuntimePromise: Promise<BattleRuntime> | null = null
 const pvpRef: { current: PvpController | null } = { current: null }
+
+function applyPlayerSettingsToShell(settings: PlayerSettingsState): void {
+  tuner.setSpeed(settings.speed)
+  refs.appShell.dataset.reducedMotion = String(settings.reducedMotion)
+  refs.battleSpeedCycleBtn.textContent = `Tốc độ: ${settings.speed.toFixed(1)}x`
+  refs.shaderToggle.checked = settings.shaderVfx
+  battleRuntime?.applyPlayerSettings(settings)
+}
+
+const settingsModal = new SettingsModal(refs.settingsHost, {
+  onChange: applyPlayerSettingsToShell,
+})
+applyPlayerSettingsToShell(settingsModal.getSettings())
+refs.battleSettingsBtn.onclick = () => settingsModal.open()
+refs.battleSpeedCycleBtn.onclick = () => {
+  settingsModal.cycleSpeed()
+}
 
 function setHubNotice(message: string): void {
   state.hubNotice = message
@@ -53,11 +71,44 @@ function showScreen(mode: ScreenMode): void {
   refs.battleMount.hidden = mode !== 'battle'
   refs.appShell.dataset.devOpen = String(state.devToolsOpen)
   refs.devDrawer.hidden = !state.devToolsOpen
-  battleRuntime?.arena.setActive(mode === 'battle')
+  battleRuntime?.arena.setActive(mode === 'battle' && !document.hidden)
   if (mode === 'hub') {
     hub.renderHub()
   }
   battleRuntime?.updateMusic()
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    battleRuntime?.arena.setActive(state.screenMode === 'battle' && !document.hidden)
+  })
+  const syncFullscreenLabel = () => {
+    const active =
+      Boolean(document.fullscreenElement) || refs.appShell.classList.contains('is-pseudo-fullscreen')
+    refs.fullscreenToggleBtn.textContent = active ? 'Thoát toàn màn hình' : 'Toàn màn hình'
+  }
+  document.addEventListener('fullscreenchange', syncFullscreenLabel)
+  refs.fullscreenToggleBtn.onclick = () => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.().catch(() => {
+        refs.appShell.classList.remove('is-pseudo-fullscreen')
+        syncFullscreenLabel()
+      })
+      return
+    }
+    if (typeof document.documentElement.requestFullscreen === 'function') {
+      void document.documentElement
+        .requestFullscreen()
+        .then(syncFullscreenLabel)
+        .catch(() => {
+          refs.appShell.classList.toggle('is-pseudo-fullscreen')
+          syncFullscreenLabel()
+        })
+    } else {
+      refs.appShell.classList.toggle('is-pseudo-fullscreen')
+      syncFullscreenLabel()
+    }
+  }
 }
 
 async function syncLiveCatalog(): Promise<boolean> {
@@ -102,7 +153,8 @@ async function ensureBattleRuntime(): Promise<BattleRuntime> {
         onWorldBossCompleted: (status) => hub.setWorldBossStatus(status),
       })
       battleRuntime = runtime
-      runtime.arena.setActive(state.screenMode === 'battle')
+      runtime.applyPlayerSettings(settingsModal.getSettings())
+      runtime.arena.setActive(state.screenMode === 'battle' && !document.hidden)
       return runtime
     })
   }
@@ -123,6 +175,7 @@ const hub = createHubController({
   onShowScreen: showScreen,
   onShowError: showError,
   onSetHubNotice: setHubNotice,
+  onOpenSettings: () => settingsModal.open(),
 })
 
 pvpRef.current = createPvpController({
@@ -158,6 +211,9 @@ refs.pvpForfeitBtn.onclick = () => {
   pvpRef.current?.forfeitIfActive()
 }
 refs.openSandboxBtn.onclick = () => {
+  state.devToolsOpen = false
+  refs.devDrawer.hidden = true
+  refs.appShell.dataset.devOpen = 'false'
   void ensureBattleRuntime()
     .then((runtime) => runtime.startSandbox())
     .catch(showError)
@@ -172,21 +228,31 @@ async function bootstrap(): Promise<void> {
   state.backendMode = health ? 'server' : 'local'
   hub.authScreen.setServerReachable(Boolean(health))
 
+  const replayMatchId =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('replay')?.trim() || null
+      : null
+
   let authenticated = false
   if (state.backendMode === 'server' && serverClient.getAuthToken()) {
     try {
       const me = await serverClient.getMe()
-      await hub.handleAuthenticated(me.account, me.profile, me.rating)
-      authenticated = true
+      if (replayMatchId) {
+        state.backendMode = 'server'
+        state.account = me.account
+        state.pveProfile = me.profile
+        state.pvpRating = me.rating
+        profileStore.save(me.profile)
+        authenticated = true
+      } else {
+        await hub.handleAuthenticated(me.account, me.profile, me.rating)
+        authenticated = true
+      }
     } catch {
       serverClient.logout()
     }
   }
 
-  const replayMatchId =
-    typeof window !== 'undefined'
-      ? new URLSearchParams(window.location.search).get('replay')?.trim() || null
-      : null
   if (replayMatchId && state.backendMode === 'server') {
     try {
       const [replay, runtime] = await Promise.all([
@@ -197,6 +263,9 @@ async function bootstrap(): Promise<void> {
       return
     } catch (err) {
       showError(err)
+      if (authenticated && state.account && state.pveProfile && state.pvpRating) {
+        await hub.handleAuthenticated(state.account, state.pveProfile, state.pvpRating)
+      }
     }
   }
 

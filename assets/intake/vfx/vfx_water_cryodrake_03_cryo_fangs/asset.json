@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Cryodrake — Cực Hàn Long Phá VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "blizzard_fang",
+    "board_style": "glacial_crest",
+    "primary_color": "#38E4FF",
+    "secondary_color": "#B8F6FF",
+    "backdrop_tint": "#071A26",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 6,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 313,
+    "impact_spin": 1.02,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_cryodrake_03_cryo_fangs/primary.png",
+      "sha256": "65978f70878a0523f749177d20501c7071ef676e2b2feac9bee3e9769ede72e7",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_cryodrake_03_cryo_fangs/impact.png",
+      "sha256": "a535392c0ea9dfc5627d0740674c903aecacdbe636e49a6e8d617dcdc013e138",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_cryodrake_03_cryo_fangs/board_rune.png",
+      "sha256": "734dbff05b3c246fd96844f63913367b33462ccd8b10ab66f7b2dab16a2e79f5",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-9fb570bb",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_cryodrake_03_cryo_fangs/v1.0.0-9fb570bb/",
+    "last_published_at": "2026-12-17T09:02:43.312Z"
+  }
+}

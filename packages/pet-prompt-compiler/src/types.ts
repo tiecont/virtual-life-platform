@@ -3,14 +3,25 @@ import {
   CULTURAL_MOTIFS,
   ENTITY_ARCHETYPES,
   MOTION_RIGS,
+  PET_FORMS,
+  PET_RANKS,
+  RANK_VISUAL_TIERS,
+  S_PLUS_RANKS,
+  SUB_S_RANKS,
   type CompositionGeometry,
   type CulturalMotif,
   type EntityArchetype,
   type MotionRig,
   type PetBlueprintV33,
+  type PetBlueprintV34,
   type PetConceptBrief,
   type PetElement,
+  type PetForm,
+  type PetRank,
   type PetTier,
+  type RankVisualTierSpec,
+  type SPlusPetRank,
+  type SubSPetRank,
 } from '@aetheria/asset-manifest-core';
 import type { PetDesignTraitsSelection, PetTraitRegistry } from './traits';
 
@@ -19,10 +30,20 @@ export {
   CULTURAL_MOTIFS,
   ENTITY_ARCHETYPES,
   MOTION_RIGS,
+  PET_FORMS,
+  PET_RANKS,
+  RANK_VISUAL_TIERS,
+  S_PLUS_RANKS,
+  SUB_S_RANKS,
   type CompositionGeometry,
   type CulturalMotif,
   type EntityArchetype,
   type MotionRig,
+  type PetForm,
+  type PetRank,
+  type RankVisualTierSpec,
+  type SPlusPetRank,
+  type SubSPetRank,
 };
 
 export const DESIGN_MATERIALS = [
@@ -133,6 +154,10 @@ export type AnchorForm = (typeof ANCHOR_FORMS)[number];
 export interface PetDesignAxes {
   element: PetElement;
   tier: PetTier;
+  /** SOP v3.4 canonical 11-rank value (`D`..`ancient`), auto-derived from `tier` when omitted. */
+  rank?: PetRank;
+  /** SOP v3.4 evolutionary form (`1 | 2 | 3`), defaults to `1/2/3` for `common_1..3` or `3` for apex forms. */
+  form?: PetForm;
   material: DesignMaterial;
   entity_archetype: EntityArchetype;
   motion_rig: MotionRig;
@@ -152,6 +177,8 @@ export interface PetDesignAxes {
 export interface PetDesignAxesInput {
   element: PetElement;
   tier: PetTier;
+  rank?: PetRank;
+  form?: PetForm;
   material: DesignMaterial;
   entity_archetype?: EntityArchetype;
   motion_rig?: MotionRig;
@@ -181,6 +208,8 @@ export interface RandomMutationSuggestion {
 export interface CompilePetOptions {
   petId?: string;
   petName?: string;
+  rank?: PetRank;
+  form?: PetForm;
   attackStyle?: 'melee' | 'ranged';
   skillId?: string;
   skillName?: string;
@@ -208,6 +237,9 @@ export interface WingQuotaReport {
 
 export interface CompiledPromptBundle {
   petId: string;
+  rank: PetRank;
+  form: PetForm;
+  hasUltimate: boolean;
   progressionType: 'evolvable' | 'fixed_legendary';
   hasWings: boolean;
   entityArchetype: EntityArchetype;
@@ -223,5 +255,5 @@ export interface CompiledPromptBundle {
   elementMaterialBlend: string;
   negativePrompt: string;
   prompts: CompiledPromptFiles;
-  blueprintDraft: PetBlueprintV33;
+  blueprintDraft: PetBlueprintV34 & PetBlueprintV33;
 }

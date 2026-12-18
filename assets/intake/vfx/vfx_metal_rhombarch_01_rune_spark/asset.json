@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Runetot — Kim Thêu Pháp Trận VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "shadow_cloth",
+    "delivery": "silver_slash",
+    "board_style": "rhombus_seal",
+    "primary_color": "#FACC15",
+    "secondary_color": "#818CF8",
+    "backdrop_tint": "#14142B",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 223,
+    "impact_spin": 0.5,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_rhombarch_01_rune_spark/primary.png",
+      "sha256": "f1571a948c7af127ea8fa854651f130a10fd03eb325dea7aeff0d6b49b914ef6",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_rhombarch_01_rune_spark/impact.png",
+      "sha256": "bfb7193124d144ce1d1224f2240564eec1161dca103ddbc4b5578a93a81ed4dd",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_rhombarch_01_rune_spark/board_rune.png",
+      "sha256": "1ac91c44bd8556ea76c9b98d46b692e0898cf785657f5e8b787012f0c8d212f6",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-36a22ae7",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_rhombarch_01_rune_spark/v1.0.0-36a22ae7/",
+    "last_published_at": "2026-12-17T09:04:55.438Z"
+  }
+}

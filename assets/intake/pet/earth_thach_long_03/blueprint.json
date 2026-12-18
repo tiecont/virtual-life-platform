@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_thach_long_03",
     "name": "Geodraxx",
     "element": "earth",
-    "tier": "common_3",
+    "tier": "B",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_3",
+      "tier": "B",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "ancient_divine",
       "has_wings": false,
-      "seed": "Cự long tinh thể bá vương bốn chân giáp đá nâu đen trụ thấp uy nghi, cẳng tay và đuôi bọc tinh thể tím lam sắc nhọn, dải gai pha lê amethyst khổng lồ dọc sống lưng, mắt lam ngọc cổ đại."
+      "seed": "Cự long tinh thể bá vương bốn chân giáp đá nâu đen trụ thấp uy nghi, cẳng tay và đuôi bọc tinh thể tím lam sắc nhọn, dải gai pha lê amethyst khổng lồ dọc sống lưng, mắt lam ngọc cổ đại.",
+      "rank": "B",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1.04,
@@ -34,13 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1785,
-      "atk": 84,
-      "def": 57,
-      "speed": 108,
-      "max_shield": 605,
+      "hp": 1595,
+      "atk": 80,
+      "def": 53,
+      "speed": 113,
+      "max_shield": 561,
       "crit_rate": 0.16
-    }
+    },
+    "rank": "B",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "geode_cataclysm",
-      "name": "Vạn Tinh Thiên Thạch Trận",
-      "type": "active_card",
-      "rarity": "mega",
+      "id": "thach_long_rage_03",
+      "name": "Đại Địa Tinh Bích",
+      "type": "rage_skill",
+      "rarity": "B",
       "card_art": {
         "r2_key": "intake/pet/earth_thach_long_03/cards/geode_cataclysm_art.png",
         "sha256": "b4d614624ad009092fbb7c75aa9c26dd65931b9def6504e12de84fc60a7c50c8",
@@ -149,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Geodraxx: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
+      "description": "Đập cẳng tay tinh thạch mở trận hình thoi địa chấn, thu hoạch ngọc Khiên và củng cố bất hoại hộ giáp.",
       "execution_sequence": [
         {
           "step": 1,

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "earth_sapphirax_03",
     "name": "Sapphirax",
     "element": "earth",
-    "tier": "common_3",
+    "tier": "C",
     "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "common_3",
+      "tier": "C",
       "material": "crystalline",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "heavy_mantle",
       "vibe": "ancient_divine",
       "has_wings": false,
-      "seed": "Thần nhện lam bảo thạch giáp nặng khắc phù văn cổ đại giăng lưới lăng kính địa chấn."
+      "seed": "Thần nhện lam bảo thạch giáp nặng khắc phù văn cổ đại giăng lưới lăng kính địa chấn.",
+      "rank": "C",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1.05,
@@ -34,13 +36,16 @@
     "evolution": null,
     "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1730,
-      "atk": 81,
-      "def": 54,
-      "speed": 107,
-      "max_shield": 580,
+      "hp": 1381,
+      "atk": 69,
+      "def": 45,
+      "speed": 108,
+      "max_shield": 483,
       "crit_rate": 0.16
-    }
+    },
+    "rank": "C",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -134,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "sapphirax_abyssal_web",
-      "name": "Thâm Uyên Lam Võng",
-      "type": "active_card",
-      "rarity": "common_3",
+      "id": "sapphire_arachne_rage_03",
+      "name": "Hắc Thạch Chấn Địa",
+      "type": "rage_skill",
+      "rarity": "C",
       "card_art": {
         "r2_key": "intake/pet/earth_sapphirax_03/cards/sapphirax_abyssal_web_art.png",
         "sha256": "357e2d0afe7e4127b5effa571d811c85d64d65b0c9d2a5946bb4e1e1c91c3d06",
@@ -149,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Sapphirax: Thâm Uyên Lam Võng.",
+      "description": "Vung song liềm đá dệt lưới ô cờ lam ngọc toàn bàn cờ, gom ngọc Khiên và khóa chặt nhịp đánh địch.",
       "execution_sequence": [
         {
           "step": 1,

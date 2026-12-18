@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_kurokaiser_01_iron_tail/primary.png",
+    "sha256": "4d270ed0b78faa198eef44fca827fab3970ac1ca45ac9388b328ae950e329490",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_kurokaiser_01_iron_tail/impact.png",
+    "sha256": "d67920613a81601703bd9f8b19e05d2c6140a40e93786898e1f68f9a710cc66f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_kurokaiser_01_iron_tail/board_rune.png",
+    "sha256": "5e61aef29ec0f0f8a32de0d3c08cafde2788eff720efda16b1ad44d374d77caa",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

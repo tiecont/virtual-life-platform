@@ -1,4 +1,9 @@
-import type { ResolvedPetAssets } from '../assets/manifest-resolver'
+import type {
+  AssetManifestResolver,
+  ResolvedArenaAssets,
+  ResolvedPetAssets,
+} from '../assets/manifest-resolver'
+import { shouldFlipPetArt } from '../combat/bespoke-registry'
 import { ELEMENT_LABELS, getPet } from '../combat/catalog'
 import type { Element } from '../combat/wire'
 import type { PlayerProfile } from '../progression/adapter'
@@ -6,6 +11,8 @@ import type {
   WorldBossMilestoneView,
   WorldBossStatusResponse,
 } from '../progression/server-client'
+import { getCounteringElement } from './element-matchup'
+import { mountLivePetStage } from './live-pet-stage'
 
 export interface WorldBossPanelHandlers {
   onRefresh(): void
@@ -13,15 +20,17 @@ export interface WorldBossPanelHandlers {
   onClaimMilestone(threshold: number): void
   onWatchReplay(matchId: string): void
   resolvePetAssets?(petId: string): ResolvedPetAssets
+  resolveArenaAssets?(regionId: string): ResolvedArenaAssets
+  assetResolver?: AssetManifestResolver
 }
 
 function formatMilestoneRewards(m: WorldBossMilestoneView): string {
   const parts: string[] = []
-  if (m.reward_beri > 0) parts.push(`${m.reward_beri.toLocaleString('vi-VN')} Beri`)
-  if (m.reward_spirit_essence > 0) parts.push(`${m.reward_spirit_essence} Linh Thể`)
-  if (m.reward_guardian_soul > 0) parts.push(`${m.reward_guardian_soul} Hồn Hộ Vệ`)
-  if (m.reward_tier2_orbs > 0) parts.push(`${m.reward_tier2_orbs} Tinh cầu C2`)
-  if (m.reward_tier3_orbs > 0) parts.push(`${m.reward_tier3_orbs} Tinh cầu C3`)
+  if (m.reward_beri > 0) parts.push(`+${m.reward_beri.toLocaleString('vi-VN')} Vàng`)
+  if (m.reward_spirit_essence > 0) parts.push(`+${m.reward_spirit_essence} Linh Thể`)
+  if (m.reward_guardian_soul > 0) parts.push(`+${m.reward_guardian_soul} Hồn`)
+  if (m.reward_tier2_orbs > 0) parts.push(`+${m.reward_tier2_orbs} Cầu C2`)
+  if (m.reward_tier3_orbs > 0) parts.push(`+${m.reward_tier3_orbs} Cầu C3`)
   return parts.join(' · ')
 }
 
@@ -62,25 +71,12 @@ export class WorldBossPanel {
   render(profile: PlayerProfile | null, serverOnline: boolean, busy: boolean): void {
     this.host.innerHTML = ''
     const wrap = document.createElement('div')
-    wrap.className = 'wb-wrap'
-
-    const head = document.createElement('div')
-    head.className = 'section-head'
-    const title = document.createElement('strong')
-    title.textContent = 'Boss Thế Giới Hằng Ngày (20 lượt · 12.000 HP)'
-    const refreshBtn = document.createElement('button')
-    refreshBtn.type = 'button'
-    refreshBtn.disabled = this.loading || busy || !serverOnline
-    refreshBtn.textContent = this.loading ? 'Đang đồng bộ...' : 'Làm mới Boss'
-    refreshBtn.onclick = () => this.handlers.onRefresh()
-    head.append(title, refreshBtn)
-    wrap.append(head)
+    wrap.className = 'pk-raid-stage pk-chamber-scroll'
 
     if (!serverOnline) {
       const offline = document.createElement('p')
       offline.className = 'pve-notice'
-      offline.textContent =
-        'Đang chơi ngoại tuyến: hãy đăng nhập hoặc vào chế độ Khách trực tuyến để tham gia Boss Thế Giới và Bảng Xếp Hạng Raid.'
+      offline.textContent = 'Cần đăng nhập trực tuyến để tham gia Săn Boss Thế Giới.'
       wrap.append(offline)
       this.host.append(wrap)
       return
@@ -96,9 +92,7 @@ export class WorldBossPanel {
     if (!this.status) {
       const empty = document.createElement('p')
       empty.className = 'pve-region-desc'
-      empty.textContent = this.loading
-        ? 'Đang tải thông tin Boss Thế Giới...'
-        : 'Chưa có dữ liệu Boss Thế Giới.'
+      empty.textContent = this.loading ? 'Đang triệu hồi Boss Thế Giới...' : 'Chưa có Boss Thế Giới.'
       wrap.append(empty)
       this.host.append(wrap)
       return
@@ -115,68 +109,119 @@ export class WorldBossPanel {
           : ownedIds[0]) ?? null
     }
 
+    // 1. Colossal Raid Altar Window (100% createElement — zero non-empty innerHTML, zero classList!)
     const hero = document.createElement('section')
-    hero.className = 'wb-hero-card'
+    hero.className = 'pk-room-window pk-raid-altar'
 
-    const bossVisual = document.createElement('div')
-    bossVisual.className = 'wb-boss-visual'
-    const art = this.handlers.resolvePetAssets?.(st.boss_pet_id)
-    const imgUrl = art?.spriteUrl ?? art?.portraitUrl
-    if (imgUrl) {
-      const img = document.createElement('img')
-      img.className = 'wb-boss-portrait'
-      img.src = imgUrl
-      img.alt = st.boss_name
-      img.onerror = () => img.remove()
-      bossVisual.append(img)
-    }
-
-    const info = document.createElement('div')
-    info.className = 'wb-hero-info'
-    const elLabel =
-      ELEMENT_LABELS[st.boss_element as Element] ?? st.boss_element.toUpperCase()
-
-    const heroHead = document.createElement('div')
-    heroHead.className = 'pve-card-head'
+    const topBar = document.createElement('div')
+    topBar.className = 'pk-room-header'
     const bossTitle = document.createElement('strong')
+    bossTitle.className = 'pk-room-title'
     bossTitle.textContent = st.boss_name
-    const bossElBadge = document.createElement('span')
-    bossElBadge.className = 'pve-badge'
-    bossElBadge.textContent = `Hệ ${elLabel} · Lv 30`
-    heroHead.append(bossTitle, bossElBadge)
 
-    const metaBadges = document.createElement('div')
-    metaBadges.className = 'wb-meta-badges'
-    const makeBadge = (text: string, className = 'pve-badge'): HTMLSpanElement => {
-      const span = document.createElement('span')
-      span.className = className
-      span.textContent = text
-      return span
+    const elLabel = ELEMENT_LABELS[st.boss_element as Element] ?? st.boss_element.toUpperCase()
+    const counterEl = getCounteringElement((st.boss_element as Element) ?? 'metal')
+
+    const headerBadges = document.createElement('div')
+    headerBadges.className = 'pk-room-meta'
+    const mkPill = (text: string, cls = 'pk-loot-chip'): HTMLSpanElement => {
+      const s = document.createElement('span')
+      s.className = cls
+      s.textContent = text
+      return s
     }
-    metaBadges.append(
-      makeBadge(`HP ${st.boss_max_hp.toLocaleString('vi-VN')}`),
-      makeBadge(`Tối đa ${st.max_turns} lượt`),
-      makeBadge(`Lượt hôm nay: ${attemptsLeft}/${st.max_daily_attempts}`),
-      st.golden_hour_active
-        ? makeBadge('Giờ Vàng x1.5 Thưởng Đang Bật!', 'season-tier-badge')
-        : makeBadge('Giờ Vàng: 12:00–14:00 & 19:00–22:00 UTC'),
+    headerBadges.append(
+      mkPill(`♥ ${st.boss_max_hp.toLocaleString('vi-VN')} HP`),
+      mkPill(`⏳ ${st.max_turns} Hiệp`),
+      mkPill(`🎟 ${attemptsLeft}/${st.max_daily_attempts} Lượt`),
+      mkPill(`⚔ Khắc: ${ELEMENT_LABELS[counterEl]} +25%`, 'matchup-pill is-advantage'),
     )
+    if (st.golden_hour_active) {
+      headerBadges.append(mkPill('★ Giờ Vàng ×1.5', 'season-tier-badge'))
+    }
 
-    const dmgSummary = document.createElement('small')
-    const totalPrefix = document.createElement('span')
-    totalPrefix.textContent = 'Tổng sát thương hôm nay: '
-    const totalDmgBold = document.createElement('b')
-    totalDmgBold.textContent = (st.player_cycle?.total_damage ?? 0).toLocaleString('vi-VN')
-    const bestPrefix = document.createElement('span')
-    bestPrefix.textContent = ' · Kỷ lục 1 trận: '
-    const bestDmgBold = document.createElement('b')
-    bestDmgBold.textContent = (st.player_cycle?.best_single_damage ?? 0).toLocaleString('vi-VN')
-    dmgSummary.append(totalPrefix, totalDmgBold, bestPrefix, bestDmgBold)
+    const refreshBtn = document.createElement('button')
+    refreshBtn.type = 'button'
+    refreshBtn.className = 'pk-btn-cyan'
+    refreshBtn.disabled = this.loading || busy || !serverOnline
+    refreshBtn.textContent = this.loading ? '...' : '↻ Làm mới'
+    refreshBtn.onclick = () => this.handlers.onRefresh()
 
-    info.append(heroHead, metaBadges, dmgSummary)
+    topBar.append(bossTitle, headerBadges, refreshBtn)
+    hero.append(topBar)
+
+    const altarBody = document.createElement('div')
+    altarBody.className = 'pk-raid-body'
+
+    // Left: Challenger Squad Picker + Raid Damage Gauge + Crimson CTA
+    const leftCol = document.createElement('div')
+    leftCol.className = 'pk-raid-left'
+
+    const dmgStats = document.createElement('div')
+    dmgStats.className = 'pk-raid-stats-row'
+    const totalBox = document.createElement('div')
+    totalBox.className = 'pk-raid-stat-box'
+    const tLbl = document.createElement('span')
+    tLbl.textContent = 'Tổng Sát Thương'
+    const tVal = document.createElement('strong')
+    tVal.textContent = (st.player_cycle?.total_damage ?? 0).toLocaleString('vi-VN')
+    totalBox.append(tLbl, tVal)
+
+    const bestBox = document.createElement('div')
+    bestBox.className = 'pk-raid-stat-box'
+    const bLbl = document.createElement('span')
+    bLbl.textContent = 'Kỷ Lục 1 Trận'
+    const bVal = document.createElement('strong')
+    bVal.textContent = (st.player_cycle?.best_single_damage ?? 0).toLocaleString('vi-VN')
+    bestBox.append(bLbl, bVal)
+    dmgStats.append(totalBox, bestBox)
+
+    const maxThreshold = st.milestones.reduce((acc, m) => Math.max(acc, m.threshold), 1)
+    const totalDmg = st.player_cycle?.total_damage ?? 0
+    const cyclePct = Math.max(0, Math.min(100, Math.round((totalDmg / maxThreshold) * 100)))
+    const cycleTrack = document.createElement('div')
+    cycleTrack.className = 'pity-bar-track'
+    const cycleFill = document.createElement('div')
+    cycleFill.className = 'pity-bar-fill'
+    cycleFill.style.width = `${cyclePct}%`
+    cycleTrack.append(cycleFill)
+
+    // Visual Treasure Chest Milestone Strip right on the Raid Altar
+    const mGrid = document.createElement('div')
+    mGrid.className = 'pk-chest-track'
+    for (const m of st.milestones) {
+      const chest = document.createElement('div')
+      chest.className = `pk-chest-node ${m.claimed ? 'is-claimed' : m.claimable ? 'is-claimable' : ''}`
+      chest.dataset.wbMilestone = String(m.threshold)
+
+      const iconEl = document.createElement('span')
+      iconEl.className = 'pk-chest-icon'
+      iconEl.textContent = m.claimed ? '✓' : m.claimable ? '🎁' : '🔒'
+
+      const mLabel = document.createElement('strong')
+      mLabel.textContent = `${m.threshold.toLocaleString('vi-VN')} ST`
+
+      const desc = document.createElement('small')
+      desc.textContent = formatMilestoneRewards(m)
+
+      const claimBtn = document.createElement('button')
+      claimBtn.type = 'button'
+      claimBtn.className = m.claimable ? 'pk-btn-gold' : 'pk-btn-soft'
+      claimBtn.dataset.claimWbMilestone = String(m.threshold)
+      claimBtn.disabled = busy || !m.claimable || this.claimingThreshold === m.threshold
+      claimBtn.textContent = m.claimed
+        ? 'Đã nhận'
+        : this.claimingThreshold === m.threshold
+          ? '...'
+          : 'Mở rương'
+      claimBtn.onclick = () => this.handlers.onClaimMilestone(m.threshold)
+
+      chest.append(iconEl, mLabel, desc, claimBtn)
+      mGrid.append(chest)
+    }
 
     const controls = document.createElement('div')
-    controls.className = 'wb-action-row'
+    controls.className = 'pk-raid-controls'
     const petSelect = document.createElement('select')
     petSelect.dataset.worldBossPetSelect = 'true'
     petSelect.disabled = busy || ownedIds.length === 0
@@ -186,7 +231,7 @@ export class WorldBossPanel {
       const opt = document.createElement('option')
       opt.value = petId
       opt.selected = petId === this.selectedPetId
-      opt.textContent = `${meta.name} (${ELEMENT_LABELS[meta.element]} · Lv ${owned.level})`
+      opt.textContent = `${meta.name} (${ELEMENT_LABELS[meta.element]} · Lv.${owned.level})`
       petSelect.append(opt)
     }
     petSelect.onchange = () => {
@@ -195,98 +240,103 @@ export class WorldBossPanel {
 
     const startBtn = document.createElement('button')
     startBtn.type = 'button'
-    startBtn.className = 'btn-primary'
+    startBtn.className = 'pk-btn-battle'
     startBtn.dataset.testid = 'world-boss-start-btn'
     startBtn.disabled = busy || attemptsLeft <= 0 || !this.selectedPetId
-    startBtn.textContent =
-      attemptsLeft > 0 ? 'Vào Khiêu Chiến Raid' : 'Đã Hết Lượt Hôm Nay'
+    startBtn.textContent = attemptsLeft > 0 ? 'Vào Raid Boss' : 'Hết lượt'
     startBtn.onclick = () => {
       if (this.selectedPetId) {
         this.handlers.onStartRaid(this.selectedPetId)
       }
     }
-
     controls.append(petSelect, startBtn)
-    info.append(controls)
-    hero.append(bossVisual, info)
+
+    leftCol.append(dmgStats, cycleTrack, mGrid, controls)
+
+    // Right: Colossal World Boss Thruster Pedestal (facing LEFT!)
+    const bossCol = document.createElement('div')
+    bossCol.className = 'pk-boss-col pk-raid-boss-col'
+    const bossTag = document.createElement('div')
+    bossTag.className = 'pk-boss-name-banner'
+    bossTag.textContent = `${elLabel} · Lv.30`
+
+    const thruster = document.createElement('div')
+    thruster.className = 'pk-thruster-stage pk-raid-pedestal'
+    const beams = document.createElement('div')
+    beams.className = 'pk-thruster-beams'
+    const ring = document.createElement('div')
+    ring.className = 'pk-thruster-ring'
+    thruster.append(beams, ring)
+
+    const art = this.handlers.resolvePetAssets?.(st.boss_pet_id)
+    const imgUrl = art?.spriteUrl ?? art?.portraitUrl
+    if (this.handlers.assetResolver) {
+      mountLivePetStage(thruster, {
+        slot: 'pve-enemy',
+        petId: st.boss_pet_id,
+        assetResolver: this.handlers.assetResolver,
+        size: 196,
+        facing: 'left',
+        fallbackImgUrl: imgUrl,
+        alt: st.boss_name,
+        interactive: true,
+      })
+    } else if (imgUrl) {
+      const img = document.createElement('img')
+      const bossPet = getPet(st.boss_pet_id)
+      const flipCls = shouldFlipPetArt(st.boss_pet_id, 'left', bossPet.native_facing)
+        ? ' is-flipped'
+        : ''
+      img.className = `pk-pedestal-sprite${flipCls}`
+      img.src = imgUrl
+      img.alt = st.boss_name
+      img.onerror = () => img.remove()
+      thruster.append(img)
+    }
+
+    bossCol.append(bossTag, thruster)
+    altarBody.append(leftCol, bossCol)
+    hero.append(altarBody)
     wrap.append(hero)
 
-    const milestoneSection = document.createElement('section')
-    milestoneSection.className = 'wb-milestones-section'
-    const mTitle = document.createElement('h3')
-    mTitle.className = 'codex-section-title'
-    mTitle.textContent = 'Mốc Quà Tích Lũy Sát Thương Hằng Ngày'
-    milestoneSection.append(mTitle)
-
-    const mGrid = document.createElement('div')
-    mGrid.className = 'wb-milestone-grid'
-    for (const m of st.milestones) {
-      const card = document.createElement('article')
-      card.className = `wb-milestone-card ${m.claimed ? 'is-claimed' : m.claimable ? 'is-claimable' : ''}`
-      card.dataset.wbMilestone = String(m.threshold)
-
-      const mHead = document.createElement('div')
-      mHead.className = 'pve-card-head'
-      const mLabel = document.createElement('strong')
-      mLabel.textContent = `Mốc ${m.threshold.toLocaleString('vi-VN')} ST`
-      const mStatus = document.createElement('span')
-      mStatus.className = 'pve-badge'
-      mStatus.textContent = m.claimed ? 'Đã nhận' : m.claimable ? 'Có thể nhận' : 'Đang tích lũy'
-      mHead.append(mLabel, mStatus)
-
-      const desc = document.createElement('small')
-      desc.textContent = formatMilestoneRewards(m)
-
-      const claimBtn = document.createElement('button')
-      claimBtn.type = 'button'
-      claimBtn.dataset.claimWbMilestone = String(m.threshold)
-      claimBtn.disabled = busy || !m.claimable || this.claimingThreshold === m.threshold
-      claimBtn.textContent = m.claimed
-        ? 'Đã Nhận'
-        : this.claimingThreshold === m.threshold
-          ? 'Đang nhận...'
-          : 'Nhận Mốc'
-      claimBtn.onclick = () => this.handlers.onClaimMilestone(m.threshold)
-
-      card.append(mHead, desc, claimBtn)
-      mGrid.append(card)
-    }
-    milestoneSection.append(mGrid)
-    wrap.append(milestoneSection)
-
+    // 2. Compact Top Raiders Podium List
     const lbSection = document.createElement('section')
-    lbSection.className = 'wb-leaderboard-section'
-    const lbTitle = document.createElement('h3')
-    lbTitle.className = 'codex-section-title'
-    lbTitle.textContent = 'Bảng Xếp Hạng Sát Thương Boss Hôm Nay'
-    lbSection.append(lbTitle)
+    lbSection.className = 'pk-room-window pk-raid-podium'
+    const lbHead = document.createElement('div')
+    lbHead.className = 'pk-room-header'
+    const lbTitle = document.createElement('span')
+    lbTitle.className = 'pk-room-title'
+    lbTitle.textContent = 'Bảng Vàng Săn Boss Hôm Nay'
+    lbHead.append(lbTitle)
+    lbSection.append(lbHead)
 
     const lbBox = document.createElement('div')
-    lbBox.className = 'wb-leaderboard-list'
+    lbBox.className = 'wb-leaderboard-list pk-raid-lb-list'
     lbBox.dataset.worldBossLeaderboard = 'true'
     if (st.leaderboard.length === 0) {
       const emptyLb = document.createElement('p')
       emptyLb.className = 'pve-region-desc'
-      emptyLb.textContent = 'Chưa có đấu sĩ nào hoàn thành lượt Raid hôm nay.'
+      emptyLb.textContent = 'Chưa có đấu sĩ lập kỷ lục hôm nay.'
       lbBox.append(emptyLb)
     } else {
       for (const entry of st.leaderboard) {
         const row = document.createElement('div')
-        row.className = 'pvp-history-row'
+        row.className = `pvp-history-row ${entry.rank <= 3 ? `is-top-${entry.rank}` : ''}`
         const left = document.createElement('div')
         const rankName = document.createElement('strong')
         rankName.textContent = `#${entry.rank} ${entry.display_name}`
         const lbStats = document.createElement('small')
-        lbStats.textContent = ` (${entry.total_damage.toLocaleString('vi-VN')} tổng ST · Kỷ lục ${entry.best_single_damage.toLocaleString('vi-VN')} · ${entry.attempts_used}/${st.max_daily_attempts} lượt)`
+        lbStats.textContent = ` · ${entry.total_damage.toLocaleString('vi-VN')} ST (Kỷ lục ${entry.best_single_damage.toLocaleString('vi-VN')})`
         left.append(rankName, lbStats)
         row.append(left)
 
         if (entry.latest_match_id) {
           const watchBtn = document.createElement('button')
           watchBtn.type = 'button'
+          watchBtn.className = 'pk-btn-cyan'
           watchBtn.dataset.watchWbReplay = entry.latest_match_id
           watchBtn.disabled = busy
-          watchBtn.textContent = 'Xem Replay'
+          watchBtn.textContent = '▶ Replay'
           watchBtn.onclick = () => this.handlers.onWatchReplay(entry.latest_match_id!)
           row.append(watchBtn)
         }

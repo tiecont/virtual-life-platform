@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Ignisera — Thánh Hỏa Phần Không VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "pure_energy",
+    "delivery": "dragon_inferno",
+    "board_style": "pyre_ribbon",
+    "primary_color": "#FF5C77",
+    "secondary_color": "#FFD166",
+    "backdrop_tint": "#240B14",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.02,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_fire_ignisera_03_seraph_pyre/primary.png",
+      "sha256": "b40ea943a3d9ebdfd913572a61a61fe22c2e0d310b8124ddda0b4cfb5eec6d74",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_ignisera_03_seraph_pyre/impact.png",
+      "sha256": "cba69050894945e72ec775ed4247022fab27e7cb910074a4dd7be0d358c32adb",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_ignisera_03_seraph_pyre/board_rune.png",
+      "sha256": "b5892f8be1a81f086da09b2edff3ebe50ee1cd0c006233bbd62e2f3e4f9548c5",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-c33d7875",
+    "last_published_r2_prefix": "bundles/vfx/vfx_fire_ignisera_03_seraph_pyre/v1.0.0-c33d7875/",
+    "last_published_at": "2026-12-17T09:03:45.937Z"
+  }
+}

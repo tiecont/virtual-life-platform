@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_mitsunami_01_frost_curl/primary.png",
+    "sha256": "0dd0b1e17bad3cbcecaf6c836e6696db825faed415074ed9df39c015efa90bec",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_mitsunami_01_frost_curl/impact.png",
+    "sha256": "726a1817d3f782b7de6e297e358b42818de184dd84ee1ad7ac4edb9e31615664",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_mitsunami_01_frost_curl/board_rune.png",
+    "sha256": "db329867d1ac82c68c07f849c6efc4a033e0f826c06d0aaefe46cf2b3fa7c8f7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

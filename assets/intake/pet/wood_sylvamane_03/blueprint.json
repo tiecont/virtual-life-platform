@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "wood_sylvamane_03",
+    "name": "Sylvamane",
+    "element": "wood",
+    "tier": "D",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "D",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Linh thú rừng trưởng thành tối thượng, Dạng 3 của chính tinh linh lá trong ảnh. Vẽ lại từ đầu một sprite chiến đấu Pokiwar 2D Flash vector. Giữ họ màu lục non, vàng chanh, lục rừng, đuôi dương xỉ cuộn và ba chồi lá. THAY",
+      "rank": "D",
+      "form": 3
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Sylvamane từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1249,
+      "atk": 61,
+      "def": 40,
+      "speed": 104,
+      "max_shield": 438,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "D",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_sylvamane_03/concept_raw.jpg",
+      "sha256": "5ad840300ae9b9fc73f9aef65b26f7382ad30a749d3c9b22d74a9f6c1d06aae0",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_sylvamane_03/core_body_raw.png",
+      "sha256": "c5f36187ee5a6fa24a8df72d7540c833dde29002075986aaf83bfff916521563",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_sylvamane_03/rig/4bd59d683f8a6cc75e8528da717fe37965838f7961e72fb42552b667d8c415ea/pet-rig.json",
+        "sha256": "4bd59d683f8a6cc75e8528da717fe37965838f7961e72fb42552b667d8c415ea"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_sylvamane_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_sylvamane_03/rig/fd38fb525777eb8a994d9620b815eb97aca4a5f8af2cd1878e3bba84318dece6/parts/tail.png",
+          "sha256": "fd38fb525777eb8a994d9620b815eb97aca4a5f8af2cd1878e3bba84318dece6"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_sylvamane_03/rig/ee3c219d50b60dc2b000c48cd8241922eb1246a85e326f78202464e5422bb853/parts/body.png",
+          "sha256": "ee3c219d50b60dc2b000c48cd8241922eb1246a85e326f78202464e5422bb853"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_sylvamane_03/rig/eec0a3c2f58ed9ebf1e777730c80847081a072f7ce442cc05dcd9ef2a42df8e7/parts/head.png",
+          "sha256": "eec0a3c2f58ed9ebf1e777730c80847081a072f7ce442cc05dcd9ef2a42df8e7"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_sylvamane_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_sylvamane_03/rig/bc8c5ef50977ef106c52884e4e3ca617db59e3e854d3b9f5ab5b3a39d72d6632/parts/front_fx.png",
+          "sha256": "bc8c5ef50977ef106c52884e4e3ca617db59e3e854d3b9f5ab5b3a39d72d6632"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_wood_sylvamane_03_sylva_roar"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_sylvamane_03_sylva_roar",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#BEF264",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "sylvamane_rage_03",
+      "name": "Dương Xỉ Cuộn Trảo Xé Rừng",
+      "type": "rage_skill",
+      "rarity": "D",
+      "card_art": {
+        "r2_key": "intake/pet/wood_sylvamane_03/card_art_raw.png",
+        "sha256": "b6d814d0a35b8f570f0b11e0a980c01ea6af196c5cce366766978bee24e574c2",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Sylvamane vung đuôi dương xỉ quất thành vòng xoắn ốc lưỡi lá xuyên qua bàn cờ, thu gom ngọc Hệ Mộc và tăng mạnh sát thương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "earth",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_wood_sylvamane_03_sylva_roar",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_wood_sylvamane_03_sylva_roar",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_sylvamane_03_sylva_roar",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-d5a0ff98",
+    "last_published_r2_prefix": "bundles/pet/wood_sylvamane_03/v1.0.0-d5a0ff98/",
+    "last_published_at": "2026-12-17T09:12:39.201Z"
+  }
+}

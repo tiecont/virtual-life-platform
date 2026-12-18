@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Tempestlynx — Bão Tố Dạ Miêu VFX",
+  "metadata": {
+    "element": "water",
+    "material": "organic",
+    "delivery": "blizzard_fang",
+    "board_style": "dusk_ripple",
+    "primary_color": "#6D9EFF",
+    "secondary_color": "#C5A3FF",
+    "backdrop_tint": "#0C1126",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.1,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_tempestlynx_03_tempest_rend/primary.png",
+      "sha256": "cbcbfd302f8257aa56ead661be98b2945cbd1998ce11921615a461ca308bdd8b",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_tempestlynx_03_tempest_rend/impact.png",
+      "sha256": "9543c9287bd77c70cc7ffb6cefcc05fa081268993874204e19151ce675f6e8b8",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_tempestlynx_03_tempest_rend/board_rune.png",
+      "sha256": "50d7aa3fb85488768db5e1f2bed1ba727bcd1a18b2fcfaee9571f70dfbaafaeb",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-a57d205e",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_tempestlynx_03_tempest_rend/v1.0.0-a57d205e/",
+    "last_published_at": "2026-12-17T09:03:11.705Z"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Boneling — Cốt Trảo Nứt Đất VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "ancient_stone",
+    "delivery": "crystal_claw",
+    "board_style": "bone_rift",
+    "primary_color": "#FF8A1E",
+    "secondary_color": "#E2D4B7",
+    "backdrop_tint": "#1C110A",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 234,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_necrodraxx_01_bone_crack/primary.png",
+      "sha256": "4237add42f70de73dc83cf85ba622983bb3fac5a777585469258a92ed48179d7",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_necrodraxx_01_bone_crack/impact.png",
+      "sha256": "f3c8e6972789e7373ccfff4893f4b2e6ac0575ff23fd7c4d4fc00bb2987f2acc",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_necrodraxx_01_bone_crack/board_rune.png",
+      "sha256": "642e52e06e4ac805077a31ed064889d44623e3ae63778cecd5308c75d0ed065d",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-813dd764",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_necrodraxx_01_bone_crack/v1.0.0-813dd764/",
+    "last_published_at": "2026-12-18T05:11:02.240Z"
+  }
+}

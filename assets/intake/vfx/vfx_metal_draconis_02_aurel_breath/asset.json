@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Aureldrake — Thánh Kim Long Vũ VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "volt_siphon",
+    "board_style": "imperial_gold",
+    "primary_color": "#FFD659",
+    "secondary_color": "#5EFFA8",
+    "backdrop_tint": "#1F1807",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 5,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 268,
+    "impact_spin": 0.88,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_draconis_02_aurel_breath/primary.png",
+      "sha256": "5db2afc97dc4ecded5cc064b73a5659e04af262dd54170c6c895c55ab4b12cbb",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_draconis_02_aurel_breath/impact.png",
+      "sha256": "27d443d197e2c192ab0cf623c2b009f055a3407da9f6db648bd7b4b91f3c16b4",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_draconis_02_aurel_breath/board_rune.png",
+      "sha256": "a952d9d89f995e873fec40f385215d32a0bc2333ce552172784b57c348036178",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-e146530e",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_draconis_02_aurel_breath/v1.0.0-e146530e/",
+    "last_published_at": "2026-12-17T09:03:17.871Z"
+  }
+}

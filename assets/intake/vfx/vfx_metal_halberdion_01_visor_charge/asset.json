@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Tealpup — Tử Ngọc Xuyên Giáp VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "blade_shift",
+    "board_style": "lance_seal",
+    "primary_color": "#2DD4BF",
+    "secondary_color": "#C084FC",
+    "backdrop_tint": "#081F22",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 223,
+    "impact_spin": 0.5,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_halberdion_01_visor_charge/primary.png",
+      "sha256": "a253adc76ec5246135cd0bfe463f1ae7e77e68e1f70dd55204ba764f6ad9c5fe",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_halberdion_01_visor_charge/impact.png",
+      "sha256": "b284c740be0e63ca63ddc308fe84162b3530f0b22d54e028e9cc0a5605babeae",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_halberdion_01_visor_charge/board_rune.png",
+      "sha256": "362d38696fa35935786f9b34208b7b28401c4bcc6244ffebe705181338041dc5",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-35e1d738",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_halberdion_01_visor_charge/v1.0.0-35e1d738/",
+    "last_published_at": "2026-12-17T09:03:28.966Z"
+  }
+}

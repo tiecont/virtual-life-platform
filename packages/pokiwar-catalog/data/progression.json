@@ -118,8 +118,8 @@
   ],
   "evolutions": [
     {
-      "from_tier": "basic",
-      "to_tier": "s",
+      "from_form": 1,
+      "to_form": 2,
       "min_pet_level": 10,
       "element_stones": 25,
       "spirit_essence": 10,
@@ -128,8 +128,8 @@
       "beri_cost": 2500
     },
     {
-      "from_tier": "s",
-      "to_tier": "mega",
+      "from_form": 2,
+      "to_form": 3,
       "min_pet_level": 20,
       "element_stones": 60,
       "spirit_essence": 30,
@@ -138,10 +138,31 @@
       "beri_cost": 10000
     }
   ],
+  "rank_evolution_cost_pm": {
+    "D": 600,
+    "C": 800,
+    "B": 1000,
+    "A": 1250,
+    "S": 1600,
+    "legendary": 2000,
+    "mega": 2500,
+    "mega_s": 3000,
+    "galaxy": 3800,
+    "titan": 4600,
+    "ancient": 5500
+  },
   "duplicate_shard_conversion": {
-    "basic": 10,
-    "s": 25,
-    "mega": 60
+    "D": 8,
+    "C": 10,
+    "B": 12,
+    "A": 15,
+    "S": 25,
+    "legendary": 35,
+    "mega": 45,
+    "mega_s": 55,
+    "galaxy": 70,
+    "titan": 85,
+    "ancient": 100
   },
   "capture_orbs": [
     {
@@ -150,11 +171,13 @@
       "name": "Tinh Cầu Sơ Cấp",
       "beri_open_cost": 100,
       "drop_table": [
-        { "reward_kind": "pet", "pet_tier": "basic", "amount": 1, "weight_pm": 60, "label": "Pet ngẫu nhiên bậc Cơ Bản" },
-        { "reward_kind": "pet_shard", "pet_tier": "basic", "amount": 3, "weight_pm": 240, "label": "3 Mảnh Pet bậc Cơ Bản" },
-        { "reward_kind": "element_stone", "pet_tier": null, "amount": 3, "weight_pm": 420, "label": "3 Đá Ngũ Hành ngẫu nhiên" },
-        { "reward_kind": "spirit_essence", "pet_tier": null, "amount": 2, "weight_pm": 180, "label": "2 Linh Thể" },
-        { "reward_kind": "beri", "pet_tier": null, "amount": 300, "weight_pm": 100, "label": "300 Beri" }
+        { "reward_kind": "pet", "pet_rank": "D", "amount": 1, "weight_pm": 40, "label": "Pet Dạng 1 ngẫu nhiên Hạng D" },
+        { "reward_kind": "pet", "pet_rank": "C", "amount": 1, "weight_pm": 30, "label": "Pet Dạng 1 ngẫu nhiên Hạng C" },
+        { "reward_kind": "pet_shard", "pet_rank": "C", "amount": 3, "weight_pm": 140, "label": "3 Mảnh Pet Hạng C" },
+        { "reward_kind": "pet_shard", "pet_rank": "B", "amount": 3, "weight_pm": 100, "label": "3 Mảnh Pet Hạng B" },
+        { "reward_kind": "element_stone", "pet_rank": null, "amount": 3, "weight_pm": 410, "label": "3 Đá Ngũ Hành ngẫu nhiên" },
+        { "reward_kind": "spirit_essence", "pet_rank": null, "amount": 2, "weight_pm": 180, "label": "2 Linh Thể" },
+        { "reward_kind": "beri", "pet_rank": null, "amount": 300, "weight_pm": 100, "label": "300 Beri" }
       ]
     },
     {
@@ -163,12 +186,14 @@
       "name": "Tinh Cầu Trung Cấp",
       "beri_open_cost": 350,
       "drop_table": [
-        { "reward_kind": "pet", "pet_tier": "s", "amount": 1, "weight_pm": 50, "label": "Pet ngẫu nhiên bậc S" },
-        { "reward_kind": "pet", "pet_tier": "basic", "amount": 1, "weight_pm": 110, "label": "Pet ngẫu nhiên bậc Cơ Bản" },
-        { "reward_kind": "pet_shard", "pet_tier": "s", "amount": 4, "weight_pm": 220, "label": "4 Mảnh Pet bậc S" },
-        { "reward_kind": "element_stone", "pet_tier": null, "amount": 6, "weight_pm": 300, "label": "6 Đá Ngũ Hành ngẫu nhiên" },
-        { "reward_kind": "spirit_essence", "pet_tier": null, "amount": 4, "weight_pm": 200, "label": "4 Linh Thể" },
-        { "reward_kind": "guardian_soul", "pet_tier": null, "amount": 1, "weight_pm": 120, "label": "1 Hồn Hộ Vệ" }
+        { "reward_kind": "pet", "pet_rank": "B", "amount": 1, "weight_pm": 80, "label": "Pet Dạng 1 ngẫu nhiên Hạng B" },
+        { "reward_kind": "pet", "pet_rank": "A", "amount": 1, "weight_pm": 50, "label": "Pet Dạng 1 ngẫu nhiên Hạng A" },
+        { "reward_kind": "pet", "pet_rank": "C", "amount": 1, "weight_pm": 40, "label": "Pet Dạng 1 ngẫu nhiên Hạng C" },
+        { "reward_kind": "pet_shard", "pet_rank": "A", "amount": 4, "weight_pm": 120, "label": "4 Mảnh Pet Hạng A" },
+        { "reward_kind": "pet_shard", "pet_rank": "B", "amount": 4, "weight_pm": 110, "label": "4 Mảnh Pet Hạng B" },
+        { "reward_kind": "element_stone", "pet_rank": null, "amount": 6, "weight_pm": 280, "label": "6 Đá Ngũ Hành ngẫu nhiên" },
+        { "reward_kind": "spirit_essence", "pet_rank": null, "amount": 4, "weight_pm": 200, "label": "4 Linh Thể" },
+        { "reward_kind": "guardian_soul", "pet_rank": null, "amount": 1, "weight_pm": 120, "label": "1 Hồn Hộ Vệ" }
       ]
     },
     {
@@ -177,12 +202,12 @@
       "name": "Tinh Cầu Cao Cấp",
       "beri_open_cost": 800,
       "drop_table": [
-        { "reward_kind": "pet", "pet_tier": "mega", "amount": 1, "weight_pm": 40, "label": "Pet ngẫu nhiên bậc Mega" },
-        { "reward_kind": "pet", "pet_tier": "s", "amount": 1, "weight_pm": 140, "label": "Pet ngẫu nhiên bậc S" },
-        { "reward_kind": "pet_shard", "pet_tier": "mega", "amount": 5, "weight_pm": 220, "label": "5 Mảnh Pet bậc Mega" },
-        { "reward_kind": "pet_shard", "pet_tier": "s", "amount": 6, "weight_pm": 200, "label": "6 Mảnh Pet bậc S" },
-        { "reward_kind": "guardian_soul", "pet_tier": null, "amount": 2, "weight_pm": 220, "label": "2 Hồn Hộ Vệ" },
-        { "reward_kind": "spirit_essence", "pet_tier": null, "amount": 8, "weight_pm": 180, "label": "8 Linh Thể" }
+        { "reward_kind": "pet", "pet_rank": "S", "amount": 1, "weight_pm": 35, "label": "Pet Dạng 1 ngẫu nhiên Hạng S" },
+        { "reward_kind": "pet", "pet_rank": "A", "amount": 1, "weight_pm": 135, "label": "Pet Dạng 1 ngẫu nhiên Hạng A" },
+        { "reward_kind": "pet_shard", "pet_rank": "S", "amount": 5, "weight_pm": 160, "label": "5 Mảnh Pet Hạng S" },
+        { "reward_kind": "pet_shard", "pet_rank": "A", "amount": 6, "weight_pm": 250, "label": "6 Mảnh Pet Hạng A" },
+        { "reward_kind": "guardian_soul", "pet_rank": null, "amount": 2, "weight_pm": 220, "label": "2 Hồn Hộ Vệ" },
+        { "reward_kind": "spirit_essence", "pet_rank": null, "amount": 8, "weight_pm": 200, "label": "8 Linh Thể" }
       ]
     }
   ]

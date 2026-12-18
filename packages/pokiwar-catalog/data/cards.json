@@ -2,576 +2,1315 @@
   "schema_version": 1,
   "cards": [
     {
-      "id": "prism_geode_quake",
-      "name": "Khúc Xạ Địa Chấn",
-      "element": "earth",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Krystagon: giáng chấn động tinh thể và tăng 18% Thủ trong 2 lượt.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 3,
-      "ends_turn": true,
-      "effect": {
-        "type": "power_strike",
-        "base": 120,
-        "self_status": {
-          "kind": "def_up",
-          "magnitude_pm": 180,
-          "remaining_turns": 2
-        },
-        "target_status": null
-      }
-    },
-    {
-      "id": "geode_cataclysm",
-      "name": "Vạn Tinh Thiên Thạch Trận",
-      "element": "earth",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Geodraxx: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 3,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 102,
-        "per_elemental": 18,
-        "target_status": null
-      }
-    },
-    {
-      "id": "obsidian_crescent_rend",
-      "name": "Huyết Viêm Đoạt Nhận",
-      "element": "fire",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Enjinmaru: trảm hắc đao và gây Thiêu Đốt 35‰ trong 2 lượt.",
-      "cost": {
-        "mana": 30,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "power_strike",
-        "base": 132,
-        "self_status": null,
-        "target_status": {
-          "kind": "burn",
-          "magnitude_pm": 35,
-          "remaining_turns": 2
-        }
-      }
-    },
-    {
-      "id": "dragon_inferno_cross",
-      "name": "Hắc Long Liệt Thiên Trảm",
-      "element": "fire",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Kuroenryu: kích nổ ngọc Ngũ Hành và gây Thiêu Đốt 32‰ trong 2 lượt.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 82,
-        "per_elemental": 15,
-        "target_status": {
-          "kind": "burn",
-          "magnitude_pm": 32,
-          "remaining_turns": 2
-        }
-      }
-    },
-    {
-      "id": "valduron_aegis_cleave",
-      "name": "Thánh Thuẫn Liệt Trảm",
-      "element": "metal",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Valduron: tung kiếm khí lam vàng và tăng 18% Công trong 2 lượt.",
-      "cost": {
-        "mana": 30,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "power_strike",
-        "base": 136,
-        "self_status": {
-          "kind": "atk_up",
-          "magnitude_pm": 180,
-          "remaining_turns": 2
-        },
-        "target_status": null
-      }
-    },
-    {
-      "id": "kaiserion_judgement_cross",
-      "name": "Thánh Kiếm Phán Quyết Trận",
-      "element": "metal",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Kaiserion: kích nổ ngọc Ngũ Hành giáng thập tự thánh kiếm phán quyết.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 108,
-        "per_elemental": 18,
-        "target_status": null
-      }
-    },
-    {
-      "id": "suiryu_maelstrom_veil",
-      "name": "Bích Hải Toàn Lưu",
+      "id": "tide_ripple_guard",
+      "name": "Lưu Ly Sóng Giáp",
       "element": "water",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Suiryu: cuộn xoáy thủy triều công kích và tái tạo 110‰ Khiên mỗi lượt trong 2 lượt.",
+      "owner_pet_id": "water_tidecrest_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Nhận 42 Khiên và giữ lượt. Hồi 7,5% Khiên tối đa mỗi lượt trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
         "elemental_charge": 10
       },
-      "cooldown": 3,
-      "ends_turn": true,
+      "cooldown": 4,
+      "ends_turn": false,
       "effect": {
-        "type": "power_strike",
-        "base": 120,
+        "type": "guard_buff",
+        "shield": 42,
         "self_status": {
           "kind": "shield_regen",
-          "magnitude_pm": 110,
+          "magnitude_pm": 75,
           "remaining_turns": 2
-        },
-        "target_status": null
+        }
       }
     },
     {
-      "id": "watatsumi_abyssal_deluge",
-      "name": "Thâm Uyên Hồng Thủy",
+      "id": "tide_prism_bastion",
+      "name": "Lưu Ly Lăng Kính Thành",
       "element": "water",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Watatsumi: kích nổ ngọc Ngũ Hành triệu hồi cột đại hồng thủy thâm uyên.",
+      "owner_pet_id": "water_tidecrest_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Nhận 48 Khiên và giữ lượt. Hồi 8,5% Khiên tối đa mỗi lượt trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
-        "elemental_charge": 10
+        "elemental_charge": 12
+      },
+      "cooldown": 4,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 48,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 85,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "tide_sanctuary",
+      "name": "Lưu Ly Hồi Giáp",
+      "element": "water",
+      "owner_pet_id": "tidecrest",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Nhận 55 Khiên và giữ lượt. Hồi 9,5% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 15
+      },
+      "cooldown": 4,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 55,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 95,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "raijin_ult_01",
+      "name": "Lôi Thương Trục Trời",
+      "element": "metal",
+      "owner_pet_id": "metal_raijin_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Chọn 1 cột 8×8 giáng cột sét thiên thương xuyên giáp và gây Phá Giáp 2 lượt.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
       },
       "cooldown": 3,
       "ends_turn": true,
       "effect": {
-        "type": "board_surge",
-        "base": 82,
-        "per_elemental": 14,
-        "target_status": null
-      }
-    },
-    {
-      "id": "shinryoku_thorn_flurry",
-      "name": "Kinh Cức Loạn Quyền",
-      "element": "wood",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Shinryoku: tung liên hoàn kinh cức quyền và gây Trúng Độc 32‰ trong 2 lượt.",
-      "cost": {
-        "mana": 30,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
         "type": "power_strike",
-        "base": 126,
+        "base": 140,
         "self_status": null,
         "target_status": {
-          "kind": "poison",
-          "magnitude_pm": 32,
+          "kind": "armor_break",
+          "magnitude_pm": 160,
           "remaining_turns": 2
         }
-      }
-    },
-    {
-      "id": "morikami_worldtree_storm",
-      "name": "Thế Giới Thụ Cuồng Phong",
-      "element": "wood",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Morikami: kích nổ ngọc Ngũ Hành triệu hồi cuồng phong Thế Giới Thụ và gây Trúng Độc 30‰ trong 2 lượt.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 10
       },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 84,
-        "per_elemental": 15,
-        "target_status": {
-          "kind": "poison",
-          "magnitude_pm": 30,
-          "remaining_turns": 2
-        }
-      }
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "enemy_flank",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 1,
+        "bonus_per_gem": 7
+      },
+      "ultimate_rule": {
+        "kind": "select_col"
+      },
+      "cinema_style": "nine_heavens_thunder_cage",
+      "atk_scale_pm": 1450,
+      "armor_pierce_pm": 180
     },
     {
-      "id": "raijinken_thunder_decree",
-      "name": "Lôi Đình Phán Quyết",
+      "id": "raijin_ult_02",
+      "name": "Cửu Thiên Lôi Trụ",
       "element": "metal",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Boss Raijinken: giáng lôi kiếm thanh lam và tăng 24% Công trong 2 lượt.",
+      "owner_pet_id": "metal_raijin_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Chọn 1 cột 8×8 triệu hồi thương sét giáng thẳng mục tiêu, xuyên giáp mạnh và Phá Giáp 2 lượt.",
       "cost": {
-        "mana": 30,
+        "mana": 40,
         "rage": 0,
-        "elemental_charge": 10
+        "elemental_charge": 0
       },
-      "cooldown": 2,
+      "cooldown": 3,
       "ends_turn": true,
       "effect": {
         "type": "power_strike",
         "base": 168,
-        "self_status": {
-          "kind": "atk_up",
-          "magnitude_pm": 240,
+        "self_status": null,
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 190,
           "remaining_turns": 2
-        },
-        "target_status": null
-      }
+        }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "enemy_flank",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 1,
+        "bonus_per_gem": 9
+      },
+      "ultimate_rule": {
+        "kind": "select_col"
+      },
+      "cinema_style": "nine_heavens_thunder_cage",
+      "atk_scale_pm": 1580,
+      "armor_pierce_pm": 220
     },
     {
-      "id": "glacivern_zero_horizon",
-      "name": "Tuyệt Đối Băng Vực",
-      "element": "water",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Boss Glacivern: bùng nổ bão băng tinh thể và hồi phục 80‰ Khiên mỗi lượt trong 2 lượt.",
+      "id": "raijin_ult_03",
+      "name": "Thiên Lôi Phán Quyết Trận",
+      "element": "metal",
+      "owner_pet_id": "boss_r1_raijin",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Chọn 1 cột 8×8 giáng Cửu Thiên Lôi Ngục nghiền nát phòng tuyến, xuyên giáp cao và Phá Giáp 2 lượt.",
       "cost": {
-        "mana": 35,
+        "mana": 40,
         "rage": 0,
-        "elemental_charge": 10
+        "elemental_charge": 0
       },
       "cooldown": 3,
       "ends_turn": true,
       "effect": {
         "type": "power_strike",
-        "base": 122,
-        "self_status": {
-          "kind": "shield_regen",
-          "magnitude_pm": 80,
-          "remaining_turns": 2
-        },
-        "target_status": null
-      }
-    },
-    {
-      "id": "solarius_corona_judgement",
-      "name": "Nhật Viêm Thánh Phán",
-      "element": "fire",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Boss Solarius: kích nổ toàn bộ ngọc Ngũ Hành giáng cột hỏa diễm thái dương và Thiêu Đốt 28‰.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 104,
-        "per_elemental": 17,
+        "base": 198,
+        "self_status": null,
         "target_status": {
-          "kind": "burn",
-          "magnitude_pm": 28,
+          "kind": "armor_break",
+          "magnitude_pm": 220,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "enemy_flank",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 1,
+        "bonus_per_gem": 11
+      },
+      "ultimate_rule": {
+        "kind": "select_col"
+      },
+      "cinema_style": "nine_heavens_thunder_cage",
+      "atk_scale_pm": 1720,
+      "armor_pierce_pm": 260
     },
     {
-      "id": "raikozan_volt_siphon",
-      "name": "Lôi Nha Hấp Tinh",
+      "id": "kurokaiser_ult_01",
+      "name": "Hắc Thiết Song Trảm",
       "element": "metal",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Raikozan: phóng nanh lôi điện và tăng 16% Công trong 2 lượt.",
+      "owner_pet_id": "metal_kurokaiser_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Tự động cắt chữ X giữa bàn cờ 8×8, dồn kiếm khí chém xuyên khiên mục tiêu.",
       "cost": {
-        "mana": 30,
+        "mana": 40,
         "rage": 0,
-        "elemental_charge": 10
+        "elemental_charge": 0
       },
-      "cooldown": 2,
+      "cooldown": 3,
       "ends_turn": true,
       "effect": {
         "type": "power_strike",
-        "base": 128,
+        "base": 138,
+        "self_status": null,
+        "target_status": {
+          "kind": "weaken",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "center",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 5,
+        "bonus_per_gem": 8
+      },
+      "ultimate_rule": {
+        "kind": "auto_pattern"
+      },
+      "cinema_style": "dimensional_judgment_cut",
+      "atk_scale_pm": 1460,
+      "armor_pierce_pm": 200
+    },
+    {
+      "id": "kurokaiser_ult_02",
+      "name": "Huyết Đao Đoạn Không",
+      "element": "metal",
+      "owner_pet_id": "metal_kurokaiser_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Tự động quét chữ X sắc bén trên bàn cờ 8×8, kích nổ đại pháo từ trường xuyên giáp.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 165,
+        "self_status": null,
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 180,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "center",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 9
+      },
+      "ultimate_rule": {
+        "kind": "auto_pattern"
+      },
+      "cinema_style": "dimensional_judgment_cut",
+      "atk_scale_pm": 1600,
+      "armor_pierce_pm": 240
+    },
+    {
+      "id": "kurokaiser_ult_03",
+      "name": "Hắc Hoàng Không Gian Trảm",
+      "element": "metal",
+      "owner_pet_id": "metal_kurokaiser_03",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Khai mở Trảm Không Gian cắt chữ X cực đại trên bàn cờ 8×8, đoạt sinh lực và xuyên giáp địch.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 196,
+        "self_status": null,
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 220,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "center",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 11
+      },
+      "ultimate_rule": {
+        "kind": "auto_pattern"
+      },
+      "cinema_style": "dimensional_judgment_cut",
+      "atk_scale_pm": 1740,
+      "armor_pierce_pm": 280
+    },
+    {
+      "id": "sylvarion_ult_01",
+      "name": "Ấn Mầm Thế Giới Thụ",
+      "element": "wood",
+      "owner_pet_id": "wood_sylvarion_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Gieo Ấn Ký Ngọc Thưởng (Hệ/Khiên) 3 lượt: ăn ngọc tăng Công, tụ Khiên và kích hoạt Thiên Phạt Cổ Thụ ở tầng 5.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 55,
+        "self_status": {
+          "kind": "hp_regen",
+          "magnitude_pm": 60,
+          "remaining_turns": 2
+        }
+      },
+      "ultimate_rule": {
+        "kind": "runic_gem_bounty",
+        "favored_gem": "elemental",
+        "alt_gem": "shield",
+        "stacks_needed": 5,
+        "atk_per_gem_pm": 90,
+        "shield_per_gem": 28,
+        "follow_up_atk_pm": 520,
+        "finisher_atk_pm": 1750,
+        "duration_turns": 3
+      },
+      "cinema_style": "worldtree_thorn_supernova",
+      "heal_max_hp_pm": 90
+    },
+    {
+      "id": "sylvarion_ult_02",
+      "name": "Thánh Ấn Rừng Nguyên Sinh",
+      "element": "wood",
+      "owner_pet_id": "wood_sylvarion_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Gieo Ấn Ký Ngọc Thưởng (Hệ/Khiên) 3 lượt: ăn ngọc hồi hộ thuẫn, truy kích gai độc và giáng Thiên Phạt ở tầng 5.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 73,
+        "self_status": {
+          "kind": "hp_regen",
+          "magnitude_pm": 75,
+          "remaining_turns": 2
+        }
+      },
+      "ultimate_rule": {
+        "kind": "runic_gem_bounty",
+        "favored_gem": "elemental",
+        "alt_gem": "shield",
+        "stacks_needed": 5,
+        "atk_per_gem_pm": 110,
+        "shield_per_gem": 36,
+        "follow_up_atk_pm": 620,
+        "finisher_atk_pm": 1950,
+        "duration_turns": 3
+      },
+      "cinema_style": "worldtree_thorn_supernova",
+      "heal_max_hp_pm": 110
+    },
+    {
+      "id": "sylvarion_ult_03",
+      "name": "Thế Giới Thụ Nở Rộ",
+      "element": "wood",
+      "owner_pet_id": "boss_r2_sylvarion",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Khai mở Ấn Ký Cổ Thụ 3 lượt: mỗi lần ăn ngọc Hệ/Khiên phóng liên kích dây leo, đủ 5 tầng bộc phá Siêu Tân Tinh.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 91,
+        "self_status": {
+          "kind": "hp_regen",
+          "magnitude_pm": 90,
+          "remaining_turns": 2
+        }
+      },
+      "ultimate_rule": {
+        "kind": "runic_gem_bounty",
+        "favored_gem": "elemental",
+        "alt_gem": "shield",
+        "stacks_needed": 5,
+        "atk_per_gem_pm": 130,
+        "shield_per_gem": 44,
+        "follow_up_atk_pm": 720,
+        "finisher_atk_pm": 2150,
+        "duration_turns": 3
+      },
+      "cinema_style": "worldtree_thorn_supernova",
+      "heal_max_hp_pm": 130
+    },
+    {
+      "id": "verdant_lynx_ult_01",
+      "name": "Mộc Ảnh Thập Tự Trảm",
+      "element": "wood",
+      "owner_pet_id": "wood_verdant_lynx_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Chọn tâm vùng chữ thập (+) trên bàn cờ 8×8 phá ngọc, gieo mầm Khiên và tung liên trảm phân thân.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 75,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "center",
+        "mode": "devour_and_seed",
+        "focus_gem": "shield",
+        "radius": 1,
+        "count": 5,
+        "bonus_per_gem": 7
+      },
+      "ultimate_rule": {
+        "kind": "select_zone"
+      },
+      "cinema_style": "phantom_clone_blitz",
+      "atk_scale_pm": 1420,
+      "armor_pierce_pm": 140
+    },
+    {
+      "id": "verdant_lynx_ult_02",
+      "name": "Lục Ngọc Song Quải Trận",
+      "element": "wood",
+      "owner_pet_id": "wood_verdant_lynx_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Chọn tâm vùng chữ thập (+) trên bàn cờ 8×8 tung song quải ngọc bích xuyên giáp và gieo độc tố.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 162,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 90,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "center",
+        "mode": "devour_and_seed",
+        "focus_gem": "shield",
+        "radius": 1,
+        "count": 5,
+        "bonus_per_gem": 9
+      },
+      "ultimate_rule": {
+        "kind": "select_zone"
+      },
+      "cinema_style": "phantom_clone_blitz",
+      "atk_scale_pm": 1560,
+      "armor_pierce_pm": 180
+    },
+    {
+      "id": "verdant_lynx_ult_03",
+      "name": "Sâm Thần Hoa Ảnh Liên Trảm",
+      "element": "wood",
+      "owner_pet_id": "wood_verdant_lynx_03",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Chọn tâm vùng chữ thập (+) mở hoa ảnh cổ rừng trên bàn cờ 8×8, giáng bão cánh hoa bén và kịch độc.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 192,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 105,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "center",
+        "mode": "devour_and_seed",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 10
+      },
+      "ultimate_rule": {
+        "kind": "select_zone"
+      },
+      "cinema_style": "phantom_clone_blitz",
+      "atk_scale_pm": 1700,
+      "armor_pierce_pm": 210
+    },
+    {
+      "id": "glacivern_ult_01",
+      "name": "Băng Nguyệt Truy Săn",
+      "element": "water",
+      "owner_pet_id": "water_glacivern_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Tự động truy săn ngọc Mana trên bàn cờ 8×8, hấp thụ năng lượng và bắn chùm tia nước khúc xạ Megiddo.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 136,
+        "self_status": null,
+        "target_status": {
+          "kind": "weaken",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "gem_hunt",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 5,
+        "bonus_per_gem": 8
+      },
+      "ultimate_rule": {
+        "kind": "auto_gem_hunt"
+      },
+      "cinema_style": "megiddo_water_lasers",
+      "atk_scale_pm": 1440,
+      "armor_pierce_pm": 160
+    },
+    {
+      "id": "glacivern_ult_02",
+      "name": "Cửu Vĩ Băng Kính Xạ",
+      "element": "water",
+      "owner_pet_id": "water_glacivern_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Tự động truy săn 6 ngọc Mana, hội tụ lăng kính băng bắn loạt tia nước áp suất cao làm suy nhược địch.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 164,
+        "self_status": null,
+        "target_status": {
+          "kind": "weaken",
+          "magnitude_pm": 180,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "gem_hunt",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 10
+      },
+      "ultimate_rule": {
+        "kind": "auto_gem_hunt"
+      },
+      "cinema_style": "megiddo_water_lasers",
+      "atk_scale_pm": 1580,
+      "armor_pierce_pm": 200
+    },
+    {
+      "id": "glacivern_ult_03",
+      "name": "Thần Quang Megiddo Băng Nguyệt",
+      "element": "water",
+      "owner_pet_id": "boss_r2_hyorin",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Khai mở vầng trăng tuyết truy săn 6 ngọc Mana, dồn toàn bộ giọt nước khúc xạ bắn xuyên giáp mục tiêu.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 195,
+        "self_status": null,
+        "target_status": {
+          "kind": "weaken",
+          "magnitude_pm": 210,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "gem_hunt",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 12
+      },
+      "ultimate_rule": {
+        "kind": "auto_gem_hunt"
+      },
+      "cinema_style": "megiddo_water_lasers",
+      "atk_scale_pm": 1730,
+      "armor_pierce_pm": 240
+    },
+    {
+      "id": "frost_fang_ult_01",
+      "name": "Hàn Nha Hoành Quét",
+      "element": "water",
+      "owner_pet_id": "water_yukiko_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Chọn 1 hàng ngang 8×8 cắt băng xoáy nước, xuyên giáp và gây Trọng Thương ngăn hồi phục.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 138,
+        "self_status": null,
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 350,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "row_sweep",
+        "anchor": "enemy_flank",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 1,
+        "bonus_per_gem": 7
+      },
+      "ultimate_rule": {
+        "kind": "select_row"
+      },
+      "cinema_style": "abyssal_leviathan_maelstrom",
+      "atk_scale_pm": 1460,
+      "armor_pierce_pm": 190
+    },
+    {
+      "id": "frost_fang_ult_02",
+      "name": "Băng Phong Tuyệt Đao",
+      "element": "water",
+      "owner_pet_id": "water_hyogamaru_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Chọn 1 hàng ngang 8×8 phóng hàn khí cắt đứt chiến tuyến, xuyên giáp và gây Trọng Thương 2 lượt.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 166,
+        "self_status": null,
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 400,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "row_sweep",
+        "anchor": "enemy_flank",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 1,
+        "bonus_per_gem": 9
+      },
+      "ultimate_rule": {
+        "kind": "select_row"
+      },
+      "cinema_style": "abyssal_leviathan_maelstrom",
+      "atk_scale_pm": 1600,
+      "armor_pierce_pm": 230
+    },
+    {
+      "id": "frost_fang_ult_03",
+      "name": "Bạo Tuyết Hải Long Phá",
+      "element": "water",
+      "owner_pet_id": "water_fubukirex_03",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Chọn 1 hàng ngang 8×8 giáng Đại Hồng Thủy Băng Hà nghiền nát mục tiêu, xuyên giáp cực mạnh.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 198,
+        "self_status": null,
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 450,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "row_sweep",
+        "anchor": "enemy_flank",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 1,
+        "bonus_per_gem": 11
+      },
+      "ultimate_rule": {
+        "kind": "select_row"
+      },
+      "cinema_style": "abyssal_leviathan_maelstrom",
+      "atk_scale_pm": 1750,
+      "armor_pierce_pm": 270
+    },
+    {
+      "id": "blazing_monk_ult_01",
+      "name": "Xích Long Nội Khí Thế",
+      "element": "fire",
+      "owner_pet_id": "fire_rekka_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Không phá bàn cờ: vào thế Nội Năng Tụ Khí (Kiếm/Nộ) 3 lượt, tăng Công & tốc nạp; đủ 5 tầng giáng Xích Long Phá.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": false,
+      "effect": {
+        "type": "power_strike",
+        "base": 95,
         "self_status": {
           "kind": "atk_up",
           "magnitude_pm": 160,
           "remaining_turns": 2
         },
         "target_status": null
-      }
-    },
-    {
-      "id": "thoraxis_thunder_matrix",
-      "name": "Thiên Lôi Ma Trận",
-      "element": "metal",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Thoraxis: kích nổ ngọc Ngũ Hành giáng lưới sấm sét tối thượng.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 10
       },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 112,
-        "per_elemental": 18,
-        "target_status": null
-      }
-    },
-    {
-      "id": "midoriel_bloom_alchemy",
-      "name": "Luyện Kim Hoa Trận",
-      "element": "wood",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Midoriel: tung bão cánh hoa và gây Trúng Độc 28‰ trong 2 lượt.",
-      "cost": {
-        "mana": 30,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "power_strike",
-        "base": 122,
-        "self_status": null,
-        "target_status": {
-          "kind": "poison",
-          "magnitude_pm": 28,
+      "ultimate_rule": {
+        "kind": "inner_qi_stance",
+        "favored_gem": "sword",
+        "alt_gem": "rage",
+        "stacks_needed": 5,
+        "atk_per_gem_pm": 100,
+        "charge_boost_pm": 1220,
+        "finisher_atk_pm": 1820,
+        "finisher_pierce_pm": 220,
+        "finisher_status": {
+          "kind": "burn",
+          "magnitude_pm": 80,
           "remaining_turns": 2
-        }
-      }
-    },
-    {
-      "id": "eldrosia_canopy_sanctuary",
-      "name": "Thánh Vực Cổ Thụ",
-      "element": "wood",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Eldrosia: kích nổ ngọc Ngũ Hành và gây Trúng Độc 28‰ trong 2 lượt.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 10
+        },
+        "duration_turns": 3
       },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 86,
-        "per_elemental": 15,
-        "target_status": {
-          "kind": "poison",
-          "magnitude_pm": 28,
-          "remaining_turns": 2
-        }
-      }
+      "cinema_style": "crescendo_multi_laser",
+      "atk_scale_pm": 1450,
+      "armor_pierce_pm": 220
     },
     {
-      "id": "hyogamaru_glacier_rend",
-      "name": "Băng Hà Song Trảm",
-      "element": "water",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Hyogamaru: tung song trảm băng hà và tái tạo 100‰ Khiên mỗi lượt trong 2 lượt.",
+      "id": "blazing_monk_ult_02",
+      "name": "Hỏa Quyền Đấu Khí Trận",
+      "element": "fire",
+      "owner_pet_id": "fire_gouken_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Không phá bàn cờ: tụ Nội Năng (Kiếm/Nộ) 3 lượt tăng mạnh Công; đủ 5 tầng tung 4 đợt long quyền liên hoàn.",
       "cost": {
-        "mana": 32,
+        "mana": 40,
         "rage": 0,
-        "elemental_charge": 10
+        "elemental_charge": 0
       },
       "cooldown": 3,
-      "ends_turn": true,
+      "ends_turn": false,
       "effect": {
         "type": "power_strike",
-        "base": 124,
+        "base": 120,
         "self_status": {
-          "kind": "shield_regen",
-          "magnitude_pm": 100,
+          "kind": "atk_up",
+          "magnitude_pm": 195,
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "ultimate_rule": {
+        "kind": "inner_qi_stance",
+        "favored_gem": "sword",
+        "alt_gem": "rage",
+        "stacks_needed": 5,
+        "atk_per_gem_pm": 120,
+        "charge_boost_pm": 1280,
+        "finisher_atk_pm": 2040,
+        "finisher_pierce_pm": 260,
+        "finisher_status": {
+          "kind": "burn",
+          "magnitude_pm": 95,
+          "remaining_turns": 2
+        },
+        "duration_turns": 3
+      },
+      "cinema_style": "crescendo_multi_laser",
+      "atk_scale_pm": 1590,
+      "armor_pierce_pm": 260
     },
     {
-      "id": "fubukirex_blizzard_fang",
-      "name": "Bão Tuyết Tuyệt Đỉnh",
-      "element": "water",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Fubukirex: kích nổ ngọc Ngũ Hành triệu hồi bão tuyết băng hà.",
+      "id": "blazing_monk_ult_03",
+      "name": "Long Quyền Thần Hỏa Thiên Phạt",
+      "element": "fire",
+      "owner_pet_id": "fire_ryujinken_03",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Không phá bàn cờ: mở thế Đấu Khí Tối Thượng 3 lượt; đủ 5 tầng giáng đòn Thiên Phạt Hỏa Long rung chuyển chiến trường.",
       "cost": {
-        "mana": 35,
+        "mana": 40,
         "rage": 0,
-        "elemental_charge": 10
+        "elemental_charge": 0
       },
       "cooldown": 3,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 88,
-        "per_elemental": 15,
-        "target_status": null
-      }
-    },
-    {
-      "id": "gouken_crimson_combo",
-      "name": "Liên Hoàn Hỏa Quyền",
-      "element": "fire",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Gouken: liên hoàn xích quyền và gây Thiêu Đốt 32‰ trong 2 lượt.",
-      "cost": {
-        "mana": 30,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
+      "ends_turn": false,
       "effect": {
         "type": "power_strike",
-        "base": 128,
-        "self_status": null,
-        "target_status": {
-          "kind": "burn",
-          "magnitude_pm": 32,
+        "base": 145,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 230,
           "remaining_turns": 2
-        }
-      }
+        },
+        "target_status": null
+      },
+      "ultimate_rule": {
+        "kind": "inner_qi_stance",
+        "favored_gem": "sword",
+        "alt_gem": "rage",
+        "stacks_needed": 5,
+        "atk_per_gem_pm": 140,
+        "charge_boost_pm": 1350,
+        "finisher_atk_pm": 2280,
+        "finisher_pierce_pm": 320,
+        "finisher_status": {
+          "kind": "burn",
+          "magnitude_pm": 115,
+          "remaining_turns": 2
+        },
+        "duration_turns": 3
+      },
+      "cinema_style": "crescendo_multi_laser",
+      "atk_scale_pm": 1730,
+      "armor_pierce_pm": 320
     },
     {
-      "id": "ryujinken_dragon_fist",
-      "name": "Thăng Long Bá Quyền",
+      "id": "gokuro_ult_01",
+      "name": "Như Ý Thiên Trụ Giáng",
       "element": "fire",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Ryujinken: kích nổ ngọc Ngũ Hành và gây Thiêu Đốt 30‰ trong 2 lượt.",
+      "owner_pet_id": "fire_gokuro_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Chọn tâm vùng 3×3 giáng gậy Như Ý nện hố lửa trên bàn cờ 8×8 và thiêu đốt mục tiêu 2 lượt.",
       "cost": {
-        "mana": 35,
+        "mana": 40,
         "rage": 0,
-        "elemental_charge": 10
+        "elemental_charge": 0
       },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 86,
-        "per_elemental": 15,
-        "target_status": {
-          "kind": "burn",
-          "magnitude_pm": 30,
-          "remaining_turns": 2
-        }
-      }
-    },
-    {
-      "id": "obsidrak_venom_crystal",
-      "name": "Hắc Ngọc Độc Châm",
-      "element": "earth",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Obsidrak: phóng tinh châm hắc ngọc và tăng 18% Thủ trong 2 lượt.",
-      "cost": {
-        "mana": 30,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
+      "cooldown": 3,
       "ends_turn": true,
       "effect": {
         "type": "power_strike",
         "base": 140,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "square_crater",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 1,
+        "count": 6,
+        "bonus_per_gem": 7
+      },
+      "ultimate_rule": {
+        "kind": "select_zone"
+      },
+      "cinema_style": "apocalypse_meteor_rain",
+      "atk_scale_pm": 1450,
+      "armor_pierce_pm": 170
+    },
+    {
+      "id": "gokuro_ult_02",
+      "name": "Tề Thiên Hỏa Vân Bổng",
+      "element": "fire",
+      "owner_pet_id": "fire_gokuro_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Chọn tâm vùng 3×3 giáng thiên thạch cùng Kim Cô Bổng khổng lồ bùng nổ sát thương Hỏa diện rộng.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 168,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 95,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "square_crater",
+        "anchor": "center",
+        "mode": "devour_focus",
+        "focus_gem": "rage",
+        "radius": 1,
+        "count": 6,
+        "bonus_per_gem": 9
+      },
+      "ultimate_rule": {
+        "kind": "select_zone"
+      },
+      "cinema_style": "apocalypse_meteor_rain",
+      "atk_scale_pm": 1600,
+      "armor_pierce_pm": 210
+    },
+    {
+      "id": "gokuro_ult_03",
+      "name": "Đại Thánh Thiên Thạch Trụ",
+      "element": "fire",
+      "owner_pet_id": "fire_gokuro_03",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Chọn tâm vùng 3×3 giáng Mưa Thiên Thạch & Trụ Kim Cô khổng lồ nghiền nát chiến tuyến địch.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 198,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 110,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "square_crater",
+        "anchor": "center",
+        "mode": "devour_focus",
+        "focus_gem": "rage",
+        "radius": 1,
+        "count": 6,
+        "bonus_per_gem": 11
+      },
+      "ultimate_rule": {
+        "kind": "select_zone"
+      },
+      "cinema_style": "apocalypse_meteor_rain",
+      "atk_scale_pm": 1750,
+      "armor_pierce_pm": 250
+    },
+    {
+      "id": "necrodraxx_ult_01",
+      "name": "Cốt Long Địa Chấn Chữ V",
+      "element": "earth",
+      "owner_pet_id": "earth_necrodraxx_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Tự động xé hình chữ V trên bàn cờ 8×8, đội trụ đá hắc ám phá phòng tuyến và Phá Giáp 2 lượt.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 138,
+        "self_status": null,
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 170,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "v_chevron",
+        "anchor": "bottom_earth",
+        "mode": "devour_focus",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 5,
+        "bonus_per_gem": 8
+      },
+      "ultimate_rule": {
+        "kind": "auto_pattern"
+      },
+      "cinema_style": "tectonic_cataclysm_spires",
+      "atk_scale_pm": 1440,
+      "armor_pierce_pm": 190
+    },
+    {
+      "id": "necrodraxx_ult_02",
+      "name": "Hắc Cốt Sơn Lở Trận",
+      "element": "earth",
+      "owner_pet_id": "earth_necrodraxx_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Tự động chấn động hình chữ V trên bàn cờ 8×8, dựng loạt cột thạch anh dung nham xuyên giáp địch.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 166,
+        "self_status": null,
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 200,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "v_chevron",
+        "anchor": "bottom_earth",
+        "mode": "devour_focus",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 10
+      },
+      "ultimate_rule": {
+        "kind": "auto_pattern"
+      },
+      "cinema_style": "tectonic_cataclysm_spires",
+      "atk_scale_pm": 1590,
+      "armor_pierce_pm": 230
+    },
+    {
+      "id": "necrodraxx_ult_03",
+      "name": "U Minh Đại Địa Sụp Đổ",
+      "element": "earth",
+      "owner_pet_id": "boss_r4_necrodraxx",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Khai mở Địa Chấn Cột Đá chữ V trên bàn cờ 8×8, giáng sừng cự long phá nát mọi phòng thủ.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 198,
+        "self_status": null,
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 230,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "v_chevron",
+        "anchor": "bottom_earth",
+        "mode": "devour_focus",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 12
+      },
+      "ultimate_rule": {
+        "kind": "auto_pattern"
+      },
+      "cinema_style": "tectonic_cataclysm_spires",
+      "atk_scale_pm": 1740,
+      "armor_pierce_pm": 270
+    },
+    {
+      "id": "tempusarcan_ult_01",
+      "name": "Ấn Đồng Hồ Đếm Ngược",
+      "element": "earth",
+      "owner_pet_id": "earth_tempusarcan_01",
+      "pet_rank": "S",
+      "pet_form": 1,
+      "description": "Không phá bàn cờ: khắc Thiên Ấn Thời Gian 3 lượt (ngọc Mana khuếch đại); đủ 5 tầng hoặc hết giờ kích nổ Hố Đen.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": false,
+      "effect": {
+        "type": "power_strike",
+        "base": 85,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      },
+      "ultimate_rule": {
+        "kind": "astral_seal",
+        "favored_gem": "mana",
+        "stacks_needed": 5,
+        "amplify_per_gem_pm": 130,
+        "base_finisher_atk_pm": 1450,
+        "finisher_pierce_pm": 200,
+        "finisher_status": {
+          "kind": "silence",
+          "magnitude_pm": 1000,
+          "remaining_turns": 1
+        },
+        "countdown_turns": 3
+      },
+      "cinema_style": "eclipse_singularity",
+      "armor_pierce_pm": 200
+    },
+    {
+      "id": "tempusarcan_ult_02",
+      "name": "Thiên Ấn Luân Hồi Bài",
+      "element": "earth",
+      "owner_pet_id": "earth_tempusarcan_02",
+      "pet_rank": "S",
+      "pet_form": 2,
+      "description": "Không phá bàn cờ: khắc Thiên Ấn Tarot 3 lượt (ngọc Mana cộng bội); đủ 5 tầng giáng Hố Đen Nhật Thực Câm Lặng địch.",
+      "cost": {
+        "mana": 40,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": false,
+      "effect": {
+        "type": "power_strike",
+        "base": 107,
         "self_status": {
           "kind": "def_up",
           "magnitude_pm": 180,
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "ultimate_rule": {
+        "kind": "astral_seal",
+        "favored_gem": "mana",
+        "stacks_needed": 5,
+        "amplify_per_gem_pm": 155,
+        "base_finisher_atk_pm": 1650,
+        "finisher_pierce_pm": 240,
+        "finisher_status": {
+          "kind": "silence",
+          "magnitude_pm": 1000,
+          "remaining_turns": 1
+        },
+        "countdown_turns": 3
+      },
+      "cinema_style": "eclipse_singularity",
+      "armor_pierce_pm": 240
     },
     {
-      "id": "sapphirax_abyssal_web",
-      "name": "Thâm Uyên Lam Võng",
+      "id": "tempusarcan_ult_03",
+      "name": "Thời Không Nhật Thực Phán Quyết",
       "element": "earth",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Sapphirax: kích nổ ngọc Ngũ Hành giăng lưới bảo thạch địa chấn.",
+      "owner_pet_id": "earth_tempusarcan_03",
+      "pet_rank": "S",
+      "pet_form": 3,
+      "description": "Không phá bàn cờ: khắc Thiên Ấn Đồng Hồ 3 lượt; đủ 5 tầng bộc phá Hố Đen Nhật Thực xuyên giáp & Câm Lặng.",
       "cost": {
-        "mana": 35,
+        "mana": 40,
         "rage": 0,
-        "elemental_charge": 10
+        "elemental_charge": 0
       },
       "cooldown": 3,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 82,
-        "per_elemental": 14,
-        "target_status": null
-      }
-    },
-    {
-      "id": "sylvarion_emerald_howl",
-      "name": "Thánh Lâm Ngọc Khiếu",
-      "element": "wood",
-      "pet_tier": "s",
-      "description": "Thẻ Ultimate của Boss Sylvarion: phóng tiếng gầm ngọc lục bảo và gây Trúng Độc 34‰.",
-      "cost": {
-        "mana": 30,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
+      "ends_turn": false,
       "effect": {
         "type": "power_strike",
-        "base": 152,
-        "self_status": null,
-        "target_status": {
-          "kind": "poison",
-          "magnitude_pm": 34,
+        "base": 129,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 210,
           "remaining_turns": 2
-        }
-      }
-    },
-    {
-      "id": "necrodraxx_obsidian_cataclysm",
-      "name": "Hắc Nham Địa Chấn",
-      "element": "earth",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Boss Necrodraxx: kích nổ toàn bộ ngọc Ngũ Hành giáng hắc nham địa chấn.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 90,
-        "per_elemental": 14,
+        },
         "target_status": null
-      }
+      },
+      "ultimate_rule": {
+        "kind": "astral_seal",
+        "favored_gem": "mana",
+        "stacks_needed": 5,
+        "amplify_per_gem_pm": 180,
+        "base_finisher_atk_pm": 1850,
+        "finisher_pierce_pm": 280,
+        "finisher_status": {
+          "kind": "silence",
+          "magnitude_pm": 1000,
+          "remaining_turns": 1
+        },
+        "countdown_turns": 3
+      },
+      "cinema_style": "eclipse_singularity",
+      "armor_pierce_pm": 280
     }
   ]
 }

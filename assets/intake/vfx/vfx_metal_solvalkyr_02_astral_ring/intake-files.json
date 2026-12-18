@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_solvalkyr_02_astral_ring/primary.png",
+    "sha256": "ea978f6c401720e6939fb10a44ade6e277102da947ef59f00996044d173507f7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_solvalkyr_02_astral_ring/impact.png",
+    "sha256": "db6551461a68c065e7647878a7148189c909b7e4e4dc98899df1d9e4b4a3013c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_solvalkyr_02_astral_ring/board_rune.png",
+    "sha256": "3a641256790356c0c942ded8113c2b010f9d13bcb27b72e697ab03dc1ba7917b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

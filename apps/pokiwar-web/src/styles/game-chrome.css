@@ -1,0 +1,4285 @@
+/* ============================================================================
+   POKIWAR — AUTHENTIC CLASSIC SCI-FANTASY CYAN-BLUE GAME CHROME
+   Modeled after Original Pokiwar (Zing Me):
+   - Bright Saturated Fantasy Worlds (Zero Gloomy Black Curtains)
+   - Chamfered 45° Neon-Cyan Holographic Tech Windows & Hex Blueprint Grids
+   - VS Battle Room (2 Invite Pods + Host Pod + Boss Thruster Pedestal + 6 Cards)
+   - Upgrade Reactor Chamber (Neon-Green Pad + Silver/Orange 6-Pod Console + 4x3 Grid)
+   - Holographic Hex-Dome Pet Profile + Winged V-Bar Battle HUD + 6 Vertical Cards
+   ============================================================================ */
+
+:root {
+  --pk-space-bg: #041028;
+  --pk-sapphire: rgba(11, 56, 110, 0.9);
+  --pk-sapphire-deep: rgba(6, 33, 72, 0.94);
+  --pk-sapphire-soft: rgba(14, 72, 134, 0.8);
+  --pk-cyan-neon: #39e6ff;
+  --pk-cyan-soft: rgba(74, 226, 255, 0.56);
+  --pk-cyan-glow: rgba(45, 214, 255, 0.34);
+  --pk-gold: #ffe066;
+  --pk-gold-warm: #f29d18;
+  --pk-orange: #ff8e1c;
+  --pk-ivory: #ffffff;
+  --pk-sky: #b7f1ff;
+  --pk-emerald: #26ff68;
+  --pk-crimson: #c62839;
+  --pk-shadow: 0 14px 36px rgba(2, 12, 34, 0.62);
+  --pk-hex-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='42' viewBox='0 0 48 42'%3E%3Cpath d='M12 1L36 1L47 21L36 41L12 41L1 21Z' fill='none' stroke='rgba(70,224,255,0.13)' stroke-width='1'/%3E%3C/svg%3E");
+  --pk-starfield:
+    radial-gradient(1.4px 1.4px at 8% 16%, rgba(190, 240, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 22% 72%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 41% 28%, rgba(135, 224, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 67% 18%, rgba(255, 248, 220, 0.8) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 83% 64%, rgba(155, 232, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 32%, rgba(255, 255, 255, 0.8) 50%, transparent 100%);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ============================================================================
+   1. FULL-VIEWPORT 16:9 COSMIC POKIWAR WINDOW + FULLSCREEN PILL
+   ============================================================================ */
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background:
+    var(--pk-starfield),
+    radial-gradient(ellipse at 50% 42%, #134085 0%, #07204d 48%, #030e26 100%);
+  color: #f0f9ff;
+}
+
+#app {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: transparent;
+}
+
+.app-shell,
+.app-shell[data-dev-open="true"] {
+  width: min(100vw, 177.7778dvh);
+  height: min(100dvh, 56.25vw);
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #072753;
+  box-shadow:
+    0 0 0 2px rgba(64, 224, 255, 0.6),
+    0 0 42px rgba(24, 174, 255, 0.4),
+    0 24px 68px rgba(0, 6, 20, 0.88);
+}
+
+.app-shell.is-pseudo-fullscreen {
+  width: 100vw;
+  height: 100dvh;
+}
+
+@media (max-width: 1120px) {
+  .app-shell,
+  .app-shell[data-dev-open="true"] {
+    width: 100vw;
+    height: 100dvh;
+  }
+}
+
+.auth-mount,
+.hub-mount,
+.battle-mount {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.pk-fullscreen-btn {
+  position: fixed;
+  right: 12px;
+  bottom: 8px;
+  z-index: 62;
+  padding: 5px 13px;
+  border-radius: 6px;
+  border: 1.5px solid #59ebff;
+  background: linear-gradient(180deg, #135b9e 0%, #093262 100%);
+  color: #e9faff;
+  font-size: 11px;
+  font-weight: 750;
+  box-shadow: 0 4px 14px rgba(0, 14, 40, 0.65), inset 0 1px 0 rgba(190, 245, 255, 0.45);
+}
+.pk-fullscreen-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+  border-color: #ffe784;
+  color: #fff;
+}
+
+.dev-drawer {
+  position: absolute;
+  top: 56px;
+  right: 14px;
+  bottom: 68px;
+  width: min(326px, calc(100% - 28px));
+  z-index: 58;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1.5px solid #44e6ff;
+  background: rgba(6, 33, 72, 0.96);
+  box-shadow: 0 16px 46px rgba(0, 10, 30, 0.85);
+}
+
+.hub-mount > [data-hub-notice] {
+  position: absolute;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 48;
+  margin: 0;
+  max-width: min(640px, 84%);
+  padding: 6px 20px;
+  border-radius: 4px;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  border: 1.5px solid #48eaff;
+  background: linear-gradient(180deg, rgba(14, 78, 144, 0.96), rgba(7, 41, 88, 0.97));
+  color: #fff8d6;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 16, 48, 0.72);
+  pointer-events: none;
+}
+
+/* ============================================================================
+   2. SHARED ORIGINAL POKIWAR SCI-FANTASY CYAN CHROME & BUTTON PRIMITIVES
+   ============================================================================ */
+.pk-glass,
+.pk-tech-window {
+  background:
+    var(--pk-hex-grid),
+    linear-gradient(180deg, rgba(11, 61, 118, 0.92) 0%, rgba(6, 34, 74, 0.95) 100%);
+  border: 1.5px solid #3ae4ff;
+  border-radius: 8px;
+  box-shadow:
+    0 12px 32px rgba(2, 16, 44, 0.64),
+    0 0 16px rgba(48, 214, 255, 0.24),
+    inset 0 1px 0 rgba(178, 245, 255, 0.42),
+    inset 0 0 22px rgba(24, 152, 232, 0.2);
+}
+
+.pk-btn-cyan {
+  background: linear-gradient(180deg, #3ac3ff 0%, #1582cf 54%, #0b5a9e 100%) !important;
+  border: 1.5px solid #a8f4ff !important;
+  border-radius: 6px !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 3px rgba(4, 26, 56, 0.85);
+  box-shadow:
+    0 4px 12px rgba(6, 48, 98, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.pk-btn-cyan:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(48, 206, 255, 0.58);
+}
+
+.pk-btn-gold {
+  background: linear-gradient(180deg, #ffe77a 0%, #f5a623 54%, #c97009 100%) !important;
+  border: 1.5px solid #fff7c2 !important;
+  border-radius: 6px !important;
+  color: #2b1300 !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 rgba(255, 248, 204, 0.55);
+  box-shadow: 0 5px 16px rgba(196, 108, 12, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+.pk-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.pk-btn-battle {
+  background: linear-gradient(180deg, #cc3745 0%, #9b1d2a 55%, #75111c 100%) !important;
+  border: 1.5px solid #ffc9cf !important;
+  border-radius: 4px !important;
+  color: #ffffff !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 4px rgba(42, 4, 8, 0.85);
+  box-shadow:
+    0 6px 18px rgba(138, 18, 32, 0.65),
+    inset 0 1px 0 rgba(255, 212, 216, 0.52);
+}
+.pk-btn-battle:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(226, 52, 68, 0.72);
+}
+
+.pk-btn-console {
+  background: linear-gradient(180deg, #0d4a6e 0%, #072d49 100%) !important;
+  border: 2px solid #4cf0ff !important;
+  border-radius: 4px !important;
+  color: #e8fcff !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(72, 232, 255, 0.65);
+  box-shadow:
+    0 6px 18px rgba(0, 18, 42, 0.75),
+    0 0 16px rgba(64, 234, 255, 0.38),
+    inset 0 1px 0 rgba(182, 248, 255, 0.45);
+}
+.pk-btn-console:hover:not(:disabled) {
+  filter: brightness(1.14);
+  box-shadow: 0 0 24px rgba(72, 240, 255, 0.65);
+}
+
+.pk-btn-soft {
+  background: linear-gradient(180deg, rgba(20, 88, 152, 0.88), rgba(10, 50, 96, 0.92)) !important;
+  border: 1.5px solid rgba(90, 224, 255, 0.62) !important;
+  border-radius: 6px !important;
+  color: #e8f8ff !important;
+  font-weight: 700 !important;
+}
+.pk-btn-soft:hover:not(:disabled) {
+  border-color: #ffe47a !important;
+  background: linear-gradient(180deg, rgba(32, 114, 188, 0.94), rgba(14, 68, 126, 0.96)) !important;
+  color: #ffffff !important;
+}
+
+/* Classic Pokiwar Round Glossy Gold Medallion Button (full_00_04_36.jpg bottom-right) */
+.pk-round-gold-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid #fff7c2 !important;
+  background: radial-gradient(circle at 32% 28%, #fff3a1 0%, #f7b82a 48%, #c76b08 100%) !important;
+  color: #4a2100 !important;
+  box-shadow:
+    0 3px 10px rgba(0, 14, 36, 0.72),
+    inset 0 2px 3px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 4px rgba(126, 54, 0, 0.6);
+  position: relative;
+}
+.pk-round-gold-btn:hover:not(:disabled),
+.pk-round-gold-btn[aria-pressed="true"] {
+  filter: brightness(1.12);
+  transform: scale(1.06);
+  box-shadow: 0 0 14px rgba(255, 224, 92, 0.8), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+}
+
+/* Glowing Elemental Floor Rune Ring */
+.pk-aura-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.pk-aura-stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 84%;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(72, 236, 255, 0.62) 0%, rgba(24, 168, 255, 0.25) 54%, transparent 78%);
+  border: 2px solid rgba(130, 244, 255, 0.72);
+  box-shadow: 0 0 26px rgba(56, 222, 255, 0.56), inset 0 0 14px rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pk-aura-stage.is-gold::before {
+  background: radial-gradient(ellipse, rgba(255, 228, 118, 0.62) 0%, rgba(255, 164, 38, 0.24) 54%, transparent 78%);
+  border-color: rgba(255, 232, 134, 0.78);
+  box-shadow: 0 0 26px rgba(255, 198, 72, 0.52), inset 0 0 14px rgba(255, 255, 255, 0.42);
+}
+
+.pk-aura-sprite {
+  position: relative;
+  z-index: 2;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 14, 38, 0.62));
+  animation: pkSoftFloat 3.6s ease-in-out infinite;
+}
+
+.pk-live-pet-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.pk-live-pet-wrap .pk-live-pet-fallback {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 84%;
+  max-height: 84%;
+  transition: opacity 0.2s ease;
+}
+
+.pk-live-pet-wrap .pk-live-pet-canvas {
+  position: relative;
+  z-index: 3;
+  width: 100% !important;
+  height: 100% !important;
+  filter: drop-shadow(0 12px 18px rgba(0, 16, 44, 0.58));
+}
+
+.pk-aura-sprite.is-flipped {
+  animation: pkSoftFloatFlip 3.6s ease-in-out infinite;
+}
+
+@keyframes pkSoftFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pkSoftFloatFlip {
+  0%, 100% { transform: scaleX(-1) translateY(0); }
+  50% { transform: scaleX(-1) translateY(-6px); }
+}
+
+/* ============================================================================
+   3. BRIGHT ILLUSTRATED POKIWAR TITLE SPLASH (AUTH)
+   ============================================================================ */
+.pk-splash {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  justify-items: center;
+  padding: 20px 28px 28px;
+  overflow: hidden;
+  background-color: #0e4a8c;
+  background-size: cover;
+  background-position: center;
+}
+
+.pk-splash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(56, 198, 255, 0.14), rgba(6, 36, 82, 0.36) 80%),
+    linear-gradient(180deg, rgba(12, 62, 128, 0.35) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(6, 32, 74, 0.52) 100%);
+  z-index: 0;
+}
+
+.pk-splash-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.pk-crest-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pk-crest-title h1 {
+  margin: 0;
+  font: 900 clamp(32px, 3.8vw, 50px)/1 "Trebuchet MS", Georgia, serif;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe66d 42%, #ff9900 84%, #c74f00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #0a3468) drop-shadow(0 6px 18px rgba(8, 36, 88, 0.85));
+}
+
+.pk-crest-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 18px;
+  border-radius: 4px;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  background: linear-gradient(180deg, #1060b0 0%, #08336c 100%);
+  border: 1.5px solid #4aeaff;
+  color: #eefaff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 16px rgba(4, 24, 62, 0.6);
+}
+
+.pk-splash-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(370px, 430px) minmax(190px, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.pk-guardian-col {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.pk-guardian-col .pk-aura-stage {
+  width: 240px;
+  height: 224px;
+}
+.pk-guardian-col .pk-aura-sprite {
+  width: 192px;
+  height: 192px;
+}
+.pk-guardian-tag {
+  padding: 4px 14px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(12, 68, 128, 0.92), rgba(7, 38, 78, 0.95));
+  border: 1.5px solid #4be8ff;
+  color: #fff6d2;
+  font-size: 11.5px;
+  font-weight: 750;
+  box-shadow: 0 4px 14px rgba(4, 20, 52, 0.58);
+}
+
+.pk-auth-gate {
+  padding: 20px 22px;
+  max-height: calc(100dvh - 155px);
+  overflow-y: auto;
+  display: grid;
+  gap: 13px;
+}
+
+.pk-auth-gate .auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 6px;
+  background: rgba(4, 24, 56, 0.85);
+  border: 1px solid rgba(64, 224, 255, 0.42);
+}
+
+.pk-auth-gate .auth-tabs button {
+  padding: 7px 6px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #b4e4ff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pk-auth-gate .auth-tabs button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2cb2f2 0%, #0d68b0 100%);
+  border-color: #9ff3ff;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(38, 198, 255, 0.48);
+}
+
+.pk-auth-gate .auth-form {
+  display: grid;
+  gap: 10px;
+}
+
+.pk-auth-gate .auth-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #d6f4ff;
+}
+
+.pk-auth-gate .auth-form input {
+  padding: 9px 12px;
+  border-radius: 5px;
+  background: rgba(4, 22, 52, 0.88);
+  border: 1.5px solid rgba(64, 224, 255, 0.52);
+  color: #fff;
+}
+
+.pk-auth-gate .auth-form input:focus {
+  border-color: #ffe470;
+  box-shadow: 0 0 10px rgba(64, 226, 255, 0.42);
+}
+
+.pk-auth-gate .starter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 148px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.pk-auth-gate .starter-option {
+  padding: 6px 4px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(16, 78, 142, 0.88), rgba(8, 42, 86, 0.94));
+  border: 1.5px solid rgba(72, 222, 255, 0.45);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.pk-auth-gate .starter-option[aria-pressed="true"] {
+  border-color: #ffe46e;
+  background: linear-gradient(180deg, rgba(38, 134, 212, 0.95), rgba(16, 76, 146, 0.96));
+  box-shadow: 0 0 12px rgba(255, 222, 92, 0.55);
+}
+.pk-auth-gate .starter-option img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.pk-auth-gate .starter-option strong {
+  font-size: 10px;
+  color: #ffffff;
+}
+.pk-auth-gate .starter-option small {
+  font-size: 9px;
+  color: #9eeaff;
+}
+
+/* ============================================================================
+   4. CLASSIC POKIWAR BRIGHT WORLD HUB: CYAN TOP BAR + BOTTOM CHANNEL & DOCK
+   ============================================================================ */
+.hub-mount {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background-color: #0e4a8c;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Keep painted fantasy scenery BRIGHT and vivid (no heavy black veil!) */
+.hub-mount::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 36, 82, 0.42) 0%, rgba(16, 84, 160, 0.06) 14%, rgba(12, 54, 114, 0.06) 84%, rgba(4, 26, 62, 0.54) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hub-shell-header {
+  position: static;
+}
+
+.hub-content-grid {
+  position: relative;
+  z-index: 4;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hub-panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hub-shell-footer {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 132px 6px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 36, 82, 0.88) 42%, rgba(4, 24, 58, 0.96) 100%);
+  border-top: 1.5px solid rgba(58, 224, 255, 0.52);
+  box-shadow: 0 -4px 18px rgba(4, 20, 52, 0.55);
+}
+
+/* Classic Pokiwar Top Cyan-Gold HUD Strip */
+.pk-top-hud {
+  position: relative;
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  background: linear-gradient(180deg, rgba(10, 62, 124, 0.94) 0%, rgba(6, 35, 76, 0.9) 100%);
+  border-bottom: 2px solid #3ae4ff;
+  box-shadow: 0 4px 18px rgba(2, 16, 46, 0.62), inset 0 1px 0 rgba(180, 246, 255, 0.42);
+}
+
+.pk-top-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pk-trainer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px 3px 4px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #125da8 0%, #09356b 100%);
+  border: 1.5px solid #59ebff;
+  box-shadow: inset 0 1px 0 rgba(196, 248, 255, 0.42);
+}
+
+.pk-trainer-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  border: 2px solid #ffe46e;
+  background: radial-gradient(circle, #38b6ff, #0a346e);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+  box-shadow: 0 0 8px rgba(255, 224, 96, 0.45);
+}
+.pk-trainer-avatar img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.pk-trainer-meta {
+  display: grid;
+  line-height: 1.15;
+}
+.pk-trainer-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pk-trainer-name-row strong {
+  font-size: 12.5px;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 18, 46, 0.85);
+}
+.pk-trainer-sub {
+  font-size: 10.5px;
+  color: #9beeff;
+  font-weight: 700;
+}
+
+.pk-companion-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #176fc2 0%, #0b417d 100%);
+  border: 1.5px solid #63edff;
+  color: #fff6cf;
+  font-size: 11.5px;
+  font-weight: 750;
+}
+.pk-companion-pill:hover {
+  border-color: #ffe46e;
+  filter: brightness(1.1);
+}
+.pk-companion-pill .pk-dot-alert {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4558;
+  box-shadow: 0 0 8px #ff4558;
+}
+
+.pk-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pk-top-right .pve-resources {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.pk-top-right .pve-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(6, 36, 78, 0.94), rgba(4, 24, 56, 0.96));
+  border: 1.5px solid rgba(72, 224, 255, 0.58);
+  white-space: nowrap;
+}
+.pk-top-right .pve-chip span {
+  font-size: 10.5px;
+  color: #9beeff;
+  font-weight: 700;
+}
+.pk-top-right .pve-chip strong {
+  font-size: 12px;
+  color: #ffe878;
+  font-variant-numeric: tabular-nums;
+}
+.pk-top-right .currency-plus-btn {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  border: 1px solid #fff4b8;
+  background: linear-gradient(180deg, #ffe26a, #df880c);
+  color: #2f1400;
+}
+
+.pk-top-pill-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1b78cc 0%, #0c478a 100%);
+  border: 1.5px solid #63ecff;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 750;
+  text-shadow: 0 1px 2px rgba(4, 22, 54, 0.85);
+}
+.pk-top-pill-btn[aria-pressed="true"],
+.pk-top-pill-btn:hover:not(:disabled) {
+  border-color: #ffe676;
+  background: linear-gradient(180deg, #f7b831 0%, #c76e0a 100%);
+  color: #261000;
+  text-shadow: none;
+}
+
+.pk-icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 28%, #fff199 0%, #f0aa22 54%, #be6608 100%);
+  border: 1.5px solid #fff8cc;
+  color: #421d00;
+  box-shadow: 0 2px 8px rgba(0, 14, 38, 0.65);
+}
+.pk-icon-btn:hover:not(:disabled),
+.pk-icon-btn[aria-pressed="true"] {
+  filter: brightness(1.14);
+  transform: scale(1.06);
+}
+
+/* Floating Cyan Popovers (Vault / Welfare / Guest Link) */
+.pk-popover {
+  position: absolute;
+  top: 52px;
+  z-index: 44;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background:
+    var(--pk-hex-grid),
+    linear-gradient(180deg, rgba(10, 58, 114, 0.97), rgba(6, 32, 72, 0.98));
+  border: 1.5px solid #4aeaff;
+  box-shadow: 0 16px 40px rgba(0, 12, 36, 0.82);
+}
+.pk-popover.is-center {
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, calc(100% - 32px));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.pk-popover.is-left {
+  left: 14px;
+  width: 320px;
+  display: grid;
+  gap: 10px;
+}
+
+/* Classic Pokiwar Bottom-Left Channel Tabs (full_00_04_36.jpg / full_00_00_23.jpg) */
+.pk-channel-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border-radius: 5px 14px 4px 4px;
+  background: linear-gradient(180deg, #1b7fd4 0%, #0c488c 100%);
+  border: 1.5px solid #63eeff;
+  box-shadow: inset 0 1px 0 rgba(206, 250, 255, 0.55);
+  flex: 0 0 auto;
+}
+.pk-channel-tab {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 750;
+  color: #d9f6ff;
+  background: rgba(5, 32, 68, 0.55);
+  border: 1px solid rgba(110, 232, 255, 0.35);
+  white-space: nowrap;
+}
+.pk-channel-tab.is-active {
+  background: linear-gradient(180deg, #74dcff 0%, #1d86d6 100%);
+  color: #ffffff;
+  border-color: #ffffff;
+  text-shadow: 0 1px 2px rgba(4, 24, 58, 0.85);
+}
+
+/* Single-Row Glossy Pokiwar Bottom Feature Dock */
+.hub-nav.pk-floating-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  width: auto;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(16, 82, 152, 0.94), rgba(8, 42, 88, 0.96));
+  border: 1.5px solid #4aeaff;
+  box-shadow: 0 4px 18px rgba(0, 14, 42, 0.72), inset 0 1px 0 rgba(190, 246, 255, 0.45);
+}
+
+.hub-nav.pk-floating-dock button {
+  flex: 0 0 auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 5px;
+  border: 1px solid rgba(102, 232, 255, 0.35);
+  background: linear-gradient(180deg, rgba(14, 72, 134, 0.8), rgba(7, 38, 78, 0.88));
+  color: #d6f4ff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 18, 48, 0.8);
+}
+
+.hub-nav.pk-floating-dock button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #279ce6 0%, #115ea8 100%);
+  border-color: #a6f5ff;
+  color: #ffffff;
+}
+
+.hub-nav.pk-floating-dock button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #ffe46e 0%, #ec9415 62%, #bd6406 100%);
+  border-color: #fff8cc;
+  color: #2c1300;
+  text-shadow: 0 1px 0 rgba(255, 250, 210, 0.55);
+  box-shadow: 0 0 14px rgba(255, 210, 74, 0.65);
+}
+
+.hub-nav.pk-floating-dock .nav-badge,
+.pk-top-pill-btn .nav-badge {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #ff5668, #c4182a);
+  color: #fff;
+  border: 1.5px solid #fff4cc;
+}
+
+/* Sub-Mode Cyan Tech Switcher */
+.pk-submode-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  margin: 4px auto 0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(10, 58, 114, 0.94), rgba(6, 32, 70, 0.96));
+  border: 1.5px solid #48e8ff;
+  box-shadow: 0 4px 14px rgba(2, 16, 44, 0.55);
+}
+.pk-submode-bar button {
+  padding: 4px 13px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #bceeff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.pk-submode-bar button.is-active {
+  background: linear-gradient(180deg, #32b8f6 0%, #0f68b2 100%);
+  border-color: #a8f4ff;
+  color: #ffffff;
+}
+
+/* ============================================================================
+   5. ĐẢO PHỤ BẢN & PHÒNG CHIẾN ĐẤU · VS (1:1 media_1797581939490_f7697db9.jpg)
+   ============================================================================ */
+.pk-adventure-stage {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 5px 18px 8px;
+  overflow: hidden;
+}
+
+.pk-adventure-stage .pve-regions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pk-adventure-stage .pve-regions button {
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(12, 66, 128, 0.9), rgba(6, 36, 76, 0.94));
+  border: 1.5px solid rgba(72, 224, 255, 0.55);
+  color: #ccf3ff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.pk-adventure-stage .pve-regions button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #ffe26a 0%, #e58e14 100%);
+  border-color: #fff6c2;
+  color: #2c1300;
+  box-shadow: 0 0 12px rgba(255, 214, 78, 0.52);
+}
+
+/* Compact 6-Stage Island Trail above the VS Room */
+.pk-stage-pins {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 2px 14px 4px;
+  min-width: min(560px, 92%);
+}
+.pk-trail-svg {
+  position: absolute;
+  inset: 4px 26px 14px;
+  width: calc(100% - 52px);
+  height: calc(100% - 18px);
+  z-index: 0;
+  pointer-events: none;
+}
+.pk-stage-pin {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.pk-stage-pin-circle {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #59ebff;
+  background: radial-gradient(circle, #1e78c8, #083066);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(2, 16, 44, 0.65);
+}
+.pk-stage-pin-circle img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.pk-stage-pin.is-selected .pk-stage-pin-circle {
+  border-color: #ffe46e;
+  transform: scale(1.12);
+  box-shadow: 0 0 16px rgba(255, 224, 96, 0.85);
+}
+.pk-stage-pin.is-boss .pk-stage-pin-circle {
+  border-color: #ff6e7c;
+}
+.pk-stage-pin.is-locked .pk-stage-pin-circle {
+  opacity: 0.48;
+  filter: grayscale(0.7);
+}
+.pk-stage-pin-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 12, 34, 0.95);
+}
+.pk-stage-pin.is-selected .pk-stage-pin-label {
+  color: #ffe46e;
+}
+.pk-pin-badge {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 900;
+  pointer-events: none;
+}
+.pk-pin-badge.is-star {
+  background: linear-gradient(180deg, #ffe27a, #d98c1e);
+  color: #211002;
+  border: 1px solid #fff4c8;
+}
+.pk-pin-badge.is-boss {
+  background: linear-gradient(180deg, #ff707e, #b01e31);
+  color: #fff5d6;
+  border: 1px solid #ffd986;
+}
+
+/* Exact Pokiwar Phòng Chiến Đấu · VS Cyan Cosmic Tech Window */
+.pk-room-window {
+  flex: 1 1 0;
+  min-height: 0;
+  width: min(1120px, 98%);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 8px 14px 10px;
+  background:
+    var(--pk-starfield),
+    radial-gradient(ellipse at 50% 42%, rgba(20, 96, 178, 0.42), rgba(4, 22, 56, 0.94) 76%),
+    linear-gradient(180deg, #062856 0%, #031738 100%);
+  border: 2px solid #3ae8ff;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 2px rgba(6, 36, 78, 0.9),
+    0 0 26px rgba(42, 212, 255, 0.42),
+    inset 0 0 34px rgba(24, 152, 236, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+
+.pk-room-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 10px 6px;
+  border-bottom: 1.5px solid rgba(64, 226, 255, 0.5);
+  background: linear-gradient(90deg, rgba(10, 62, 122, 0.72), rgba(20, 98, 176, 0.45) 50%, rgba(10, 62, 122, 0.72));
+}
+.pk-room-title {
+  font-size: 13.5px;
+  font-weight: 850;
+  color: #e8fbff;
+  text-shadow: 0 1px 4px rgba(0, 18, 48, 0.9);
+}
+.pk-room-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: #b7f0ff;
+  font-weight: 700;
+}
+.pk-room-region-tag {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffe478;
+}
+
+/* Main VS Stage: 2 Co-op Invite Pods + Host Pod + VS + Boss Blue Thruster Pedestal */
+.pk-room-stage {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 148px 148px minmax(186px, 216px) 78px minmax(260px, 1fr);
+  align-items: stretch;
+  gap: 12px;
+  padding: 4px 6px;
+}
+
+.pk-invite-pod {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(114, 224, 255, 0.42);
+  background:
+    radial-gradient(ellipse at 50% 92%, rgba(202, 248, 255, 0.48) 0%, rgba(58, 194, 255, 0.14) 36%, transparent 62%),
+    linear-gradient(180deg, rgba(22, 66, 114, 0.62) 0%, rgba(8, 32, 66, 0.78) 100%);
+  box-shadow: inset 0 0 18px rgba(72, 212, 255, 0.16);
+  cursor: pointer;
+  color: #d6f5ff;
+  position: relative;
+}
+.pk-invite-pod::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  width: 78%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #e8fdff 0%, #52d8ff 52%, transparent 80%);
+  border: 1.5px solid rgba(178, 246, 255, 0.75);
+  pointer-events: none;
+}
+.pk-invite-pod:hover {
+  border-color: #66f0ff;
+  filter: brightness(1.12);
+}
+.pk-invite-plus {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #9bf2ff;
+  background: radial-gradient(circle, rgba(22, 108, 174, 0.85), rgba(6, 46, 94, 0.92));
+  border: 1.5px solid #59ebff;
+  box-shadow: 0 0 14px rgba(58, 226, 255, 0.45);
+}
+.pk-invite-pod span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pk-host-pod {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 8px;
+  border-radius: 10px;
+  border: 2px solid #4aeaff;
+  background:
+    radial-gradient(ellipse at 50% 82%, rgba(72, 236, 255, 0.56) 0%, rgba(16, 134, 218, 0.22) 48%, transparent 74%),
+    linear-gradient(180deg, rgba(16, 86, 148, 0.72) 0%, rgba(6, 44, 92, 0.88) 100%);
+  box-shadow: 0 0 18px rgba(56, 224, 255, 0.34), inset 0 0 22px rgba(72, 224, 255, 0.24);
+  position: relative;
+}
+.pk-host-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 11px;
+  color: #e9faff;
+}
+.pk-host-head strong {
+  color: #ffe878;
+}
+.pk-host-stage {
+  position: relative;
+  width: 164px;
+  height: 152px;
+  display: grid;
+  place-items: center;
+}
+.pk-host-stage::before {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 88%;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(96, 244, 255, 0.72) 0%, rgba(24, 168, 255, 0.26) 56%, transparent 80%);
+  border: 2px solid #76f2ff;
+  box-shadow: 0 0 18px rgba(58, 226, 255, 0.65);
+}
+.pk-host-power {
+  font: 900 18px/1 "Trebuchet MS", sans-serif;
+  color: #c8fbff;
+  text-shadow: 0 0 10px #38e4ff, 0 2px 4px #021430;
+  margin-top: -12px;
+  position: relative;
+  z-index: 4;
+}
+.pk-host-plaque {
+  width: 100%;
+  text-align: center;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(3, 18, 42, 0.88);
+  border: 1px solid rgba(86, 224, 255, 0.55);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.pk-vs-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.pk-vs-text {
+  font: 900 32px/1 "Trebuchet MS", Georgia, serif;
+  letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe670 46%, #f09014 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #1a2d50) drop-shadow(0 0 14px rgba(255, 206, 72, 0.65));
+}
+
+/* Boss Glowing Blue Thruster Pedestal (media_1797581939490_f7697db9.jpg right side) */
+.pk-boss-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 10px;
+  text-align: center;
+}
+.pk-boss-name-banner {
+  width: min(290px, 96%);
+  padding: 5px 14px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(66, 28, 22, 0.55), rgba(92, 40, 28, 0.92) 25%, rgba(92, 40, 28, 0.92) 75%, rgba(66, 28, 22, 0.55));
+  border-top: 1px solid rgba(255, 198, 130, 0.55);
+  border-bottom: 1px solid rgba(255, 198, 130, 0.45);
+  color: #ffe8a8;
+  font: 850 18px/1.15 "Trebuchet MS", Georgia, serif;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+.pk-thruster-stage {
+  position: relative;
+  width: 248px;
+  height: 162px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.pk-thruster-beams {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  width: 214px;
+  height: 98px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(52, 212, 255, 0.04) 0 12px,
+      rgba(64, 226, 255, 0.42) 12px 18px,
+      rgba(52, 212, 255, 0.04) 18px 28px
+    );
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 75%, #000 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 75%, #000 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.pk-thruster-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: 224px;
+  height: 46px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 42%, #8df6ff 0%, #1698f0 42%, #093d7a 66%, #2c3e58 84%, #101b2e 100%);
+  border: 3px solid #75b6d8;
+  box-shadow:
+    0 6px 0 #1d2d44,
+    0 0 24px rgba(42, 206, 255, 0.72),
+    inset 0 0 18px rgba(154, 248, 255, 0.85);
+  pointer-events: none;
+  z-index: 1;
+}
+.pk-boss-meta-line {
+  font-size: 11px;
+  color: #bceeff;
+  font-weight: 700;
+}
+.pk-capture-pill {
+  padding: 3px 12px;
+  border-radius: 4px;
+  background: rgba(6, 38, 78, 0.86);
+  border: 1px solid #59ebff;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* Bottom Tactical Deck Bar inside Phòng Chiến Đấu (6 Vertical Cards + Pet Hợp Thể + Vào Trận) */
+.pk-room-bottom-bar {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(62, 224, 255, 0.65);
+  background: linear-gradient(180deg, rgba(10, 52, 104, 0.84) 0%, rgba(5, 28, 62, 0.92) 100%);
+}
+.pk-room-slot-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.pk-room-cards-6 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pk-room-card-slot {
+  width: 48px;
+  height: 64px;
+  border-radius: 6px;
+  border: 1.5px solid #5eeeff;
+  background: linear-gradient(180deg, rgba(16, 76, 138, 0.86), rgba(7, 38, 78, 0.92));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 3px;
+  color: #8beeff;
+  font-size: 16px;
+  font-weight: 800;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.pk-room-card-slot.is-filled {
+  border-color: #ffe26e;
+  background: linear-gradient(180deg, #2788d8 0%, #0e4a8c 100%);
+  box-shadow: 0 0 10px rgba(72, 224, 255, 0.42);
+}
+.pk-room-card-slot img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.pk-room-card-slot small {
+  font-size: 8.5px;
+  font-weight: 900;
+  color: #fff6c2;
+  background: rgba(4, 22, 52, 0.86);
+  padding: 0 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.pk-room-fusion-slot {
+  width: 78px;
+  height: 64px;
+  border-radius: 7px;
+  border: 2px solid #ffe066;
+  background: linear-gradient(180deg, rgba(16, 68, 124, 0.88), rgba(7, 34, 70, 0.95));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #e6f8ff;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.pk-room-fusion-slot img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.pk-room-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+}
+.pk-room-energy {
+  font-size: 11px;
+  color: #b4edff;
+  font-weight: 700;
+}
+.pk-room-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pk-room-cta-row .pk-btn-battle {
+  min-width: 176px;
+  padding: 11px 26px;
+  font-size: 16px;
+}
+
+/* ============================================================================
+   6. BỆ NÂNG CẤP LINH THÚ (1:1 media_1797582054768_d42e602c.jpg)
+   Hex Cyan Chamber + Left Angled Readout + Neon-Green Reactor + Silver/Orange 6-Pod Dock + 4x3 Grid
+   ============================================================================ */
+.pk-upgrade-chamber {
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 8px 18px 8px;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  background:
+    var(--pk-hex-grid),
+    radial-gradient(circle at 50% 44%, rgba(36, 186, 232, 0.34) 0%, rgba(8, 72, 118, 0.82) 52%, rgba(4, 34, 66, 0.96) 100%);
+}
+
+/* Concentric HUD target rings behind Pet (media_1797582054768_d42e602c.jpg center backdrop) */
+.pk-upgrade-chamber::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 2px dashed rgba(94, 232, 255, 0.34);
+  box-shadow:
+    inset 0 0 0 38px rgba(42, 198, 240, 0.08),
+    inset 0 0 0 40px rgba(96, 234, 255, 0.28),
+    inset 0 0 0 88px rgba(24, 160, 212, 0.06),
+    inset 0 0 0 90px rgba(96, 234, 255, 0.25);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pk-upgrade-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pk-seg-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 6px;
+  background: rgba(4, 28, 58, 0.86);
+  border: 1.5px solid rgba(72, 226, 255, 0.56);
+}
+.pk-seg-tabs button {
+  padding: 5px 11px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #bceeff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.pk-seg-tabs button.is-active {
+  background: linear-gradient(180deg, #32bbf8 0%, #0d6bb5 100%);
+  border-color: #a6f4ff;
+  color: #ffffff;
+}
+
+/* 2 Classic Top-Right Talisman Quick-Buy Strips (Bùa May Mắn [MUA] / Bùa An Bình [MUA]) */
+.pk-talisman-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pk-talisman-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(10, 42, 62, 0.92), rgba(6, 26, 44, 0.96));
+  border: 1.5px solid #4be8ff;
+  box-shadow: 0 4px 12px rgba(0, 16, 38, 0.52);
+}
+.pk-talisman-icon {
+  width: 28px;
+  height: 32px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #fff8c2;
+  background: linear-gradient(180deg, #e8453c, #991a16);
+  border: 1.5px solid #ffe46e;
+  flex: none;
+}
+.pk-talisman-icon.is-green {
+  background: linear-gradient(180deg, #3bd45a, #167a32);
+}
+.pk-talisman-meta {
+  display: grid;
+  line-height: 1.2;
+}
+.pk-talisman-meta strong {
+  font-size: 11px;
+  color: #ffe676;
+}
+.pk-talisman-meta small {
+  font-size: 10px;
+  color: #b7f0ff;
+}
+.pk-talisman-buy {
+  padding: 4px 9px !important;
+  font-size: 10.5px !important;
+  font-weight: 900 !important;
+  border-radius: 4px !important;
+  background: linear-gradient(180deg, #27a8e8, #0f5f9e) !important;
+  border: 1px solid #9ef4ff !important;
+  color: #fff !important;
+}
+
+/* Main 3-Column Reactor Layout: Left Angled Screen | Center Neon-Green Pad | Right 3 ĐÁ + 4x3 Grid */
+.pk-upgrade-main {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(250px, 315px) minmax(260px, 1fr) minmax(275px, 345px);
+  align-items: center;
+  gap: 14px;
+}
+
+.pk-upgrade-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.pk-holo-screen {
+  padding: 12px 14px;
+  background: linear-gradient(150deg, rgba(12, 74, 152, 0.9) 0%, rgba(5, 42, 108, 0.94) 100%);
+  border: 2px solid #44e6ff;
+  border-radius: 8px;
+  box-shadow: 0 0 18px rgba(48, 212, 255, 0.34), inset 0 0 22px rgba(24, 148, 240, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 315px;
+}
+.pk-holo-screen h3 {
+  margin: 0;
+  font-size: 14.5px;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(72, 232, 255, 0.55);
+}
+.pk-bag-beri-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(112, 206, 232, 0.85), rgba(74, 168, 206, 0.88));
+  border: 1.5px solid #c2f8ff;
+  color: #06284c;
+  font-weight: 850;
+  font-size: 12px;
+}
+.pk-bag-beri-box strong {
+  font-size: 14px;
+  color: #041d3c;
+}
+
+/* Center Neon-Green Reactor Platform + NÂNG CẤP Button */
+.pk-reactor-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+}
+.pk-reactor-rate-badge {
+  padding: 2px 12px;
+  border-radius: 4px;
+  background: rgba(5, 36, 70, 0.85);
+  border: 1px solid #59ebff;
+  color: #d6fbff;
+  font-size: 12px;
+  font-weight: 850;
+}
+.pk-reactor-stage {
+  position: relative;
+  width: 268px;
+  height: 222px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.pk-reactor-beams {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 190px;
+  height: 145px;
+  background: linear-gradient(180deg, transparent 0%, rgba(44, 255, 118, 0.34) 75%, rgba(44, 255, 118, 0.62) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.pk-reactor-pad {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 224px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 44%, #8bff7c 0%, #24f54a 48%, #0aa832 76%, #0b5978 100%);
+  border: 4px solid #3ae4ff;
+  box-shadow:
+    0 8px 0 #0a4676,
+    0 0 28px rgba(42, 255, 98, 0.72),
+    inset 0 0 18px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+  z-index: 1;
+}
+.pk-reactor-caption {
+  position: relative;
+  z-index: 4;
+  margin-top: -16px;
+  font-size: 11px;
+  font-weight: 850;
+  color: #eafff2;
+  text-shadow: 0 1px 4px rgba(0, 32, 18, 0.95);
+}
+.pk-reactor-cta-row {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.pk-reactor-cta-row .pk-btn-console {
+  min-width: 164px;
+  padding: 9px 22px;
+  font-size: 15px;
+}
+
+/* Right Column: 3 Vertical ĐÁ Inlay Slots + Chamfered Cyan 4x3 (12-cell) Inventory Grid */
+.pk-upgrade-right {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.pk-stone-slots-3 {
+  display: grid;
+  gap: 8px;
+}
+.pk-stone-slot {
+  height: 58px;
+  border-radius: 8px;
+  border: 1.5px solid #4aeaff;
+  background: linear-gradient(180deg, rgba(10, 58, 96, 0.9), rgba(5, 32, 62, 0.94));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 850;
+  color: #ccf6ff;
+  text-align: center;
+  cursor: pointer;
+  padding: 2px;
+}
+.pk-stone-slot.is-short {
+  border-color: #ff9c4a;
+  color: #ffe2b8;
+}
+.pk-stone-slot strong {
+  font-size: 12px;
+  color: #ffe676;
+}
+
+.pk-material-grid-frame {
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #48eaff;
+  background: linear-gradient(180deg, rgba(10, 74, 134, 0.92), rgba(6, 44, 90, 0.95));
+  box-shadow: 0 0 18px rgba(48, 214, 255, 0.34), inset 0 0 18px rgba(24, 152, 232, 0.28);
+}
+.pk-material-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.pk-mat-cell {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  border: 1.5px solid #63eeff;
+  background: radial-gradient(circle at 50% 42%, rgba(44, 174, 224, 0.72), rgba(10, 74, 124, 0.92));
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  cursor: pointer;
+}
+.pk-mat-cell:hover {
+  border-color: #ffe46e;
+  filter: brightness(1.14);
+}
+.pk-mat-cell.is-empty {
+  opacity: 0.62;
+}
+.pk-mat-qty {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font: 900 12px/1 "Trebuchet MS", sans-serif;
+  color: #ffd838;
+  text-shadow: 0 1px 3px #000, 0 0 4px #000;
+}
+
+/* Curved Silver-and-Orange 6-Pod Pet Console Base (media_1797582054768_d42e602c.jpg bottom) */
+.pk-console-dock {
+  position: relative;
+  z-index: 4;
+  width: min(860px, 96%);
+  margin: 0 auto;
+  padding: 10px 26px 8px;
+  border-radius: 42px 42px 14px 14px;
+  background: linear-gradient(180deg, #ffab2e 0%, #f0820e 22%, #e4edf5 26%, #b9cade 62%, #7e94ad 100%);
+  border: 2px solid #fff4cf;
+  box-shadow:
+    0 10px 24px rgba(0, 12, 34, 0.72),
+    inset 0 3px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -3px 8px rgba(32, 54, 82, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pk-console-pods-6 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+.pk-console-pod {
+  position: relative;
+  height: 58px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 2.5px solid #59ebff !important;
+  background: radial-gradient(ellipse at 50% 60%, #2498e8 0%, #093d78 58%, #041d42 100%) !important;
+  box-shadow: inset 0 4px 10px rgba(0, 10, 28, 0.85), 0 0 10px rgba(72, 226, 255, 0.45);
+  display: grid;
+  place-items: center;
+}
+.pk-console-pod.is-active {
+  border-color: #ffe86e !important;
+  background: radial-gradient(ellipse at 50% 60%, #44d4ff 0%, #146cc2 58%, #072c5e 100%) !important;
+  box-shadow: 0 0 18px rgba(255, 224, 96, 0.85), inset 0 2px 8px rgba(255, 255, 255, 0.45);
+  transform: translateY(-3px);
+}
+.pk-console-pod.is-empty {
+  opacity: 0.56;
+  cursor: default;
+}
+.pk-console-pod img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-top: -12px;
+  filter: drop-shadow(0 4px 6px rgba(0, 12, 30, 0.72));
+}
+.pk-console-pod-lv {
+  position: absolute;
+  bottom: -6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #062854;
+  border: 1px solid #63eeff;
+  color: #ffe878;
+  font-size: 9px;
+  font-weight: 900;
+}
+.pk-console-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: #1a304d;
+  color: #e6f7ff;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.pk-console-pager button {
+  padding: 1px 7px;
+  font-size: 10.5px;
+  border-radius: 4px;
+  background: #0f5696;
+  border: 1px solid #63eeff;
+  color: #fff;
+}
+
+.pk-stat-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.pk-stat-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: rgba(4, 24, 58, 0.78);
+  border: 1px solid rgba(72, 224, 255, 0.42);
+  font-size: 11.5px;
+}
+.pk-stat-pill span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #b7eeff;
+}
+.pk-stat-pill strong {
+  color: #ffe878;
+  font-size: 13px;
+}
+.pk-section-box {
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: rgba(4, 26, 62, 0.72);
+  border: 1px solid rgba(72, 224, 255, 0.42);
+  display: grid;
+  gap: 7px;
+}
+.pk-cost-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pk-cost-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px !important;
+  border-radius: 4px !important;
+  background: rgba(8, 48, 98, 0.9) !important;
+  border: 1px solid rgba(76, 228, 255, 0.52) !important;
+  color: #e6f9ff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+.pk-cost-chip.is-short {
+  border-color: #ff8c5a !important;
+  background: rgba(112, 28, 38, 0.85) !important;
+  color: #ffe2dc !important;
+}
+.pk-evo-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.pk-evo-card {
+  padding: 6px 4px;
+  border-radius: 6px;
+  background: rgba(6, 36, 78, 0.84);
+  border: 1.5px solid rgba(72, 224, 255, 0.42);
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+}
+.pk-evo-card.is-current {
+  border-color: #ffe46e;
+  background: rgba(24, 98, 168, 0.92);
+}
+.pk-evo-card img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+/* ============================================================================
+   7. SỔ TAY & VÒM LỤC GIÁC HỒ SƠ LINH THÚ (1:1 full_00_00_23.jpg)
+   ============================================================================ */
+.pk-chamber-body {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #4aeaff rgba(4, 24, 58, 0.6);
+}
+.pk-chamber-inner {
+  width: min(1140px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Holographic Observatory Hex-Dome Stage (full_00_00_23.jpg) */
+.pk-codex-dome {
+  position: relative;
+  display: grid;
+  grid-template-columns: 270px minmax(240px, 1fr) 310px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px 18px;
+  border-radius: 10px;
+  border: 2px solid #4aeaff;
+  background:
+    radial-gradient(ellipse at 50% 88%, rgba(40, 198, 255, 0.72) 0%, rgba(16, 118, 212, 0.42) 44%, transparent 68%),
+    radial-gradient(ellipse at 50% -10%, rgba(92, 232, 255, 0.5) 0%, transparent 45%),
+    linear-gradient(180deg, #3ea0e6 0%, #2478c2 42%, #0c488e 74%, #072d62 100%);
+  box-shadow: 0 10px 28px rgba(2, 18, 48, 0.62), inset 0 0 28px rgba(108, 238, 255, 0.34);
+  overflow: hidden;
+}
+.pk-codex-dome::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -44px;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 138px;
+  border-radius: 50%;
+  background:
+    var(--pk-hex-grid),
+    radial-gradient(ellipse, #1f92e6 0%, #0d5db8 62%, #63f0ff 100%);
+  border: 4px solid #b4fbff;
+  box-shadow: 0 0 28px rgba(84, 238, 255, 0.85);
+  pointer-events: none;
+  z-index: 0;
+}
+.pk-dome-card {
+  position: relative;
+  z-index: 2;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #4aeaff;
+  background: linear-gradient(180deg, rgba(10, 52, 108, 0.92), rgba(5, 28, 66, 0.95));
+  box-shadow: 0 8px 22px rgba(2, 16, 44, 0.65);
+  display: grid;
+  gap: 8px;
+}
+.pk-dome-pet-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 205px;
+}
+.pk-dome-pet-stage img {
+  width: 186px;
+  height: 186px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(2, 22, 56, 0.72));
+  animation: pkSoftFloat 3.4s ease-in-out infinite;
+}
+.pk-dome-stat-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.pk-dome-howbox {
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: rgba(5, 26, 62, 0.92);
+  border: 1px solid #48e8ff;
+  font-size: 11px;
+  color: #d6f5ff;
+  line-height: 1.4;
+}
+
+/* Codex Album Grid */
+.pk-codex-album {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pk-codex-family {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(10, 56, 112, 0.9), rgba(6, 32, 70, 0.94));
+  border: 1.5px solid rgba(68, 224, 255, 0.56);
+  display: grid;
+  gap: 8px;
+}
+.pk-codex-family-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pk-codex-family-head strong {
+  font-size: 12.5px;
+  color: #ffffff;
+}
+.pk-codex-portraits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pk-codex-tile {
+  padding: 8px 6px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(8, 44, 92, 0.9), rgba(4, 24, 56, 0.95));
+  border: 1.5px solid rgba(72, 224, 255, 0.42);
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+  cursor: pointer;
+}
+.pk-codex-tile:hover {
+  transform: translateY(-2px);
+  border-color: #ffe46e;
+}
+.pk-codex-tile.is-owned {
+  border-color: #ffe26a;
+  background: linear-gradient(180deg, rgba(22, 92, 162, 0.92), rgba(9, 48, 98, 0.95));
+}
+.pk-codex-tile.is-unowned img {
+  opacity: 0.8;
+}
+.pk-codex-tile img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+.pk-codex-tile strong {
+  font-size: 11.5px;
+  color: #ffffff;
+}
+.pk-codex-tile small {
+  font-size: 10px;
+  color: #9eeaff;
+}
+
+/* Orb Summon & Banner & Secondary Rooms harmonized to Pokiwar Cyan Chrome */
+.pk-orb-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.pk-orb-card {
+  padding: 18px 16px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.pk-orb-card h3 {
+  margin: 0;
+  font: 850 17px/1.2 "Trebuchet MS", Georgia, serif;
+  color: #ffe878;
+}
+.pk-banner-hero {
+  padding: 20px 26px;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 230px;
+  align-items: center;
+  gap: 22px;
+}
+.pk-banner-art {
+  width: 200px;
+  height: 200px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.pk-banner-art::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(72, 232, 255, 0.35), transparent 68%);
+  border: 2px dashed rgba(96, 240, 255, 0.65);
+  animation: pkSpinSlow 24s linear infinite;
+}
+@keyframes pkSpinSlow {
+  to { transform: rotate(360deg); }
+}
+.pk-banner-art img {
+  width: 172px;
+  height: 172px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+}
+
+.hub-panel-body > .pve-tab-body,
+.hub-panel-body > .commercial-panel,
+.hub-panel-body > .wb-wrap,
+.hub-panel-body > .pvp-hub-wrap,
+.hub-panel-body > .codex-wrap,
+.hub-panel-body > .quests-wrap,
+.hub-panel-body > .leaderboard-wrap,
+.hub-panel-body > .cards-panel-wrap {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 22px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #4aeaff rgba(4, 24, 58, 0.55);
+}
+
+.hub-panel-body .commercial-card,
+.hub-panel-body .commercial-hero-card,
+.hub-panel-body .pvp-mode-card,
+.hub-panel-body .pvp-squad-preview,
+.hub-panel-body .pvp-queue-box,
+.hub-panel-body .wb-hero-card,
+.hub-panel-body .quest-card,
+.hub-panel-body .pk-vs-room,
+.hub-panel-body .pve-pet-card,
+.hub-panel-body .wb-milestone-card,
+.hub-panel-body .pvp-status-bar {
+  background:
+    var(--pk-hex-grid),
+    linear-gradient(180deg, rgba(11, 60, 118, 0.92), rgba(6, 34, 76, 0.95));
+  border: 1.5px solid #44e6ff;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(2, 16, 44, 0.56);
+}
+
+/* ============================================================================
+   8. AUTHENTIC ORIGINAL POKIWAR 8x8 BATTLE SCREEN
+   (full_00_04_36.jpg, full_00_17_38.jpg, map_04.jpg, map_05.jpg, map_08.jpg)
+   ============================================================================ */
+.battle-mount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    var(--pk-starfield),
+    radial-gradient(ellipse at 50% 48%, #15458e 0%, #07204d 58%, #030e26 100%);
+}
+
+/* Bottom Pokiwar Battle Frame Bar: Left Cyan Channel Tabs + Right 3 Round Gold Medallions */
+.battle-mount .battle-topbar {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 124px 0 10px;
+  border-radius: 0;
+  border: 0;
+  border-top: 2px solid #48eaff;
+  background: linear-gradient(180deg, #1678cc 0%, #0a4282 54%, #062a5a 100%);
+  box-shadow: 0 -4px 18px rgba(0, 16, 44, 0.68), inset 0 1px 0 rgba(196, 248, 255, 0.58);
+  pointer-events: auto;
+  z-index: 16;
+}
+
+.battle-mount .battle-topbar-left,
+.battle-mount .battle-topbar-right {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  margin-right: 0;
+}
+
+.battle-mount .battle-topbar-left button {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 4px;
+  border: 1.5px solid #72f0ff;
+  background: linear-gradient(180deg, #2798e6 0%, #0e58a0 100%);
+  color: #ffffff;
+}
+.battle-mount .battle-topbar-left button:hover:not(:disabled) {
+  border-color: #ffe676;
+  filter: brightness(1.12);
+}
+.battle-mount .battle-topbar-left .pve-badge {
+  background: rgba(5, 28, 66, 0.85);
+  border: 1px solid #5eeeff;
+  color: #fff6cf;
+  font-size: 11px;
+  padding: 3px 9px;
+}
+
+/* Re-enable Log & Formula tabs cleanly in Pokiwar bottom-left strip */
+.battle-mount [data-battle-formula-btn],
+.battle-mount [data-battle-log-toggle] {
+  display: inline-flex !important;
+}
+
+/* 3 Classic Glossy Round Gold Medallions on Bottom-Right (full_00_04_36.jpg) */
+.battle-mount [data-battle-auto="true"],
+.battle-mount [data-battle-speed-cycle="true"],
+.battle-mount [data-battle-settings="true"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  border: 2px solid #fff7c2 !important;
+  background: radial-gradient(circle at 32% 28%, #fff39e 0%, #f5b324 52%, #c46808 100%) !important;
+  color: #3f1a00 !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 3px 10px rgba(0, 14, 38, 0.65), inset 0 1.5px 2px rgba(255, 255, 255, 0.72);
+}
+.battle-mount [data-battle-auto="true"][aria-pressed="true"] {
+  background: radial-gradient(circle at 32% 28%, #a6ffbd 0%, #28d45e 52%, #0e7c30 100%) !important;
+  color: #032810 !important;
+}
+
+.battle-stage-wrap {
+  container-type: size;
+  flex: 1 1 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 0 44px 0;
+}
+
+.battle-mount .stage {
+  container-type: inline-size;
+  width: min(100cqw, calc(100cqh * 1088 / 720));
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1088 / 720;
+  border-radius: 6px;
+  border: 2px solid #4aeaff;
+  box-shadow: 0 0 28px rgba(42, 206, 255, 0.42);
+}
+
+/* Keep Battle Arena BRIGHT & vivid like Original Pokiwar (remove black top/bottom vignette!) */
+.battle-mount .stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(6, 36, 78, 0.22) 0%, transparent 14%, transparent 88%, rgba(6, 32, 72, 0.34) 100%);
+  z-index: 1;
+}
+
+/* ============================================================================
+   TOP WINGED V-FRAME BATTLE HUD (full_00_04_36.jpg & full_00_17_38.jpg)
+   - Square Metallic Corner Portraits + Cyan Triangle Element %
+   - Top-Edge Thick Bright GREEN/RED HP Bars flanking Golden V-Shield Turn Counter
+   - Stepped Yellow Rage + Cyan Mana + Purple Shield/Charge Bars tucked underneath
+   ============================================================================ */
+.battle-mount .pet {
+  --portrait: 5.9cqw;
+  top: 0.6%;
+  width: 45.2%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0.25cqw 0.35cqw rgba(2, 16, 44, 0.78));
+  z-index: 5;
+}
+.battle-mount .pet.player { left: 0.8%; padding-left: 6.85cqw; }
+.battle-mount .pet.opponent { right: 0.8%; padding-right: 6.85cqw; }
+
+/* Square Chamfered Pokiwar Character Portrait in Outer Top Corners */
+.battle-mount .pet .portrait {
+  position: absolute;
+  top: 0.45cqw;
+  left: 0;
+  width: var(--portrait);
+  height: var(--portrait);
+  padding: 0.16cqw;
+  border-radius: 0.55cqw;
+  background: radial-gradient(circle, #5cd8ff 0%, #0d4a8e 74%);
+  border: 0.18cqw solid #9ef5ff;
+  box-shadow:
+    0 0 0 0.14cqw #093568,
+    0 0 0.9cqw rgba(62, 224, 255, 0.65);
+  z-index: 4;
+  overflow: hidden;
+}
+.battle-mount .pet.opponent .portrait { left: auto; right: 0; }
+.battle-mount .pet .portrait img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Element & Rank Badge cleanly tucked right below the Corner Portrait (zero overlap with bars!) */
+.battle-mount .pet-heading {
+  position: absolute;
+  top: 6.6cqw;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4cqw;
+  padding: 0;
+  z-index: 5;
+}
+.battle-mount .pet.opponent .pet-heading {
+  left: auto;
+  right: 0;
+  flex-direction: row-reverse;
+}
+.battle-mount .pet-heading h2 {
+  display: none; /* Name lives cleanly on Bottom Cyan Pet Footplate like Original Pokiwar! */
+}
+.battle-mount .pet-heading > span {
+  font-size: 0.88cqw;
+  font-weight: 900;
+  padding: 0.16cqw 0.55cqw;
+  border-radius: 0.3cqw;
+  border: 0.1cqw solid #8ff4ff;
+  background: linear-gradient(180deg, #1ea0e8 0%, #0b4f92 100%);
+  color: #ffffff;
+  text-shadow: 0 0.1cqw 0.2cqw #021430;
+  white-space: nowrap;
+}
+
+/* Stepped Winged V-Frame Bars: HP on Top Edge, Rage (Gold) + Mana (Cyan) + Shield/Charge (Purple) Underneath */
+.battle-mount .pet-bars {
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: 0.85fr 1.05fr 1fr 0.9fr;
+  gap: 0.22cqw 0.35cqw;
+  padding: 0;
+}
+.battle-mount .pet.opponent .pet-bars { direction: rtl; }
+
+.battle-mount .meter {
+  direction: ltr;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3cqw;
+  font-size: 0.88cqw;
+  font-weight: 900;
+  height: 1.38cqw;
+  text-shadow: 0 0.1cqw 0.22cqw #000, 0 0 0.2cqw #000;
+}
+.battle-mount .meter-title {
+  display: none; /* Clean numbers right over metallic bars like Original Pokiwar */
+}
+.battle-mount .meter-value {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.battle-mount .meter .track {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0.2cqw;
+  background: linear-gradient(180deg, #2e1e26, #141a2c);
+  border: 0.12cqw solid #92c8e8;
+  box-shadow: 0 0 0 0.1cqw #082040;
+  transform: skewX(24deg);
+  z-index: 0;
+}
+.battle-mount .pet.opponent .meter .track {
+  transform: scaleX(-1) skewX(24deg);
+}
+.battle-mount .track > i {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, transparent 48%, rgba(0, 0, 0, 0.2) 100%), var(--fill);
+}
+
+/* Thick Bright Green (Left) & Vivid Red/Orange (Right) Top-Edge HP Bar */
+.battle-mount .meter.hp {
+  grid-column: 1 / -1;
+  height: 2.1cqw;
+  font-size: 1.18cqw;
+  --fill: linear-gradient(90deg, #27d936 0%, #58f53d 55%, #84ff54 100%);
+}
+.battle-mount .pet.opponent .meter.hp {
+  --fill: linear-gradient(90deg, #ff3b2e 0%, #e01f26 60%, #b80f18 100%);
+}
+.battle-mount .meter.hp .track {
+  background: linear-gradient(180deg, #a62020, #681016);
+  border: 0.16cqw solid #d9eefc;
+  box-shadow: 0 0 0 0.16cqw #0f3a6e;
+  transform: skewX(26deg);
+}
+.battle-mount .pet.opponent .meter.hp .track {
+  background: linear-gradient(180deg, #3c3442, #1f1b26);
+  transform: scaleX(-1) skewX(26deg);
+}
+.battle-mount .meter.hp .meter-value {
+  color: #fff8cf;
+  letter-spacing: 0.02em;
+}
+
+.battle-mount .meter.rage { --fill: linear-gradient(90deg, #ffd026, #ff8c12); }
+.battle-mount .meter.mana { --fill: linear-gradient(90deg, #1ea8ff, #54eeff); }
+.battle-mount .meter.shield { --fill: linear-gradient(90deg, #8b46e8, #c468ff); }
+.battle-mount .meter.elemental_charge { --fill: linear-gradient(90deg, #38d896, #7affca); }
+
+.battle-mount .pet-passive {
+  position: absolute;
+  top: 8.6cqw;
+  left: 0;
+  font-size: 0.86cqw;
+  border-radius: 0.35cqw;
+  border: 0.1cqw solid #66eeff;
+  padding: 0.18cqw 0.55cqw;
+  margin: 0;
+  background: linear-gradient(180deg, rgba(16, 86, 152, 0.9), rgba(7, 42, 86, 0.94));
+  color: #fff6cf;
+}
+.battle-mount .pet.opponent .pet-passive { left: auto; right: 0; }
+.battle-mount .statuses { position: absolute; top: 10.7cqw; left: 0; }
+.battle-mount .pet.opponent .statuses { left: auto; right: 0; }
+
+/* Center Golden-Chrome V-Wing Turn Countdown Shield (full_00_04_36.jpg top center "9") */
+.battle-round-crest {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 0.2cqw;
+  transform: translateX(-50%);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 6.2cqw;
+  height: 5.8cqw;
+  border: 0.24cqw solid #d9f3ff;
+  border-radius: 0.6cqw 0.6cqw 2.4cqw 2.4cqw;
+  clip-path: polygon(0 0, 100% 0, 88% 72%, 50% 100%, 12% 72%);
+  background: linear-gradient(180deg, #74b4dc 0%, #2468a6 46%, #0c3568 100%);
+  box-shadow: 0 0.4cqw 1.2cqw rgba(0, 14, 42, 0.82);
+  color: #fff6c8;
+  pointer-events: none;
+}
+.battle-round-crest small {
+  font-size: 0.72cqw;
+  letter-spacing: 0.1em;
+  font-weight: 900;
+  color: #c2f4ff;
+}
+.battle-round-crest strong {
+  font: 900 2.95cqw/0.92 "Trebuchet MS", Georgia, serif;
+  background: linear-gradient(180deg, #fffdf0 0%, #ffe054 54%, #e6780c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.16cqw 0 #4a1e00);
+}
+
+/* Board-Top "ĐẾN LƯỢT" Battle Spirit Banner (full_00_04_36.jpg) */
+.battle-turn-ribbon {
+  position: absolute;
+  z-index: 6;
+  margin: 0;
+  top: 14.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55cqw;
+  padding: 0.2cqw 1.6cqw;
+  border-radius: 0.5cqw;
+  background: linear-gradient(90deg, transparent, rgba(8, 44, 88, 0.92) 14% 86%, transparent);
+  font: 900 1.48cqw/1.15 "Trebuchet MS", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ff9c28;
+  text-shadow: 0 0.16cqw 0 #3a0b00, 0 0 0.65cqw rgba(255, 168, 48, 0.72);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.battle-turn-ribbon::before {
+  content: '🔥';
+  font-size: 1.45cqw;
+  filter: drop-shadow(0 0 0.4cqw #ff5020);
+}
+[data-actor="opponent"] .battle-turn-ribbon {
+  color: #78f0ff;
+  text-shadow: 0 0.16cqw 0 #042244, 0 0 0.65cqw rgba(72, 224, 255, 0.72);
+}
+
+/* Keep .gem-guide accessible without obstructing the 6-card tray under the board */
+.battle-mount .gem-guide {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
+
+/* Bottom Left & Right Chamfered Cyan Pet Nameplates (full_00_04_36.jpg) */
+.pk-battle-footplate {
+  position: absolute;
+  bottom: 1.4%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2cqw;
+  pointer-events: none;
+}
+.pk-battle-footplate.is-player { left: 1%; align-items: flex-start; }
+.pk-battle-footplate.is-opponent { right: 1%; align-items: flex-end; }
+.pk-foot-trainer {
+  font: 900 1.25cqw/1 "Trebuchet MS", sans-serif;
+  color: #ffffff;
+  text-shadow: 0 0.14cqw 0.24cqw #042048, 0 0 0.55cqw #34d2ff;
+  padding-inline: 0.5cqw;
+}
+.pk-battle-footplate.is-opponent .pk-foot-trainer {
+  color: #ffd0d0;
+  text-shadow: 0 0.14cqw 0.24cqw #400606, 0 0 0.55cqw #ff5858;
+}
+.pk-foot-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55cqw;
+}
+.pk-battle-footplate.is-opponent .pk-foot-row {
+  flex-direction: row-reverse;
+}
+.pk-foot-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 0.35cqw 0.9cqw;
+  border-radius: 0.55cqw;
+  border: 0.13cqw solid #5ef0ff;
+  background: linear-gradient(180deg, rgba(16, 98, 158, 0.92), rgba(7, 52, 98, 0.94));
+  box-shadow: 0 0.25cqw 0.8cqw rgba(0, 14, 40, 0.72), inset 0 0.08cqw 0 rgba(186, 248, 255, 0.52);
+}
+.pk-foot-crest {
+  width: 1.9cqw;
+  height: 1.9cqw;
+  border-radius: 0.38cqw;
+  display: grid;
+  place-items: center;
+  font-size: 0.88cqw;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffe26e, #d67a0e);
+  color: #2b1200;
+  border: 0.1cqw solid #fff6c8;
+}
+.pk-foot-text {
+  display: grid;
+  line-height: 1.1;
+}
+.pk-foot-text strong {
+  font-size: 1.15cqw;
+  color: #ffffff;
+  text-shadow: 0 0.1cqw 0.22cqw #021430;
+}
+.pk-foot-text small {
+  font-size: 0.88cqw;
+  color: #b4f0ff;
+  font-weight: 700;
+}
+.pk-foot-power {
+  font: 900 1.35cqw/1 "Trebuchet MS", sans-serif;
+  color: #ffea54;
+  text-shadow: 0 0.15cqw 0 #991a00, 0 0 0.6cqw #ff6814;
+}
+
+/* ============================================================================
+   5-TILE SQUARE GEM TALLY WHEN BOARD HIDES (1:1 map_08.jpg)
+   ============================================================================ */
+.battle-mount .wave-tally {
+  position: absolute;
+  left: 50%;
+  top: 17.5%;
+  right: auto;
+  width: auto;
+  transform: translateX(-50%);
+  z-index: 7;
+  padding: 0.45cqw 0.9cqw;
+  border: 0;
+  border-radius: 0.8cqw;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+.battle-mount .wave-tally > strong {
+  display: block;
+  text-align: center;
+  font: 900 1.45cqw/1.1 "Trebuchet MS", sans-serif;
+  color: #ffe866;
+  text-shadow: 0 0.15cqw 0 #4a1200, 0 0 0.6cqw #ff7c1a;
+  margin-bottom: 0.5cqw;
+}
+.battle-mount .wave-tally [data-tally-rows] {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.05cqw;
+}
+.battle-mount .wave-tally .tally-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25cqw;
+  padding: 0;
+}
+.battle-mount .wave-tally .tally-row .gem-chip {
+  width: 4.55cqw;
+  height: 4.55cqw;
+  padding: 0.22cqw;
+  border-radius: 0.72cqw;
+  border: 0.18cqw solid #ffffff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(14, 46, 98, 0.86));
+  box-shadow: 0 0.35cqw 0.9cqw rgba(0, 12, 34, 0.72), 0 0 0.9cqw var(--gem-tone, #5ce6ff);
+  object-fit: contain;
+}
+.battle-mount .wave-tally .tally-row span {
+  display: none;
+}
+.battle-mount .wave-tally .tally-row strong {
+  font: 900 2.05cqw/1 "Trebuchet MS", sans-serif;
+  color: #ffffff;
+  text-shadow:
+    0.12cqw 0 0 #a81010,
+    -0.12cqw 0 0 #a81010,
+    0 0.14cqw 0 #a81010,
+    0 -0.12cqw 0 #a81010,
+    0 0.25cqw 0.45cqw rgba(0, 0, 0, 0.85);
+}
+
+/* ============================================================================
+   DIRECTLY BELOW 8x8 BOARD: 6 VERTICAL PORTRAIT TRADING CARDS (full_00_04_36.jpg & full_00_17_38.jpg)
+   ============================================================================ */
+.battle-mount .board-hit { z-index: 4; }
+
+.battle-mount .stage > .cards {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 78.2%;
+  bottom: auto;
+  right: auto;
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.46cqw;
+  padding: 0.28cqw 0.42cqw;
+  border-radius: 0.55cqw;
+  background: rgba(5, 24, 54, 0.58);
+  border: 0.1cqw solid rgba(84, 226, 255, 0.42);
+  pointer-events: auto;
+}
+
+.battle-mount .stage[data-board-frozen="true"] > .cards {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.battle-mount .stage > .cards .card,
+.battle-mount .stage > .cards .pk-deck-filler {
+  position: relative;
+  flex: 0 0 auto;
+  width: 5.75cqw;
+  height: 7.95cqw;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0.45cqw;
+  border: 0.16cqw solid #ffe46e;
+  background: linear-gradient(180deg, #1b78cc 0%, #093268 100%);
+  box-shadow: 0 0.28cqw 0.8cqw rgba(0, 12, 34, 0.78);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: visible;
+}
+
+.battle-mount .stage > .cards .card.passive-crest-chip {
+  border-color: #46ff8a;
+  background: linear-gradient(180deg, #169e56 0%, #0a4e36 100%);
+  cursor: default;
+}
+.battle-mount .stage > .cards .card.rage-skill-btn {
+  border-color: #ff9a38;
+  background: linear-gradient(180deg, #db4e24 0%, #7d1914 100%);
+}
+.battle-mount .stage > .cards .card.ultimate-card-btn {
+  border-color: #66f0ff;
+  background: linear-gradient(180deg, #6240d8 0%, #1d2878 100%);
+}
+
+/* Uncharged / Cooldown Cards turn Grayscale just like full_00_17_38.jpg! */
+.battle-mount .stage > .cards .card:disabled {
+  filter: grayscale(0.92) brightness(0.76);
+  border-color: #8498b4;
+  box-shadow: 0 0.2cqw 0.5cqw rgba(0, 0, 0, 0.55);
+  animation: none !important;
+  opacity: 0.94;
+}
+
+.battle-mount .stage > .cards .card:not(:disabled):not(.passive-crest-chip):not(.ultimate-locked) {
+  border-color: #ffe878;
+  box-shadow:
+    0 0 1.15cqw rgba(255, 224, 96, 0.85),
+    0 0.35cqw 0.9cqw rgba(0, 14, 42, 0.8);
+  transform: translateY(-0.22cqw);
+}
+.battle-mount .stage > .cards .card:not(:disabled):not(.passive-crest-chip):hover {
+  transform: translateY(-0.55cqw) scale(1.04);
+  z-index: 14;
+}
+
+.battle-mount .stage > .cards .card .card-icon {
+  position: absolute;
+  inset: 0.2cqw;
+  border-radius: 0.3cqw;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.24), rgba(5, 22, 54, 0.72));
+  min-width: 0;
+}
+.battle-mount .stage > .cards .card .card-icon img.card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.battle-mount .stage > .cards .card .card-icon svg {
+  width: 62%;
+  height: 62%;
+}
+
+.battle-mount .stage > .cards .card .card-info {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0.14cqw 0.18cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08cqw;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 18, 44, 0.94) 48%);
+  border-radius: 0 0 0.32cqw 0.32cqw;
+}
+.battle-mount .stage > .cards .card .card-info strong {
+  display: none;
+}
+.battle-mount .stage > .cards .card .card-info small {
+  display: none;
+}
+.battle-mount .stage > .cards .card .card-info .cost {
+  display: inline-block;
+  padding: 0.06cqw 0.38cqw;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2cb8ff 0%, #0c62b5 100%);
+  border: 0.08cqw solid #b6f6ff;
+  color: #ffffff;
+  font-size: 0.76cqw;
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow: 0 0.08cqw 0.15cqw #001838;
+}
+.battle-mount .stage > .cards .card.rage-skill-btn .card-info .cost {
+  background: linear-gradient(180deg, #ff9624 0%, #c43608 100%);
+  border-color: #ffe88a;
+}
+.battle-mount .stage > .cards .card.passive-crest-chip .card-info .cost {
+  background: linear-gradient(180deg, #22c45e 0%, #0d7236 100%);
+  border-color: #a8ffc4;
+}
+
+/* Sealed Tactical Deck Filler Slots to keep authentic 6-Card Pokiwar Silhouette */
+.battle-mount .stage > .cards .pk-deck-filler {
+  border-color: rgba(110, 174, 214, 0.52);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(48, 124, 186, 0.36), rgba(9, 32, 66, 0.86));
+  opacity: 0.62;
+  justify-content: center;
+  color: rgba(146, 224, 255, 0.56);
+  font-size: 1.5cqw;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+/* Hover Dark-Blue Pokiwar Card Tooltip (sheet_03.jpg 00:17:38) */
+.pk-card-tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.65cqw);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 21cqw;
+  padding: 0.65cqw 0.85cqw;
+  border-radius: 0.5cqw;
+  border: 0.14cqw solid #4aeaff;
+  background: rgba(5, 24, 58, 0.96);
+  box-shadow: 0 0.5cqw 1.8cqw rgba(0, 10, 30, 0.88);
+  color: #e6f6ff;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s ease;
+  z-index: 30;
+  display: grid;
+  gap: 0.28cqw;
+}
+.pk-card-tooltip b {
+  font-size: 1.08cqw;
+  color: #ffe46e;
+}
+.pk-card-tooltip em {
+  font-style: normal;
+  font-size: 0.92cqw;
+  font-weight: 800;
+  color: #6ef0ff;
+}
+.pk-card-tooltip span {
+  font-size: 0.88cqw;
+  line-height: 1.35;
+  color: #dcf2ff;
+}
+.battle-mount .stage > .cards .card:hover .pk-card-tooltip,
+.battle-mount .stage > .cards .card:focus-visible .pk-card-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============================================================================
+   SIGNATURE POKIWAR QTE RHYTHM ARROWS (map_04.jpg) & DIAGONAL ANIME CUT-IN (map_05.jpg)
+   ============================================================================ */
+.pk-qte-combo {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: grid;
+  justify-items: center;
+  gap: 0.45cqw;
+  pointer-events: none;
+}
+.pk-qte-top {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+}
+.pk-qte-gauge {
+  width: 15.5cqw;
+  height: 1.15cqw;
+  border-radius: 999px;
+  border: 0.14cqw solid #c8f7ff;
+  background: rgba(6, 28, 60, 0.85);
+  overflow: hidden;
+  position: relative;
+}
+.pk-qte-gauge i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #32a8ff 0%, #68f5a8 58%, #ffe866 86%, #ff5424 100%);
+  transform-origin: left center;
+}
+.pk-qte-grade {
+  font: 900 2.35cqw/1 "Trebuchet MS", sans-serif;
+  color: #fff6c8;
+  text-shadow:
+    0.16cqw 0 0 #d43800,
+    -0.14cqw 0 0 #d43800,
+    0 0.18cqw 0 #9e1c00,
+    0 0 1cqw #ff8c1a;
+  letter-spacing: 0.02em;
+}
+.pk-qte-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 0.35cqw 0.7cqw;
+  border-radius: 999px;
+  background: rgba(6, 26, 56, 0.72);
+  border: 0.12cqw solid #6ef0ff;
+  box-shadow: 0 0 1.4cqw rgba(66, 226, 255, 0.45);
+}
+.pk-qte-arrow {
+  width: 3.1cqw;
+  height: 3.1cqw;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.8cqw;
+  font-weight: 900;
+  color: #ffffff;
+  border: 0.18cqw solid #c6f8ff;
+  background: radial-gradient(circle at 32% 30%, #80ecff, #1b94e6 68%, #0a4c94);
+  box-shadow: 0 0 0.8cqw rgba(64, 224, 255, 0.65);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.pk-qte-arrow.is-lit {
+  border-color: #ffd8ff;
+  background: radial-gradient(circle at 32% 30%, #ffb8ff, #e642d4 65%, #8c129e);
+  box-shadow: 0 0 1.2cqw rgba(255, 102, 240, 0.92);
+  transform: scale(1.12);
+}
+
+/* Diagonal Anime Eyes/Portrait Cut-In Slash (map_05.jpg) */
+.card-cutin {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  overflow: hidden;
+}
+.card-cutin .cutin-backdrop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(4, 16, 44, 0.56) 100%);
+}
+.card-cutin .cutin-panel {
+  position: absolute;
+  top: 29%;
+  left: -4%;
+  right: auto;
+  bottom: auto;
+  width: 68%;
+  height: 29%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.card-cutin .cutin-panel.is-opponent {
+  left: auto;
+  right: -4%;
+}
+.pk-anime-slash {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 22%, 94% 0%, 100% 74%, 0 100%);
+  background:
+    repeating-linear-gradient(
+      -10deg,
+      rgba(255, 255, 255, 0.24) 0 3px,
+      transparent 3px 11px
+    ),
+    linear-gradient(90deg, color-mix(in srgb, var(--card, #b848ff) 75%, #160a38) 0%, color-mix(in srgb, var(--card, #b848ff) 46%, #0c1f52) 66%, transparent 100%);
+  border-top: 0.28cqw solid #ffffff;
+  border-bottom: 0.28cqw solid color-mix(in srgb, var(--card, #66eaff) 85%, #ffffff);
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 0 3.2cqw;
+  overflow: hidden;
+  box-shadow: 0 0 2.4cqw color-mix(in srgb, var(--card, #b848ff) 75%, transparent);
+}
+.card-cutin .cutin-panel.is-opponent .pk-anime-slash {
+  clip-path: polygon(6% 0%, 100% 22%, 100% 100%, 0 74%);
+  flex-direction: row-reverse;
+  background:
+    repeating-linear-gradient(
+      10deg,
+      rgba(255, 255, 255, 0.24) 0 3px,
+      transparent 3px 11px
+    ),
+    linear-gradient(270deg, color-mix(in srgb, var(--card, #ff5868) 75%, #2a0a24) 0%, color-mix(in srgb, var(--card, #ff5868) 46%, #0c1f52) 66%, transparent 100%);
+}
+.pk-anime-slash img {
+  height: 138%;
+  width: auto;
+  max-width: 44%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.4cqw 0.9cqw rgba(0, 0, 0, 0.85));
+}
+.pk-anime-slash-label {
+  display: grid;
+  gap: 0.25cqw;
+  z-index: 2;
+}
+.pk-anime-slash-label small {
+  font-size: 1cqw;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a8f6ff;
+  text-shadow: 0 0.12cqw 0.24cqw #000;
+}
+.pk-anime-slash-label strong {
+  font: 900 2.55cqw/1.05 "Trebuchet MS", Georgia, serif;
+  color: #fff6cf;
+  text-shadow: 0 0.2cqw 0 #1a0a36, 0 0 1cqw var(--card, #5ce6ff);
+}
+
+/* Banners & Modals in Battle */
+.battle-mount [data-battle-banner],
+.battle-mount .sandbox-roster-bar,
+.battle-mount .replay-bar,
+.battle-mount .team-roster-strip {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  margin: 0;
+  background: linear-gradient(180deg, rgba(10, 58, 114, 0.95), rgba(6, 32, 72, 0.96));
+  border: 1.5px solid #4aeaff;
+  color: #eefaff;
+}
+.battle-mount [data-battle-banner] {
+  padding: 4px 16px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 750;
+  pointer-events: none;
+  max-width: min(740px, 90%);
+  text-align: center;
+}
+.battle-mount .result {
+  background:
+    var(--pk-hex-grid),
+    linear-gradient(180deg, rgba(14, 72, 138, 0.96), rgba(6, 32, 74, 0.98)) !important;
+  border: 2px solid #4aeaff !important;
+  box-shadow: 0 0 36px rgba(54, 218, 255, 0.48), 0 16px 46px rgba(0, 12, 34, 0.88) !important;
+}
+
+/* ============================================================================
+   11. ROUND 2 — ILLUSTRATED FLOATING ISLANDS, SCENIC BOSS TRAIL, MERIT GATES,
+       FANTASY SPIRE, RAID ALTAR, PVP PORTALS, ORB/ASTROLABE SHRINES, SHOP & TCG
+   ============================================================================ */
+
+/* Global horizontal flip utility for 100% face-to-face portraits & Boss pedestals */
+.is-flipped,
+.portrait img.is-flipped,
+.pk-stage-pin-circle img.is-flipped,
+.pk-pedestal-sprite.is-flipped,
+.pk-squad-pod img.is-flipped,
+.pk-defender-pet-chip img.is-flipped,
+.pk-spire-thumb img.is-flipped {
+  transform: scaleX(-1);
+}
+
+/* Merit / Chiến Tích Pills */
+.pk-merit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 850;
+  white-space: nowrap;
+  border: 1px solid rgba(114, 240, 255, 0.45);
+  background: rgba(6, 36, 74, 0.85);
+  color: #bceeff;
+}
+.pk-merit-tag.is-ready {
+  border-color: #5cf5b2;
+  color: #84ffca;
+  background: rgba(8, 66, 54, 0.82);
+}
+.pk-merit-tag.is-warn {
+  border-color: #ff8c7a;
+  color: #ffd0c4;
+  background: rgba(98, 24, 34, 0.86);
+}
+
+/* 11A. 5 Illustrated Floating Fantasy Islands Bar */
+.pk-sky-islands {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: min(1160px, 98%);
+  margin: 0 auto;
+}
+.pk-island-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid rgba(86, 224, 255, 0.45) !important;
+  background: linear-gradient(180deg, rgba(14, 72, 138, 0.88), rgba(6, 34, 78, 0.94)) !important;
+  color: #e9f9ff !important;
+  text-align: left;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  cursor: pointer;
+}
+.pk-island-card:hover {
+  transform: translateY(-2px);
+  border-color: #8ef5ff !important;
+  box-shadow: 0 6px 18px rgba(32, 198, 255, 0.34);
+}
+.pk-island-card.is-selected {
+  border: 2px solid #ffe46e !important;
+  background: linear-gradient(180deg, rgba(36, 128, 206, 0.96), rgba(14, 58, 124, 0.98)) !important;
+  box-shadow: 0 0 18px rgba(255, 222, 92, 0.45), inset 0 0 14px rgba(108, 240, 255, 0.25);
+}
+.pk-island-card.is-locked {
+  opacity: 0.72;
+}
+.pk-island-art {
+  position: relative;
+  width: 44px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.pk-island-svg {
+  width: 44px;
+  height: 29px;
+  filter: drop-shadow(0 3px 6px rgba(0, 14, 40, 0.65));
+}
+.pk-island-rank {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffe97a, #d88a12);
+  color: #211000;
+  font-size: 9px;
+  font-weight: 900;
+  border: 1px solid #fff8cc;
+}
+.pk-island-meta {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.pk-island-meta strong {
+  font-size: 10.5px;
+  font-weight: 850;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pk-island-meta .pk-merit-tag {
+  font-size: 9.5px;
+  padding: 1px 6px;
+  width: fit-content;
+}
+
+/* 11B. Scenic Island Boss Trail (Compact above VS Room OR Full-Height Map View) */
+.pk-island-map-scene {
+  width: min(1160px, 98%);
+  margin: 0 auto;
+  display: grid;
+  gap: 10px;
+}
+.pk-island-map-scene.is-expanded {
+  padding: 38px 24px 24px;
+  min-height: 360px;
+  align-content: space-between;
+  border-radius: 14px;
+  border: 2px solid #59ebff;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(42, 184, 245, 0.3), rgba(6, 30, 68, 0.78) 72%),
+    linear-gradient(180deg, rgba(8, 44, 96, 0.74), rgba(4, 22, 54, 0.9));
+  box-shadow: 0 0 28px rgba(56, 220, 255, 0.34);
+}
+.pk-boss-trail {
+  width: 100%;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  position: relative;
+}
+.pk-boss-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+.pk-island-map-scene.is-compact .pk-boss-node .pk-stage-pin-circle {
+  width: 54px;
+  height: 54px;
+}
+.pk-island-map-scene.is-compact .pk-boss-node.is-boss .pk-stage-pin-circle {
+  width: 62px;
+  height: 62px;
+}
+.pk-island-map-scene.is-expanded .pk-boss-node .pk-stage-pin-circle {
+  width: 96px;
+  height: 96px;
+  border-width: 3px;
+}
+.pk-island-map-scene.is-expanded .pk-boss-node.is-boss .pk-stage-pin-circle {
+  width: 112px;
+  height: 112px;
+  border-color: #ffdf6b;
+  box-shadow: 0 0 24px rgba(255, 198, 66, 0.65);
+}
+.pk-boss-node .pk-stage-pin-label {
+  font-size: 10.5px;
+  font-weight: 850;
+  color: #ffffff;
+  text-shadow: 0 1px 4px #02122c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.pk-node-merit {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 850;
+  background: rgba(5, 28, 62, 0.88);
+  border: 1px solid rgba(98, 232, 255, 0.55);
+  color: #84ffca;
+}
+.pk-node-merit.is-warn {
+  border-color: #ff8c7a;
+  color: #ffd0c4;
+  background: rgba(94, 22, 34, 0.9);
+}
+.pk-map-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(6, 34, 72, 0.92);
+  border: 1.5px solid #5eeeff;
+}
+.pk-map-footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pk-map-footer-info strong {
+  color: #ffe88a;
+  font-size: 14px;
+}
+.pk-room-close-btn {
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: 1.5px solid #76f2ff;
+  background: linear-gradient(180deg, rgba(24, 112, 186, 0.92), rgba(8, 48, 102, 0.96));
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 850;
+  cursor: pointer;
+}
+.pk-room-close-btn:hover {
+  border-color: #ffe46e;
+  color: #fff6c2;
+}
+
+/* 11C. Shared Fantasy Spire / Raid / PvP / Shop / TCG / Quests / Podium Chrome */
+.pk-spire-stage,
+.pk-raid-stage,
+.pk-pvp-arena,
+.pk-shop-stage,
+.pk-cards-stage,
+.pk-bounty-stage,
+.pk-podium-stage {
+  width: min(1160px, 98%);
+  margin: 0 auto;
+  padding: 10px 4px 14px;
+  display: grid;
+  gap: 10px;
+}
+.pk-spire-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pk-spire-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pk-loot-chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pk-loot-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(6, 36, 76, 0.88);
+  border: 1px solid rgba(98, 232, 255, 0.5);
+  color: #ddf7ff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* 11D. Fantasy Spire Tower (2-Column Scenic Stage) */
+.pk-spire-layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  min-height: 440px;
+}
+.pk-spire-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(86, 224, 255, 0.6);
+  background: linear-gradient(180deg, rgba(10, 46, 98, 0.9), rgba(4, 24, 58, 0.95));
+}
+.pk-spire-step {
+  display: grid;
+  grid-template-columns: 36px 40px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(92, 224, 255, 0.35);
+  background: rgba(8, 42, 88, 0.78);
+  color: #e8f8ff;
+  text-align: left;
+  cursor: pointer;
+}
+.pk-spire-step.is-selected {
+  border: 1.5px solid #ffe46e;
+  background: linear-gradient(90deg, rgba(32, 124, 206, 0.92), rgba(14, 62, 134, 0.92));
+  box-shadow: 0 0 14px rgba(84, 230, 255, 0.38);
+}
+.pk-spire-step.is-onehit {
+  border-color: rgba(255, 114, 126, 0.75);
+}
+.pk-spire-step.is-locked {
+  opacity: 0.56;
+}
+.pk-spire-floor-num {
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffe478;
+  text-align: center;
+}
+.pk-spire-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid #66ebff;
+  background: radial-gradient(circle, rgba(30, 128, 202, 0.72), rgba(6, 30, 68, 0.92));
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.pk-spire-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.pk-spire-step-meta {
+  min-width: 0;
+  display: grid;
+}
+.pk-spire-step-meta strong {
+  font-size: 11.5px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pk-spire-step-meta span {
+  font-size: 10px;
+  color: #a8ecff;
+}
+.pk-spire-step-state {
+  font-size: 12px;
+  color: #ffe46e;
+  text-align: center;
+}
+.pk-spire-altar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pk-spire-boss-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px 12px;
+}
+.pk-spire-pedestal,
+.pk-raid-pedestal {
+  width: 280px;
+  height: 196px;
+}
+.pk-spire-merit-gauge {
+  width: min(480px, 96%);
+  display: grid;
+  gap: 5px;
+}
+.pk-spire-merit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #d6f5ff;
+}
+.pk-spire-merit-row strong.is-ready { color: #78ffbe; }
+.pk-spire-merit-row strong.is-warn { color: #ff9c92; }
+.pity-bar-fill.is-warn {
+  background: linear-gradient(90deg, #ff5e6c, #ffad5e);
+}
+.pk-spire-cta-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(92, 224, 255, 0.32);
+}
+.pk-spire-cta-row button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 11E. Colossal World Boss Raid Altar */
+.pk-raid-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr);
+  gap: 16px;
+  align-items: center;
+  padding: 6px 8px;
+}
+.pk-raid-left {
+  display: grid;
+  gap: 12px;
+}
+.pk-raid-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pk-raid-stat-box {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(6, 34, 74, 0.84);
+  border: 1px solid rgba(92, 228, 255, 0.45);
+  display: grid;
+  gap: 2px;
+}
+.pk-raid-stat-box span {
+  font-size: 10.5px;
+  color: #a6eaff;
+}
+.pk-raid-stat-box strong {
+  font-size: 18px;
+  color: #ffe878;
+}
+.pk-chest-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 8px;
+}
+.pk-chest-node {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(86, 220, 255, 0.42);
+  background: rgba(7, 36, 78, 0.84);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+.pk-chest-node.is-claimable {
+  border-color: #ffe46e;
+  box-shadow: 0 0 14px rgba(255, 222, 92, 0.42);
+}
+.pk-chest-node.is-claimed {
+  opacity: 0.72;
+}
+.pk-chest-icon {
+  font-size: 20px;
+}
+.pk-chest-node strong {
+  font-size: 11.5px;
+  color: #ffffff;
+}
+.pk-chest-node small {
+  font-size: 10px;
+  color: #a8ebff;
+}
+.pk-raid-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pk-raid-controls select {
+  flex: 1;
+  min-width: 180px;
+}
+.pk-raid-lb-list {
+  display: grid;
+  gap: 6px;
+}
+
+/* 11F. Holographic PvP Gate Portals & Visual Squad Pods */
+.pk-pvp-status-bar {
+  background: rgba(6, 32, 74, 0.88);
+  border: 1.5px solid rgba(92, 224, 255, 0.5);
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+.pk-pvp-console {
+  flex: 0 0 auto;
+  width: 100%;
+  grid-template-rows: auto;
+}
+.pk-pvp-elo-ribbon {
+  font-size: 12px;
+  font-weight: 800;
+  color: #e4f8ff;
+}
+.pk-pvp-portals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.pk-pvp-portal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(92, 228, 255, 0.52);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(62, 206, 255, 0.24), transparent 72%),
+    linear-gradient(180deg, rgba(14, 68, 134, 0.9), rgba(5, 28, 66, 0.96));
+  color: #eefaff;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.pk-pvp-portal:hover {
+  transform: translateY(-2px);
+  border-color: #9ef6ff;
+}
+.pk-pvp-portal.is-selected {
+  border: 2px solid #ffe46e;
+  box-shadow: 0 0 22px rgba(255, 214, 86, 0.45), inset 0 0 18px rgba(84, 232, 255, 0.3);
+}
+.pk-portal-emblem {
+  font-size: 26px;
+  filter: drop-shadow(0 0 8px rgba(102, 240, 255, 0.72));
+}
+.pk-pvp-portal strong {
+  font-size: 15px;
+  color: #fff6d2;
+}
+.pk-portal-elo {
+  font-size: 11px;
+  font-weight: 800;
+  color: #9bf2ff;
+}
+.pk-squad-pods {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 4px;
+  flex-wrap: wrap;
+}
+.pk-squad-pod {
+  width: 132px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1.5px solid #5eeeff;
+  background:
+    radial-gradient(ellipse at 50% 82%, rgba(72, 236, 255, 0.42), transparent 65%),
+    linear-gradient(180deg, rgba(16, 78, 144, 0.84), rgba(6, 36, 78, 0.94));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+.pk-squad-pod.is-empty {
+  border-style: dashed;
+  opacity: 0.6;
+  justify-content: center;
+  min-height: 110px;
+}
+.pk-squad-pod img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+.pk-squad-pod strong {
+  font-size: 11.5px;
+  color: #ffffff;
+}
+.pk-squad-pod small {
+  font-size: 10px;
+  color: #a4ebff;
+}
+.pk-pvp-queue-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+.pk-room-code-input {
+  min-width: 210px;
+}
+.pk-defender-list {
+  display: grid;
+  gap: 8px;
+}
+.pk-defender-card {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(94, 228, 255, 0.42);
+  background: rgba(6, 36, 78, 0.86);
+}
+.pk-defender-head {
+  display: grid;
+  gap: 3px;
+}
+.pk-defender-pets {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pk-defender-pet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(12, 56, 110, 0.86);
+  border: 1px solid rgba(94, 228, 255, 0.35);
+}
+.pk-defender-pet-chip img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* 11G. Levitating Orb Shrines & Celestial Astrolabe Banner Altar */
+.pk-orb-shrines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.pk-orb-shrine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px;
+  text-align: center;
+}
+.pk-orb-stock-pill {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe878, #d88a12);
+  color: #1c0c00;
+  font-size: 12px;
+  font-weight: 900;
+}
+.pk-orb-pedestal {
+  position: relative;
+  width: 148px;
+  height: 126px;
+  display: grid;
+  place-items: center;
+}
+.pk-orb-float {
+  position: relative;
+  z-index: 2;
+  animation: pkOrbFloat 3.1s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(84, 232, 255, 0.65));
+}
+@keyframes pkOrbFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.pk-orb-halo-ring {
+  position: absolute;
+  bottom: 4px;
+  width: 132px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #66eeff;
+  background: radial-gradient(ellipse, rgba(84, 236, 255, 0.56), transparent 72%);
+  box-shadow: 0 0 18px rgba(64, 224, 255, 0.6);
+}
+.pk-orb-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: #fff6d2;
+}
+.pk-orb-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.pk-orb-actions .pk-btn-gold {
+  flex: 1;
+}
+.pk-orb-ticker {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(5, 28, 62, 0.85);
+  border: 1px solid rgba(92, 224, 255, 0.38);
+}
+.pk-orb-ticker ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  color: #c2f0ff;
+}
+
+/* Override .pk-room-window flex: 1 1 0 inside vertical flow chambers so cards never collapse */
+.pk-chamber-inner > .pk-room-window,
+.pk-orb-shrine,
+.pk-astrolabe-altar,
+.pk-wishlist-bar,
+.pk-treasure-shelf,
+.pk-alchemy-crucible,
+.pk-bounty-board,
+.pk-ladder-window,
+.pk-spire-altar,
+.pk-raid-stage .pk-room-window {
+  flex: 0 0 auto;
+  min-height: auto;
+  height: auto;
+  width: 100%;
+  grid-template-rows: auto;
+}
+
+.pk-astrolabe-altar {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+}
+.pk-astrolabe-stage {
+  position: relative;
+  width: 224px;
+  height: 214px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+.pk-astrolabe-ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 224, 114, 0.62);
+  box-shadow: 0 0 28px rgba(72, 226, 255, 0.42), inset 0 0 24px rgba(255, 210, 96, 0.24);
+  pointer-events: none;
+}
+.pk-astrolabe-stage img {
+  max-width: 186px;
+  max-height: 186px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+}
+.pk-astrolabe-info {
+  display: grid;
+  gap: 10px;
+}
+.pk-astrolabe-title {
+  margin: 0;
+  font: 900 24px/1.15 "Trebuchet MS", Georgia, serif;
+  color: #fff5c8;
+  text-shadow: 0 2px 8px rgba(0, 16, 44, 0.85);
+}
+.pk-astrolabe-ctas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pk-astrolabe-ctas .pk-btn-gold {
+  min-width: 180px;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+.pk-wishlist-bar {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.pk-wishlist-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pk-wish-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 228, 255, 0.45);
+  background: rgba(8, 42, 88, 0.86);
+  color: #e6f8ff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pk-wish-chip.is-selected {
+  border-color: #ffe46e;
+  background: linear-gradient(180deg, rgba(226, 152, 26, 0.9), rgba(146, 82, 12, 0.95));
+  color: #fffce6;
+}
+.pk-wish-chip img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* 11H. Fantasy Treasure Shop & Alchemy Crucible */
+.pk-treasure-shelf {
+  padding: 14px;
+}
+.pk-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 10px;
+}
+.pk-shop-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 10px 10px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(86, 224, 255, 0.5);
+  background:
+    radial-gradient(circle at 50% 26%, rgba(56, 206, 255, 0.24), transparent 68%),
+    linear-gradient(180deg, rgba(14, 68, 134, 0.88), rgba(6, 32, 72, 0.95));
+  text-align: center;
+}
+.pk-shop-stock {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 9.5px;
+  font-weight: 850;
+  color: #9bf2ff;
+}
+.pk-shop-icon-frame {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1.5px solid #76f2ff;
+  background: radial-gradient(circle, rgba(24, 124, 198, 0.72), rgba(5, 26, 62, 0.94));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 14px rgba(58, 224, 255, 0.32);
+}
+.pk-shop-icon-frame.is-sm {
+  width: 46px;
+  height: 46px;
+  flex: none;
+}
+.pk-item-svg {
+  width: 48px;
+  height: 48px;
+}
+.pk-shop-icon-frame.is-sm .pk-item-svg {
+  width: 34px;
+  height: 34px;
+}
+.pk-shop-item-name {
+  font-size: 12px;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.pk-shop-buy-row {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+}
+.pk-shop-buy-row .pk-btn-gold {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.pk-shop-buy-row .pk-btn-cyan {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+.pk-alchemy-crucible {
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+.pk-alchemy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.pk-alchemy-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(94, 228, 255, 0.45);
+  background: rgba(6, 34, 74, 0.86);
+}
+.pk-alchemy-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.pk-alchemy-info strong {
+  font-size: 11.5px;
+  color: #fff4c6;
+}
+
+/* 11I. Vertical Pokiwar Trading Card Gallery */
+.pk-ult-gate-pill {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #ffd86e;
+  background: rgba(74, 42, 12, 0.85);
+  color: #fff2be;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+.pk-tcg-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+.pk-tcg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px;
+  border-radius: 10px;
+  border: 2px solid #5eeeff;
+  background: linear-gradient(180deg, rgba(16, 74, 140, 0.92), rgba(6, 30, 70, 0.96));
+  box-shadow: 0 6px 18px rgba(2, 14, 38, 0.56);
+}
+.pk-tcg-card.is-active {
+  border-color: #ffe46e;
+  box-shadow: 0 0 18px rgba(255, 220, 92, 0.5);
+}
+.pk-tcg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.pk-tcg-mana {
+  font-size: 10.5px;
+  font-weight: 850;
+  color: #a8f4ff;
+}
+.pk-tcg-art {
+  position: relative;
+  height: 92px;
+  border-radius: 7px;
+  border: 1px solid rgba(114, 240, 255, 0.45);
+  background: radial-gradient(circle, rgba(32, 136, 212, 0.62), rgba(6, 28, 66, 0.92));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.pk-tcg-art img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 16, 48, 0.72));
+}
+.pk-tcg-owner {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(4, 22, 52, 0.85);
+  border: 1px solid rgba(94, 228, 255, 0.45);
+  color: #a6f2ff;
+  font-size: 9.5px;
+  font-weight: 850;
+}
+.pk-tcg-effect-box {
+  display: grid;
+  gap: 4px;
+  padding: 8px 9px;
+  border-radius: 7px;
+  background: rgba(5, 24, 58, 0.74);
+  border: 1px solid rgba(92, 224, 255, 0.32);
+}
+.pk-tcg-elem-tag {
+  font-size: 10px;
+  font-weight: 900;
+  color: #7ef2ff;
+}
+.pk-tcg-brief {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.38;
+  color: #dcefff;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pk-tcg-lv {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(4, 22, 52, 0.88);
+  color: #ffe46e;
+  font-size: 10px;
+  font-weight: 900;
+}
+.pk-tcg-name {
+  font-size: 12.5px;
+  color: #fff6d2;
+  text-align: center;
+}
+.pk-tcg-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+}
+.pk-tcg-actions button {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+/* 11J. Fantasy Bounty Quests & Golden Champion Podium */
+.pk-bounty-board {
+  padding: 10px 12px;
+}
+.pk-bounty-list {
+  display: grid;
+  gap: 7px;
+}
+.pk-bounty-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1.3fr) auto 94px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(92, 224, 255, 0.42);
+  background: rgba(6, 36, 78, 0.88);
+}
+.pk-bounty-row.is-claimable {
+  border-color: #ffe46e;
+  box-shadow: 0 0 14px rgba(255, 220, 92, 0.35);
+}
+.pk-bounty-row.is-claimed {
+  opacity: 0.65;
+}
+.pk-bounty-medal {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(14, 72, 138, 0.9);
+  border: 1.5px solid #66eeff;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+.pk-bounty-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.pk-bounty-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pk-bounty-head strong {
+  font-size: 12.5px;
+  color: #ffffff;
+}
+
+.pk-champion-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.pk-podium-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 10px;
+  border-radius: 11px;
+  border: 1.5px solid #66eeff;
+  background: linear-gradient(180deg, rgba(16, 76, 146, 0.92), rgba(6, 32, 74, 0.96));
+  text-align: center;
+}
+.pk-podium-card.is-rank-1 {
+  padding-top: 18px;
+  border: 2px solid #ffe46e;
+  box-shadow: 0 0 24px rgba(255, 214, 86, 0.48);
+}
+.pk-podium-crown {
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffe878;
+}
+.pk-podium-card strong {
+  font-size: 14px;
+  color: #ffffff;
+}
+.pk-ladder-window {
+  padding: 10px 14px;
+}
+.pk-lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #e8f8ff;
+}
+.pk-lb-table th {
+  color: #9bf2ff;
+  font-size: 11px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(92, 224, 255, 0.45);
+  padding: 6px 8px;
+  text-align: left;
+}
+.pk-lb-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(92, 224, 255, 0.16);
+  font-size: 12px;
+}
+.pk-lb-table tr.is-self {
+  background: rgba(46, 178, 245, 0.22);
+}

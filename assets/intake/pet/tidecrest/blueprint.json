@@ -1,20 +1,20 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "tidecrest",
     "name": "Tidecrest",
     "element": "water",
     "tier": "S",
     "studio_key": "1756-D3",
-    "progression_type": "fixed_legendary",
+    "progression_type": "evolvable",
     "evolution": null,
-    "fixed_upgrade": {
-      "max_stars": 5
-    },
+    "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1530,
-      "atk": 68,
-      "def": 47
+      "hp": 2040,
+      "atk": 99,
+      "def": 69,
+      "speed": 124,
+      "max_shield": 735
     },
     "rig_archetype": "flyer",
     "attack_style": "ranged",
@@ -31,8 +31,12 @@
       "composition_geometry": "asymmetric_dynamic",
       "silhouette_anchor": "winged_majesty",
       "has_wings": true,
-      "seed": "Rồng trắng vảy lưu ly, hai cánh băng và tinh tú vàng"
-    }
+      "seed": "Rồng trắng vảy lưu ly, hai cánh băng và tinh tú vàng",
+      "rank": "S",
+      "form": 3
+    },
+    "rank": "S",
+    "form": 3
   },
   "rendering": {
     "animation_mode": "procedural_single",
@@ -76,7 +80,7 @@
     "normal_attack": {
       "trigger": "sword_match",
       "motion": "sword_strike",
-      "impact_vfx": "vfx_water_surge"
+      "impact_vfx": "vfx_water_tidecrest_prism_aegis"
     }
   },
   "audio": {
@@ -90,7 +94,9 @@
       "id": "tide_sanctuary",
       "name": "Lưu Ly Hồi Giáp",
       "element": "water",
-      "pet_tier": "s",
+      "owner_pet_id": "tidecrest",
+      "pet_rank": "S",
+      "pet_form": 3,
       "description": "Nhận 55 Khiên và giữ lượt. Hồi 9,5% Khiên tối đa mỗi lượt trong 2 lượt.",
       "cost": {
         "mana": 35,
@@ -108,7 +114,6 @@
           "remaining_turns": 2
         }
       },
-      "owner_pet_id": "tidecrest",
       "execution_sequence": [
         {
           "step": 1,
@@ -117,11 +122,22 @@
       ]
     }
   ],
-  "asset_dependencies": [],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_tidecrest_prism_aegis",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.0-f720829d",
-    "last_published_r2_prefix": "bundles/pet/tidecrest/v1.0.0-f720829d/",
-    "last_published_at": "2026-12-16T02:06:28.424Z"
+    "current_bundle_version": "v1.2.0-a82c5d20",
+    "last_published_r2_prefix": "bundles/pet/tidecrest/v1.2.0-a82c5d20/",
+    "last_published_at": "2026-12-18T05:11:44.632Z"
   }
 }

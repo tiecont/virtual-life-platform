@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_terragard_01",
+    "name": "Pebblet",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "ancient_stone",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Minh họa mới từ đầu đúng thú non Dạng 1 này, giữ dáng đứng hai chân và nét vui vẻ. Mắt to có chiều sâu, rõ mí và hai đốm sáng, tách từng móng đen. Mũ sừng kem vát cạnh bóng ngà, da xanh chuyển sắc, bụng xám có bóng tiếp ",
+      "rank": "A",
+      "form": 1
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Pebblet từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "earth_terragard_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1338,
+      "atk": 66,
+      "def": 45,
+      "speed": 101,
+      "max_shield": 478,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_terragard_01/concept_raw.jpg",
+      "sha256": "9c3dba3c356277610e2042da4ec9204d87b4c3bf34960528aced1f97ad96e000",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_terragard_01/core_body_raw.png",
+      "sha256": "cd9eaace90a8f35125db809df3a31fc55139ce7140778b4a4c0b491f58b41de5",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_terragard_01/rig/41604cef84305c46ac76141ddbe5c43313cefcb45b3ae054efcdedef58be4107/pet-rig.json",
+        "sha256": "41604cef84305c46ac76141ddbe5c43313cefcb45b3ae054efcdedef58be4107"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_terragard_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_terragard_01/rig/209139505004cb41f18717fb322564835db5ffcb36ae94d35816fa5eb10ba835/parts/tail.png",
+          "sha256": "209139505004cb41f18717fb322564835db5ffcb36ae94d35816fa5eb10ba835"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_terragard_01/rig/b672875fa52d65524b06382ac5cb7030d5c60f6243cdb20767e389ecf55cb11c/parts/body.png",
+          "sha256": "b672875fa52d65524b06382ac5cb7030d5c60f6243cdb20767e389ecf55cb11c"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_terragard_01/rig/f4b004831849cea6e3b5611d1fa7bbebf03545f33c35f3b7b795a28f1aa35a8a/parts/head.png",
+          "sha256": "f4b004831849cea6e3b5611d1fa7bbebf03545f33c35f3b7b795a28f1aa35a8a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_terragard_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_terragard_01/rig/aa688af229fd1e10994855fa54de9abb7438d112e37cde29ce8f2521db26e473/parts/front_fx.png",
+          "sha256": "aa688af229fd1e10994855fa54de9abb7438d112e37cde29ce8f2521db26e473"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_earth_terragard_01_pebble_thump"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_terragard_01_pebble_thump",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FBBF24",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "ancient_stone"
+  },
+  "skill_cards": [
+    {
+      "id": "terragard_rage_01",
+      "name": "Cự Thạch Nện Đất · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_terragard_01/card_art_raw.png",
+        "sha256": "deefd589de7c6be074384ae45768faa8b8c050d6c07e40f357c15d24b2b416fd",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Giậm hai chân gây hố chấn động giữa bàn cờ, thu gom ngọc Ngũ Hành để bùng nổ sức mạnh địa tầng.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_earth_terragard_01_pebble_thump",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_terragard_01_pebble_thump",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-08497baa",
+    "last_published_r2_prefix": "bundles/pet/earth_terragard_01/v1.0.0-08497baa/",
+    "last_published_at": "2026-12-17T09:09:05.875Z"
+  }
+}

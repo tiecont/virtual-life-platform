@@ -1,0 +1,205 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_selenor_02",
+    "name": "Crescelia",
+    "element": "metal",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "B",
+      "material": "pure_energy",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "ethereal_dreamy",
+      "has_wings": false,
+      "seed": "Tạo Dạng 2 trung gian của Pet trong ảnh, lớn hơn dạng non một chút, đã biết chiến đấu. Vẫn đáng yêu, thân và phụ kiện gọn, chưa trưởng thành hoàn toàn. Tinh linh mặt trăng thân trắng, mắt ngọc, tai vàng dài, vầng trăng x",
+      "rank": "B",
+      "form": 2
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Crescelia từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_selenor_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1322,
+      "atk": 70,
+      "def": 44,
+      "speed": 108,
+      "max_shield": 462,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_selenor_02/concept_raw.png",
+      "sha256": "3a1fd174750825afa9824be36d89d97ea0467c9b9b00fce8768c35545bc38372",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_selenor_02/core_body_raw.png",
+      "sha256": "e28bdf9024f856aff627c5f85745646ba5f27ebe1b1b53dfc21afd126a7a4c90",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_selenor_02/rig/847aec82e33d530e8a1a923341de31820f891c7fb5a1c33096ae69adbabff82c/pet-rig.json",
+        "sha256": "847aec82e33d530e8a1a923341de31820f891c7fb5a1c33096ae69adbabff82c"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_selenor_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_selenor_02/rig/6cbb34df8e7067e89ca55e4a3d6089bfbcb8a805612e20c4889d9313c6b83ce3/parts/tail.png",
+          "sha256": "6cbb34df8e7067e89ca55e4a3d6089bfbcb8a805612e20c4889d9313c6b83ce3"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_selenor_02/rig/2844e4eac9ea5112535c7f2d4919a00d8b8524ee74b14ab688cd1353a796ae80/parts/body.png",
+          "sha256": "2844e4eac9ea5112535c7f2d4919a00d8b8524ee74b14ab688cd1353a796ae80"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_selenor_02/rig/8b7157ea8c4f32ded2aca6bc3371260dac42cf4315027f0ee1e93631f5351baf/parts/head.png",
+          "sha256": "8b7157ea8c4f32ded2aca6bc3371260dac42cf4315027f0ee1e93631f5351baf"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_selenor_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_selenor_02/rig/d55f9725398fd92d3cc261aa4e573ee9a60ef03175d06b518e8aa01dad38a9f6/parts/front_fx.png",
+          "sha256": "d55f9725398fd92d3cc261aa4e573ee9a60ef03175d06b518e8aa01dad38a9f6"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_selenor_02_crescent_arc"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_selenor_02_crescent_arc",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFE599",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "selenor_rage_02",
+      "name": "Tân Nguyệt Trảm Chéo",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/metal_selenor_02/card_art_raw.png",
+        "sha256": "9ad81f022918178a98f0743d35e23cec72516e8119f120b1a75c2ad2b8df1de2",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Crescelia phóng đường trăng lưỡi liềm xẻ chéo ngược bàn ngọc, gom Nộ khí dồi dào cho đòn quyết định.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_selenor_02_crescent_arc",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_metal_selenor_02_crescent_arc",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_selenor_02_crescent_arc",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-8fe47d31",
+    "last_published_r2_prefix": "bundles/pet/metal_selenor_02/v1.0.0-8fe47d31/",
+    "last_published_at": "2026-12-17T09:06:11.088Z"
+  }
+}

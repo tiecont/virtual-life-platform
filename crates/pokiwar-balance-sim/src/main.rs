@@ -1,7 +1,7 @@
 use std::{env, path::PathBuf, process};
 
 use pokiwar_balance_sim::{
-    Catalog, SimOptions, TierFilter, default_catalog_dir, format_json, format_markdown,
+    Catalog, PetRank, RankFilter, SimOptions, default_catalog_dir, format_json, format_markdown,
     run_simulation,
 };
 
@@ -12,15 +12,26 @@ enum OutputFormat {
 }
 
 struct CliArgs {
-    tier: TierFilter,
+    rank: RankFilter,
+    form: Option<u8>,
     games_per_pair: u32,
     seed: u64,
     format: OutputFormat,
     catalog_dir: PathBuf,
 }
 
+fn parse_rank_filter(val: &str) -> Result<RankFilter, String> {
+    if val.eq_ignore_ascii_case("all") {
+        return Ok(RankFilter::All);
+    }
+    PetRank::from_str_normalized(val)
+        .map(RankFilter::Rank)
+        .ok_or_else(|| format!("invalid rank filter: {val}"))
+}
+
 fn parse_args() -> Result<CliArgs, String> {
-    let mut tier = TierFilter::All;
+    let mut rank = RankFilter::All;
+    let mut form: Option<u8> = None;
     let mut games_per_pair: u32 = 20;
     let mut seed: u64 = 2026;
     let mut format = OutputFormat::Markdown;
@@ -31,18 +42,22 @@ fn parse_args() -> Result<CliArgs, String> {
         match flag.as_str() {
             "--help" | "-h" => {
                 return Err(
-                    "Usage: pokiwar-balance-sim [--tier all|basic|s|mega] [--games-per-pair N] [--seed U64] [--format markdown|json] [--catalog-dir PATH]"
+                    "Usage: pokiwar-balance-sim [--rank|--tier all|D|C|B|A|S|legendary|mega|mega_s|galaxy|titan|ancient] [--form all|1|2|3] [--games-per-pair N] [--seed U64] [--format markdown|json] [--catalog-dir PATH]"
                         .to_string(),
                 );
             }
-            "--tier" => {
-                let val = args.next().ok_or("--tier requires a value")?;
-                tier = match val.as_str() {
-                    "all" => TierFilter::All,
-                    "basic" => TierFilter::Basic,
-                    "s" => TierFilter::S,
-                    "mega" => TierFilter::Mega,
-                    _ => return Err(format!("invalid --tier: {val}")),
+            "--rank" | "--tier" => {
+                let val = args.next().ok_or("--rank/--tier requires a value")?;
+                rank = parse_rank_filter(&val)?;
+            }
+            "--form" => {
+                let val = args.next().ok_or("--form requires a value")?;
+                form = match val.as_str() {
+                    "all" => None,
+                    "1" => Some(1),
+                    "2" => Some(2),
+                    "3" => Some(3),
+                    _ => return Err(format!("invalid --form: {val}")),
                 };
             }
             "--games-per-pair" => {
@@ -77,7 +92,8 @@ fn parse_args() -> Result<CliArgs, String> {
     }
 
     Ok(CliArgs {
-        tier,
+        rank,
+        form,
         games_per_pair,
         seed,
         format,
@@ -105,7 +121,8 @@ fn main() {
     let report = match run_simulation(
         &catalog,
         SimOptions {
-            tier: args.tier,
+            rank: args.rank,
+            form: args.form,
             games_per_pair: args.games_per_pair,
             seed: args.seed,
         },

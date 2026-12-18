@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "fire_gokuro_03",
+    "name": "Gokuro",
+    "element": "fire",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "A",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, bật nhảy xoay gậy, hai dải trán uốn vòng, giáp vàng chạm mây, lửa cuộn quanh cổ tay. Giữ khỉ thần lông trắng mặt đỏ mắt vàng đứng hai chân, giáp vàng xanh, quần đỏ, vòng trán",
+      "rank": "A",
+      "form": 3
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Gokuro từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1751,
+      "atk": 89,
+      "def": 58,
+      "speed": 120,
+      "max_shield": 616,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_gokuro_03/concept_raw.jpg",
+      "sha256": "e83db37e0ab438bb06b26f02bdb99afdd2d387c2d31b60db253ac706a327d4d7",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_gokuro_03/core_body_raw.png",
+      "sha256": "8d14404e70e4b59c38b5802f4637443255cfe64f3e0ca9c407a4b957052fba23",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_gokuro_03/rig/d5972edad8f3db2bfc3bdbd8f282ca02683693ad17daaa1c98488f2ffc14617b/pet-rig.json",
+        "sha256": "d5972edad8f3db2bfc3bdbd8f282ca02683693ad17daaa1c98488f2ffc14617b"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_gokuro_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_gokuro_03/rig/bf68e82a5c83f298358303673942d913d28be8193c86eee78ff426f8cb1094f4/parts/tail.png",
+          "sha256": "bf68e82a5c83f298358303673942d913d28be8193c86eee78ff426f8cb1094f4"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_gokuro_03/rig/4de75eacb64e20a5c38b9ffbf1a8456ebaccc6baccc59d1acc0c3f3f4807aaab/parts/body.png",
+          "sha256": "4de75eacb64e20a5c38b9ffbf1a8456ebaccc6baccc59d1acc0c3f3f4807aaab"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_gokuro_03/rig/c97cc247536064f86095b8a635a7755fdfb2ebaa0356a5ec5ded2654dad13e9e/parts/head.png",
+          "sha256": "c97cc247536064f86095b8a635a7755fdfb2ebaa0356a5ec5ded2654dad13e9e"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_gokuro_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_gokuro_03/rig/426eb45c80f7e86bba35aca3d578f920c33ec4f28b9f9e9fab936676294fdf71/parts/front_fx.png",
+          "sha256": "426eb45c80f7e86bba35aca3d578f920c33ec4f28b9f9e9fab936676294fdf71"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_fire_gokuro_03_gokuro_tempest"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_gokuro_03_gokuro_tempest",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FACC15",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "gokuro_rage_03",
+      "name": "Như Ý Kinh Thiên Côn",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/fire_gokuro_03/card_art_raw.png",
+        "sha256": "927d657eb91e9231595eef8a079376afbe97734fce2e6e5db5c61a0c7ec4b02c",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Gokuro bật nhảy xoay tròn thiết bảng kéo theo mưa thiên thạch lửa giáng khắp bàn cờ, bùng nổ ngọc Nộ và công kích chí mạng.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_fire_gokuro_03_gokuro_tempest",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_gokuro_03_gokuro_tempest",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-9ac336b4",
+    "last_published_r2_prefix": "bundles/pet/fire_gokuro_03/v1.0.0-9ac336b4/",
+    "last_published_at": "2026-12-17T09:12:18.463Z"
+  }
+}

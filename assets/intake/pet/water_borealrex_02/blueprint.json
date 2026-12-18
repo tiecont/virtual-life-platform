@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "water_borealrex_02",
+    "name": "Prismmane",
+    "element": "water",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "A",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Vẽ mới Dạng 2 thú băng Pokiwar theo ảnh, giữ dáng bốn chân đứng nghiêng, mắt vàng, sừng vàng, tai pha lê xanh, lông bờm trắng xanh, chùm đuôi sapphire. Thân đang lớn linh hoạt, bờm tách từng lọn, đuôi có nhiều mặt khúc x",
+      "rank": "A",
+      "form": 2
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Prismmane từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_borealrex_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1515,
+      "atk": 79,
+      "def": 51,
+      "speed": 111,
+      "max_shield": 540,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_borealrex_02/concept_raw.jpg",
+      "sha256": "b085879eb2f9be47f1874cb3a23404c15e828d8936c3a9f864341ff8372435ad",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_borealrex_02/core_body_raw.png",
+      "sha256": "ea8cce64a48fa7d6ff5882e5510843483fa2d5759521bf1b86ee623f1446d2d8",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_borealrex_02/rig/4a480fb9b8196df14b256297790b839ab625891fd6bede6887b304f8203007c0/pet-rig.json",
+        "sha256": "4a480fb9b8196df14b256297790b839ab625891fd6bede6887b304f8203007c0"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_borealrex_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_borealrex_02/rig/9bb480bfde2b412efb4089e4484ba7a7fc94559376063daeb96ee7113b6bac08/parts/tail.png",
+          "sha256": "9bb480bfde2b412efb4089e4484ba7a7fc94559376063daeb96ee7113b6bac08"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_borealrex_02/rig/1067faa830068e06b5377d6147833fc0dfe343745d716a82558e3dcafb7a38ec/parts/body.png",
+          "sha256": "1067faa830068e06b5377d6147833fc0dfe343745d716a82558e3dcafb7a38ec"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_borealrex_02/rig/08eeddb90182422e9d934bbbd2ade78747617496fc23a4b92ab2c93889cfe90a/parts/head.png",
+          "sha256": "08eeddb90182422e9d934bbbd2ade78747617496fc23a4b92ab2c93889cfe90a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_borealrex_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_borealrex_02/rig/e783933765576845190f6f9ab80b1557a8dda66289dd23b96dade774cda7e489/parts/front_fx.png",
+          "sha256": "e783933765576845190f6f9ab80b1557a8dda66289dd23b96dade774cda7e489"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_water_borealrex_02_gold_mane"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_borealrex_02_gold_mane",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FDE047",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "borealrex_rage_02",
+      "name": "Hoàng Kim Băng Nha Xung",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/water_borealrex_02/card_art_raw.png",
+        "sha256": "6f09f2c72eb8103b95d07e4d5819c16d85671d41b284cc3c579d2002a2808539",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Prismmane lao tới phóng sừng vàng chẻ dọc cột ngọc Kiếm và dựng hàng cột băng tinh bảo vệ bản thân.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_water_borealrex_02_gold_mane",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_borealrex_02_gold_mane",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-ce0120f7",
+    "last_published_r2_prefix": "bundles/pet/water_borealrex_02/v1.0.0-ce0120f7/",
+    "last_published_at": "2026-12-17T09:12:06.496Z"
+  }
+}

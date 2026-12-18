@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_solvalkyr_01/concept_raw.png",
+    "sha256": "af37a850c70c731489785f63517fd679a9673bc680121a363948e3e6df184818",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_solvalkyr_01/core_body_raw.png",
+    "sha256": "44f331ad7366e930b821e73a46796faf3114dcbee5b732f89e261cb4e4658947",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_solvalkyr_01/card_art_raw.png",
+    "sha256": "fc0db24a3881ea2095ddc9b4b3cd8cdcc3132ff08c813ffb210596d29dbf7e81",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

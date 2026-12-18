@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_halberdion_03_halberd_volley/primary.png",
+    "sha256": "6bb91c2e92f8b49a2d45498527ee997d568a254f0a028f639d03d07802104291",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_halberdion_03_halberd_volley/impact.png",
+    "sha256": "1909ff39e3c3cc7be501dbe97f6a0561353ba12828a043fc49383ca0ec3669d3",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_halberdion_03_halberd_volley/board_rune.png",
+    "sha256": "afecd94a04f141005eac0747a2ac4eac590395ea64caf3c29282a351bff3899d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

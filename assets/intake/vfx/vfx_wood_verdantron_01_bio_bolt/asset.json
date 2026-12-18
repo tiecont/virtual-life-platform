@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Sproutbot — Pha Lê Mộc Trảo VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "mecha",
+    "delivery": "leaf_dart",
+    "board_style": "bio_circuit",
+    "primary_color": "#22C55E",
+    "secondary_color": "#67E8F9",
+    "backdrop_tint": "#071E12",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 231,
+    "impact_spin": 0.58,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_verdantron_01_bio_bolt/primary.png",
+      "sha256": "b28332a9a50af9c9568d671b8509a9c9fac76648ac4cb20746580cfa4b716bf7",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_verdantron_01_bio_bolt/impact.png",
+      "sha256": "bc08ca9743fe2157c48d47ebe369d6d2396aa0e0318f1832970ff431e7913149",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_verdantron_01_bio_bolt/board_rune.png",
+      "sha256": "d7df2930d181cfeb94227aa008d5d838499688d336921d75c07dc51e1a963133",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-1acce002",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_verdantron_01_bio_bolt/v1.0.0-1acce002/",
+    "last_published_at": "2026-12-17T09:04:42.801Z"
+  }
+}

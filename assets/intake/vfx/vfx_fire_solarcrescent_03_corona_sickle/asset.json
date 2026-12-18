@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Solarcrescent — Nhật Nguyệt Phần Thiên VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "pure_energy",
+    "delivery": "solar_cataclysm",
+    "board_style": "solar_lunar",
+    "primary_color": "#FF8C42",
+    "secondary_color": "#64E9FF",
+    "backdrop_tint": "#241008",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.14,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_fire_solarcrescent_03_corona_sickle/primary.png",
+      "sha256": "b580b08fc1e53fac7b97c4a8a97a2e891e88dc8ec399fcbfb5a5d88810654218",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_solarcrescent_03_corona_sickle/impact.png",
+      "sha256": "71aeb449c327434d426890b4874ffade83dbfefd1c73a0e523ce9099475e5af2",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_solarcrescent_03_corona_sickle/board_rune.png",
+      "sha256": "ee977c925317f91391e91c2bc1a23cb2a3f8a87b8cec14e0e2f9f75bffb827cb",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-db25535b",
+    "last_published_r2_prefix": "bundles/vfx/vfx_fire_solarcrescent_03_corona_sickle/v1.0.0-db25535b/",
+    "last_published_at": "2026-12-17T09:02:55.007Z"
+  }
+}

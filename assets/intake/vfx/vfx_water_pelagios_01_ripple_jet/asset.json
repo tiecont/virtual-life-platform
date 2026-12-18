@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Wavelet — Thanh Ba Hải Lụa VFX",
+  "metadata": {
+    "element": "water",
+    "material": "pure_energy",
+    "delivery": "bubble_jet",
+    "board_style": "wave_crest",
+    "primary_color": "#22D3EE",
+    "secondary_color": "#A5F3FC",
+    "backdrop_tint": "#061B24",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 239,
+    "impact_spin": 0.58,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_pelagios_01_ripple_jet/primary.png",
+      "sha256": "e2e14a48820873c66ad58063e19ce0757585a8a33239432ed396ba835d850faa",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_pelagios_01_ripple_jet/impact.png",
+      "sha256": "a8dbb1a9e2dcde90d483bc70017d7680094e00a3c1b6f836847cce6193b3cb7f",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_pelagios_01_ripple_jet/board_rune.png",
+      "sha256": "966e238d2481fb999002064e496d5b890efea9a7d909fd120d58829947d6274d",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-dd5345de",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_pelagios_01_ripple_jet/v1.0.0-dd5345de/",
+    "last_published_at": "2026-12-17T09:05:04.538Z"
+  }
+}

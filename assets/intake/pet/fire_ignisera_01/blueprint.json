@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "fire_ignisera_01",
+    "name": "Flicker",
+    "element": "fire",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "A",
+      "material": "pure_energy",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "ethereal_dreamy",
+      "has_wings": false,
+      "seed": "Tinh linh nhỏ thân trắng tròn đứng lơ lửng, mũ lửa đỏ trắng ôm hai chóp vàng, tai trắng viền đỏ, mắt tím lớn, áo choàng đỏ ngắn hai bên. Hãy minh họa mới từ đầu một Pet Dạng 1 của game Pokiwar, chất lượng tranh nhân vật ",
+      "rank": "A",
+      "form": 1
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Flicker từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_ignisera_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1289,
+      "atk": 68,
+      "def": 44,
+      "speed": 105,
+      "max_shield": 458,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_ignisera_01/concept_raw.jpg",
+      "sha256": "97b85357eb578d08745d40f989bd0e8dff53b8d4a02e2a9ace2e14b37f16162a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_ignisera_01/core_body_raw.png",
+      "sha256": "6ca1ca10316dc94abd1c0e5da049a200d6144aed756de3e40900e11c596088cb",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_ignisera_01/rig/4a2d38baec9ad7ba8c39b87bfd8c0b905d3756f64dd3ad36597c34e4e2193aa2/pet-rig.json",
+        "sha256": "4a2d38baec9ad7ba8c39b87bfd8c0b905d3756f64dd3ad36597c34e4e2193aa2"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_ignisera_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_ignisera_01/rig/061f99146b7ad3294aec85dbd1d5faee09e9e51c75c9b510612d983c177b8ef4/parts/tail.png",
+          "sha256": "061f99146b7ad3294aec85dbd1d5faee09e9e51c75c9b510612d983c177b8ef4"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_ignisera_01/rig/63eb8706e86b701896519dc23d2203aee777eda6cbefbc485dba16db40c3a009/parts/body.png",
+          "sha256": "63eb8706e86b701896519dc23d2203aee777eda6cbefbc485dba16db40c3a009"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_ignisera_01/rig/23c653b52d7bacffee63c9028fab4bc78283713f7a46e6a4581f6cbbb2ef16fc/parts/head.png",
+          "sha256": "23c653b52d7bacffee63c9028fab4bc78283713f7a46e6a4581f6cbbb2ef16fc"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_ignisera_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_ignisera_01/rig/d479b2cb54157ccf87a7852c4e3b16b22211b930e76755962e686de52470b003/parts/front_fx.png",
+          "sha256": "d479b2cb54157ccf87a7852c4e3b16b22211b930e76755962e686de52470b003"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_fire_ignisera_01_ember_ribbon"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_fire_ignisera_01_ember_ribbon",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFD166",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "ignisera_rage_01",
+      "name": "Bạch Viêm Phi Lụa · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/fire_ignisera_01/card_art_raw.png",
+        "sha256": "c4f50daa4320f4b4d3b9179e4c109c98395ccb04cdf59e1356055cd99404cf1a",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Vung dải lụa lửa đỏ quét hình vòng xoáy trên bàn cờ, gom ngọc Nộ và thiêu đốt đối thủ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_fire_ignisera_01_ember_ribbon",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_ignisera_01_ember_ribbon",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-7fb199fd",
+    "last_published_r2_prefix": "bundles/pet/fire_ignisera_01/v1.0.0-7fb199fd/",
+    "last_published_at": "2026-12-17T09:08:52.768Z"
+  }
+}

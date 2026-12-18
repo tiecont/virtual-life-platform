@@ -18,3 +18,16 @@ unsafe_code = "forbid"
 
 [workspace.lints.clippy]
 all = "warn"
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+
+[profile.test.package.pokiwar-combat-core]
+opt-level = 2
+
+[profile.test.package.pokiwar-balance-sim]
+opt-level = 2

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_celestblade_03_celestial_edge/primary.png",
+    "sha256": "50924a199c67e8bfd36e03314c6b7d32e3e49dd351ea22f11bf0ccd91775cad3",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_celestblade_03_celestial_edge/impact.png",
+    "sha256": "dc3659436ca03b309c261b6b31d39299278faa9176add9bd432ca712c6306a68",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_celestblade_03_celestial_edge/board_rune.png",
+    "sha256": "d44d603d2e2e0c8e034a3606b63702456ee7e2b926f2e74c8d3865f5b2b2ee2e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

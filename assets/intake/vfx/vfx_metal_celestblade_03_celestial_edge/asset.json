@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Celestblade — Thiên Giới Ngân Kiếm VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "judgement_cross",
+    "board_style": "silver_paladin",
+    "primary_color": "#E2EEFF",
+    "secondary_color": "#FFD970",
+    "backdrop_tint": "#121826",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 8,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 329,
+    "impact_spin": 1.02,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_celestblade_03_celestial_edge/primary.png",
+      "sha256": "50924a199c67e8bfd36e03314c6b7d32e3e49dd351ea22f11bf0ccd91775cad3",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_celestblade_03_celestial_edge/impact.png",
+      "sha256": "dc3659436ca03b309c261b6b31d39299278faa9176add9bd432ca712c6306a68",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_celestblade_03_celestial_edge/board_rune.png",
+      "sha256": "d44d603d2e2e0c8e034a3606b63702456ee7e2b926f2e74c8d3865f5b2b2ee2e",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-26a2399f",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_celestblade_03_celestial_edge/v1.0.0-26a2399f/",
+    "last_published_at": "2026-12-17T09:03:23.573Z"
+  }
+}

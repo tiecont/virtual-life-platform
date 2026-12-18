@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readReviewObject, putReviewObject } from '../../asset-releases/infrastructure/r2';
 
-const folders = { pending: 'chua-duyet', approved: 'da-duyet', revise: 'can-sua' };
+const folders = { pending: 'chua-duyet', approved: 'da-duyet', revise: 'can-sua', rejected: 'da-bo' };
 export type ReviewStatus = keyof typeof folders;
 export type ImageKey = { batch: string; pet: string; form: number; sha256: string };
 export function reviewKey(row: ImageKey, status: ReviewStatus, extension: string) {

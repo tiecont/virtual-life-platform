@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Aurumguard — Kim Vệ Bất Bại VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "judgement_cross",
+    "board_style": "royal_spear",
+    "primary_color": "#FBBF24",
+    "secondary_color": "#F8FAFC",
+    "backdrop_tint": "#1E170A",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 8,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 329,
+    "impact_spin": 1.1,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_aurumguard_03_aurum_phalanx/primary.png",
+      "sha256": "3dd1bd2e8042da36fbd5a652688031039c42b87dfbaac37434ae1ca8412546c9",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aurumguard_03_aurum_phalanx/impact.png",
+      "sha256": "6828d2ff37bea9493393c8d9747909fa4a6db2d857731c5dfb24c79aa34ece7c",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aurumguard_03_aurum_phalanx/board_rune.png",
+      "sha256": "4529dcd8899b7911438c1dda641264bbf8209e4cb7f722eac359730ff73efd03",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-0a8735d0",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_aurumguard_03_aurum_phalanx/v1.0.0-0a8735d0/",
+    "last_published_at": "2026-12-17T09:04:15.073Z"
+  }
+}

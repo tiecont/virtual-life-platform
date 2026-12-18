@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "earth_corvobsidian_02",
+    "name": "Ashwing",
+    "element": "earth",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "A",
+      "material": "shadow_cloth",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "mischievous_dark",
+      "has_wings": true,
+      "seed": "Linh thú bóng đêm lơ lửng, đầu có mào xám nhọn, mắt hồng tím, vòng lông cổ trắng, ngọc tròn tím ở ngực, hai cánh lông đen dang hai bên, tay dài có móng và hai chân điểu. Hãy minh họa mới từ đầu một Pet Dạng 2 của game Po",
+      "rank": "A",
+      "form": 2
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Ashwing từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "earth_corvobsidian_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1530,
+      "atk": 76,
+      "def": 52,
+      "speed": 112,
+      "max_shield": 547,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "flyer",
+    "rank": "A",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_corvobsidian_02/concept_raw.jpg",
+      "sha256": "063e8afa7de8ece85904abd94e0a2a45efd3cf560e09ee14b151e5974deb5ba8",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_corvobsidian_02/core_body_raw.png",
+      "sha256": "f4bfd4fc88a921432bbfc2d4f874efe92b8a0b258fc19c7aeca1a55b4d264117",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_corvobsidian_02/rig/17664e31b7091d38b3e11ea004e1b28d54c26ebb5cf343db920cc6cc75db3d09/pet-rig.json",
+        "sha256": "17664e31b7091d38b3e11ea004e1b28d54c26ebb5cf343db920cc6cc75db3d09"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_corvobsidian_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_corvobsidian_02/rig/7485437a15c1a52c806e44a4c045a9d91d1fd1dd3b29f035b0b21c41795abafc/parts/tail.png",
+          "sha256": "7485437a15c1a52c806e44a4c045a9d91d1fd1dd3b29f035b0b21c41795abafc"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_corvobsidian_02/rig/ed39d6f27b47f9bb3695b07e23d14e6df8087524f0af16a8590aa4afe09f4997/parts/body.png",
+          "sha256": "ed39d6f27b47f9bb3695b07e23d14e6df8087524f0af16a8590aa4afe09f4997"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_corvobsidian_02/rig/67d9acf56583f3c2d2bf9dd53cae03a319fbcd773851cfcf87fd99ffa30c4763/parts/head.png",
+          "sha256": "67d9acf56583f3c2d2bf9dd53cae03a319fbcd773851cfcf87fd99ffa30c4763"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_corvobsidian_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_corvobsidian_02/rig/6477cdec734b1b180392eb092571c9c76129de2b6a1687560ec459d0a11a7471/parts/front_fx.png",
+          "sha256": "6477cdec734b1b180392eb092571c9c76129de2b6a1687560ec459d0a11a7471"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/earth_corvobsidian_02/rig/d35d49ba6bb0b68214580d10d4ffd3ab298e0b5d8063bc773d1fbe501b4a7c7b/parts/wing_l.png",
+          "sha256": "d35d49ba6bb0b68214580d10d4ffd3ab298e0b5d8063bc773d1fbe501b4a7c7b"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/earth_corvobsidian_02/rig/b86732714970ee01c0428e2cd23c1a2b510d9479de0d46fc8072052cd1dc3fde/parts/wing_r.png",
+          "sha256": "b86732714970ee01c0428e2cd23c1a2b510d9479de0d46fc8072052cd1dc3fde"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_earth_corvobsidian_02_obsidian_plume"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_earth_corvobsidian_02_obsidian_plume",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#E2E8F0",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "shadow_cloth"
+  },
+  "skill_cards": [
+    {
+      "id": "corvobsidian_rage_02",
+      "name": "Hắc Vũ Quét Trời",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/earth_corvobsidian_02/card_art_raw.png",
+        "sha256": "50fb1569ea673edc47e219836fd2b78ad245feaee49b47c523d9a78d0bde39fb",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Vẫy đôi cánh quạ đen quét viền bàn cờ, chuyển hóa ngọc thành Ngũ Hành và nạp khí tức nhật thực.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_earth_corvobsidian_02_obsidian_plume",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_corvobsidian_02_obsidian_plume",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-da746876",
+    "last_published_r2_prefix": "bundles/pet/earth_corvobsidian_02/v1.0.0-da746876/",
+    "last_published_at": "2026-12-17T09:08:29.509Z"
+  }
+}

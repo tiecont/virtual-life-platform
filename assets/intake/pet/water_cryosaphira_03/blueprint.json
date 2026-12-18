@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "water_cryosaphira_03",
+    "name": "Cryosaphira",
+    "element": "water",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "A",
+      "material": "crystal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Vẽ lại đúng Pet Dạng 3 này, giữ nguyên tư thế và ngoại hình. Giữ nữ hộ vệ băng tóc xanh, giáp trắng kín toàn thân, trượng băng và đuôi lông trắng, lơ lửng. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp ch",
+      "rank": "A",
+      "form": 3
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Cryosaphira từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1757,
+      "atk": 91,
+      "def": 58,
+      "speed": 120,
+      "max_shield": 625,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 3
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_cryosaphira_03/concept_raw.jpg",
+      "sha256": "6f02d46d0c6b5a83ab23aa27e0e2ceef6a921c2550085a13278a5bb4cdbb4828",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_cryosaphira_03/core_body_raw.png",
+      "sha256": "a82ecc87921991024229ec3333c6e9e867141bb0c308eab55297bd773bf15a46",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_cryosaphira_03/rig/2cbdab36e1054a921c94eca6d8a071b659f8932627efa65603ece0e2f103528f/pet-rig.json",
+        "sha256": "2cbdab36e1054a921c94eca6d8a071b659f8932627efa65603ece0e2f103528f"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_cryosaphira_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_cryosaphira_03/rig/8a96a4a4ed2abc46b111854c5b2b486490adf794d16c7014dd149102a2297665/parts/tail.png",
+          "sha256": "8a96a4a4ed2abc46b111854c5b2b486490adf794d16c7014dd149102a2297665"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_cryosaphira_03/rig/73d27348997ae9309e9bef0285c70d34feefbd265f76616814f338aa7fafaa03/parts/body.png",
+          "sha256": "73d27348997ae9309e9bef0285c70d34feefbd265f76616814f338aa7fafaa03"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_cryosaphira_03/rig/996ff24292cb427d50b0cdc4aeae0476d497ae0c0676186a8be10d311185bebd/parts/head.png",
+          "sha256": "996ff24292cb427d50b0cdc4aeae0476d497ae0c0676186a8be10d311185bebd"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_cryosaphira_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_cryosaphira_03/rig/c13b6d955b939a577e92cb16486ef0ca7ef09f4c64e563571c6947e3b972158b/parts/front_fx.png",
+          "sha256": "c13b6d955b939a577e92cb16486ef0ca7ef09f4c64e563571c6947e3b972158b"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_water_cryosaphira_03_saphira_zero"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_cryosaphira_03_saphira_zero",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#E0F7FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "cryosaphira_rage_03",
+      "name": "Tinh Tượng Đóng Băng",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/water_cryosaphira_03/card_art_raw.png",
+        "sha256": "5e1276da65e69416dc041d7f544a41f6de06a85028444c7cb8fb2f0cc2168145",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Giương thương sao vạch trận hình tám tia cực quang trên bàn cờ, chuyển hóa ngọc thành Mana và khóa nhịp đối thủ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_water_cryosaphira_03_saphira_zero",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_cryosaphira_03_saphira_zero",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-6d430e25",
+    "last_published_r2_prefix": "bundles/pet/water_cryosaphira_03/v1.0.0-6d430e25/",
+    "last_published_at": "2026-12-17T09:09:19.311Z"
+  }
+}

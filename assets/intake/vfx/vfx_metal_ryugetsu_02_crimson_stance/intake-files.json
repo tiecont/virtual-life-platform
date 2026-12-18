@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_ryugetsu_02_crimson_stance/primary.png",
+    "sha256": "033aa4d95404ffeeb35004a0792178d4aa9b1b180f8d2e89e972623247d63351",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_ryugetsu_02_crimson_stance/impact.png",
+    "sha256": "3f46b0fd19aaba4ade1d42dcb3b5c121a16959272d495e3fb900aefa1b69e574",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_ryugetsu_02_crimson_stance/board_rune.png",
+    "sha256": "99b10ca838a8541a0a28783e7859045be9aa45fa4a2d4dae9fe39abb654e68b7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

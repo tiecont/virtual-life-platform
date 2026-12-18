@@ -1,0 +1,205 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_novastriker_02",
+    "name": "Starcrest",
+    "element": "metal",
+    "tier": "B",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "B",
+      "material": "armored_metal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Tạo Dạng 2 trung gian đã biết chiến đấu của bé trong mẫu. Thân trắng nhỏ gọn, mũ lửa ngắn trắng xanh dựng lên quanh vương miện chữ V vàng đỏ và sao lam, khom người vào thế thủ, hai tay nắm chặt lệch trước sau, đuôi tua x",
+      "rank": "B",
+      "form": 2
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Starcrest từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_novastriker_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1339,
+      "atk": 70,
+      "def": 44,
+      "speed": 108,
+      "max_shield": 473,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker",
+    "rank": "B",
+    "form": 2
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_novastriker_02/concept_raw.jpg",
+      "sha256": "378fb9336150c5409cf9aae3965e4d3ca964cf2d1d0ac20c253f353e31c52fb8",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_novastriker_02/core_body_raw.png",
+      "sha256": "a8e058bd5db5945fd4ca8dc41010337149b958cb988bc19e48d14071d7f700d9",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_novastriker_02/rig/a9bfb6647ed9720669dea7a45b195aad200825cd5a87303fbb3dfaf1c1215579/pet-rig.json",
+        "sha256": "a9bfb6647ed9720669dea7a45b195aad200825cd5a87303fbb3dfaf1c1215579"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_novastriker_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_novastriker_02/rig/e1897457002aac035ef6da879ba04450dd1e70736c506f8088b0ae96b248ee03/parts/tail.png",
+          "sha256": "e1897457002aac035ef6da879ba04450dd1e70736c506f8088b0ae96b248ee03"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_novastriker_02/rig/3697fede2edaac48e9f7dc6ae2adf857d64edf6c7451fd916eb9ae8d8694830a/parts/body.png",
+          "sha256": "3697fede2edaac48e9f7dc6ae2adf857d64edf6c7451fd916eb9ae8d8694830a"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_novastriker_02/rig/73b8ecf40098a6be272bf539cddeb7032bed6aad5539c3d4ba34a5551268dffc/parts/head.png",
+          "sha256": "73b8ecf40098a6be272bf539cddeb7032bed6aad5539c3d4ba34a5551268dffc"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_novastriker_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_novastriker_02/rig/4b2841d0dc288b86e2c12685072eda0b7a3aee112c6a751e73baf40c1f5a87f6/parts/front_fx.png",
+          "sha256": "4b2841d0dc288b86e2c12685072eda0b7a3aee112c6a751e73baf40c1f5a87f6"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_novastriker_02_nova_palm"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_novastriker_02_nova_palm",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FF5E6C",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "novastriker_rage_02",
+      "name": "Tinh Quang Liên Quyền",
+      "type": "rage_skill",
+      "rarity": "B",
+      "card_art": {
+        "r2_key": "intake/pet/metal_novastriker_02/card_art_raw.png",
+        "sha256": "db8c9ecfe22f2f0a53739deff831d0a3c45df0b9ac6065aebfe5c94116a7fcf7",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Starcrest giáng mưa nắm đấm quang tử xuống bàn cờ, thu gom Khiên phòng thủ kiên cố.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_novastriker_02_nova_palm",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_metal_novastriker_02_nova_palm",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_novastriker_02_nova_palm",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-5797098c",
+    "last_published_r2_prefix": "bundles/pet/metal_novastriker_02/v1.0.0-5797098c/",
+    "last_published_at": "2026-12-17T09:07:26.666Z"
+  }
+}

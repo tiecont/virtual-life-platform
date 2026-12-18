@@ -15,9 +15,9 @@ pub use self::types::{
     ALL_ELEMENTS, CampaignRegion, CampaignStage, CampaignsFile, CaptureOrbConfig,
     CaptureOrbDropEntry, CaptureOrbRewards, CardCatalogEntry, CardsFile, DuplicateShardConversion,
     ElementStoneReward, EvolutionRecipe, LiveCatalogBundle, LoadoutCatalogEntry, LoadoutsFile,
-    OrbRewardKind, PassiveCatalogEntry, PetCatalogEntry, PetLevelEntry, PetTier, PetsFile,
+    OrbRewardKind, PassiveCatalogEntry, PetCatalogEntry, PetLevelEntry, PetRank, PetsFile,
     ProgressionFile, RageSkillCatalogEntry, RigArchetype, SkillsFile, StageKind, StageRewards,
-    element_name, scale_stat_pm,
+    default_progression_type, element_name, scale_stat_pm,
 };
 use self::validation::{
     validate_campaigns, validate_cards, validate_loadouts, validate_pets, validate_progression,
@@ -44,7 +44,7 @@ pub struct ProgressionCatalog {
     regions_by_id: HashMap<String, usize>,
     stages_by_id: HashMap<String, usize>,
     next_evolution_by_id: HashMap<String, String>,
-    pets_by_tier: BTreeMap<PetTier, Vec<usize>>,
+    pets_by_rank_form: BTreeMap<(PetRank, u8), Vec<usize>>,
     orbs_by_tier: BTreeMap<u8, usize>,
 }
 
@@ -118,7 +118,7 @@ impl ProgressionCatalog {
         let expected_cards = pets_file
             .pets
             .iter()
-            .filter(|pet| pet.tier != PetTier::Basic)
+            .filter(|pet| pet.rank.has_ultimate())
             .count();
         let cards_by_id = validate_cards(&cards_file, expected_cards, &mut errors);
         let (passives_by_id, rage_skills_by_id) = validate_skills(&skills_file, &mut errors);
@@ -137,6 +137,7 @@ impl ProgressionCatalog {
         let orbs_by_tier = validate_progression(&progression_file, &mut errors);
         let (regions_by_id, stages_by_id) = validate_campaigns(
             &campaigns_file,
+            &pets_file,
             &pets_by_id,
             progression_file.max_level,
             &mut errors,
@@ -146,7 +147,7 @@ impl ProgressionCatalog {
             return Err(ProgressionError::CatalogInvalid(errors));
         }
 
-        let pets_by_tier = index_pets_by_tier(&pets_file.pets);
+        let pets_by_rank_form = index_pets_by_rank_form(&pets_file.pets);
 
         Ok(Self {
             pets: pets_file.pets,
@@ -165,7 +166,7 @@ impl ProgressionCatalog {
             regions_by_id,
             stages_by_id,
             next_evolution_by_id,
-            pets_by_tier,
+            pets_by_rank_form,
             orbs_by_tier,
         })
     }
@@ -181,7 +182,7 @@ impl ProgressionCatalog {
         let expected_cards = pets_file
             .pets
             .iter()
-            .filter(|pet| pet.tier != PetTier::Basic)
+            .filter(|pet| pet.rank.has_ultimate())
             .count();
         let cards_by_id = validate_cards(&cards_file, expected_cards, &mut errors);
         let (passives_by_id, rage_skills_by_id) = validate_skills(&skills_file, &mut errors);
@@ -201,7 +202,7 @@ impl ProgressionCatalog {
             return Err(ProgressionError::CatalogInvalid(errors));
         }
 
-        let pets_by_tier = index_pets_by_tier(&pets_file.pets);
+        let pets_by_rank_form = index_pets_by_rank_form(&pets_file.pets);
         Ok(Self {
             pets: pets_file.pets,
             cards: cards_file.cards,
@@ -215,11 +216,8 @@ impl ProgressionCatalog {
                 max_level: 30,
                 levels: Vec::new(),
                 evolutions: Vec::new(),
-                duplicate_shard_conversion: DuplicateShardConversion {
-                    basic: 10,
-                    s: 25,
-                    mega: 60,
-                },
+                rank_evolution_cost_pm: PetRank::default_evolution_cost_map(),
+                duplicate_shard_conversion: DuplicateShardConversion::default_11_ranks(),
                 capture_orbs: Vec::new(),
             },
             pets_by_id,
@@ -230,7 +228,7 @@ impl ProgressionCatalog {
             regions_by_id: HashMap::new(),
             stages_by_id: HashMap::new(),
             next_evolution_by_id,
-            pets_by_tier,
+            pets_by_rank_form,
             orbs_by_tier: BTreeMap::new(),
         })
     }
@@ -262,15 +260,20 @@ impl ProgressionCatalog {
     }
 
     #[must_use]
-    pub fn evolution_recipe(
-        &self,
-        from_tier: PetTier,
-        to_tier: PetTier,
-    ) -> Option<&EvolutionRecipe> {
+    pub fn evolution_recipe(&self, from_form: u8, to_form: u8) -> Option<&EvolutionRecipe> {
         self.progression
             .evolutions
             .iter()
-            .find(|recipe| recipe.from_tier == from_tier && recipe.to_tier == to_tier)
+            .find(|recipe| recipe.from_form == from_form && recipe.to_form == to_form)
+    }
+
+    #[must_use]
+    pub fn rank_evolution_cost_pm(&self, rank: PetRank) -> u32 {
+        self.progression
+            .rank_evolution_cost_pm
+            .get(&rank)
+            .copied()
+            .unwrap_or_else(|| rank.default_evolution_cost_pm())
     }
 
     #[must_use]
@@ -279,29 +282,71 @@ impl ProgressionCatalog {
         self.pet(next_id)
     }
 
+    /// Returns all pets in a specific `(rank, form)` cohort sorted by ID.
     #[must_use]
-    pub fn pets_for_tier(&self, tier: PetTier) -> Vec<&PetCatalogEntry> {
-        self.pets_by_tier
-            .get(&tier)
+    pub fn pets_for_rank_form(&self, rank: PetRank, form: u8) -> Vec<&PetCatalogEntry> {
+        self.pets_by_rank_form
+            .get(&(rank, form))
             .into_iter()
             .flatten()
             .map(|&idx| &self.pets[idx])
             .collect()
     }
 
-    /// Returns tier pets in `pets.json` declaration order for deterministic balance-sim pairing.
+    /// Returns all pets of `rank` across all 3 forms sorted by `(form, id)`.
     #[must_use]
-    pub fn pets_in_tier_order(&self, tier: PetTier) -> Vec<&PetCatalogEntry> {
-        self.pets.iter().filter(|pet| pet.tier == tier).collect()
+    pub fn pets_for_rank(&self, rank: PetRank) -> Vec<&PetCatalogEntry> {
+        let mut out = Vec::new();
+        for form in 1..=3u8 {
+            out.extend(self.pets_for_rank_form(rank, form));
+        }
+        out
+    }
+
+    /// Returns `(rank, form)` pets with deterministic downward rank fallback (then upward) if
+    /// the requested rank has 0 active lines in the current catalog.
+    #[must_use]
+    pub fn pets_for_rank_with_fallback(
+        &self,
+        requested_rank: PetRank,
+        form: u8,
+    ) -> Vec<&PetCatalogEntry> {
+        let exact = self.pets_for_rank_form(requested_rank, form);
+        if !exact.is_empty() {
+            return exact;
+        }
+        let idx = requested_rank.rank_index();
+        for down in (0..idx).rev() {
+            let pool = self.pets_for_rank_form(PetRank::ALL[down], form);
+            if !pool.is_empty() {
+                return pool;
+            }
+        }
+        for up in (idx + 1)..PetRank::ALL.len() {
+            let pool = self.pets_for_rank_form(PetRank::ALL[up], form);
+            if !pool.is_empty() {
+                return pool;
+            }
+        }
+        self.pets.iter().filter(|p| p.form == form).collect()
+    }
+
+    /// Returns `(rank, form)` pets in `pets.json` declaration order for deterministic balance-sim pairing.
+    #[must_use]
+    pub fn pets_in_rank_form_order(&self, rank: PetRank, form: u8) -> Vec<&PetCatalogEntry> {
+        self.pets
+            .iter()
+            .filter(|pet| pet.rank == rank && pet.form == form)
+            .collect()
     }
 
     #[must_use]
-    pub fn tier_for_rage_skill(&self, skill_id: &str) -> Option<PetTier> {
+    pub fn rank_form_for_rage_skill(&self, skill_id: &str) -> Option<(PetRank, u8)> {
         let loadout = self
             .loadouts
             .iter()
             .find(|entry| entry.rage_skill_id == skill_id)?;
-        self.pet(&loadout.pet_id).map(|pet| pet.tier)
+        self.pet(&loadout.pet_id).map(|pet| (pet.rank, pet.form))
     }
 
     #[must_use]
@@ -311,37 +356,43 @@ impl ProgressionCatalog {
             .map(|&idx| &self.progression.capture_orbs[idx])
     }
 
-    /// Returns the first `Basic` tier Pet ID in catalog order for new accounts.
+    /// Returns the first Form 1 Pet ID in catalog order for new accounts (preferring Sub-S).
     pub fn default_starter_pet_id(&self) -> Result<&str, ProgressionError> {
         self.pets
             .iter()
-            .find(|pet| pet.tier == PetTier::Basic)
+            .find(|pet| pet.form == 1 && !pet.rank.is_s_plus())
+            .or_else(|| self.pets.iter().find(|pet| pet.form == 1))
             .map(|pet| pet.id.as_str())
             .ok_or_else(|| {
                 ProgressionError::CatalogInvalid(vec![
-                    "catalog has no basic-tier starter pet".to_string(),
+                    "catalog has no form-1 starter pet".to_string(),
                 ])
             })
     }
 
-    /// Returns all `Basic` tier Pet IDs in catalog order.
+    /// Returns all Form 1 Pet IDs in catalog order.
     #[must_use]
     pub fn starter_pet_ids(&self) -> Vec<&str> {
         self.pets
             .iter()
-            .filter(|pet| pet.tier == PetTier::Basic)
+            .filter(|pet| pet.form == 1)
             .map(|pet| pet.id.as_str())
             .collect()
     }
 
-    /// Returns a `Basic` tier rival Pet ID preferring a different line from `exclude_pet_id`.
+    /// Returns a Form 1 rival Pet ID preferring a different line from `exclude_pet_id`.
     pub fn default_rival_pet_id<'a>(
         &'a self,
         exclude_pet_id: &str,
     ) -> Result<&'a str, ProgressionError> {
         self.pets
             .iter()
-            .find(|pet| pet.tier == PetTier::Basic && pet.id != exclude_pet_id)
+            .find(|pet| pet.form == 1 && !pet.rank.is_s_plus() && pet.id != exclude_pet_id)
+            .or_else(|| {
+                self.pets
+                    .iter()
+                    .find(|pet| pet.form == 1 && pet.id != exclude_pet_id)
+            })
             .map(|pet| pet.id.as_str())
             .map_or_else(|| self.default_starter_pet_id(), Ok)
     }
@@ -470,29 +521,22 @@ impl ProgressionCatalog {
                 max_level: self.progression.max_level,
             })?;
 
-        Ok(PetConfig {
-            id: pet.id.clone(),
-            name: pet.name.clone(),
-            element: pet.element,
-            max_hp: scale_stat_pm(pet.max_hp, entry.hp_bonus_pm),
-            atk: scale_stat_pm(pet.atk, entry.atk_bonus_pm),
-            def: scale_stat_pm(pet.def, entry.def_bonus_pm),
-            speed: scale_stat_pm(pet.speed, entry.speed_bonus_pm),
-            max_shield: pet.max_shield,
-            max_mana: pet.max_mana,
-            max_rage: pet.max_rage,
-            max_elemental_charge: pet.max_elemental_charge,
-        })
+        let mut cfg = pet.to_base_pet_config();
+        cfg.max_hp = scale_stat_pm(pet.max_hp, entry.hp_bonus_pm);
+        cfg.atk = scale_stat_pm(pet.atk, entry.atk_bonus_pm);
+        cfg.def = scale_stat_pm(pet.def, entry.def_bonus_pm);
+        cfg.speed = scale_stat_pm(pet.speed, entry.speed_bonus_pm);
+        Ok(cfg)
     }
 }
 
-fn index_pets_by_tier(pets: &[PetCatalogEntry]) -> BTreeMap<PetTier, Vec<usize>> {
-    let mut pets_by_tier: BTreeMap<PetTier, Vec<usize>> = BTreeMap::new();
+fn index_pets_by_rank_form(pets: &[PetCatalogEntry]) -> BTreeMap<(PetRank, u8), Vec<usize>> {
+    let mut map: BTreeMap<(PetRank, u8), Vec<usize>> = BTreeMap::new();
     for (idx, pet) in pets.iter().enumerate() {
-        pets_by_tier.entry(pet.tier).or_default().push(idx);
+        map.entry((pet.rank, pet.form)).or_default().push(idx);
     }
-    for indices in pets_by_tier.values_mut() {
+    for indices in map.values_mut() {
         indices.sort_by(|&a, &b| pets[a].id.cmp(&pets[b].id));
     }
-    pets_by_tier
+    map
 }

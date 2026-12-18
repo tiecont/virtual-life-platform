@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "boss_r2_hyorin",
     "name": "Glacivern",
     "element": "water",
-    "tier": "S",
-    "progression_type": "fixed_legendary",
+    "tier": "A",
+    "progression_type": "evolvable",
     "design_axes": {
       "element": "water",
-      "tier": "S",
+      "tier": "A",
       "material": "crystal",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_agile",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "orbiting_relics",
       "vibe": "regal_mystic",
       "has_wings": false,
-      "seed": "Cáo sao băng trắng xanh bốn chân, tai dài phát sáng cổ ngữ sao, bờm băng tinh thể nhiều lớp, đuôi xòe sao chổi và quỹ đạo sao xanh quanh thân."
+      "seed": "Cáo sao băng trắng xanh bốn chân, tai dài phát sáng cổ ngữ sao, bờm băng tinh thể nhiều lớp, đuôi xòe sao chổi và quỹ đạo sao xanh quanh thân.",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 0.98,
@@ -32,26 +34,18 @@
       "album_hint": "Chạm trán và chinh phục Boss Vùng tại Chiến Dịch Pokiwar."
     },
     "evolution": null,
-    "fixed_upgrade": {
-      "max_stars": 5,
-      "breakthrough_levels": [
-        25,
-        45,
-        65
-      ],
-      "aura_vfx_by_star": {
-        "3": "vfx_boss_glacivern_frost_nova",
-        "5": "vfx_boss_glacivern_frost_nova"
-      }
-    },
+    "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1680,
-      "atk": 78,
-      "def": 49,
-      "speed": 112,
-      "max_shield": 540,
+      "hp": 1743,
+      "atk": 90,
+      "def": 57,
+      "speed": 119,
+      "max_shield": 614,
       "crit_rate": 0.18
-    }
+    },
+    "rank": "A",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -145,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "glacivern_zero_horizon",
-      "name": "Tuyệt Đối Băng Vực",
-      "type": "active_card",
-      "rarity": "S",
+      "id": "boss_hyorin_rage",
+      "name": "Tinh Băng Chuyển Lưu",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/boss_r2_hyorin/cards/glacivern_zero_horizon_art.png",
         "sha256": "3affdcab896cfd18f512287b1949673c3174f3c209cdfb74e1f229a811eb21e7",
@@ -160,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Boss Glacivern: bùng nổ bão băng tinh thể và hồi phục 120‰ Khiên mỗi lượt trong 2 lượt.",
+      "description": "Khai mở trận bát giác sao băng trên bàn cờ, gom ngọc Mana và đóng băng nhịp tiến công của địch.",
       "execution_sequence": [
         {
           "step": 1,

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_raijin_01_volt_spark/primary.png",
+    "sha256": "0adfd017baa1c95e131e73179403c7a5fea9b62ddbdc1d04718dea2fd7ee28f0",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_raijin_01_volt_spark/impact.png",
+    "sha256": "ee4387cae81df281a5b393c1e51552c6ddd3212694c86515c91407d5f0480cb1",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_raijin_01_volt_spark/board_rune.png",
+    "sha256": "0f2c7b875494b517ac660b78c12f891261c440546a50c3f8b3a1edf488aeb1e6",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

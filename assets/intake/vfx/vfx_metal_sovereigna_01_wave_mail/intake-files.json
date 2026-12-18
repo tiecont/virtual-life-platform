@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_sovereigna_01_wave_mail/primary.png",
+    "sha256": "33a2222245f0963043a0ed823bade1ec6a9e37eba95de461ce8ba88b8b9086ad",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_sovereigna_01_wave_mail/impact.png",
+    "sha256": "00c3c006e4ba4c9e40e66afff6bf6b87424c73e7181229c729b1c4d80a116699",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_sovereigna_01_wave_mail/board_rune.png",
+    "sha256": "8eaeb190419033768106e6bc7421a446d1135257b9ff33ff69bc0f16f7f68cf8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

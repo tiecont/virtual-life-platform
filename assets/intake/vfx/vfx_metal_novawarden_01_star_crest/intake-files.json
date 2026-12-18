@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_novawarden_01_star_crest/primary.png",
+    "sha256": "fb66a2c028b9e37fa5b4732180e070dda49bb375daf4657ea930ba827db616ae",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_novawarden_01_star_crest/impact.png",
+    "sha256": "92eb04030c42e893b8327fc3a8540c90982ec6dc5a81521742feac052afdb975",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_novawarden_01_star_crest/board_rune.png",
+    "sha256": "256e4d10f0082b02a1704d9c69262341b1fe24052ce49564dafe152b5254edeb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

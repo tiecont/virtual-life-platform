@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/wood_floracrown_01/concept_raw.png",
+    "sha256": "ccfc61f6700cd1bdc3b4d14a2ee90d35417dfaacdfbf2c7059e1c1573de0f50a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/wood_floracrown_01/core_body_raw.png",
+    "sha256": "cd582e1a9d003d27772a0532e603a040b9e065479bb2b4e9132a8ab6c09a2875",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/wood_floracrown_01/card_art_raw.png",
+    "sha256": "ed0af67e27661bec5e0a3e44cb7266f0fb00c4dea91a978fd565167e931a7f3c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

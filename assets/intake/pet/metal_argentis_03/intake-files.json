@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_argentis_03/concept_raw.jpg",
+    "sha256": "2fc6412050d626527ff287d5b493101636a68aed581ff75dcedd89f7fad6f8f8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_argentis_03/core_body_raw.png",
+    "sha256": "e6b3e46210721d53524ee20da36681601096dd2d9c68a2137dc0df41c04ee873",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_argentis_03/card_art_raw.png",
+    "sha256": "269a6c662a50ebbac45f59bc24daf0f2ffe7259c43de0b89b5a3a28d422ebaf5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

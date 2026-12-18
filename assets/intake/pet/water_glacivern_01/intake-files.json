@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_glacivern_01/concept_raw.jpg",
+    "sha256": "ea06fa287acd3a036f7baea6d406372c5f9f4cc6d1a3ccde154881943fbfa8e9",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_glacivern_01/core_body_raw.png",
+    "sha256": "081b085ce6a65972e7dd6fcd53b099be5d40265d53544d09e57b39ee2e039904",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_glacivern_01/card_art_raw.png",
+    "sha256": "3bc63b18bc08a3e12393c79fc2a153fd7908bf47828e71d4f25f8e9082a494ec",
+    "updated_at": "2026-12-18T05:09:35.048Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,14 +1,14 @@
 {
-  "schema_version": "3.3.0",
+  "schema_version": "3.4.0",
   "pet": {
     "id": "boss_r4_necrodraxx",
     "name": "Necrodraxx",
     "element": "earth",
-    "tier": "mega",
-    "progression_type": "fixed_legendary",
+    "tier": "A",
+    "progression_type": "evolvable",
     "design_axes": {
       "element": "earth",
-      "tier": "mega",
+      "tier": "A",
       "material": "ancient_stone",
       "entity_archetype": "beast_mythic",
       "motion_rig": "grounded_heavy",
@@ -20,7 +20,9 @@
       "silhouette_anchor": "heavy_mantle",
       "vibe": "brutal_heavy",
       "has_wings": false,
-      "seed": "Cự long hắc diện thạch cổ đại với gai đá hổ phách rực cháy và uy thế chấn động tầng địa mạch."
+      "seed": "Cự long hắc diện thạch cổ đại với gai đá hổ phách rực cháy và uy thế chấn động tầng địa mạch.",
+      "rank": "A",
+      "form": 3
     },
     "attack_style": "melee",
     "scale_ratio": 1.08,
@@ -32,26 +34,18 @@
       "album_hint": "Thu thập Necrodraxx tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
     },
     "evolution": null,
-    "fixed_upgrade": {
-      "max_stars": 5,
-      "breakthrough_levels": [
-        20,
-        40,
-        60
-      ],
-      "aura_vfx_by_star": {
-        "3": "vfx_boss_necrodraxx_obsidian_cataclysm",
-        "5": "vfx_boss_necrodraxx_obsidian_cataclysm"
-      }
-    },
+    "fixed_upgrade": null,
     "base_stats": {
-      "hp": 1790,
-      "atk": 87,
-      "def": 52,
-      "speed": 108,
-      "max_shield": 570,
+      "hp": 1788,
+      "atk": 89,
+      "def": 59,
+      "speed": 117,
+      "max_shield": 623,
       "crit_rate": 0.19
-    }
+    },
+    "rank": "A",
+    "form": 3,
+    "rig_archetype": "walker"
   },
   "rendering": {
     "animation_mode": "layered_parts",
@@ -145,10 +139,10 @@
   },
   "skill_cards": [
     {
-      "id": "necrodraxx_obsidian_cataclysm",
-      "name": "Hắc Nham Địa Chấn",
-      "type": "active_card",
-      "rarity": "mega",
+      "id": "boss_necrodraxx_rage",
+      "name": "Thạch Phá Thiên Kinh",
+      "type": "rage_skill",
+      "rarity": "A",
       "card_art": {
         "r2_key": "intake/pet/boss_r4_necrodraxx/cards/necrodraxx_obsidian_cataclysm_art.png",
         "sha256": "2c24601893bbbd8c9b411c67a11d8bb0225cb6248627371fdff5d54f7b0267b4",
@@ -160,7 +154,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 2,
-      "description": "Kỹ năng đặc trưng của Necrodraxx: Hắc Nham Địa Chấn.",
+      "description": "Quật đuôi lưỡi liềm cổ cốt tạo hố vuông địa chấn trên bàn cờ, gom ngọc Nộ và làm rung chuyển mặt đất.",
       "execution_sequence": [
         {
           "step": 1,

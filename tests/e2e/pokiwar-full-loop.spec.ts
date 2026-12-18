@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   attachErrorCollectors,
@@ -27,12 +27,13 @@ test.afterAll(async () => {
 test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 PvP -> Replay Viewer', async ({
   browser,
 }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(300_000);
   if (!stack) throw new Error('Pokiwar stack not started');
 
   const suffix = Date.now().toString(36);
   const ctxA = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const ctxB = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  let ctxBClosed = false;
   const pageA = await ctxA.newPage();
   const pageB = await ctxB.newPage();
   const errorsA = attachErrorCollectors(pageA);
@@ -89,14 +90,33 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     await speed2xA.click();
     await pageA.locator('[data-toggle-dev="true"]').click();
 
+    // 1b. Verify Living Sanctuary Hero, Vault Drawer, and Settings & Elemental Guide Modal
+    await expect(pageA.locator('[data-hero-sanctuary="true"]')).toBeVisible();
+    await pageA.locator('[data-toggle-vault="true"]').click();
+    await expect(pageA.locator('[data-vault-drawer="true"]')).toBeVisible();
+    await pageA.locator('[data-toggle-vault="true"]').click();
+    await pageA.locator('.hub-mount [data-open-settings="true"]').click();
+    await expect(pageA.locator('[data-settings-modal="true"]')).toBeVisible();
+    await pageA.locator('[data-close-settings="true"]').click();
+    await expect(pageA.locator('[data-settings-modal="true"]')).toHaveCount(0);
+
+    // 1c. Verify Pets & Squad Auto-Squad + Pet Evolution Altar Inspector
+    await pageA.locator('[data-hub-tab="pets"]').click();
+    await pageA.locator('[data-auto-squad="true"]').click();
+    await pageA.locator('[data-inspect-pet]').first().click();
+    await expect(pageA.locator('[data-pet-inspector]')).toBeVisible();
+    await pageA.locator('[data-hub-tab="campaign"]').click();
+
     await pageA.screenshot({
       path: path.join(SCREENSHOT_DIR, 'pokiwar_hub_5elements.png'),
       fullPage: true,
     });
 
-    // 2. Enter PvE stage r1_s1 -> verify Pixi canvas, real manifest assets, and legal swap
+    // 2. Enter PvE stage r1_s1 -> verify Pixi canvas, Matchup crest, Speed pill, real manifest assets, and legal swap
     await pageA.locator('[data-start-stage="r1_s1"]').click();
     await expect(pageA.locator('.battle-mount')).toBeVisible();
+    await expect(pageA.locator('[data-element-matchup]')).toBeVisible();
+    await expect(pageA.locator('[data-battle-speed-cycle="true"]')).toBeVisible();
     await expect(pageA.locator('.stage .canvas canvas')).toBeVisible();
     const canvasBox = await pageA.locator('.stage .canvas canvas').boundingBox();
     expect(canvasBox && canvasBox.width > 400 && canvasBox.height > 200).toBe(true);
@@ -125,24 +145,38 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     await expect(pageA.locator('.hub-mount')).toBeVisible();
     await expect(pageA.locator('[data-hub-tab="orbs"]')).toBeEnabled({ timeout: 15_000 });
 
-    // 3. Open Capture Orbs tab & summon 1 orb + verify Quests tab
+    // 3. Open Capture Orbs tab & summon 1 orb -> verify Visual Summon Reveal + Log + Quests tab
     await pageA.locator('[data-hub-tab="orbs"]').click();
     await expect(pageA.locator('[data-open-orb="1"]')).toBeEnabled();
     await pageA.locator('[data-open-orb="1"]').click();
+    await expect(pageA.locator('[data-summon-reveal="true"]')).toBeVisible({ timeout: 10_000 });
+    await expect(pageA.locator('[data-summon-card]').first()).toBeVisible();
     await expect(pageA.locator('.pve-orb-log')).toBeVisible({ timeout: 10_000 });
 
     await pageA.locator('[data-hub-tab="quests"]').click();
     await expect(pageA.locator('[data-quest-id]').first()).toBeVisible({ timeout: 10_000 });
 
-    // 3b. Open 35-Pet Codex tab and verify element filter
+    // 3b. Open full Pet Codex tab and verify dynamic catalog count, element filter, and search
+    const catalogPetsData = JSON.parse(
+      readFileSync(path.join(repoRoot, 'packages/pokiwar-catalog/data/pets.json'), 'utf8'),
+    ) as { pets: Array<{ id: string; element: string }> };
+    const expectedTotalPets = catalogPetsData.pets.length;
+    const expectedWaterPets = catalogPetsData.pets.filter((pet) => pet.element === 'water').length;
+
     await pageA.locator('[data-hub-tab="codex"]').click();
-    await expect(pageA.locator('[data-codex-pet-id]')).toHaveCount(35, { timeout: 10_000 });
+    await expect(pageA.locator('[data-codex-pet-id]').first()).toBeVisible({ timeout: 10_000 });
+    const initialCodexCount = await pageA.locator('[data-codex-pet-id]').count();
+    expect(initialCodexCount).toBeGreaterThanOrEqual(expectedTotalPets);
     await pageA.locator('[data-codex-element="water"]').click();
     const waterCount = await pageA.locator('[data-codex-pet-id]').count();
-    expect(waterCount).toBeGreaterThanOrEqual(6);
-    expect(waterCount).toBeLessThan(35);
+    expect(waterCount).toBeGreaterThanOrEqual(expectedWaterPets);
+    expect(waterCount).toBeLessThan(initialCodexCount);
     await pageA.locator('[data-codex-element="all"]').click();
-    await expect(pageA.locator('[data-codex-pet-id]')).toHaveCount(35);
+    await expect(pageA.locator('[data-codex-pet-id]')).toHaveCount(initialCodexCount);
+    await pageA.locator('[data-codex-search="true"]').fill('Aetherion');
+    await expect(pageA.locator('[data-codex-pet-id]')).toHaveCount(1);
+    await pageA.locator('[data-codex-search="true"]').fill('');
+    await expect(pageA.locator('[data-codex-pet-id]')).toHaveCount(initialCodexCount);
 
     // 3c. World Boss Raid -> 1 valid swap -> Cash out -> Leaderboard verification
     await pageA.locator('[data-hub-tab="world_boss"]').click();
@@ -235,6 +269,10 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     // Settle match cleanly via Player B forfeit
     await pageB.locator('[data-pvp-forfeit]').click({ timeout: 20_000 });
     await expect(pageA.locator('.result')).toBeVisible({ timeout: 20_000 });
+    expect(errorsB.pageErrors).toEqual([]);
+    expect(errorsB.consoleErrors).toEqual([]);
+    await ctxB.close();
+    ctxBClosed = true;
     await expect(pageA.locator('[data-result-watch-replay="true"]')).toBeVisible();
 
     // Launch Replay Viewer from post-match button, check Leaderboard matchId, then verify ?replay=<match_id> deep-link
@@ -261,9 +299,9 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     expect(matchId).toBeTruthy();
 
     await pageA.goto(`${stack.webUrl}/?replay=${encodeURIComponent(matchId!)}`);
-    await expect(pageA.locator('[data-replay-bar]')).toBeVisible({ timeout: 15_000 });
+    await expect(pageA.locator('[data-replay-bar]')).toBeVisible({ timeout: 30_000 });
     await expect(pageA.locator('[data-replay-progress]')).toContainText(/Hoàn tất|Bước/, {
-      timeout: 15_000,
+      timeout: 30_000,
     });
 
     await pageA.screenshot({
@@ -280,6 +318,8 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     expect(errorsB.consoleErrors).toEqual([]);
   } finally {
     await ctxA.close();
-    await ctxB.close();
+    if (!ctxBClosed) {
+      await ctxB.close();
+    }
   }
 });

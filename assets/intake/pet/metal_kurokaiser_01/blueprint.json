@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.4.0",
+  "pet": {
+    "id": "metal_kurokaiser_01",
+    "name": "Kurobot",
+    "element": "metal",
+    "tier": "A",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "A",
+      "material": "mecha",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Thú máy non ngồi tròn, đầu đen có sừng nhỏ, bụng than chì, đuôi dày vòng sang phải, hai phiến bạc nhô ở vai và khớp tròn đỏ. Hãy minh họa mới từ đầu một Pet Dạng 1 của game Pokiwar, chất lượng tranh nhân vật tuyển chọn, ",
+      "rank": "A",
+      "form": 1
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Kurobot từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_kurokaiser_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1328,
+      "atk": 66,
+      "def": 45,
+      "speed": 103,
+      "max_shield": 477,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker",
+    "rank": "A",
+    "form": 1
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_kurokaiser_01/concept_raw.jpg",
+      "sha256": "8ded4746673392530f8d071c41cf517f2b83c94ff162b771102c0c50666d3044",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_kurokaiser_01/core_body_raw.png",
+      "sha256": "207de2b1514c93ea046ce0728bd9ad0183c386ab9e3545510b3b7b6c79123ae8",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_kurokaiser_01/rig/7548fbfcb59f9081ba6a07f53fe9303d16c6e524f2ed67980eceb7d695e3f6e6/pet-rig.json",
+        "sha256": "7548fbfcb59f9081ba6a07f53fe9303d16c6e524f2ed67980eceb7d695e3f6e6"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_kurokaiser_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_kurokaiser_01/rig/72cc24226b8289e58066e3763a10b7ddd7e178cb08ff3842b1ebe8bb9b496924/parts/tail.png",
+          "sha256": "72cc24226b8289e58066e3763a10b7ddd7e178cb08ff3842b1ebe8bb9b496924"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_kurokaiser_01/rig/03f35f55a5453eb18c6aa2523d3a7f6a01f1fd63a70285efe9962f25eeeff863/parts/body.png",
+          "sha256": "03f35f55a5453eb18c6aa2523d3a7f6a01f1fd63a70285efe9962f25eeeff863"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_kurokaiser_01/rig/d928c7b4f33b38c5158fd05c8cacedfb2734ef80226ce7d599c8354e8129667a/parts/head.png",
+          "sha256": "d928c7b4f33b38c5158fd05c8cacedfb2734ef80226ce7d599c8354e8129667a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_kurokaiser_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_kurokaiser_01/rig/b772e4f669c349cefd2419f611060e5de310d56d8092a391f5f676ec62d2c6bb/parts/front_fx.png",
+          "sha256": "b772e4f669c349cefd2419f611060e5de310d56d8092a391f5f676ec62d2c6bb"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_kurokaiser_01_iron_tail"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_kurokaiser_01_iron_tail",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#CBD5E1",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "kurokaiser_rage_01",
+      "name": "Đuôi Thiết Trảm · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "A",
+      "card_art": {
+        "r2_key": "intake/pet/metal_kurokaiser_01/card_art_raw.png",
+        "sha256": "18bfed4d8ba5d7ab8b882a5dfa93e83ead08eee4caaada5eccfcef9c16ff80e0",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ quất đuôi cơ giới phân đốt càn quét hàng ngang ngọc Ngũ Hành, kích nổ áp suất thép lên mục tiêu.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_kurokaiser_01_iron_tail",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_kurokaiser_01_iron_tail",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-0796aaf6",
+    "last_published_r2_prefix": "bundles/pet/metal_kurokaiser_01/v1.0.0-0796aaf6/",
+    "last_published_at": "2026-12-17T09:08:15.524Z"
+  }
+}

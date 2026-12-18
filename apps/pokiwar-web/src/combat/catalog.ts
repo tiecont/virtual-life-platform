@@ -1,26 +1,125 @@
+import {
+  RANK_VISUAL_TIERS,
+  normalizePetRank,
+  type RankVisualTierSpec,
+} from '@aetheria/asset-manifest-core'
+import {
+  ATMOSPHERE_ALLOWANCES,
+  PET_FORMS,
+  PET_RANKS,
+  RANK_PROFILES,
+  S_PLUS_RANKS,
+  SUB_S_RANKS,
+  getRankIndex,
+  isPetForm,
+  isPetRank,
+  isSPlusRank,
+  isSubSRank,
+  type AtmosphereAllowance,
+  type PetForm,
+  type PetRank,
+  type RankProfile,
+  type SPlusPetRank,
+  type SubSPetRank,
+} from '../../../../packages/pokiwar-catalog/src/types'
 import {studio} from '../studio-config'
 const {pets_file:petsFile,cards_file:cardsFile,skills_file:skillsFile,loadouts_file:loadoutsFile,campaigns_file:campaignsFile,progression_file:progressionFile}=studio.catalog
 import type { IconName } from '../ui/icons'
 import type { Element, Gem, Status } from './wire'
 
-export type PetTier = 'basic' | 's' | 'mega'
+export {
+  ATMOSPHERE_ALLOWANCES,
+  PET_FORMS,
+  PET_RANKS,
+  RANK_PROFILES,
+  RANK_VISUAL_TIERS,
+  S_PLUS_RANKS,
+  SUB_S_RANKS,
+  getRankIndex,
+  isPetForm,
+  isPetRank,
+  isSPlusRank,
+  isSubSRank,
+  normalizePetRank,
+  type AtmosphereAllowance,
+  type PetForm,
+  type PetRank,
+  type RankProfile,
+  type RankVisualTierSpec,
+  type SPlusPetRank,
+  type SubSPetRank,
+}
 export type RigArchetype = 'walker' | 'flyer'
+export type CombatRole =
+  | 'vanguard'
+  | 'striker'
+  | 'assassin'
+  | 'arcanist'
+  | 'controller'
+  | 'warden'
+  | 'vampiric'
+  | 'juggernaut'
+
+export type BoardPatternShape =
+  | 'row_sweep'
+  | 'col_pierce'
+  | 'cross_plus'
+  | 'x_slash'
+  | 'slash_main'
+  | 'slash_anti'
+  | 'diamond_burst'
+  | 'square_crater'
+  | 'hollow_ring'
+  | 'v_chevron'
+  | 'caret_fang'
+  | 'corner_sigils'
+  | 'border_vortex'
+  | 'checker_web'
+  | 'spiral_coil'
+  | 'meteor_rain'
+  | 'starburst8'
+  | 'gem_hunt'
+
+export type BoardPatternAnchor =
+  | 'center'
+  | 'richest_gem'
+  | 'richest_attack'
+  | 'top_sky'
+  | 'bottom_earth'
+  | 'caster_flank'
+  | 'enemy_flank'
+
+export type BoardPatternMode =
+  | 'devour'
+  | 'devour_focus'
+  | 'transmute'
+  | 'devour_and_seed'
+  | 'siphon_devour'
+
+export interface BoardImpact {
+  shape: BoardPatternShape
+  anchor: BoardPatternAnchor
+  mode: BoardPatternMode
+  focus_gem: Gem
+  radius: number
+  count: number
+  bonus_per_gem: number
+}
 
 export interface CatalogPet {
   id: string
   name: string
   element: Element
-  tier: PetTier
-  rank?: string
-  form?: number | null
-  progression_type?: 'evolvable' | 'fixed_legendary'
+  rank: PetRank
+  form: PetForm
+  progression_type: 'evolvable'
   studio_key?: string
   evolution_line: string
   evolves_from: string | null
-  fixed_legendary?: boolean
   rig_archetype: RigArchetype
   native_facing?: 'left' | 'right'
   vfx_profile: string
+  combat_role?: CombatRole
   max_hp: number
   atk: number
   def: number
@@ -29,6 +128,21 @@ export interface CatalogPet {
   max_mana: number
   max_rage: number
   max_elemental_charge: number
+  normal_atk_pm?: number
+  elemental_atk_pm?: number
+  skill_power_pm?: number
+  def_efficiency_pm?: number
+  armor_pierce_pm?: number
+  crit_rate_pm?: number
+  crit_dmg_pm?: number
+  crit_resist_pm?: number
+  lifesteal_pm?: number
+  heal_shield_pm?: number
+  thorns_pm?: number
+  mana_efficiency_pm?: number
+  rage_efficiency_pm?: number
+  board_yield_pm?: number
+  no_heal?: boolean
 }
 
 export interface CatalogStatus {
@@ -44,17 +158,79 @@ export type CatalogCardEffect =
   | { type: 'gem_transform'; from_gem: Gem; to_gem: Gem }
   | { type: 'power_strike'; base: number; self_status: CatalogStatus | null; target_status: CatalogStatus | null }
 
+export type UltimateRule =
+  | { kind: 'auto_pattern' }
+  | { kind: 'auto_gem_hunt' }
+  | { kind: 'select_row' }
+  | { kind: 'select_col' }
+  | { kind: 'select_zone' }
+  | {
+      kind: 'inner_qi_stance'
+      favored_gem: Gem
+      alt_gem: Gem
+      stacks_needed: number
+      atk_per_gem_pm: number
+      charge_boost_pm: number
+      finisher_atk_pm: number
+      finisher_pierce_pm: number
+      finisher_status?: CatalogStatus | null
+      duration_turns: number
+    }
+  | {
+      kind: 'runic_gem_bounty'
+      favored_gem: Gem
+      alt_gem: Gem
+      stacks_needed: number
+      atk_per_gem_pm: number
+      shield_per_gem: number
+      follow_up_atk_pm: number
+      finisher_atk_pm: number
+      duration_turns: number
+    }
+  | {
+      kind: 'astral_seal'
+      favored_gem: Gem
+      stacks_needed: number
+      amplify_per_gem_pm: number
+      base_finisher_atk_pm: number
+      finisher_pierce_pm: number
+      finisher_status?: CatalogStatus | null
+      countdown_turns: number
+    }
+
+export type UltimateCinemaStyle =
+  | 'apocalypse_meteor_rain'
+  | 'megiddo_water_lasers'
+  | 'crescendo_multi_laser'
+  | 'gate_of_blades'
+  | 'dimensional_judgment_cut'
+  | 'nine_heavens_thunder_cage'
+  | 'abyssal_leviathan_maelstrom'
+  | 'worldtree_thorn_supernova'
+  | 'eclipse_singularity'
+  | 'tectonic_cataclysm_spires'
+  | 'phantom_clone_blitz'
+  | 'seraphim_prism_pillar'
+
 export interface CatalogCard {
   id: string
   name: string
   element: Element | null
-  owner_pet_id?: string
-  pet_tier: 's' | 'mega'
+  owner_pet_id: string
+  pet_rank: SPlusPetRank
+  pet_form: PetForm
   description: string
   cost: { mana: number; rage: number; elemental_charge: number }
   cooldown: number
   ends_turn: boolean
   effect: CatalogCardEffect
+  board_impact?: BoardImpact | null
+  ultimate_rule?: UltimateRule | null
+  cinema_style?: UltimateCinemaStyle | null
+  atk_scale_pm?: number
+  armor_pierce_pm?: number
+  heal_max_hp_pm?: number
+  bypass_shield?: boolean
 }
 
 export type CatalogPassiveEffect =
@@ -64,6 +240,10 @@ export type CatalogPassiveEffect =
   | { type: 'damage_mitigation'; reduction_pm: number }
   | { type: 'low_hp_fury'; threshold_pm: number; bonus_pm: number }
   | { type: 'on_elemental_hit_status'; status: CatalogStatus }
+  | { type: 'crit_precision'; crit_rate_pm: number; crit_dmg_pm: number }
+  | { type: 'lifesteal_aura'; lifesteal_pm: number; turn_heal_pm: number }
+  | { type: 'thorns_carapace'; thorns_pm: number; turn_shield: number }
+  | { type: 'board_alchemy'; yield_pm: number; turn_mana: number; turn_rage: number }
 
 export interface CatalogPassive {
   id: string
@@ -81,6 +261,11 @@ export interface CatalogRageSkill {
   rage_cost: number
   ends_turn: boolean
   effect: CatalogCardEffect
+  board_impact?: BoardImpact | null
+  atk_scale_pm?: number
+  armor_pierce_pm?: number
+  heal_max_hp_pm?: number
+  bypass_shield?: boolean
 }
 
 export interface CatalogLoadout {
@@ -97,7 +282,8 @@ export interface CatalogRegion {
   id: string
   order: number
   name: string
-  recommended_tier: PetTier
+  recommended_rank: PetRank
+  recommended_form: PetForm
   description: string
 }
 
@@ -133,10 +319,8 @@ export interface CatalogLevelEntry {
 }
 
 export interface CatalogEvolutionRecipe {
-  from_tier?: PetTier
-  to_tier?: PetTier
-  from_form?: number
-  to_form?: number
+  from_form: 1 | 2
+  to_form: 2 | 3
   min_pet_level: number
   element_stones: number
   spirit_essence: number
@@ -155,7 +339,7 @@ export type OrbRewardKind =
 
 export interface CatalogOrbDropEntry {
   reward_kind: OrbRewardKind
-  pet_tier: PetTier | null
+  pet_rank: PetRank | null
   amount: number
   weight_pm: number
   label: string
@@ -174,7 +358,8 @@ export interface CatalogProgression {
   max_level: number
   levels: readonly CatalogLevelEntry[]
   evolutions: readonly CatalogEvolutionRecipe[]
-  duplicate_shard_conversion: Record<PetTier, number>
+  rank_evolution_cost_pm: Record<PetRank, number>
+  duplicate_shard_conversion: Record<PetRank, number>
   capture_orbs: readonly CatalogOrbConfig[]
 }
 
@@ -191,10 +376,45 @@ export const ELEMENT_LABELS: Record<Element, string> = {
   earth: 'Thổ',
 }
 
-export const TIER_LABELS: Record<PetTier, string> = {
-  basic: 'Cơ bản',
-  s: 'Bậc S',
-  mega: 'Mega',
+export const RANK_LABELS: Record<PetRank, string> = Object.fromEntries(
+  PET_RANKS.map((rank) => [rank, RANK_PROFILES[rank].shortLabel]),
+) as Record<PetRank, string>
+
+export const RANK_FULL_LABELS: Record<PetRank, string> = Object.fromEntries(
+  PET_RANKS.map((rank) => [rank, RANK_PROFILES[rank].labelVi]),
+) as Record<PetRank, string>
+
+export function formatRankBadge(rank: PetRank): string {
+  return RANK_VISUAL_TIERS[rank]?.labelVi ?? RANK_PROFILES[rank].shortLabel
+}
+
+export function formatRankShort(rank: PetRank): string {
+  return RANK_PROFILES[rank].shortLabel
+}
+
+export function petHasUltimate(petOrRank: Pick<CatalogPet, 'rank'> | PetRank): boolean {
+  const rank = typeof petOrRank === 'string' ? petOrRank : petOrRank.rank
+  return RANK_PROFILES[rank].hasUltimate
+}
+
+export function getRankProfile(rank: PetRank): RankProfile {
+  return RANK_PROFILES[rank]
+}
+
+export function scaleEvolutionRecipeForRank(
+  recipe: CatalogEvolutionRecipe,
+  rank: PetRank,
+): CatalogEvolutionRecipe {
+  const mulPm = CATALOG_PROGRESSION.rank_evolution_cost_pm?.[rank] ?? RANK_PROFILES[rank].evolutionCostPm
+  const scaleCost = (base: number) => Math.floor((base * mulPm + 500) / 1000)
+  return {
+    ...recipe,
+    element_stones: scaleCost(recipe.element_stones),
+    spirit_essence: scaleCost(recipe.spirit_essence),
+    guardian_soul: scaleCost(recipe.guardian_soul),
+    pet_shards: scaleCost(recipe.pet_shards),
+    beri_cost: scaleCost(recipe.beri_cost),
+  }
 }
 
 export const RIG_LABELS: Record<RigArchetype, string> = {
@@ -202,8 +422,8 @@ export const RIG_LABELS: Record<RigArchetype, string> = {
   flyer: 'Bay',
 }
 
-export function petLabel(pet: CatalogPet) {
-  return pet.form != null && pet.rank ? pet.rank + ' · Dạng ' + pet.form : TIER_LABELS[pet.tier]
+export function petLabel(pet: Pick<CatalogPet, 'rank' | 'form'>): string {
+  return `${formatRankShort(pet.rank)} · Dạng ${pet.form}`
 }
 
 function inferCardIcon(effect?: CatalogCardEffect, element?: Element | null): IconName {
@@ -256,41 +476,54 @@ export function isKnownCatalogCard(cardId: string): boolean {
 export interface EvolutionLineTrio {
   lineId: string
   element: Element
-  basic: CatalogPet
-  s: CatalogPet
-  mega: CatalogPet
+  rank: PetRank
+  form1: CatalogPet
+  form2: CatalogPet
+  form3: CatalogPet
+  forms: readonly [CatalogPet, CatalogPet, CatalogPet]
 }
 
 export function getEvolutionLineTrios(): EvolutionLineTrio[] {
-  const grouped = new Map<string, Partial<Record<PetTier, CatalogPet>>>()
+  const grouped = new Map<string, Partial<Record<PetForm, CatalogPet>>>()
   for (const pet of CATALOG_PETS) {
     const entry = grouped.get(pet.evolution_line) ?? {}
-    entry[pet.tier] = pet
+    entry[pet.form] = pet
     grouped.set(pet.evolution_line, entry)
   }
   const trios: EvolutionLineTrio[] = []
   for (const [lineId, entry] of grouped) {
-    if (entry.basic && entry.s && entry.mega) {
+    if (entry[1] && entry[2] && entry[3]) {
       trios.push({
         lineId,
-        element: entry.basic.element,
-        basic: entry.basic,
-        s: entry.s,
-        mega: entry.mega,
+        element: entry[1].element,
+        rank: entry[1].rank,
+        form1: entry[1],
+        form2: entry[2],
+        form3: entry[3],
+        forms: [entry[1], entry[2], entry[3]],
       })
     }
   }
   return trios
 }
 
+export function getEvolutionChainForPet(petId: string): CatalogPet[] {
+  const pet = CATALOG_PETS_BY_ID.get(petId)
+  if (!pet) return []
+  return CATALOG_PETS.filter((p) => p.evolution_line === pet.evolution_line).sort((a, b) => a.form - b.form)
+}
+
 export function toPetVisualSpec(pet: CatalogPet) {
   return {
     id: pet.id,
     element: pet.element,
-    tier: pet.tier,
+    rank: pet.rank,
+    form: pet.form,
     speed: pet.speed,
     rig_archetype: pet.rig_archetype,
     nativeFacing: pet.native_facing,
+    combatRole: pet.combat_role,
+    vfxProfile: pet.vfx_profile,
   }
 }
 
@@ -411,14 +644,17 @@ export function getCatalogVersion(): number {
 }
 
 export function getDefaultStarterPetId(): string {
-  const starter = CATALOG_PETS.find((pet) => pet.tier === 'basic') ?? CATALOG_PETS[0]
+  const starter =
+    CATALOG_PETS.find((pet) => pet.form === 1 && pet.evolves_from === null && !petHasUltimate(pet)) ??
+    CATALOG_PETS.find((pet) => pet.form === 1 && pet.evolves_from === null) ??
+    CATALOG_PETS[0]
   if (!starter) throw new Error('Catalog không có Pet khởi đầu nào')
   return starter.id
 }
 
 export function getDefaultRivalPetId(excludePetId?: string): string {
   const rival =
-    CATALOG_PETS.find((pet) => pet.tier === 'basic' && pet.id !== excludePetId) ??
+    CATALOG_PETS.find((pet) => pet.form === 1 && pet.evolves_from === null && pet.id !== excludePetId) ??
     CATALOG_PETS.find((pet) => pet.id !== excludePetId) ??
     CATALOG_PETS[0]
   if (!rival) throw new Error('Catalog không có Pet đối thủ nào')
@@ -495,11 +731,16 @@ export function getPetRageSkill(petId: string): CatalogRageSkill {
 export function getPetUltimateCard(petId: string): CatalogCard | null {
   const loadout = getPetLoadout(petId)
   const pet = getPet(petId)
-  if (!loadout.ultimate_card_id) return null
+  if (!petHasUltimate(pet.rank) || !loadout.ultimate_card_id) return null
   const card = CATALOG_CARDS_BY_ID.get(loadout.ultimate_card_id)
   if (!card) throw new Error(`Thiếu thẻ Ultimate trong catalog: ${loadout.ultimate_card_id}`)
-  if ((card.owner_pet_id && card.owner_pet_id !== petId) || card.pet_tier !== pet.tier)
+  if (
+    (card.owner_pet_id && card.owner_pet_id !== petId) ||
+    card.pet_rank !== pet.rank ||
+    card.pet_form !== pet.form
+  ) {
     throw Error('Tuyệt kỹ không thuộc Pet ' + petId)
+  }
   return card
 }
 
@@ -521,6 +762,21 @@ function toRustPetConfig(pet: CatalogPet) {
     max_mana: pet.max_mana,
     max_rage: pet.max_rage,
     max_elemental_charge: pet.max_elemental_charge,
+    ...(pet.normal_atk_pm != null ? { normal_atk_pm: pet.normal_atk_pm } : {}),
+    ...(pet.elemental_atk_pm != null ? { elemental_atk_pm: pet.elemental_atk_pm } : {}),
+    ...(pet.skill_power_pm != null ? { skill_power_pm: pet.skill_power_pm } : {}),
+    ...(pet.def_efficiency_pm != null ? { def_efficiency_pm: pet.def_efficiency_pm } : {}),
+    ...(pet.armor_pierce_pm != null ? { armor_pierce_pm: pet.armor_pierce_pm } : {}),
+    ...(pet.crit_rate_pm != null ? { crit_rate_pm: pet.crit_rate_pm } : {}),
+    ...(pet.crit_dmg_pm != null ? { crit_dmg_pm: pet.crit_dmg_pm } : {}),
+    ...(pet.crit_resist_pm != null ? { crit_resist_pm: pet.crit_resist_pm } : {}),
+    ...(pet.lifesteal_pm != null ? { lifesteal_pm: pet.lifesteal_pm } : {}),
+    ...(pet.heal_shield_pm != null ? { heal_shield_pm: pet.heal_shield_pm } : {}),
+    ...(pet.thorns_pm != null ? { thorns_pm: pet.thorns_pm } : {}),
+    ...(pet.mana_efficiency_pm != null ? { mana_efficiency_pm: pet.mana_efficiency_pm } : {}),
+    ...(pet.rage_efficiency_pm != null ? { rage_efficiency_pm: pet.rage_efficiency_pm } : {}),
+    ...(pet.board_yield_pm != null ? { board_yield_pm: pet.board_yield_pm } : {}),
+    ...(pet.no_heal ? { no_heal: true } : {}),
   }
 }
 
@@ -533,6 +789,29 @@ function toRustLoadoutCard(card: CatalogCard) {
     cooldown: card.cooldown,
     ends_turn: card.ends_turn,
     effect: card.effect,
+    ...(card.board_impact != null ? { board_impact: card.board_impact } : {}),
+    ...(card.ultimate_rule != null ? { ultimate_rule: card.ultimate_rule } : {}),
+    ...(card.cinema_style != null ? { cinema_style: card.cinema_style } : {}),
+    ...(card.atk_scale_pm != null ? { atk_scale_pm: card.atk_scale_pm } : {}),
+    ...(card.armor_pierce_pm != null ? { armor_pierce_pm: card.armor_pierce_pm } : {}),
+    ...(card.heal_max_hp_pm != null ? { heal_max_hp_pm: card.heal_max_hp_pm } : {}),
+    ...(card.bypass_shield != null ? { bypass_shield: card.bypass_shield } : {}),
+  }
+}
+
+function toRustRageSkill(skill: CatalogRageSkill) {
+  return {
+    id: skill.id,
+    name: skill.name,
+    description: skill.description,
+    rage_cost: skill.rage_cost,
+    ends_turn: skill.ends_turn,
+    effect: skill.effect,
+    ...(skill.board_impact != null ? { board_impact: skill.board_impact } : {}),
+    ...(skill.atk_scale_pm != null ? { atk_scale_pm: skill.atk_scale_pm } : {}),
+    ...(skill.armor_pierce_pm != null ? { armor_pierce_pm: skill.armor_pierce_pm } : {}),
+    ...(skill.heal_max_hp_pm != null ? { heal_max_hp_pm: skill.heal_max_hp_pm } : {}),
+    ...(skill.bypass_shield != null ? { bypass_shield: skill.bypass_shield } : {}),
   }
 }
 
@@ -571,7 +850,7 @@ export function buildCatalogMatchConfig(
       : undefined
     if (!pet || !loadout || !passive || !rage || (loadout.ultimate_card_id && !ultimate))
       throw Error('Thiếu cấu hình Pet ' + id)
-    if (ultimate && ultimate.pet_tier !== pet.tier)
+    if (ultimate && (!petHasUltimate(pet.rank) || ultimate.pet_rank !== pet.rank || ultimate.pet_form !== pet.form))
       throw Error('Tuyệt kỹ không thuộc Pet ' + id)
     return { pet, ultimate: ultimate ?? null, rage, passive }
   }
@@ -595,22 +874,8 @@ export function buildCatalogMatchConfig(
     ],
     auto_rage: true,
     side_rage_skills: [
-      {
-        id: playerRage.id,
-        name: playerRage.name,
-        description: playerRage.description,
-        rage_cost: playerRage.rage_cost,
-        ends_turn: playerRage.ends_turn,
-        effect: playerRage.effect,
-      },
-      {
-        id: opponentRage.id,
-        name: opponentRage.name,
-        description: opponentRage.description,
-        rage_cost: opponentRage.rage_cost,
-        ends_turn: opponentRage.ends_turn,
-        effect: opponentRage.effect,
-      },
+      toRustRageSkill(playerRage as CatalogRageSkill),
+      toRustRageSkill(opponentRage as CatalogRageSkill),
     ],
     side_passives: [
       {

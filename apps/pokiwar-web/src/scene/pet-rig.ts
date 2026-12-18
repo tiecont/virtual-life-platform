@@ -1,22 +1,35 @@
 import { Container, Graphics, Sprite, type Texture } from 'pixi.js'
 import { PET_ARENA_TIER_SCALE as TIER_SCALE } from '@aetheria/pet-layer-rig'
 import { LayeredPetArt, type LoadedLayerRig } from './layered-pet-art'
+import { isCompiledPerformance } from './skinned-pet-mesh'
 import {studio} from '../studio-config'
 import type { Timing } from '../combat/timing'
 import { GemResponse } from './gem-response'
 import type { Element, Side } from '../combat/wire'
-import type { PetTier, RigArchetype } from '../combat/catalog'
+import type { CombatRole, PetForm, PetRank, RigArchetype } from '../combat/catalog'
+import { getRankIndex } from '../combat/catalog'
 
 export type RigState = 'idle' | 'attack' | 'cast' | 'hit' | 'faint' | 'victory'
 
 export interface PetVisualSpec {
   id: string
   element: Element
-  tier: PetTier
+  rank: PetRank
+  form: PetForm
+  effectiveRank?: PetRank
   speed?: number
   rig_archetype: RigArchetype
   nativeFacing?: 'left' | 'right'
   motionRig?: string
+  combatRole?: CombatRole
+  vfxProfile?: string
+  delivery?: string
+}
+
+function formToArenaScale(form: PetForm, rank: PetRank): number {
+  const baseKey = form === 3 ? 'mega' : form === 2 ? 's' : 'basic'
+  const rankBoost = 1 + Math.max(0, getRankIndex(rank) - 2) * 0.008
+  return Number((TIER_SCALE[baseKey] * rankBoost).toFixed(4))
 }
 
 export interface PetRigTextures {
@@ -60,6 +73,7 @@ export class PetRig {
   state: RigState = 'idle'
   private readonly dir: 1 | -1
   private layered?: LayeredPetArt
+  private effectsEnabled = true
   readonly absorption = new GemResponse()
   private readonly responsePivot = new Container()
 
@@ -105,6 +119,8 @@ export class PetRig {
     )
     this.hitFlash.blendMode = 'add'
     this.hitFlash.alpha = 0
+    this.aura.visible = false
+    this.backAuraHolder.visible = false
     this.rebuild(spec, textures)
   }
 
@@ -119,7 +135,8 @@ export class PetRig {
     this.root.angle = 0
     this.pivot.position.set(0, 0)
     this.pivot.angle = 0
-    this.pivot.scale.set(this.facingSign * TIER_SCALE[spec.tier], TIER_SCALE[spec.tier])
+    const scale = formToArenaScale(spec.form, spec.rank)
+    this.pivot.scale.set(this.facingSign * scale, scale)
 
     const palette = PALETTES[spec.element]
     this.shadow.clear()
@@ -152,9 +169,13 @@ export class PetRig {
       this.shadow
         .ellipse(0, 44, airborne ? 41 : radius, airborne ? 8 : 11)
         .fill({ color: 0x050914, alpha: airborne ? .3 : pads ? .4 : .62 })
-      if (!textures.layered && !textures.backAura) this.drawTierAura(palette, spec.tier)
       if (textures.layered) {
-        this.layered = new LayeredPetArt(textures.layered.rig, textures.layered.textures, textures.layered.bodySha256)
+        this.layered = new LayeredPetArt(
+          textures.layered.rig,
+          textures.layered.textures,
+          textures.layered.bodySha256,
+          textures.layered.wholeSprite ?? textures.sprite,
+        )
         if (pads || textures.layered.rig.performance?.sole != null) {
           // The projected ankle markers share the atlas coordinate frame.
           // Align the mean sole with the ring once, never chase a foot mid-flight.
@@ -170,16 +191,6 @@ export class PetRig {
         return
       }
 
-      if (textures.backAura) {
-        const auraSprite = new Sprite(textures.backAura)
-        auraSprite.anchor.set(0.5, 0.64)
-        const auraFit = Math.min(246 / Math.max(1, auraSprite.width), 192 / Math.max(1, auraSprite.height))
-        auraSprite.scale.set(auraFit, auraFit)
-        auraSprite.alpha = 0.85
-        auraSprite.blendMode = textures.backAuraBlendMode === 'normal' ? 'normal' : 'add'
-        this.backAuraHolder.addChild(auraSprite)
-      }
-
       const art = new Sprite(textures.sprite)
       art.anchor.set(0.5, 0.64)
       const fitScale = Math.min(220 / Math.max(1, art.width), 168 / Math.max(1, art.height))
@@ -189,42 +200,18 @@ export class PetRig {
     }
 
     if (spec.rig_archetype === 'flyer') {
-      this.buildFlyer(palette, spec.tier, spec.element)
+      this.buildFlyer(palette, spec.form, spec.element)
     } else {
-      this.buildWalker(palette, spec.tier, spec.element)
+      this.buildWalker(palette, spec.form, spec.element)
     }
   }
 
-  private drawTierAura(palette: ElementPalette, tier: PetTier) {
-    if (tier === 'basic') {
-      this.aura.circle(0, 0, 56).stroke({ color: palette.aura, alpha: 0.14, width: 1.5 })
-      return
-    }
-    if (tier === 's') {
-      this.aura
-        .circle(0, -2, 62)
-        .stroke({ color: palette.aura, alpha: 0.28, width: 2 })
-        .circle(0, -2, 48)
-        .stroke({ color: palette.bright, alpha: 0.22, width: 1.2 })
-      return
-    }
-    // Mega: double runic ring + radiant spikes
-    this.aura
-      .circle(0, -4, 68)
-      .stroke({ color: palette.aura, alpha: 0.42, width: 2.5 })
-      .circle(0, -4, 54)
-      .stroke({ color: palette.bright, alpha: 0.3, width: 1.4 })
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4
-      this.aura
-        .moveTo(Math.cos(a) * 58, -4 + Math.sin(a) * 58)
-        .lineTo(Math.cos(a) * 74, -4 + Math.sin(a) * 74)
-        .stroke({ color: palette.bright, alpha: 0.55, width: 2 })
-    }
+  private drawTierAura(_palette: ElementPalette, _form: PetForm) {
+    // Back aura rings behind Pets are intentionally disabled per owner direction.
   }
 
-  private drawElementCrest(g: Graphics, palette: ElementPalette, element: Element, tier: PetTier, ox: number, oy: number) {
-    const size = tier === 'mega' ? 1.28 : tier === 's' ? 1.12 : 1.0
+  private drawElementCrest(g: Graphics, palette: ElementPalette, element: Element, form: PetForm, ox: number, oy: number) {
+    const size = form === 3 ? 1.28 : form === 2 ? 1.12 : 1.0
     switch (element) {
       case 'fire':
         g.moveTo(ox - 10, oy)
@@ -261,15 +248,15 @@ export class PetRig {
           .stroke({ color: palette.bright, width: 1.8 })
         break
     }
-    if (tier === 'mega') {
+    if (form === 3) {
       g.poly([ox + 2, oy - 32 * size, ox + 7, oy - 25 * size, ox + 2, oy - 18 * size, ox - 3, oy - 25 * size])
         .fill(0xffffff)
     }
   }
 
-  private buildWalker(palette: ElementPalette, tier: PetTier, element: Element) {
+  private buildWalker(palette: ElementPalette, form: PetForm, element: Element) {
     this.shadow.ellipse(0, 44, 62, 11).fill({ color: 0x060b16, alpha: 0.52 })
-    this.drawTierAura(palette, tier)
+    this.drawTierAura(palette, form)
 
     // Tail anchored near rear hip (-42, 10)
     this.tail.position.set(-42, 10)
@@ -317,7 +304,7 @@ export class PetRig {
 
     // Head + jaw + eye + element crest
     this.head.position.set(20, -22)
-    this.drawElementCrest(this.head, palette, element, tier, 2, -14)
+    this.drawElementCrest(this.head, palette, element, form, 2, -14)
     this.head
       .moveTo(-24, -4)
       .quadraticCurveTo(-16, -28, 16, -22)
@@ -339,9 +326,9 @@ export class PetRig {
       .fill(0xffffff)
   }
 
-  private buildFlyer(palette: ElementPalette, tier: PetTier, element: Element) {
+  private buildFlyer(palette: ElementPalette, form: PetForm, element: Element) {
     this.shadow.ellipse(0, 56, 44, 9).fill({ color: 0x060b16, alpha: 0.36 })
-    this.drawTierAura(palette, tier)
+    this.drawTierAura(palette, form)
 
     // Back wing
     this.wingBack.position.set(-8, -14)
@@ -379,7 +366,7 @@ export class PetRig {
 
     // Head
     this.head.position.set(24, -18)
-    this.drawElementCrest(this.head, palette, element, tier, 0, -14)
+    this.drawElementCrest(this.head, palette, element, form, 0, -14)
     this.head
       .moveTo(-18, 0)
       .quadraticCurveTo(-10, -24, 16, -20)
@@ -414,8 +401,10 @@ export class PetRig {
   get skeleton() { return this.performance ?? this.layered?.joints }
 
   setEffects(enabled: boolean) {
+    this.effectsEnabled = enabled
     if (this.layered) this.layered.effects = enabled
-    this.aura.visible = this.backAuraHolder.visible = enabled
+    this.aura.visible = false
+    this.backAuraHolder.visible = false
   }
 
   // Flight is authored on the spine inside the Blender rig. Project its
@@ -423,7 +412,7 @@ export class PetRig {
   trackFlightShadow() {
     const motion = this.performance
     if (!motion?.data.wingL) return
-    const centre = motion.joint(this.root, 'body')
+    const centre = motion.joint(this.root, 'body') ?? motion.joint(this.root, 'torso')
     if (!centre) return
     const height = Math.max(0, Math.min(1, (this.shadow.y - 36 - centre.y) / 156))
     this.shadow.x = centre.x
@@ -438,20 +427,26 @@ export class PetRig {
     const rate=this.fixedIdleRate??studio.profiles[this.spec.id]?.idle??1
     this.layered?.update(nowMs,rate)
     nowMs*=rate
-    this.absorption.paint(this.responsePivot, this.performance, this.spec, this.dir, this.aura.visible)
+    this.absorption.paint(this.responsePivot, this.performance, this.spec, this.dir, this.effectsEnabled)
     this.trackFlightShadow()
     if (this.state !== 'idle' || this.skeleton) return
     const phaseOffset = this.side === 'player' ? 0 : 1.35
     const breathWave = Math.sin((nowMs * Math.PI * 2) / Math.max(1, idle.breath_cycle_ms) + phaseOffset)
     const floatWave = Math.sin((nowMs * Math.PI * 2) / Math.max(1, idle.float_cycle_ms) + phaseOffset)
-    const baseScale = TIER_SCALE[this.spec.tier]
+    const baseScale = formToArenaScale(this.spec.form, this.spec.rank)
     const facing = this.facingSign
     const motion = this.resolveMotionRig()
 
     if (this.layered) {
-      this.pivot.scale.set(this.dir * baseScale, baseScale)
-      this.pivot.y = this.spec.rig_archetype === 'flyer' ? floatWave * idle.float_amplitude_px - 10 : -3 * breathWave
-      this.pivot.angle = this.dir * .95 * floatWave
+      this.pivot.scale.set(facing * baseScale, baseScale)
+      if (this.performance && isCompiledPerformance(this.performance.data) && this.spec.rig_archetype !== 'flyer') {
+        // Keep grounded compiled Pets firmly planted on their magic circle; internal selective idle animates chest/arms/tail/eyes.
+        this.pivot.y = 0
+        this.pivot.angle = 0
+      } else {
+        this.pivot.y = this.spec.rig_archetype === 'flyer' ? floatWave * idle.float_amplitude_px - 10 : -3 * breathWave
+        this.pivot.angle = this.dir * .95 * floatWave
+      }
       return
     }
 
@@ -521,21 +516,83 @@ export class PetRig {
     this.state = state
     this.layered?.setPose(state === 'victory' ? 'cast' : state, q)
     // Position and angle come from the same windup / release clock.
-    const baseScale = TIER_SCALE[this.spec.tier]
+    const baseScale = formToArenaScale(this.spec.form, this.spec.rank)
     const facing = this.facingSign
     const motion = this.resolveMotionRig()
     const flyer = motion === 'floating_hover'
 
-    // The articulated layers already animate independently. Keep the body rigid
-    // and drive the weight transfer from its pivot, mirrored for the far side.
-    if (this.performance || (this.skeleton && state !== 'faint')) {
+    // Hand-authored multi-piece Blender rigs bake large body pitch inside Blender; keep their pivot rigid.
+    if ((this.performance && !isCompiledPerformance(this.performance.data)) || (!this.performance && this.skeleton && state !== 'faint')) {
       this.pivot.angle = this.pivot.y = 0
-      this.pivot.scale.set(this.dir * baseScale, baseScale)
+      this.pivot.scale.set(facing * baseScale, baseScale)
       return
+    }
+    // Compiled single-sprite anatomical performances combine fold-free internal limb articulation
+    // with crisp whole-body athletic crouch, lunge pitch, cast recoil, and hit-flinch squash/stretch on pivot.
+    if (this.performance && isCompiledPerformance(this.performance.data)) {
+      const clamp01 = (v: number) => Math.max(0, Math.min(1, v))
+      const smooth01 = (v: number) => {
+        const x = clamp01(v)
+        return x * x * (3 - 2 * x)
+      }
+      const cq = clamp01(q)
+      switch (state) {
+        case 'idle':
+          this.pivot.position.set(0, 0)
+          this.pivot.angle = 0
+          this.pivot.scale.set(facing * baseScale, baseScale)
+          return
+        case 'attack': {
+          const load = smooth01(cq / 0.28)
+          const swing = smooth01((cq - 0.28) / 0.52)
+          const settle = smooth01((cq - 0.82) / 0.18)
+          const leanDeg = (-8.5 * load * (1 - swing) + 15.5 * swing) * (1 - 0.55 * settle)
+          const crouchY = (flyer ? -6 : 7.5) * load * (1 - swing) - (flyer ? 10 : 5) * Math.sin(swing * Math.PI)
+          const stretchX = 1 - 0.045 * load * (1 - swing) + 0.075 * Math.sin(swing * Math.PI)
+          const stretchY = 1 + 0.04 * load * (1 - swing) - 0.055 * Math.sin(swing * Math.PI)
+          this.pivot.angle = this.dir * leanDeg
+          this.pivot.y = crouchY
+          this.pivot.scale.set(facing * baseScale * stretchX, baseScale * stretchY)
+          return
+        }
+        case 'cast': {
+          const charge = smooth01(cq / 0.38)
+          const fire = smooth01((cq - 0.38) / 0.34)
+          const relax = smooth01((cq - 0.74) / 0.26)
+          const leanDeg = (-7.5 * charge * (1 - fire) + 10.5 * fire - 3.5 * relax) * (1 - 0.4 * relax)
+          const liftY = flyer ? -14 * Math.sin(cq * Math.PI) : 3.5 * charge * (1 - fire)
+          const stretchX = 1 - 0.03 * charge * (1 - fire) + 0.05 * fire * (1 - relax)
+          const stretchY = 1 + 0.04 * charge * (1 - fire) - 0.03 * fire * (1 - relax)
+          this.pivot.angle = this.dir * leanDeg
+          this.pivot.y = liftY
+          this.pivot.scale.set(facing * baseScale * stretchX, baseScale * stretchY)
+          return
+        }
+        case 'hit': {
+          const jolt = Math.sin(Math.PI * Math.pow(cq, 0.62)) * (1 - cq * 0.55)
+          this.pivot.angle = -this.dir * 13.5 * jolt
+          this.pivot.y = flyer ? -9 * jolt : 3.5 * jolt
+          this.pivot.scale.set(facing * baseScale * (1 - 0.06 * jolt), baseScale * (1 + 0.05 * jolt))
+          return
+        }
+        case 'victory': {
+          const jump = Math.abs(Math.sin(cq * Math.PI * 2))
+          this.pivot.y = -(flyer ? 16 : 11) * jump
+          this.pivot.angle = this.dir * Math.sin(cq * Math.PI * 2) * 4.5
+          this.pivot.scale.set(facing * baseScale * (1 + 0.04 * jump), baseScale * (1 + 0.05 * jump))
+          return
+        }
+        case 'faint':
+          this.pivot.angle = -this.dir * 25 * cq
+          this.pivot.y = 22 * cq
+          this.pivot.scale.set(facing * baseScale, baseScale * (1 - 0.12 * cq))
+          this.root.alpha = 1 - 0.75 * cq
+          return
+      }
     }
     if (this.layered && state !== 'idle') {
       const arc = Math.sin(q * Math.PI)
-      this.pivot.scale.set(this.dir * baseScale, baseScale)
+      this.pivot.scale.set(facing * baseScale, baseScale)
       switch (state) {
         case 'attack':
         case 'cast': {
