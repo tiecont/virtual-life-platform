@@ -892,9 +892,14 @@ export default function Studio({
                       `Chế độ thử cảm giác Bậc ${formatRank(effectivePreviewRank)} (không sửa dữ liệu catalog Pet Sub-S).`}
                   </p>
                 )}
-                {(kind === 'card_cast' || kind === 'rage_skill') && (
-                  <PetCombatSpecCard pet={pet} card={card} rage={rage} bespoke={bespokeBadges?.[pet.id]} compact />
-                )}
+                <PetCombatSpecCard
+                  pet={pet}
+                  card={card}
+                  rage={rage}
+                  bespoke={bespokeBadges?.[pet.id]}
+                  activeKind={kind}
+                  compact
+                />
                 <Field title="Nhịp chờ" min={0.2} value={profile.idle} change={(idle) => update({ idle })} />
                 {Object.entries(stages)
                   .slice(0, 5)
@@ -986,7 +991,13 @@ export default function Studio({
             {tab === 1 && <Timing doc={model} patch={patch} />}
             {tab === 2 && (
               <>
-                <PetCombatSpecCard pet={pet} card={card} rage={rage} bespoke={bespokeBadges?.[pet.id]} />
+                <PetCombatSpecCard
+                  pet={pet}
+                  card={card}
+                  rage={rage}
+                  bespoke={bespokeBadges?.[pet.id]}
+                  activeKind={kind}
+                />
                 <Catalog doc={model} pet={pet} patch={patch} />
                 {file}
               </>

@@ -27,7 +27,7 @@ fn live_catalog_loads_cleanly_and_scales_stats() {
             .iter()
             .all(|p| p.progression_type == "evolvable")
     );
-    assert_eq!(catalog.cards.len(), 3);
+    assert_eq!(catalog.cards.len(), 33);
     assert_eq!(catalog.regions.len(), 5);
     assert_eq!(catalog.stages.len(), 30);
     assert_eq!(catalog.progression.levels.len(), 30);
@@ -559,7 +559,15 @@ fn card_ultimate_gate_crafting_upgrading_equipping_and_squad_management_work() {
     let mut profile = PlayerProfile::new_account_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
     assert_eq!(profile.beri, 500);
     assert_eq!(profile.capture_orbs.tier1, 2);
-    assert!(profile.owned_cards.contains_key("tide_ripple_guard"));
+    assert!(profile.owned_cards.contains_key("blazing_monk_ult_01"));
+    profile.owned_cards.insert(
+        "tide_ripple_guard".to_string(),
+        crate::OwnedCard {
+            card_id: "tide_ripple_guard".to_string(),
+            level: 1,
+            copies: 1,
+        },
+    );
     assert_eq!(
         profile.squads.pvp_1v1,
         vec!["fire_hac_viem_dao_01".to_string()]

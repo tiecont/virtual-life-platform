@@ -1010,8 +1010,8 @@ export interface BespokeGameplaySpec {
   passiveDescVi: string;
   rageNameVi: string;
   rageDescVi: string;
-  rageBoardShape: BoardPatternShape;
-  rageFocusGem: GemKind;
+  rageBoardShape?: BoardPatternShape | null;
+  rageFocusGem?: GemKind | null;
   ultimateCard: BespokeGameplayUltimateCard | null;
 }
 

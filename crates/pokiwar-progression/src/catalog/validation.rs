@@ -236,11 +236,17 @@ pub(super) fn validate_skills(
             errors.push(format!("rage_skills[{idx}].rage_cost must be >= 1"));
         }
         validate_card_effect(&format!("rage_skills[{idx}].effect"), skill.effect, errors);
-        if let Some(impact) = skill.board_impact
-            && (impact.radius == 0 || impact.radius > 4 || impact.count == 0 || impact.count > 24)
-        {
+        if matches!(
+            skill.effect,
+            LoadoutCardEffect::GemTransform { .. } | LoadoutCardEffect::BoardSurge { .. }
+        ) {
             errors.push(format!(
-                "rage_skills[{idx}].board_impact has invalid radius/count"
+                "rage_skills[{idx}].effect must be a pure combat strike/buff (0 board mutation)"
+            ));
+        }
+        if skill.board_impact.is_some() {
+            errors.push(format!(
+                "rage_skills[{idx}].board_impact must be None (board manipulation is reserved for S+ Ultimate cards)"
             ));
         }
     }

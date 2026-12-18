@@ -12,9 +12,18 @@ export const MAX_SATELLITE_BONES = 3
 const MAX_DIFF_RAD = 0.26
 const MAX_DIFF_PX = 12
 const MAX_DIFF_SCALE = 0.14
+const MAX_CHAIN_LOCAL_RAD = 0.09
+const MAX_CHAIN_LOCAL_PX = 5.0
+const MAX_CHAIN_LOCAL_SCALE = 0.05
+const MAX_CHAIN_TOTAL_RAD = 0.25
+const MAX_CHAIN_TOTAL_PX = 11.2
+const MAX_CHAIN_TOTAL_SCALE = 0.10
 const MAX_SAT_DIFF_RAD = 0.12
 const MAX_SAT_DIFF_PX = 5.5
 const MAX_SAT_DIFF_SCALE = 0.06
+const MAX_ISOLATED_SAT_RAD = 0.32
+const MAX_ISOLATED_SAT_PX = 14.5
+const MAX_ISOLATED_SAT_SCALE = 0.1
 const MAX_BONES_PER_VERTEX = 4
 
 export const SATELLITE_BONE_ROLES = ['sat0', 'sat1', 'sat2'] as const
@@ -24,6 +33,7 @@ export type LayeredBoneRole = RigRole | 'ground' | SatelliteBoneRole
 export interface PerformanceBespokeMeta {
   readonly detachedParts: readonly DetachedPartSpec[]
   readonly chestCore: [number, number]
+  readonly parentIndices?: readonly number[]
 }
 
 const COMPILED_PERFORMANCES = new WeakSet<Performance>()
@@ -300,28 +310,24 @@ function softLimit(value: number, limit: number): number {
   return limit * Math.tanh(value / limit)
 }
 
-function clampDifferentialAffine(
+function clampDifferentialWithLimits(
   delta: Affine2D,
   refDelta: Affine2D,
   refInv: Affine2D,
   pivotX: number,
   pivotY: number,
-  isSatellite = false,
+  maxRad: number,
+  maxPx: number,
+  maxScale: number,
 ): Affine2D {
-  // Express bone delta in the reference torso/body frame so whole-character
-  // root motion stays 100% unclamped while internal shear stays bounded.
   const local = multiplyAffine(refInv, delta)
   const scaleX = Math.hypot(local.a, local.b) || 1
   const scaleY = Math.hypot(local.c, local.d) || 1
-  const maxScale = isSatellite ? MAX_SAT_DIFF_SCALE : MAX_DIFF_SCALE
-  const maxRad = isSatellite ? MAX_SAT_DIFF_RAD : MAX_DIFF_RAD
-  const maxPx = isSatellite ? MAX_SAT_DIFF_PX : MAX_DIFF_PX
   const safeScaleX = 1 + softLimit(scaleX - 1, maxScale)
   const safeScaleY = 1 + softLimit(scaleY - 1, maxScale)
   const rawAngle = Math.atan2(local.b, local.a)
   const safeAngle = softLimit(rawAngle, maxRad)
 
-  // Translation of the bone's rest pivot under the local differential matrix.
   const movedX = local.a * pivotX + local.c * pivotY + local.tx
   const movedY = local.b * pivotX + local.d * pivotY + local.ty
   const safeDx = softLimit(movedX - pivotX, maxPx)
@@ -342,6 +348,35 @@ function clampDifferentialAffine(
     ty: pivotY + safeDy - (b * pivotX + d * pivotY),
   }
   return multiplyAffine(refDelta, safeLocal)
+}
+
+function clampDifferentialAffine(
+  delta: Affine2D,
+  refDelta: Affine2D,
+  refInv: Affine2D,
+  pivotX: number,
+  pivotY: number,
+  isSatellite = false,
+  isIsolatedSatellite = false,
+): Affine2D {
+  // Express bone delta in the reference frame so whole-character root motion stays
+  // 100% unclamped while internal joint shear stays strictly fold-free.
+  const maxScale = isSatellite
+    ? isIsolatedSatellite
+      ? MAX_ISOLATED_SAT_SCALE
+      : MAX_SAT_DIFF_SCALE
+    : MAX_DIFF_SCALE
+  const maxRad = isSatellite
+    ? isIsolatedSatellite
+      ? MAX_ISOLATED_SAT_RAD
+      : MAX_SAT_DIFF_RAD
+    : MAX_DIFF_RAD
+  const maxPx = isSatellite
+    ? isIsolatedSatellite
+      ? MAX_ISOLATED_SAT_PX
+      : MAX_SAT_DIFF_PX
+    : MAX_DIFF_PX
+  return clampDifferentialWithLimits(delta, refDelta, refInv, pivotX, pivotY, maxRad, maxPx, maxScale)
 }
 
 function createBaseGridGeometry(size = SKIN_CANVAS_SIZE, grid = SKIN_GRID) {
@@ -589,6 +624,8 @@ export class SkinnedPetMesh {
   readonly boneWeights: Float32Array
   private readonly workMatrices: Affine2D[]
   private readonly satelliteBoneIndices?: ReadonlySet<number>
+  private readonly isolatedSatelliteIndices?: ReadonlySet<number>
+  private readonly parentBoneIndices?: readonly number[]
 
   constructor(
     wholeSprite: Texture,
@@ -597,6 +634,8 @@ export class SkinnedPetMesh {
     boneIndices: Uint8Array,
     boneWeights: Float32Array,
     satelliteBoneIndices?: ReadonlySet<number>,
+    parentBoneIndices?: readonly number[],
+    isolatedSatelliteIndices?: ReadonlySet<number>,
   ) {
     const geom = createBaseGridGeometry()
     this.restVertices = geom.restVertices
@@ -605,6 +644,8 @@ export class SkinnedPetMesh {
     this.boneIndices = boneIndices
     this.boneWeights = boneWeights
     this.satelliteBoneIndices = satelliteBoneIndices
+    this.parentBoneIndices = parentBoneIndices
+    this.isolatedSatelliteIndices = isolatedSatelliteIndices
     this.workMatrices = Array.from({ length: boneCount }, () => ({ ...IDENTITY_AFFINE }))
 
     this.mesh = new MeshSimple({
@@ -646,7 +687,44 @@ export class SkinnedPetMesh {
       } else {
         const [px, py] = pivots[i] ?? [256, 256]
         const isSat = Boolean(this.satelliteBoneIndices?.has(i))
-        this.workMatrices[i] = clampDifferentialAffine(raw, refDelta, refInv, px, py, isSat)
+        const parentIdx = this.parentBoneIndices?.[i] ?? -1
+        if (!isSat && parentIdx >= 0 && parentIdx !== refBoneIndex && parentIdx < i) {
+          // Chained child limb (e.g. tail -> tailTip, wing -> wingTip): clamp locally against
+          // its already-clamped parent joint, then enforce an outer envelope relative to torso.
+          const pMat = this.workMatrices[parentIdx]
+          const pInv = invertAffine(pMat.a, pMat.b, pMat.c, pMat.d, pMat.tx, pMat.ty)
+          const childSafe = clampDifferentialWithLimits(
+            raw,
+            pMat,
+            pInv,
+            px,
+            py,
+            MAX_CHAIN_LOCAL_RAD,
+            MAX_CHAIN_LOCAL_PX,
+            MAX_CHAIN_LOCAL_SCALE,
+          )
+          this.workMatrices[i] = clampDifferentialWithLimits(
+            childSafe,
+            refDelta,
+            refInv,
+            px,
+            py,
+            MAX_CHAIN_TOTAL_RAD,
+            MAX_CHAIN_TOTAL_PX,
+            MAX_CHAIN_TOTAL_SCALE,
+          )
+        } else {
+          const isIsoSat = Boolean(this.isolatedSatelliteIndices?.has(i))
+          this.workMatrices[i] = clampDifferentialAffine(
+            raw,
+            refDelta,
+            refInv,
+            px,
+            py,
+            isSat,
+            isIsoSat,
+          )
+        }
       }
     }
 
@@ -1009,7 +1087,37 @@ export function createPerformanceSkinController(
       ? detectDetachedSatelliteMasks(wholeSprite, detachedParts, chestCore, options?.alpha64)
       : null
 
+  const pieceMaskRole = (pieceName: string, fallbackRole: RigRole): RigRole | null => {
+    if (pieceName === 'head') return 'head'
+    if (pieceName === 'tail' || pieceName === 'tailTip') return 'tail'
+    if (pieceName === 'wing' || pieceName === 'wingL' || pieceName === 'wingTip' || pieceName === 'farWing')
+      return 'wing_l'
+    if (pieceName === 'wingR') return 'wing_r'
+    if (pieceName === 'weaponArm') return 'front_fx'
+    if (pieceName === 'torso' || pieceName === 'body') return 'body'
+    return fallbackRole === 'body' ? null : fallbackRole
+  }
+
   const roleAlphas = new Map<RigRole, Float32Array | null>()
+  const isolatedPartAlphas = new Map<RigRole, Float32Array | null>()
+  let hasAnyIsolatedMask = false
+  const sampleCandidateRoles: RigRole[] = ['body', 'head', 'tail', 'wing_l', 'wing_r', 'front_fx']
+  for (const role of sampleCandidateRoles) {
+    const tex = textures.get(role)
+    const alpha = sampleTextureAlphaGrid(tex)
+    roleAlphas.set(role, alpha)
+    if (alpha && tex && tex !== wholeSprite) {
+      let opaqueCount = 0
+      for (let v = 0; v < alpha.length; v++) {
+        if (alpha[v] > 0.14) opaqueCount++
+      }
+      const validIsolated = opaqueCount >= 3 && opaqueCount <= SKIN_VERTEX_COUNT * 0.82
+      isolatedPartAlphas.set(role, validIsolated ? alpha : null)
+      if (validIsolated && role !== 'body') hasAnyIsolatedMask = true
+    } else {
+      isolatedPartAlphas.set(role, null)
+    }
+  }
   for (const piece of pieces) {
     if (!roleAlphas.has(piece.role)) {
       roleAlphas.set(piece.role, sampleTextureAlphaGrid(textures.get(piece.role)))
@@ -1026,6 +1134,11 @@ export function createPerformanceSkinController(
 
     const fullQuad = isFullCanvasQuad(piece.uv)
     const alphaGrid = fullQuad ? roleAlphas.get(piece.role) ?? null : null
+    const maskRole = pieceMaskRole(piece.name, piece.role)
+    const isolatedMask =
+      i !== refBoneIndex && maskRole && maskRole !== 'body'
+        ? isolatedPartAlphas.get(maskRole) ?? null
+        : null
     const [px, py] = pivots[i]
 
     for (let row = 0; row < SKIN_STRIDE; row++) {
@@ -1036,8 +1149,6 @@ export function createPerformanceSkinController(
 
         if (fullQuad) {
           if (alphaGrid) {
-            // Full-canvas head/tail layers get weight 1.0 where opaque; tight UV polygons
-            // get 2.6x priority so accidental spill in tail.png (e.g. spear shaft) binds to blade.
             channels[i][idx] = alphaGrid[idx]
           } else {
             const radius = piece.role === 'head' ? 115 : 130
@@ -1046,27 +1157,56 @@ export function createPerformanceSkinController(
           }
         } else {
           const { inside, distance } = distanceToPolygon(x, y, piece.uv)
-          const raw = inside ? 2.6 : 2.6 * Math.exp(-((distance / 28) ** 2))
-          channels[i][idx] = raw
+          const boxWeight = inside ? 2.6 : 2.6 * Math.exp(-((distance / 28) ** 2))
+          if (isolatedMask) {
+            // For chained sub-segments (tailTip, wingTip), intersect the segmented part alpha
+            // with the segment's local UV box so base and tip cleanly partition the same part!
+            const isChainSub = piece.name === 'tailTip' || piece.name === 'wingTip'
+            if (isChainSub) {
+              const segFocus = boxWeight / 2.6
+              channels[i][idx] = isolatedMask[idx] * 3.4 * segFocus + boxWeight * 0.22
+            } else {
+              channels[i][idx] = isolatedMask[idx] * 3.2 + boxWeight * 0.25
+            }
+          } else {
+            channels[i][idx] = boxWeight
+          }
         }
       }
     }
   }
 
-  // Ensure every grid vertex has a non-zero fallback on torso/body.
+  // When real segmented part masks (parts/*.png) are active, carve mild torso dominance so
+  // wings, tail, head, and weaponArm articulate crisply; keep untouched box-fallback weights
+  // at 5 smooth passes so worst-case colliding anchor boxes stay strictly fold-free.
   const refChannel = channels[refBoneIndex]
   for (let v = 0; v < SKIN_VERTEX_COUNT; v++) {
+    if (hasAnyIsolatedMask) {
+      let maxLimb = 0
+      for (let i = 0; i < pieces.length; i++) {
+        if (i === refBoneIndex || satelliteBoneIndices.has(i)) continue
+        const w = channels[i][v]
+        if (w > maxLimb) maxLimb = w
+      }
+      if (maxLimb > 0.55) {
+        const carve = Math.min(1, maxLimb / 3.0)
+        refChannel[v] *= Math.max(0.32, 1 - 0.52 * carve)
+      }
+    }
     refChannel[v] += 0.05
   }
 
+  const smoothPasses = hasAnyIsolatedMask ? 4 : 5
   const smoothed = channels.map((ch, i) =>
-    satMasks && satelliteBoneIndices.has(i) ? ch : smoothChannel(ch, SKIN_STRIDE, 5),
+    satMasks && satelliteBoneIndices.has(i) ? ch : smoothChannel(ch, SKIN_STRIDE, smoothPasses),
   )
 
+  const isolatedSatelliteIndices = new Set<number>()
   if (satMasks) {
     for (let s = 0; s < satPieceOrder.length && s < satMasks.satMasks.length; s++) {
       if (satMasks.islandPixelCounts[s] === 0) continue
       const boneIdx = satPieceOrder[s]
+      isolatedSatelliteIndices.add(boneIdx)
       const mask = smoothSatelliteMaskHarmonic(satMasks.satMasks[s], satMasks.mainBodyMask, SKIN_STRIDE, 4)
       for (let v = 0; v < SKIN_VERTEX_COUNT; v++) {
         const m = mask[v]
@@ -1095,6 +1235,8 @@ export function createPerformanceSkinController(
     boneIndices,
     boneWeights,
     satelliteBoneIndices.size > 0 ? satelliteBoneIndices : undefined,
+    bespokeMeta?.parentIndices,
+    isolatedSatelliteIndices.size > 0 ? isolatedSatelliteIndices : undefined,
   )
 
   const deltas: Affine2D[] = pieces.map(() => ({ ...IDENTITY_AFFINE }))

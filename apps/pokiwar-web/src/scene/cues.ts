@@ -106,9 +106,10 @@ export class Cues {
         const spec = cardSpec ?? rageSpec
         const effect = spec?.effect
         const surge = effect?.type === 'board_surge'
-        const hasCustomBoardOrRule = Boolean(spec?.board_impact || cardSpec?.ultimate_rule)
+        const hasCustomBoardOrRule = Boolean(card && (cardSpec?.board_impact || cardSpec?.ultimate_rule))
         if (card) this.activeCinemaStyle = cardSpec?.cinema_style ?? undefined
-        this.arena.showBoard(hasCustomBoardOrRule || surge || effect?.type === 'gem_transform')
+        // Rage skills are pure empowered combat attacks (0 board mutation) -> keep board hidden for dramatic combat!
+        this.arena.showBoard(card && (hasCustomBoardOrRule || surge || effect?.type === 'gem_transform'))
         const petId = this.arena.rigs[event.actor].spec.id
         const profile = attackCadence(this.arena.rigs[event.actor].spec, card ? 'card_cast' : 'rage_skill')
         const clip = profile.soundSlot
@@ -786,9 +787,14 @@ export class Cues {
           const land = Math.sin(Math.PI * Math.max(0, (t - .8) * 5))
           const arc = 4 * travel * (1 - travel)
           const follow = Math.sin(Math.PI * Math.min(1, t * 3.4))
+          const rangedPlanted = !crossed && !next
           source.position.set(
-            origin.x + (settleAt - origin.x) * travel + recoil * (crossed || sourceRig.skeleton ? 0 : 6) * follow,
-            origin.y + (settleY - origin.y) * travel - (bank ? 8 * arc : 0) - (crossed || sourceRig.skeleton ? 0 : 9 * arc - 7 * land),
+            rangedPlanted
+              ? home
+              : origin.x + (settleAt - origin.x) * travel + recoil * (crossed || sourceRig.skeleton ? 0 : 6) * follow,
+            rangedPlanted
+              ? PET_Y
+              : origin.y + (settleY - origin.y) * travel - (bank ? 8 * arc : 0) - (crossed || sourceRig.skeleton ? 0 : 9 * arc - 7 * land),
           )
           if (slip && emitter) {
             slip.clear()

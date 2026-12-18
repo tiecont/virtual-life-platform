@@ -148,6 +148,10 @@ export function computePetFullSpecs(
   starRank = 1,
 ): {
   role: { key: CombatRole; title: string; badge: string; desc: string }
+  maxHp: number
+  atk: number
+  def: number
+  spd: number
   meritEstimate: number
   rows: PetFullSpecRow[]
   passive: ReturnType<typeof getPetPassive>
@@ -205,6 +209,10 @@ export function computePetFullSpecs(
 
   return {
     role: { key: roleKey, ...roleInfo },
+    maxHp: hp,
+    atk,
+    def,
+    spd,
     meritEstimate,
     rows,
     passive: getPetPassive(pet.id),

@@ -1,5 +1,44 @@
 import assert from 'node:assert/strict';
 
+export function referencePrompt(options) {
+  const { stage, style, identity, pose } = options;
+  const base = evolutionPrompt(options);
+  if (stage !== 1)
+    return (
+      base +
+      ' Giữ đúng bút pháp của ảnh 1, viền ngoài vuốt nhọn theo màu, khối sáng trong. ' +
+      (stage === 2
+        ? 'Giản lược hẳn trang bị, mào và trang sức so với ảnh 2. Nhìn bóng đen vẫn thấy đây là một giai đoạn trung gian.'
+        : 'Phát triển hình khối đặc trưng của loài đến mức hoàn chỉnh, không chia vụn thành nhiều đường giáp.')
+    );
+  assert(['1951-D1', '2997-D1', '2510-D1', '1367-D1'].includes(style));
+  return [
+    'Vẽ lại ' + identity + ' thành DẠNG 1 chibi chiến đấu Pokiwar, một sprite Flash anime 2D duy nhất.',
+    'Ảnh 1 CHỈ cho biết loài, màu, dấu hiệu nhận diện. Thiết kế lại hình khối lúc còn non. Bỏ tỷ lệ, độ phức tạp và tư thế trưởng thành.',
+    'Ảnh 2 là mẫu bắt buộc về TỶ LỆ và NÉT TÔ. Giữ đúng chất chibi đó nhưng tuyệt đối không lấy tai, mặt, cánh, màu hay phụ kiện của ảnh 2.',
+    'Khối đầu và mào chiếm hơn nửa dáng, thân cực gọn, chi ngắn theo giải phẫu. Mắt to sáng có điểm trắng, lanh lợi quyết tâm, riêng mặt nạ giữ đúng khe mắt gốc. Chỉ một dấu hiệu sức mạnh, giáp rất đơn giản.',
+    pose + '.',
+    'Viền màu đậm vuốt nhọn, màu sáng trong rực rỡ, ít nét trong, mảng rộng trơn, bóng cel sắc gọn như ảnh 2. Không thêm lông sợi, vảy, chi, cánh hay đồ vật. Không tả khối 3D, không vẽ em bé hoặc người lớn thu nhỏ.',
+    'Toàn thân góc 3/4 hướng phải, lề trống 15%, rõ ở 128 px, nền phẳng xám lam nhạt. Không chữ, bóng sàn, hào quang hay cảnh.',
+  ].join(' ');
+}
+
+export function growthPrompt(options) {
+  const base = referencePrompt(options);
+  if (options.stage === 1) return base;
+  if (options.stage === 3)
+    return (
+      base +
+      ' Dành cho cấp cuối một thay đổi lớn về đường bao lấy từ Original. Phát triển bộ phận đặc trưng đến mức tối đa, đổi thế chiến đấu và trọng tâm. Không lặp dáng trung gian rồi chỉ thêm hoa văn, ánh sáng hay phóng to.'
+    );
+  return [
+    'Ảnh 1 là lúc nhỏ, ảnh 2 là lúc trưởng thành. Ảnh 3 chỉ làm chuẩn về MỨC TRƯỞNG THÀNH và uy lực Dạng 2.',
+    'Tầm vóc chiến binh trẻ khoảng 14 tuổi nếu là hình người, hoặc giai đoạn tương ứng của loài. Đã đủ sức vào trận nhưng gọn, nhẹ, chưa có uy thế của ảnh 2. Bỏ hẳn trang bị hay cấu trúc đặc trưng chỉ có ở cấp cuối.',
+    'Không lấy người, mặt, tóc, màu, phi kiếm, trang phục, vũ khí, vòng hay nền từ ảnh 3. Chỉ dùng giải phẫu, nhận diện và màu của hai ảnh đầu.',
+    base,
+  ].join(' ');
+}
+
 export function evolutionPrompt({ stage, identity, pose, style, hasOriginal }) {
   assert([1, 2, 3].includes(stage), 'Expected a numeric evolution stage from 1 to 3');
   assert(identity?.trim() && pose?.trim(), 'Missing visual identity or pose');

@@ -78,9 +78,7 @@
         "passiveNameVi": "Mầm Tinh Giáp",
         "passiveDescVi": "Khởi đầu lượt kết tụ mầm thạch anh tím dọc sống lưng, tạo lớp Khiên tinh thể hấp thụ sát thương vật lý.",
         "rageNameVi": "Thạch Tinh Phá Giáp",
-        "rageDescVi": "Tiêu 100 Nộ lao vuốt tinh thạch hình mũi tên phá vỡ phòng tuyến, tụ ngọc Khiên và tăng Thủ bản thân.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Trụ Thạch Anh Tím (118 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -161,9 +159,7 @@
         "passiveNameVi": "Lăng Kính Thạch Giáp",
         "passiveDescVi": "Cụm gai pha lê tím trên lưng khúc xạ đòn đánh, giúp Krystagon nhận thêm Khiên và giảm sát thương gánh chịu.",
         "rageNameVi": "Tinh Mạch Kết Tinh",
-        "rageDescVi": "Dậm chân kích hoạt mạch đá dọc hàng ngang, làm nứt bàn cờ theo trục ngọc Ngũ Hành và gia cố giáp thạch anh.",
-        "rageBoardShape": "row_sweep",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Cự Giác Địa Chấn (142 + 161% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -258,9 +254,7 @@
         "passiveNameVi": "Bất Hoại Tinh Vương",
         "passiveDescVi": "Giáp cổ thạch và dải tinh thể khổng lồ tạo thành pháo đài sống, đầu trận nhận Khiên lớn và phản chấn sát thương.",
         "rageNameVi": "Đại Địa Tinh Bích",
-        "rageDescVi": "Đập cẳng tay tinh thạch mở trận hình thoi địa chấn, thu hoạch ngọc Khiên và củng cố bất hoại hộ giáp.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ vận Cự Giác Địa Chấn tạo 150 Khiên, hồi 12% HP và tăng Thủ 2 lượt (không tác động bàn cờ).",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -355,9 +349,7 @@
         "passiveNameVi": "Xích Đao Nóng Chảy",
         "passiveDescVi": "Mỗi đòn chém từ đoản đao hắc diện thạch tích tụ huyết hỏa, cường hóa sát thương đòn đánh tiếp theo.",
         "rageNameVi": "Xích Viêm Đoản Trảm",
-        "rageDescVi": "Tiêu 100 Nộ vung đoản đao chém vòng cung chữ V, gom ngọc Kiếm và thiêu đốt kẻ địch.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hắc Đao Nguyệt Trảm (118 + 152% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -438,9 +430,7 @@
         "passiveNameVi": "Huyết Hỏa Đao Thế",
         "passiveDescVi": "Cự đao trăng khuyết khuếch đại tỷ lệ bạo kích và sát thương bạo kích mỗi khi Enjinmaru áp sát chém địch.",
         "rageNameVi": "Viêm Nhận Hoán Kiếm",
-        "rageDescVi": "Lướt thấp tung nhát chém chéo huyết diễm dọc đường chéo bàn cờ, cường hóa ngọc Kiếm và thiêu cháy giáp địch.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hắc Đao Nguyệt Trảm (142 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -535,9 +525,7 @@
         "passiveNameVi": "Hắc Long Huyết Diễm",
         "passiveDescVi": "Máu giảm càng sâu, lõi huyết diễm trong giáp hắc diện thạch càng rực cháy, khuếch đại uy lực Hắc Long Đao.",
         "rageNameVi": "Long Đao Phá Thuẫn",
-        "rageDescVi": "Vung đại đao rạch chữ X dung nham qua trung tâm bàn cờ, thu gom ngọc Nộ và phá vỡ lớp Khiên địch.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hắc Đao Nguyệt Trảm (170 + 170% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -632,9 +620,7 @@
         "passiveNameVi": "Kiếm Tâm Sơ Khởi",
         "passiveDescVi": "Luồng kiếm khí lam quanh đoản kiếm bạc giúp Ferrik duy trì giáp hộ thân và tăng độ chính xác mỗi lượt.",
         "rageNameVi": "Ngân Kiếm Đoản Trảm",
-        "rageDescVi": "Tiêu 100 Nộ phóng ngân kiếm chém chéo ngược qua bàn cờ, gom ngọc Kiếm và tăng Công ngắn hạn.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thánh Kiếm Cổ Ngữ (118 + 138% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -715,9 +701,7 @@
         "passiveNameVi": "Thánh Kiếm Cộng Hưởng",
         "passiveDescVi": "Mỗi lần tung đòn kiếm khí lam vàng, Valduron gia tăng uy lực công kích đồng thời tích lũy lớp giáp kỵ sĩ.",
         "rageNameVi": "Thánh Huy Chuyển Ngọc",
-        "rageDescVi": "Chém chữ thập thánh quang giữa bàn cờ, thu thập ngọc Khiên và khuếch đại sức công phá cho lưỡi kiếm bạc.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (142 + 147% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -812,9 +796,7 @@
         "passiveNameVi": "Hoàng Kim Kiếm Đạo",
         "passiveDescVi": "Uy nghi đế vương trên đại kiếm khảm ngọc đỏ gia tăng xuyên giáp và tạo Khiên kiên cố đầu trận.",
         "rageNameVi": "Thánh Thuẫn Hộ Tâm",
-        "rageDescVi": "Giáng trụ kiếm khí hoàng kim xuyên dọc một cột bàn cờ, thu gom ngọc Kiếm và hồi giáp thánh thuẫn.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ vận Thánh Kiếm Cổ Ngữ tạo 150 Khiên, hồi 12% HP và tăng Thủ 2 lượt (không tác động bàn cờ).",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -909,9 +891,7 @@
         "passiveNameVi": "Bọt Thủy Hộ Thân",
         "passiveDescVi": "Cổ bèo thủy tinh và giọt nước quanh thân liên tục tái tạo lớp Khiên mỏng bảo vệ Mizuha đầu mỗi lượt.",
         "rageNameVi": "Thủy Bào Xung Kích",
-        "rageDescVi": "Tiêu 100 Nộ phóng vòng xoáy thủy bào rỗng tâm trên bàn cờ, gom ngọc Khiên và hồi phục hộ giáp.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (132 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -1039,9 +1019,7 @@
         "passiveNameVi": "Lưu Thủy Tuần Hoàn",
         "passiveDescVi": "Những giọt linh thủy quay quanh thân giúp Suiryu thu hồi Mana dư thừa và duy trì dòng chảy hồi phục Khiên.",
         "rageNameVi": "Thủy Lưu Hoàn Chuyển",
-        "rageDescVi": "Cuộn xoắn ốc thủy triều quanh bàn cờ, hút ngọc Mana và tái tạo lá chắn sóng nước.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (158 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -1136,9 +1114,7 @@
         "passiveNameVi": "Hải Vương Bất Diệt",
         "passiveDescVi": "Bảo ngọc lam giữa ngực Watatsumi cộng hưởng mọi chuỗi rơi ngọc, vừa tăng Mana vừa hồi phục sinh lực và Khiên.",
         "rageNameVi": "Hải Triều Khải Hoàn",
-        "rageDescVi": "Dựng vòng xoáy biển sâu dọc viền bàn cờ, cuốn trôi ngọc Ngũ Hành và ban lớp giáp thủy triều dày đặc.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (190 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -1227,16 +1203,37 @@
           "scaleMul": 1.12,
           "spinSpeed": 1.7
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "fern_razor_vines",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#28DB5B",
+          "secondaryColor": "#FFA61A",
+          "coreColor": "#F6FFE8",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 1.7,
+          "skyBackdropTint": "#0a201a",
+          "atmosphereKind": "ancient_worldtree_canopy",
+          "climaxMotif": "jade_tonfa_blades",
+          "quakeMul": 1.2
+        }
       },
       "gameplay": {
         "passiveNameVi": "Mầm Độc Rừng Xanh",
         "passiveDescVi": "Đòn đánh Ngũ Hành từ mào lá xanh của Konoha gieo phấn độc rừng sâu bào mòn sinh lực kẻ địch qua từng lượt.",
         "rageNameVi": "Phi Diệp Đột Kích",
-        "rageDescVi": "Tiêu 100 Nộ phóng loạt phi diệp hình chữ V cắt qua bàn cờ, gom ngọc Ngũ Hành và gây Trúng Độc.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "elemental",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Dây Leo Lưỡi Kiếm (152 + 132% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Mộc Ảnh Thập Tự Trảm",
+          "descVi": "Chọn tâm vùng chữ thập (+) trên bàn cờ 8×8 phá ngọc, gieo mầm Khiên và tung liên trảm phân thân.",
+          "ruleKind": "select_zone",
+          "favoredGem": "shield",
+          "boardShape": "cross_plus",
+          "boardAnchor": "center",
+          "boardMode": "devour_and_seed",
+          "radius": 1,
+          "count": 5
+        }
       }
     },
     {
@@ -1310,16 +1307,37 @@
           "scaleMul": 1.3,
           "spinSpeed": 1.9
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "fern_razor_vines",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#2FE06E",
+          "secondaryColor": "#FFAE29",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.24,
+          "spinSpeed": 2.2,
+          "skyBackdropTint": "#0A2416",
+          "atmosphereKind": "ancient_worldtree_canopy",
+          "climaxMotif": "jade_tonfa_blades",
+          "quakeMul": 1.35
+        }
       },
       "gameplay": {
         "passiveNameVi": "Kinh Cức Huyết Độc",
         "passiveDescVi": "Băng giáp vàng và quyền phong lục bảo khiến mỗi cú đấm của Shinryoku vừa nhanh vừa thấm độc gai rừng.",
         "rageNameVi": "Lâm Phong Hoán Ngọc",
-        "rageDescVi": "Tung quyền quét ngang hàng bàn cờ cuốn bay ngọc Kiếm, tăng tốc độ ra đòn và khuếch đại sát thương độc.",
-        "rageBoardShape": "row_sweep",
-        "rageFocusGem": "sword",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Song Quải Ngọc Bích (182 + 161% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Lục Ngọc Song Quải Trận",
+          "descVi": "Chọn tâm vùng chữ thập (+) trên bàn cờ 8×8 tung song quải ngọc bích xuyên giáp và gieo độc tố.",
+          "ruleKind": "select_zone",
+          "favoredGem": "shield",
+          "boardShape": "cross_plus",
+          "boardAnchor": "center",
+          "boardMode": "devour_and_seed",
+          "radius": 1,
+          "count": 5
+        }
       },
       "rankPreviewUltimate": {
         "motif": "fern_razor_vines",
@@ -1407,16 +1425,37 @@
           "scaleMul": 1.5,
           "spinSpeed": 2.1
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "fern_razor_vines",
+          "trajectory": "whirlpool_spiral_surge",
+          "primaryColor": "#2BE67B",
+          "secondaryColor": "#FFBE33",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 10,
+          "scaleMul": 1.36,
+          "spinSpeed": 2.5,
+          "skyBackdropTint": "#082114",
+          "atmosphereKind": "ancient_worldtree_canopy",
+          "climaxMotif": "royal_blossom_mandala",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Thế Giới Thụ Chi Độc",
         "passiveDescVi": "Linh khí cổ thụ xoay quanh hộ uyển vàng giúp Morikami tăng tốc tích tụ Ngũ Hành và phủ độc lan tỏa.",
         "rageNameVi": "Cổ Thụ Chuyển Kiếm",
-        "rageDescVi": "Cuộn xoáy gió lục bảo theo đường xoắn ốc trên bàn cờ, gom ngọc Ngũ Hành và giải phóng luồng chưởng phong.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "elemental",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hoa Trận Hoàng Gia (218 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Sâm Thần Hoa Ảnh Liên Trảm",
+          "descVi": "Chọn tâm vùng chữ thập (+) mở hoa ảnh cổ rừng trên bàn cờ 8×8, giáng bão cánh hoa bén và kịch độc.",
+          "ruleKind": "select_zone",
+          "favoredGem": "shield",
+          "boardShape": "cross_plus",
+          "boardAnchor": "center",
+          "boardMode": "devour_and_seed",
+          "radius": 2,
+          "count": 6
+        }
       },
       "rankPreviewUltimate": {
         "motif": "fern_razor_vines",
@@ -1500,7 +1539,20 @@
           "scaleMul": 1.14,
           "spinSpeed": 1.7
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFE52A",
+          "secondaryColor": "#3BD9FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.12,
+          "spinSpeed": 2.1,
+          "skyBackdropTint": "#11162B",
+          "atmosphereKind": "cyber_orbital_grid",
+          "climaxMotif": "celestial_star_lance",
+          "quakeMul": 1.2
+        }
       },
       "rankPreviewUltimate": {
         "motif": "rhombus_prism_sigils",
@@ -1520,10 +1572,18 @@
         "passiveNameVi": "Lõi Sét Khởi Nguyên",
         "passiveDescVi": "Lõi hồng ngọc và cầu vai tinh lam tích điện mỗi lượt, tăng uy lực đòn đánh hệ Kim của Raikid.",
         "rageNameVi": "Tia Sét Khoanh Tay",
-        "rageDescVi": "Phóng luồng điện hình thoi từ lõi ngực xuống bàn cờ, hút ngọc Kiếm và tăng Công cho đòn kế tiếp.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "sword",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (152 + 148% ATK), xuyên thủng phòng tuyến và gây Phá Giáp 2 lượt. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Lôi Thương Trục Trời",
+          "descVi": "Chọn 1 cột 8×8 giáng cột sét thiên thương xuyên giáp và gây Phá Giáp 2 lượt.",
+          "ruleKind": "select_col",
+          "favoredGem": "sword",
+          "boardShape": "col_pierce",
+          "boardAnchor": "enemy_flank",
+          "boardMode": "devour",
+          "radius": 1,
+          "count": 1
+        }
       }
     },
     {
@@ -1640,7 +1700,20 @@
           "scaleMul": 1.3,
           "spinSpeed": 1.9
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFE52A",
+          "secondaryColor": "#3BD9FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.24,
+          "spinSpeed": 2.3,
+          "skyBackdropTint": "#11162B",
+          "atmosphereKind": "cyber_orbital_grid",
+          "climaxMotif": "celestial_star_lance",
+          "quakeMul": 1.35
+        }
       },
       "rankPreviewUltimate": {
         "motif": "rhombus_prism_sigils",
@@ -1660,10 +1733,18 @@
         "passiveNameVi": "Hồ Quang Kỵ Sĩ",
         "passiveDescVi": "Hồ quang điện vàng tách rời xoay quanh vai giáp, gia tăng sát thương hệ Kim và tốc độ tụ áp.",
         "rageNameVi": "Song Sét Trảm Phá",
-        "rageDescVi": "Kích hoạt lưới điện chữ thập giáng xuống bàn cờ, hút ngọc Kiếm và khuếch đại 18% Công trong 2 lượt.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "sword",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (182 + 157% ATK), xuyên thủng phòng tuyến và gây Phá Giáp 2 lượt. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Cửu Thiên Lôi Trụ",
+          "descVi": "Chọn 1 cột 8×8 triệu hồi thương sét giáng thẳng mục tiêu, xuyên giáp mạnh và Phá Giáp 2 lượt.",
+          "ruleKind": "select_col",
+          "favoredGem": "sword",
+          "boardShape": "col_pierce",
+          "boardAnchor": "enemy_flank",
+          "boardMode": "devour_focus",
+          "radius": 1,
+          "count": 1
+        }
       }
     },
     {
@@ -1733,16 +1814,37 @@
           "scaleMul": 1.36,
           "spinSpeed": 2.1
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "rhombus_prism_sigils",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#FFE52A",
+          "secondaryColor": "#3BD9FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 9,
+          "scaleMul": 1.36,
+          "spinSpeed": 2.5,
+          "skyBackdropTint": "#11162B",
+          "atmosphereKind": "cyber_orbital_grid",
+          "climaxMotif": "celestial_star_lance",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Lôi Thần Giáp Trụ",
         "passiveDescVi": "Lõi hồng ngọc trước ngực và hồ quang điện quanh giáp giúp Raijinken tăng Công mạnh mẽ và áp chế đối thủ.",
         "rageNameVi": "Thiên Lôi Trảm Kích",
-        "rageDescVi": "Phóng lôi điện chữ thập giáng xuống bàn cờ, hút ngọc Kiếm và khuếch đại điện áp cho đòn kế tiếp.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "sword",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (218 + 166% ATK), xuyên thủng phòng tuyến và gây Phá Giáp 2 lượt. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Thiên Lôi Phán Quyết Trận",
+          "descVi": "Chọn 1 cột 8×8 giáng Cửu Thiên Lôi Ngục nghiền nát phòng tuyến, xuyên giáp cao và Phá Giáp 2 lượt.",
+          "ruleKind": "select_col",
+          "favoredGem": "sword",
+          "boardShape": "col_pierce",
+          "boardAnchor": "enemy_flank",
+          "boardMode": "devour_focus",
+          "radius": 2,
+          "count": 1
+        }
       },
       "rankPreviewUltimate": {
         "motif": "rhombus_prism_sigils",
@@ -1830,7 +1932,20 @@
           "scaleMul": 1.14,
           "spinSpeed": 1.6
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#38E4FF",
+          "secondaryColor": "#93C5FD",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.12,
+          "spinSpeed": 1.9,
+          "skyBackdropTint": "#08182B",
+          "atmosphereKind": "nine_tail_blizzard_moon",
+          "climaxMotif": "nine_tail_frost_fox",
+          "quakeMul": 1.2
+        }
       },
       "rankPreviewUltimate": {
         "motif": "starlight_ice_scepter",
@@ -1850,10 +1965,18 @@
         "passiveNameVi": "Tinh Quang Sương Sớm",
         "passiveDescVi": "Quỹ đạo sao băng tí hon xoay quanh giúp Glacikit hấp thụ Mana dồi dào và hồi phục nhẹ khi nổ liên hoàn.",
         "rageNameVi": "Vòng Sao Sương Băng",
-        "rageDescVi": "Xoay vòng sao băng tạo vòng tròn rỗng trên bàn cờ, gom ngọc Mana và làm chậm nhịp công kích địch.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "mana",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 95 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (152 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Băng Nguyệt Truy Săn",
+          "descVi": "Tự động truy săn ngọc Mana trên bàn cờ 8×8, hấp thụ năng lượng và bắn chùm tia nước khúc xạ Megiddo.",
+          "ruleKind": "auto_gem_hunt",
+          "favoredGem": "mana",
+          "boardShape": "gem_hunt",
+          "boardAnchor": "richest_gem",
+          "boardMode": "siphon_devour",
+          "radius": 2,
+          "count": 5
+        }
       }
     },
     {
@@ -1927,7 +2050,20 @@
           "scaleMul": 1.3,
           "spinSpeed": 1.8
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#38E4FF",
+          "secondaryColor": "#60A5FA",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.24,
+          "spinSpeed": 2.1,
+          "skyBackdropTint": "#08182B",
+          "atmosphereKind": "nine_tail_blizzard_moon",
+          "climaxMotif": "nine_tail_frost_fox",
+          "quakeMul": 1.35
+        }
       },
       "rankPreviewUltimate": {
         "motif": "starlight_ice_scepter",
@@ -1947,10 +2083,18 @@
         "passiveNameVi": "Quỹ Đạo Chòm Sao",
         "passiveDescVi": "Quỹ đạo sao băng mở rộng xoay quanh bờm băng, gia tăng lượng Mana thu nhận và hồi phục khi ghép liên hoàn.",
         "rageNameVi": "Sao Chổi Hàn Lưu",
-        "rageDescVi": "Vung đuôi sao chổi khai mở trận bát giác sao băng trên bàn cờ, gom ngọc Mana và củng cố Khiên băng.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "mana",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 95 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (182 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Cửu Vĩ Băng Kính Xạ",
+          "descVi": "Tự động truy săn 6 ngọc Mana, hội tụ lăng kính băng bắn loạt tia nước áp suất cao làm suy nhược địch.",
+          "ruleKind": "auto_gem_hunt",
+          "favoredGem": "mana",
+          "boardShape": "gem_hunt",
+          "boardAnchor": "richest_gem",
+          "boardMode": "siphon_devour",
+          "radius": 2,
+          "count": 6
+        }
       }
     },
     {
@@ -2086,16 +2230,37 @@
           "scaleMul": 1.34,
           "spinSpeed": 2.2
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "starlight_ice_scepter",
+          "trajectory": "orbital_converge_beams",
+          "primaryColor": "#45DCFF",
+          "secondaryColor": "#8AA8FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 9,
+          "scaleMul": 1.36,
+          "spinSpeed": 2.6,
+          "skyBackdropTint": "#081533",
+          "atmosphereKind": "nine_tail_blizzard_moon",
+          "climaxMotif": "crescent_moon_starfall",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Hàn Băng Hộ Chủ",
         "passiveDescVi": "Quỹ đạo sao băng xoay quanh thân giúp Glacivern tái tạo Khiên băng và gia tăng hiệu suất tích tụ Mana.",
         "rageNameVi": "Tinh Băng Chuyển Lưu",
-        "rageDescVi": "Khai mở trận bát giác sao băng trên bàn cờ, gom ngọc Mana và đóng băng nhịp tiến công của địch.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "mana",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Nguyệt Quang Tinh Lạc (218 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Thần Quang Megiddo Băng Nguyệt",
+          "descVi": "Khai mở vầng trăng tuyết truy săn 6 ngọc Mana, dồn toàn bộ giọt nước khúc xạ bắn xuyên giáp mục tiêu.",
+          "ruleKind": "auto_gem_hunt",
+          "favoredGem": "mana",
+          "boardShape": "gem_hunt",
+          "boardAnchor": "richest_gem",
+          "boardMode": "siphon_devour",
+          "radius": 2,
+          "count": 6
+        }
       },
       "rankPreviewUltimate": {
         "motif": "starlight_ice_scepter",
@@ -2211,9 +2376,7 @@
         "passiveNameVi": "Mầm Lửa Thái Dương",
         "passiveDescVi": "Mào lửa non trên trán bùng cháy mỗi khi ghép ngọc hệ Hỏa, gia tăng uy lực công kích nguyên tố.",
         "rageNameVi": "Vũ Dực Hỏa Non",
-        "rageDescVi": "Vỗ đôi cánh lửa nhỏ rải tàn dương theo chữ V lên bàn cờ, thu gom ngọc Ngũ Hành và gây Thiêu Đốt nhẹ.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 95 Nộ tung đòn cường hóa Hỏa Phượng Dực (118 + 152% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -2316,9 +2479,7 @@
         "passiveNameVi": "Thanh Mào Liệt Diệm",
         "passiveDescVi": "Đôi lông mào lam và dải đuôi công rực lửa cường hóa sát thương Ngũ Hành, thiêu đốt mọi phòng tuyến.",
         "rageNameVi": "Hồng Dực Xé Mây",
-        "rageDescVi": "Sải cánh đỏ vàng tung chém chéo chữ X khắp bàn cờ, thiêu hủy ngọc Ngũ Hành và kích bộc Thiêu Đốt.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 95 Nộ tung đòn cường hóa Hỏa Phượng Dực (142 + 161% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -2424,9 +2585,7 @@
         "passiveNameVi": "Nhật Thực Cuồng Viêm",
         "passiveDescVi": "Vương miện thái dương lơ lửng trên đỉnh đầu khuếch đại sát thương Ngũ Hành và đốt cháy đối thủ mỗi khi tấn công.",
         "rageNameVi": "Thái Dương Bộc Phát",
-        "rageDescVi": "Xòe đôi cánh kiếm hoàng kim tạo vụ nổ tám hướng trên bàn cờ, thu gom ngọc Ngũ Hành và thiêu rụi chiến trường.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (170 + 170% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -2521,9 +2680,7 @@
         "passiveNameVi": "Xung Điện Bạch Long",
         "passiveDescVi": "Đôi sừng vàng tích tụ tĩnh điện mỗi khi Voltfang di chuyển, nâng cao tỷ lệ chí mạng của đòn cắn điện.",
         "rageNameVi": "Điện Nha Xung Kích",
-        "rageDescVi": "Tiêu 100 Nộ phóng cú đớp điện hình răng nanh lên bàn cờ, thu gom ngọc Nộ và xuyên thủng hàng thủ.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (132 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -2604,9 +2761,7 @@
         "passiveNameVi": "Cao Áp Lôi Cốt",
         "passiveDescVi": "Song trụ thu lôi sau lưng chuyển hóa sát thương gây ra thành dòng điện hồi phục sinh lực cho Raikozan.",
         "rageNameVi": "Lôi Quang Biến Ngọc",
-        "rageDescVi": "Nện quyền vàng phóng tia sét dọc một cột bàn cờ, hút ngọc Kiếm và dẫn điện cao áp xuyên giáp.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Pháo Điện Từ Cơ Giáp (158 + 155% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -2701,9 +2856,7 @@
         "passiveNameVi": "Thiên Lôi Long Tâm",
         "passiveDescVi": "Lôi giáp bạch kim khắc mạch điện hoàng kim giúp Thoraxis đứng vững trước đòn nặng và gầm vang tích Nộ.",
         "rageNameVi": "Lôi Giáp Hộ Thân",
-        "rageDescVi": "Kích hoạt bốn trụ lôi ở bốn góc bàn cờ, thu gom ngọc Nộ và bọc toàn thân trong trường điện từ.",
-        "rageBoardShape": "corner_sigils",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ vận Pháo Điện Từ Cơ Giáp tạo 167 Khiên, hồi 12% HP và tăng Thủ 2 lượt (không tác động bàn cờ).",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -2798,9 +2951,7 @@
         "passiveNameVi": "Sương Mai Mộc Giác",
         "passiveDescVi": "Cặp gạc cổ mộc và viên ngọc hổ phách trên trán giúp Sylphira hấp thụ linh khí rừng, tích thêm Mana đầu lượt.",
         "rageNameVi": "Hoa Linh Điệp Vũ",
-        "rageDescVi": "Tiêu 100 Nộ phóng hoa trận hình thoi rực rỡ trên bàn cờ, gom ngọc Mana và lan tỏa hương rừng chữa lành.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hoa Trận Hoàng Gia (118 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -2881,9 +3032,7 @@
         "passiveNameVi": "Hồi Sinh Diệp Ấn",
         "passiveDescVi": "Hoa ngọc bốn cánh nơi chóp đuôi xà mộc giúp Midoriel hồi phục sinh lực và bổ sung Mana mỗi khi nối chuỗi ngọc.",
         "rageNameVi": "Sinh Mộc Hoán Ngọc",
-        "rageDescVi": "Vẽ vòng hoa rỗng tâm quanh trung tâm bàn cờ, điều hòa ngọc Ngũ Hành và dệt màn lá vàng hộ vệ.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hoa Trận Hoàng Gia (142 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -2978,9 +3127,7 @@
         "passiveNameVi": "Tâm Mộc Cổ Thụ",
         "passiveDescVi": "Mặt nạ vàng hoàng gia và song hoa bảo ngọc giúp Eldrosia thu hoạch dồi dào Mana và hồi phục bền bỉ qua từng lượt.",
         "rageNameVi": "Cổ Mộc Chuyển Kiếm",
-        "rageDescVi": "Tạo vòng xoáy lá sắc dọc viền bàn cờ, gom ngọc Mana và phóng bão lá ngọc lục bảo.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hoa Trận Hoàng Gia (170 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -3101,16 +3248,37 @@
           "scaleMul": 1.12,
           "spinSpeed": 1.8
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "polearm_pierce_rush",
+          "primaryColor": "#40CCFF",
+          "secondaryColor": "#FFC938",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 1.8,
+          "skyBackdropTint": "#081b2e",
+          "atmosphereKind": "nine_tail_blizzard_moon",
+          "climaxMotif": "yeti_chained_glacier",
+          "quakeMul": 1.2
+        }
       },
       "gameplay": {
         "passiveNameVi": "Tuyết Ảnh Tinh Giác",
         "passiveDescVi": "Song luân hoa tuyết lơ lửng giúp Yukiko tăng tốc né tránh và gia tăng tỷ lệ chí mạng mỗi đòn lao băng.",
         "rageNameVi": "Băng Trảo Tuyết Vũ",
-        "rageDescVi": "Tiêu 100 Nộ phóng sừng băng cắt hình mũi nanh trên bàn cờ, gom ngọc Kiếm và làm lạnh mục tiêu.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "sword",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Độc Giác Lăng Kính (152 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Hàn Nha Hoành Quét",
+          "descVi": "Chọn 1 hàng ngang 8×8 cắt băng xoáy nước, xuyên giáp và gây Trọng Thương ngăn hồi phục.",
+          "ruleKind": "select_row",
+          "favoredGem": "sword",
+          "boardShape": "row_sweep",
+          "boardAnchor": "enemy_flank",
+          "boardMode": "devour",
+          "radius": 1,
+          "count": 1
+        }
       }
     },
     {
@@ -3184,16 +3352,37 @@
           "scaleMul": 1.32,
           "spinSpeed": 2
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#4FD4FF",
+          "secondaryColor": "#FFCA3D",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.24,
+          "spinSpeed": 2.4,
+          "skyBackdropTint": "#071B30",
+          "atmosphereKind": "nine_tail_blizzard_moon",
+          "climaxMotif": "nine_tail_frost_fox",
+          "quakeMul": 1.35
+        }
       },
       "gameplay": {
         "passiveNameVi": "Hàn Phong Song Luân",
         "passiveDescVi": "Song vòng hoa tuyết và sừng băng vàng sắc bén giúp Hyogamaru nâng cao chí mạng và xuyên phá giáp địch.",
         "rageNameVi": "Hàn Khí Hoán Ngọc",
-        "rageDescVi": "Lướt chéo qua bàn cờ để lại vết trảm hàn băng, thu gom ngọc Kiếm và đẩy cao tốc độ dứt điểm.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "sword",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (182 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Băng Phong Tuyệt Đao",
+          "descVi": "Chọn 1 hàng ngang 8×8 phóng hàn khí cắt đứt chiến tuyến, xuyên giáp và gây Trọng Thương 2 lượt.",
+          "ruleKind": "select_row",
+          "favoredGem": "sword",
+          "boardShape": "row_sweep",
+          "boardAnchor": "enemy_flank",
+          "boardMode": "devour",
+          "radius": 1,
+          "count": 1
+        }
       },
       "rankPreviewUltimate": {
         "motif": "prismatic_unicorn_horn",
@@ -3281,16 +3470,37 @@
           "scaleMul": 1.52,
           "spinSpeed": 2
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "yeti_chained_glacier",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#45D0FF",
+          "secondaryColor": "#FFD040",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 10,
+          "scaleMul": 1.36,
+          "spinSpeed": 2.3,
+          "skyBackdropTint": "#06172B",
+          "atmosphereKind": "nine_tail_blizzard_moon",
+          "climaxMotif": "yeti_chained_glacier",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Tuyệt Băng Kiếm Nha",
         "passiveDescVi": "Đôi răng kiếm hoàng kim và cánh băng tinh thể giúp Fubukirex bộc phát sát thương bạo kích lạnh thấu xương.",
         "rageNameVi": "Băng Vực Khải Hoàn",
-        "rageDescVi": "Gầm vang xé toạc chữ thập băng giá trên bàn cờ, gom ngọc Kiếm và nghiền nát lớp phòng thủ địch.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "sword",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Băng Nham Xiềng Xích (218 + 174% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Bạo Tuyết Hải Long Phá",
+          "descVi": "Chọn 1 hàng ngang 8×8 giáng Đại Hồng Thủy Băng Hà nghiền nát mục tiêu, xuyên giáp cực mạnh.",
+          "ruleKind": "select_row",
+          "favoredGem": "sword",
+          "boardShape": "row_sweep",
+          "boardAnchor": "enemy_flank",
+          "boardMode": "devour_focus",
+          "radius": 1,
+          "count": 1
+        }
       },
       "rankPreviewUltimate": {
         "motif": "yeti_chained_glacier",
@@ -3374,16 +3584,33 @@
           "scaleMul": 1.14,
           "spinSpeed": 1.8
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#FF6A14",
+          "secondaryColor": "#28CCFF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 1.8,
+          "skyBackdropTint": "#260d0a",
+          "atmosphereKind": "heavens_cloud_palace",
+          "climaxMotif": "blazing_dragon_fist",
+          "quakeMul": 1.2
+        }
       },
       "gameplay": {
         "passiveNameVi": "Nhiệt Huyết Long Quyền",
         "passiveDescVi": "Tiểu hỏa long quấn quanh nắm đấm thanh khí giúp Rekka càng đánh càng hăng, tích nhanh Nộ và tỷ lệ chí mạng.",
         "rageNameVi": "Xích Diễm Quyền",
-        "rageDescVi": "Tiêu 100 Nộ đấm nổ sóng chữ V kết hợp hỏa long và thanh khí, thu gom ngọc Nộ đầy uy lực.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "rage",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Liệt Long Quyền (152 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Xích Long Nội Khí Thế",
+          "descVi": "Không phá bàn cờ: vào thế Nội Năng Tụ Khí (Kiếm/Nộ) 3 lượt, tăng Công & tốc nạp; đủ 5 tầng giáng Xích Long Phá.",
+          "ruleKind": "inner_qi_stance",
+          "favoredGem": "sword",
+          "altGem": "rage"
+        }
       }
     },
     {
@@ -3453,16 +3680,33 @@
           "scaleMul": 1.34,
           "spinSpeed": 2
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#FF7417",
+          "secondaryColor": "#34D6FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 7,
+          "scaleMul": 1.24,
+          "spinSpeed": 2.4,
+          "skyBackdropTint": "#291206",
+          "atmosphereKind": "heavens_cloud_palace",
+          "climaxMotif": "blazing_dragon_fist",
+          "quakeMul": 1.35
+        }
       },
       "gameplay": {
         "passiveNameVi": "Liên Hoàn Song Khí",
         "passiveDescVi": "Hòa quyện quyền thanh khí tay phải và hỏa long tay trái giúp Gouken hút sinh lực và gia tăng bùng nổ khi máu thấp.",
         "rageNameVi": "Xích Quyền Chuyển Ngọc",
-        "rageDescVi": "Tung liên quyền hình mũi nanh hướng sang cánh địch, gom ngọc Nộ và thiêu đốt giáp kẻ thù.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "rage",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Liệt Long Quyền (182 + 155% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Hỏa Quyền Đấu Khí Trận",
+          "descVi": "Không phá bàn cờ: tụ Nội Năng (Kiếm/Nộ) 3 lượt tăng mạnh Công; đủ 5 tầng tung 4 đợt long quyền liên hoàn.",
+          "ruleKind": "inner_qi_stance",
+          "favoredGem": "sword",
+          "altGem": "rage"
+        }
       },
       "rankPreviewUltimate": {
         "motif": "blazing_dragon_fist",
@@ -3546,16 +3790,33 @@
           "scaleMul": 1.54,
           "spinSpeed": 2.2
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "blazing_dragon_fist",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF6614",
+          "secondaryColor": "#38D8FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 10,
+          "scaleMul": 1.36,
+          "spinSpeed": 2.6,
+          "skyBackdropTint": "#260F04",
+          "atmosphereKind": "heavens_cloud_palace",
+          "climaxMotif": "blazing_dragon_fist",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Long Viêm Thánh Hồn",
         "passiveDescVi": "Kim Long hỏa hồn xoay sau lưng gia tăng mạnh sát thương chí mạng và xuyên phá mọi tầng khiên của kẻ địch.",
         "rageNameVi": "Viêm Long Phá Thuẫn",
-        "rageDescVi": "Giáng cước long phong đập vỡ hố vuông giữa bàn cờ, thu gom ngọc Nộ và đánh tan phòng tuyến.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "rage",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Liệt Long Quyền (218 + 170% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Long Quyền Thần Hỏa Thiên Phạt",
+          "descVi": "Không phá bàn cờ: mở thế Đấu Khí Tối Thượng 3 lượt; đủ 5 tầng giáng đòn Thiên Phạt Hỏa Long rung chuyển chiến trường.",
+          "ruleKind": "inner_qi_stance",
+          "favoredGem": "sword",
+          "altGem": "rage"
+        }
       },
       "rankPreviewUltimate": {
         "motif": "blazing_dragon_fist",
@@ -3645,9 +3906,7 @@
         "passiveNameVi": "Giáp Tinh Thạch Lam",
         "passiveDescVi": "Cụm tinh thể lam ngọc trên lưng giúp Terrakid kết tinh Khiên bảo vệ và làm chậm nhịp công kích đối thủ.",
         "rageNameVi": "Tinh Thạch Đột Kích",
-        "rageDescVi": "Tiêu 100 Nộ dựng gai tinh thạch hình thoi trên bàn cờ, gom ngọc Khiên và giam chân mục tiêu.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Mạng Tơ Lam Ngọc (104 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -3724,9 +3983,7 @@
         "passiveNameVi": "Độc Tinh Lam Ngọc",
         "passiveDescVi": "Đòn đánh Ngũ Hành từ răng nanh đá hắc thạch cấy tinh thể độc lam, làm suy yếu sức chống chịu của đối thủ.",
         "rageNameVi": "Lam Ngọc Chuyển Nguyên",
-        "rageDescVi": "Giăng mạng lưới ô cờ tinh thể khắp bàn cờ, thu gom ngọc Ngũ Hành và kích độc lan truyền.",
-        "rageBoardShape": "checker_web",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Mạng Tơ Lam Ngọc (126 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -3817,9 +4074,7 @@
         "passiveNameVi": "Thành Trì Lam Ngọc",
         "passiveDescVi": "Giáp hắc thạch nứt ánh lam cùng đại cụm bảo thạch trên lưng tạo thành trì bất hoại và phản đòn gai pha lê.",
         "rageNameVi": "Hắc Thạch Chấn Địa",
-        "rageDescVi": "Vung song liềm đá dệt lưới ô cờ lam ngọc toàn bàn cờ, gom ngọc Khiên và khóa chặt nhịp đánh địch.",
-        "rageBoardShape": "checker_web",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Mạng Tơ Lam Ngọc (150 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -3908,7 +4163,20 @@
           "scaleMul": 1.14,
           "spinSpeed": 1.1
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#22C55E",
+          "secondaryColor": "#FACC15",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 5,
+          "scaleMul": 1.12,
+          "spinSpeed": 1.4,
+          "skyBackdropTint": "#0A2012",
+          "atmosphereKind": "ancient_worldtree_canopy",
+          "climaxMotif": "fern_razor_vines",
+          "quakeMul": 1.2
+        }
       },
       "rankPreviewUltimate": {
         "motif": "prismatic_unicorn_horn",
@@ -3928,10 +4196,14 @@
         "passiveNameVi": "Kim Giác Mầm Lâm",
         "passiveDescVi": "Ấn ngọc lục bảo trên hông nuôi dưỡng sinh lực rừng thiêng, tạo lớp Khiên mộc đầu mỗi lượt.",
         "rageNameVi": "Sừng Vàng Xung Kích",
-        "rageDescVi": "Húc sừng vàng phóng luồng sáng mũi nhọn gom ngọc Ngũ Hành và gây Trúng Độc nhẹ lên đối thủ.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "elemental",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 95 Nộ tung đòn cường hóa Dây Leo Lưỡi Kiếm (152 + 146% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Ấn Mầm Thế Giới Thụ",
+          "descVi": "Gieo Ấn Ký Ngọc Thưởng (Hệ/Khiên) 3 lượt: ăn ngọc tăng Công, tụ Khiên và kích hoạt Thiên Phạt Cổ Thụ ở tầng 5.",
+          "ruleKind": "runic_gem_bounty",
+          "favoredGem": "elemental",
+          "altGem": "shield"
+        }
       }
     },
     {
@@ -4005,7 +4277,20 @@
           "scaleMul": 1.3,
           "spinSpeed": 1.35
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "ground_erupting_wave",
+          "primaryColor": "#22C55E",
+          "secondaryColor": "#FACC15",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.24,
+          "spinSpeed": 1.6,
+          "skyBackdropTint": "#0A2012",
+          "atmosphereKind": "ancient_worldtree_canopy",
+          "climaxMotif": "fern_razor_vines",
+          "quakeMul": 1.35
+        }
       },
       "rankPreviewUltimate": {
         "motif": "prismatic_unicorn_horn",
@@ -4025,10 +4310,14 @@
         "passiveNameVi": "Ngọc Bích Hộ Lâm",
         "passiveDescVi": "Giáp vai ngọc bích và vòng cổ ruby hộ mệnh tạo Khiên rừng già mỗi lượt và tăng sức bền trước đòn chí mạng.",
         "rageNameVi": "Bích Giác Toàn Phong",
-        "rageDescVi": "Vồ tới phóng luồng gai ngọc bích chém chéo qua bàn cờ, gom ngọc Ngũ Hành và gây Trúng Độc sâu.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "elemental",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 95 Nộ tung đòn cường hóa Dây Leo Lưỡi Kiếm (182 + 155% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Thánh Ấn Rừng Nguyên Sinh",
+          "descVi": "Gieo Ấn Ký Ngọc Thưởng (Hệ/Khiên) 3 lượt: ăn ngọc hồi hộ thuẫn, truy kích gai độc và giáng Thiên Phạt ở tầng 5.",
+          "ruleKind": "runic_gem_bounty",
+          "favoredGem": "elemental",
+          "altGem": "shield"
+        }
       }
     },
     {
@@ -4102,16 +4391,33 @@
           "scaleMul": 1.36,
           "spinSpeed": 2
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "prismatic_unicorn_horn",
+          "trajectory": "polearm_pierce_rush",
+          "primaryColor": "#2CD988",
+          "secondaryColor": "#FFD046",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 9,
+          "scaleMul": 1.36,
+          "spinSpeed": 2.3,
+          "skyBackdropTint": "#0A241A",
+          "atmosphereKind": "ancient_worldtree_canopy",
+          "climaxMotif": "royal_blossom_mandala",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Linh Lâm Cổ Thụ",
         "passiveDescVi": "Giáp ngọc lục bảo và vòng châu hồng ngọc giúp Sylvarion hút sinh lực mỗi đòn húc sừng và tăng mạnh sức chiến đấu.",
         "rageNameVi": "Ngọc Sừng Xung Kích",
-        "rageDescVi": "Húc sừng xoắn vàng kim mở vết nứt hình răng nanh trên bàn cờ, gom ngọc Ngũ Hành và xuyên thủng phòng ngự.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "elemental",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hoa Trận Hoàng Gia (218 + 164% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Thế Giới Thụ Nở Rộ",
+          "descVi": "Khai mở Ấn Ký Cổ Thụ 3 lượt: mỗi lần ăn ngọc Hệ/Khiên phóng liên kích dây leo, đủ 5 tầng bộc phá Siêu Tân Tinh.",
+          "ruleKind": "runic_gem_bounty",
+          "favoredGem": "elemental",
+          "altGem": "shield"
+        }
       },
       "rankPreviewUltimate": {
         "motif": "prismatic_unicorn_horn",
@@ -4199,7 +4505,20 @@
           "scaleMul": 1.16,
           "spinSpeed": 1.1
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF9A24",
+          "secondaryColor": "#E8DEC8",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 6,
+          "scaleMul": 1.12,
+          "spinSpeed": 1.4,
+          "skyBackdropTint": "#1C100A",
+          "atmosphereKind": "abyssal_void_eye",
+          "climaxMotif": "tectonic_horn_monolith",
+          "quakeMul": 1.2
+        }
       },
       "rankPreviewUltimate": {
         "motif": "tectonic_horn_monolith",
@@ -4219,10 +4538,18 @@
         "passiveNameVi": "Mặt Nạ Cốt Nham",
         "passiveDescVi": "Mặt nạ xương cổ đại che chắn đầu rồng giúp Boneling giảm sát thương trực tiếp nhận vào.",
         "rageNameVi": "Cốt Trảo Nứt Đất",
-        "rageDescVi": "Dậm mạnh bốn chân làm nứt hố địa chấn nhỏ trên bàn cờ, gom ngọc Nộ và phá vỡ giáp địch.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "rage",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Cự Giác Địa Chấn (152 + 152% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Cốt Long Địa Chấn Chữ V",
+          "descVi": "Tự động xé hình chữ V trên bàn cờ 8×8, đội trụ đá hắc ám phá phòng tuyến và Phá Giáp 2 lượt.",
+          "ruleKind": "auto_pattern",
+          "favoredGem": "shield",
+          "boardShape": "v_chevron",
+          "boardAnchor": "bottom_earth",
+          "boardMode": "devour_focus",
+          "radius": 2,
+          "count": 5
+        }
       }
     },
     {
@@ -4296,7 +4623,20 @@
           "scaleMul": 1.36,
           "spinSpeed": 1.4
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF9A24",
+          "secondaryColor": "#E8DEC8",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 9,
+          "scaleMul": 1.24,
+          "spinSpeed": 1.7,
+          "skyBackdropTint": "#1C100A",
+          "atmosphereKind": "abyssal_void_eye",
+          "climaxMotif": "tectonic_horn_monolith",
+          "quakeMul": 1.35
+        }
       },
       "rankPreviewUltimate": {
         "motif": "tectonic_horn_monolith",
@@ -4316,10 +4656,18 @@
         "passiveNameVi": "Hắc Cốt Dung Nham",
         "passiveDescVi": "Giáp xương cổ và vây vai dung nham hấp thu chấn động, giảm mạnh sát thương nhận vào mỗi lượt.",
         "rageNameVi": "Nham Cốt Chấn Động",
-        "rageDescVi": "Nện móng hắc nham mở hố vuông địa chấn trên bàn cờ, gom ngọc Nộ và xuyên thủng phòng thủ đối thủ.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "rage",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Cự Giác Địa Chấn (182 + 161% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Hắc Cốt Sơn Lở Trận",
+          "descVi": "Tự động chấn động hình chữ V trên bàn cờ 8×8, dựng loạt cột thạch anh dung nham xuyên giáp địch.",
+          "ruleKind": "auto_pattern",
+          "favoredGem": "shield",
+          "boardShape": "v_chevron",
+          "boardAnchor": "bottom_earth",
+          "boardMode": "devour_focus",
+          "radius": 2,
+          "count": 6
+        }
       }
     },
     {
@@ -4393,16 +4741,37 @@
           "scaleMul": 1.54,
           "spinSpeed": 1.7
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "tectonic_horn_monolith",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF9A24",
+          "secondaryColor": "#E8DEC8",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 10,
+          "scaleMul": 1.36,
+          "spinSpeed": 2,
+          "skyBackdropTint": "#1C100A",
+          "atmosphereKind": "abyssal_void_eye",
+          "climaxMotif": "tectonic_horn_monolith",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Địa Mạch Hắc Cốt",
         "passiveDescVi": "Khung xương cổ long và giáp hắc nham nứt hổ phách giúp Necrodraxx chống chịu kiên cố và tăng uy lực khi máu sụt giảm.",
         "rageNameVi": "Thạch Phá Thiên Kinh",
-        "rageDescVi": "Quật đuôi lưỡi liềm cổ cốt tạo hố vuông địa chấn trên bàn cờ, gom ngọc Nộ và làm rung chuyển mặt đất.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "rage",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Cự Giác Địa Chấn (218 + 170% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "U Minh Đại Địa Sụp Đổ",
+          "descVi": "Khai mở Địa Chấn Cột Đá chữ V trên bàn cờ 8×8, giáng sừng cự long phá nát mọi phòng thủ.",
+          "ruleKind": "auto_pattern",
+          "favoredGem": "shield",
+          "boardShape": "v_chevron",
+          "boardAnchor": "bottom_earth",
+          "boardMode": "devour_focus",
+          "radius": 2,
+          "count": 6
+        }
       },
       "rankPreviewUltimate": {
         "motif": "tectonic_horn_monolith",
@@ -4492,9 +4861,7 @@
         "passiveNameVi": "Quang Kiếm Sơ Giác",
         "passiveDescVi": "Mạch năng lượng lam trên đại kiếm cơ giáp giúp Auronis nâng cao tỷ lệ chí mạng và tốc độ phản công.",
         "rageNameVi": "Đại Kiếm Xung Phá",
-        "rageDescVi": "Tiêu 100 Nộ lướt chém đường chéo năng lượng qua bàn cờ, gom ngọc Kiếm và chém xuyên giáp địch.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Phi Đao Quang Học (132 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -4663,9 +5030,7 @@
         "passiveNameVi": "Lục Phi Kiếm Trận",
         "passiveDescVi": "Sáu thanh phi kiếm cơ giáp lơ lửng tự động khóa mục tiêu, nâng cao sát thương chí mạng và xuyên giáp cho Valkyron.",
         "rageNameVi": "Quang Thương Chuyển Trận",
-        "rageDescVi": "Vung trường thương quang năng kèm sáu phi kiếm cắt chữ X trên bàn cờ, thu gom ngọc Kiếm cực tốc.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Phi Đao Quang Học (158 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -4833,9 +5198,7 @@
         "passiveNameVi": "Thiên Lõi Cơ Giáp",
         "passiveDescVi": "Vòng lõi lam trên đỉnh ngai cơ khí tính toán quỹ đạo hoàn hảo, đẩy cao chí mạng và tốc độ triển khai phi kiếm.",
         "rageNameVi": "Vạn Kiếm Quy Tông",
-        "rageDescVi": "Kích hoạt màn hình chỉ huy phóng trận phi kiếm tám hướng trên bàn cờ, gom ngọc Kiếm và oanh tạc mục tiêu.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ vận Phi Đao Quang Học tạo 167 Khiên, hồi 12% HP và tăng Thủ 2 lượt (không tác động bàn cờ).",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -4930,9 +5293,7 @@
         "passiveNameVi": "Ấn Nguyệt Trán Vàng · Sơ Khởi",
         "passiveDescVi": "Ấn xoáy mặt trời vàng giữa trán và bờm trắng giúp Solpup nạp thêm 12% sát thương Kim sau mỗi đợt ghép ngọc.",
         "rageNameVi": "Nhật Trảo Sơ Kích",
-        "rageDescVi": "Solpup phóng tới tung vuốt quang kim kéo theo vệt cầu lửa vàng từ hai chùm lông vai, phá ngọc theo hình chữ V.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (118 + 152% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -5013,9 +5374,7 @@
         "passiveNameVi": "Giáp Lam Quang Nha · Thức Tỉnh",
         "passiveDescVi": "Giáp vai lam ngọc và ấn mặt trời vàng rực sáng khi Aurafang lao tới, tăng mạnh tốc độ chí mạng và sát thương Hệ Kim.",
         "rageNameVi": "Quang Nha Liên Phá",
-        "rageDescVi": "Aurafang bứt tốc dọc tuyến tấn công, vung cặp móng trước rực lửa lam vàng xé toạc cột ngọc đối phương.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (142 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -5110,9 +5469,7 @@
         "passiveNameVi": "Thái Dương Huy Chương · Tối Thượng",
         "passiveDescVi": "Huy chương trăng nhật giữa ngực Heliolynx tích tụ quang năng từ mọi ngọc Kim và Kiếm, gia cường đòn phản chấn hoàng kim.",
         "rageNameVi": "Hoàng Kim Lôi Sư Hống",
-        "rageDescVi": "Bờm trăng lưỡi liềm khổng lồ bùng sáng, quét xoáy năng lượng mặt trời khắp bàn ngọc và tích tụ Nộ khí.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hỏa Phượng Dực (170 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -5207,9 +5564,7 @@
         "passiveNameVi": "Ấn Sao Ma Quỷ · Sơ Khởi",
         "passiveDescVi": "Dấu sao vàng trên trán và đuôi mũi tên đỏ của Impkid gieo tàn lửa lên mục tiêu mỗi khi ghép ngọc Hỏa.",
         "rageNameVi": "Xích Tiễn Quỷ Đuôi · Sơ Kích",
-        "rageDescVi": "Impkid quất chiếc đuôi mũi tên đỏ gấp khúc rải tia lửa bàn cờ theo mạng lưới đan chéo.",
-        "rageBoardShape": "checker_web",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Đinh Ba Thâm Uyên (118 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -5290,9 +5645,7 @@
         "passiveNameVi": "Ấn Sao Ma Quỷ · Thức Tỉnh",
         "passiveDescVi": "Tia sét vàng quanh mũi đuôi đỏ của Pyrefiend chuyển hóa một phần sát thương Hỏa thành hồi phục sinh lực.",
         "rageNameVi": "Xích Sừng Ma Quyền",
-        "rageDescVi": "Pyrefiend tung liên hoàn đấm cùng cú quất đuôi xích tiễn tạo hình nanh nhọn đốt cháy bàn ngọc.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Liệt Long Quyền (142 + 155% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -5387,9 +5740,7 @@
         "passiveNameVi": "Ma Giáp Lôi Viêm · Tối Thượng",
         "passiveDescVi": "Song thủ giáp gai vàng và đuôi thương sấm sét giúp Ignisdaemon thiêu đốt xuyên giáp mạnh mẽ khi đòn đánh bạo kích.",
         "rageNameVi": "Lôi Viêm Trảm Hàng",
-        "rageDescVi": "Ignisdaemon phóng mũi đuôi thương xích hỏa quét ngang toàn hàng ngọc giữa tiếng sấm địa ngục.",
-        "rageBoardShape": "row_sweep",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Đinh Ba Thâm Uyên (170 + 166% ATK), xuyên thủng phòng tuyến và gây Phá Giáp 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -5512,9 +5863,7 @@
         "passiveNameVi": "Vòng Quang Lăng Kính · Sơ Khởi",
         "passiveDescVi": "Hai vòng ánh sáng vàng xoay quanh Lumina phản xạ quang năng thành lớp khiên tinh thể mỗi đầu lượt.",
         "rageNameVi": "Quang Hoàn Tỏa Sáng · Sơ Kích",
-        "rageDescVi": "Lumina phóng luồng quang cầu từ vòng đồng tâm tỏa tám tia khúc xạ khắp bàn ngọc, gom Năng Lượng.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (118 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -5623,9 +5972,7 @@
         "passiveNameVi": "Vòng Quang Lăng Kính · Thức Tỉnh",
         "passiveDescVi": "Song luân kim quang xoay tốc độ cao quanh hai tay Astracloak, cộng hưởng pha lê trán tăng sức mạnh chiêu Hệ.",
         "rageNameVi": "Song Luân Kim Ấn",
-        "rageDescVi": "Astracloak phóng hai vòng vàng đan chéo nổ hình thoi trên bàn ngọc, thu gom Năng Lượng tức thì.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (142 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -5752,9 +6099,7 @@
         "passiveNameVi": "Song Luân Thiên Cầu · Tối Thượng",
         "passiveDescVi": "Hai vòng thiên bàn vàng kim và vương miện pha lê lam khúc xạ mọi nguồn quang năng thành sát thương chí mạng cực đại.",
         "rageNameVi": "Quang Kính Chéo Trời",
-        "rageDescVi": "Solvalkyr chém xéo hai vòng luân thiên bàn rực lửa dọc đường chéo chính, gom Khiên và áp sát nhịp đánh.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Ấn Lăng Kính (170 + 174% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -5862,9 +6207,7 @@
         "passiveNameVi": "Nguyệt Ngọc Thanh Huy · Sơ Khởi",
         "passiveDescVi": "Vầng trăng xanh ngọc trên trán và bùa tam giác lam trước ngực bảo hộ Lunette bằng lớp khiên nguyệt quang dịu nhẹ.",
         "rageNameVi": "Nguyệt Linh Vòng Bảo Hộ",
-        "rageDescVi": "Lunette xoay đốm lửa trăng vàng tạo vòng rỗng trên bàn ngọc, hấp thụ Khiên gia cố phòng tuyến.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Ấn Lăng Kính (118 + 138% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -5988,9 +6331,7 @@
         "passiveNameVi": "Nguyệt Ngọc Thanh Huy · Thức Tỉnh",
         "passiveDescVi": "Vòng tinh cầu bạc trên đầu cùng cầu ngọc lục và lửa trăng hai tay giúp Crescelia điều hòa công thủ linh hoạt.",
         "rageNameVi": "Tân Nguyệt Trảm Chéo",
-        "rageDescVi": "Crescelia phóng đường trăng lưỡi liềm xẻ chéo ngược bàn ngọc, gom Nộ khí dồi dào cho đòn quyết định.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Ấn Lăng Kính (142 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -6117,9 +6458,7 @@
         "passiveNameVi": "Nhật Hỏa Nguyệt Tuyền · Tối Thượng",
         "passiveDescVi": "Tay trái hội tụ dương hỏa, tay phải xoáy nguyệt tuyền lục bảo, giúp Selenor hút sinh lực và khuếch đại sát thương mỗi lượt.",
         "rageNameVi": "Song Cầu Nguyệt Săn",
-        "rageDescVi": "Selenor thả đồng thời cầu hỏa và xoáy ngọc săn lùng toàn bộ ngọc Nộ trên bàn cờ.",
-        "rageBoardShape": "gem_hunt",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Nguyệt Quang Tinh Lạc (170 + 164% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -6235,9 +6574,7 @@
         "passiveNameVi": "Ngọc Châu Kim Giác · Sơ Khởi",
         "passiveDescVi": "Viên linh châu lam ngọc bay trước mặt Sprouthorn hấp thụ sinh khí rừng, tăng giáp phòng ngự khi lao vào cận chiến.",
         "rageNameVi": "Kim Giác Húc Phá · Sơ Kích",
-        "rageDescVi": "Sprouthorn cúi sừng vàng lao thẳng tạo chấn động vuông trên bàn ngọc và nạp đầy Nộ khí.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Độc Giác Lăng Kính (118 + 152% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -6335,9 +6672,7 @@
         "passiveNameVi": "Ngọc Châu Kim Giác · Thức Tỉnh",
         "passiveDescVi": "Vây lá ba tầng và linh châu lam ngọc giúp Verdantus khống chế nhịp bàn cờ và tăng cường đòn đâm sừng Mộc.",
         "rageNameVi": "Tứ Giác Diệp Ấn",
-        "rageDescVi": "Verdantus phóng linh châu kích hoạt bốn ấn góc trên bàn cờ, gom ngọc Hệ Mộc để ép thế trận.",
-        "rageBoardShape": "corner_sigils",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Độc Giác Lăng Kính (142 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -6449,9 +6784,7 @@
         "passiveNameVi": "Linh Châu Sâm Lâm · Tối Thượng",
         "passiveDescVi": "Đại linh châu ngọc bích và sừng xoắn hoàng kim biến Sylvanox thành thần thú rừng cổ, gia tăng sức mạnh và hồi phục theo ngọc Mộc.",
         "rageNameVi": "Thần Giác Xuyên Lâm",
-        "rageDescVi": "Sylvanox bật phóng tạo sóng lá chữ V quét qua bàn ngọc, gom trọn tinh hoa Hệ Mộc.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Độc Giác Lăng Kính (170 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -6578,9 +6911,7 @@
         "passiveNameVi": "Giáp Băng Chữ X · Sơ Khởi",
         "passiveDescVi": "Giáp ngực chữ X viền vàng và cặp phi tiêu băng trôi quanh vai giúp Finlet giữ giáp vững trước mọi đòn cận chiến.",
         "rageNameVi": "Song Băng Giao Trảm · Sơ Kích",
-        "rageDescVi": "Finlet xoay hai lưỡi băng chữ V quét vòng viền bàn cờ, gom ngọc Kiếm và gia cường khiên băng.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Băng Nham Xiềng Xích (118 + 152% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -6669,9 +7000,7 @@
         "passiveNameVi": "Giáp Băng Chữ X · Thức Tỉnh",
         "passiveDescVi": "Đôi cánh kiếm băng tinh thể sau lưng Glaciovex hấp thụ hàn khí, giảm sát thương nhận vào và phản lại mũi băng sắc.",
         "rageNameVi": "Hàn Kiếm Chữ Thập",
-        "rageDescVi": "Glaciovex chém chéo chữ X từ lõi băng trước ngực, phá vỡ đội hình ngọc và dựng giáp băng kiên cố.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Băng Nham Xiềng Xích (142 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -6806,9 +7135,7 @@
         "passiveNameVi": "Cực Hàn Cự Kiếm · Tối Thượng",
         "passiveDescVi": "Đại kiếm băng lơ lửng và lõi chữ X kim cương tạo hào quang đông cứng, tăng mạnh lực công phá và độ bền giáp của Cryodrake.",
         "rageNameVi": "Băng Kiếm Tứ Phương",
-        "rageDescVi": "Cryodrake lao vuốt băng mở luồng sóng chữ thập khổng lồ nghiền nát bàn ngọc và tích trữ ngọc Kiếm.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Phi Đao Quang Học (170 + 174% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -6911,9 +7238,7 @@
         "passiveNameVi": "Vương Miện Tử Tinh · Sơ Khởi",
         "passiveDescVi": "Ngọc tím vương miện và hai ngọn linh hỏa lam trên trán Velvetin lan tỏa hoa quang, tăng hiệu quả hồi phục và sát thương Mộc.",
         "rageNameVi": "Hoa Quang Hương Thảo · Sơ Kích",
-        "rageDescVi": "Velvetin vẫy chóp đuôi hoa vàng nạm ngọc nở vòng cánh hoa hình thoi trên bàn cờ, gom ngọc Năng Lượng.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hoa Trận Hoàng Gia (118 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -7002,9 +7327,7 @@
         "passiveNameVi": "Vương Miện Tử Tinh · Thức Tỉnh",
         "passiveDescVi": "Đôi cánh bướm tinh hà và mũi thương hồng phóng từ bàn chân giúp Amethorn xuyên giáp và khuếch đại đòn phép Mộc.",
         "rageNameVi": "Tử Tinh Xuyên Ảnh",
-        "rageDescVi": "Amethorn phóng chùm gai hồng quang xuyên dọc một hàng ngọc, thu gom Kiếm khí tăng công.",
-        "rageBoardShape": "row_sweep",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Trụ Thạch Anh Tím (142 + 161% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -7124,9 +7447,7 @@
         "passiveNameVi": "Tinh Hà Thánh Hoa · Tối Thượng",
         "passiveDescVi": "Đôi cánh bướm tinh vân và cụm tinh thể thạch anh hồng dưới chân giúp Floracrown tích tụ hoa quang không ngừng nghỉ.",
         "rageNameVi": "Ngũ Bảo Hoa Ấn",
-        "rageDescVi": "Floracrown trải mạn đà la hoa hoàng kim kết tinh bốn góc bàn ngọc, hội tụ toàn bộ ngọc Hệ Mộc.",
-        "rageBoardShape": "corner_sigils",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Trụ Thạch Anh Tím (170 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -7229,9 +7550,7 @@
         "passiveNameVi": "Hải Ngọc Vũ Dực · Sơ Khởi",
         "passiveDescVi": "Viên ngọc lam giọt nước trước ngực và dải lụa bạc hà giúp Skimlet giữ tốc độ bay vượt trội và cộng thêm sát thương Thủy.",
         "rageNameVi": "Bạch Dực Cuồng Triều · Sơ Kích",
-        "rageDescVi": "Skimlet vỗ đôi cánh cam trắng cuốn xoáy sóng biển dọc đường chéo bàn ngọc, gom ngọc Hệ Thủy.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (118 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -7320,9 +7639,7 @@
         "passiveNameVi": "Hải Ngọc Vũ Dực · Thức Tỉnh",
         "passiveDescVi": "Các phiến pha lê hải ngọc dọc cánh và dải lụa hải lưu tăng mạnh tốc độ ra chiêu cùng sát thương gió biển cho Crestwind.",
         "rageNameVi": "Cuồng Phong Lướt Sóng",
-        "rageDescVi": "Crestwind bổ nhào cuốn cơn lốc hải lưu xoáy tròn trên bàn ngọc, hút ngọc Hệ Thủy.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (142 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -7425,9 +7742,7 @@
         "passiveNameVi": "Bão Triều Thần Dực · Tối Thượng",
         "passiveDescVi": "Đôi đại dực cam vàng nạm tinh thể hải ngọc giúp Albatide khuếch đại sức gió và tạo chuỗi cộng hưởng sát thương Hệ Thủy.",
         "rageNameVi": "Vũ Bão Hải Lưu",
-        "rageDescVi": "Albatide sải cánh triệu hồi cơn lốc viền ngoài cuốn sạch biên bàn cờ, tích tụ năng lượng và Nộ khí.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hỏa Phượng Dực (170 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -7550,9 +7865,7 @@
         "passiveNameVi": "Hỏa Linh Song Nguyệt · Sơ Khởi",
         "passiveDescVi": "Tinh linh lửa nhỏ bay cạnh Pyrelune hòa cùng lưỡi liềm lam trên mũ vàng tạo lớp khiên hỏa nguyệt mỗi đầu lượt.",
         "rageNameVi": "Viêm Liềm Trăng Vàng · Sơ Kích",
-        "rageDescVi": "Pyrelune điều khiển linh hỏa cuộn vòng bảo hộ tạo hình vòng rỗng, gom Khiên và tăng sức công phá.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (118 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -7661,9 +7974,7 @@
         "passiveNameVi": "Hỏa Linh Song Nguyệt · Thức Tỉnh",
         "passiveDescVi": "Linh hỏa có mắt và vòng lửa hổ phách xoay hai bên tay giúp Embersickle cân bằng giữa lá chắn và thiêu đốt.",
         "rageNameVi": "Hổ Phách Song Viêm",
-        "rageDescVi": "Embersickle phóng hai luồng lửa cong chém chữ X cắt ngang bàn cờ, gom ngọc Khiên và Hệ Hỏa.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (142 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -7786,9 +8097,7 @@
         "passiveNameVi": "Nhật Nguyệt Phần Thiên · Tối Thượng",
         "passiveDescVi": "Vương miện trăng băng và đôi dải liềm dương hỏa hợp thành Nhật Thực, tăng đột biến sức công phá nguyên tố mỗi lượt.",
         "rageNameVi": "Nhật Nguyệt Giao Hỏa",
-        "rageDescVi": "Solarcrescent cuộn đôi dải lửa mặt trời càn quét hình thoi lớn tại bàn cờ, hút cạn tinh hoa Hệ Hỏa.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (170 + 174% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -7879,9 +8188,7 @@
         "passiveNameVi": "Lam Hỏa Lang Hồn · Sơ Khởi",
         "passiveDescVi": "Ngọn linh hỏa băng lam trên trán Wispkit truyền hàn khí vào từng cú đấm, gia tăng sức công kích cận chiến.",
         "rageNameVi": "Bạch Lang Thủy Kích · Sơ Kích",
-        "rageDescVi": "Wispkit tung cú đấm thẳng rực lửa lam phá dọc đường chéo ngược bàn ngọc, tăng Công trong 2 lượt.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Liệt Long Quyền (118 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -7958,9 +8265,7 @@
         "passiveNameVi": "Song Hỏa Lang Hồn · Thức Tỉnh",
         "passiveDescVi": "Song diễm băng lam trên trán và thủ giáp bạc giúp Azurfang tăng tốc độ liên kích và tỷ lệ chí mạng.",
         "rageNameVi": "Lam Viêm Trảo Phá",
-        "rageDescVi": "Azurfang vung song chưởng linh hỏa cắt hình nanh sói trên bàn cờ, gom ngọc Kiếm dồi dào.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Liệt Long Quyền (142 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -8055,9 +8360,7 @@
         "passiveNameVi": "Thương Lang Thủy Phách · Tối Thượng",
         "passiveDescVi": "Ngọn lam hỏa nhiều tầng trên trán và móng vuốt băng lửa giúp Aetherwolf bùng phát sát thương chí mạng áp đảo khi áp sát.",
         "rageNameVi": "Huyền Lang Xé Trận",
-        "rageDescVi": "Aetherwolf tung cú vồ lam hỏa tạo vết chém chữ X xé đôi bàn ngọc, gom Nộ khí cho chuỗi đòn sát thủ.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Liệt Long Quyền (170 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -8195,9 +8498,7 @@
         "passiveNameVi": "Tinh Thố Nôi Trăng · Sơ Khởi",
         "passiveDescVi": "Nôi trăng vàng và các ngôi sao ngũ sắc bay quanh Moony tích lũy tinh quang, tăng nhẹ sát thương Hệ Hỏa mỗi lượt.",
         "rageNameVi": "Lưu Tinh Hỏa Vũ · Sơ Kích",
-        "rageDescVi": "Moony hất tung chùm sao rực rỡ rơi rải rác như mưa sao băng trên bàn ngọc, gom ngọc Hệ Hỏa.",
-        "rageBoardShape": "meteor_rain",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Nguyệt Quang Tinh Lạc (118 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -8310,9 +8611,7 @@
         "passiveNameVi": "Tinh Thố Ngự Nguyệt · Thức Tỉnh",
         "passiveDescVi": "Vầng trăng lưỡi liềm vàng và sao pha lê lam trước ngực giúp Lunahop tăng nhanh Năng Lượng và tốc độ tung sao băng.",
         "rageNameVi": "Nguyệt Tinh Tỏa Quang",
-        "rageDescVi": "Lunahop tung sao pha lê tỏa tám hướng trên bàn cờ, hút gọn ngọc Năng Lượng.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Nguyệt Quang Tinh Lạc (142 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -8454,9 +8753,7 @@
         "passiveNameVi": "Thiên Hà Ngự Nguyệt · Tối Thượng",
         "passiveDescVi": "Trăng vàng chạm khắc sao ngọc và chùm tinh tú lam lơ lửng giúp Astralhare cộng dồn bạo kích phép thuật sau mỗi đợt ghép ngọc.",
         "rageNameVi": "Tứ Tinh Hội Nguyệt",
-        "rageDescVi": "Astralhare phóng bốn ngôi sao pha lê trấn giữ bốn góc bàn ngọc, gom trọn Năng Lượng cho tuyệt kỹ.",
-        "rageBoardShape": "corner_sigils",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Nguyệt Quang Tinh Lạc (170 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -8551,9 +8848,7 @@
         "passiveNameVi": "Vương Miện Chữ V · Sơ Khởi",
         "passiveDescVi": "Tinh cầu sao lam trên vương miện chữ V đỏ vàng giúp Vexlet tích điện xung kích, tăng tốc đánh và sát thương Kim.",
         "rageNameVi": "Lam Quang Xung Chưởng · Sơ Kích",
-        "rageDescVi": "Vexlet lao thẳng phóng chưởng lam quang quét ngang một hàng ngọc, nhận thêm Khiên và 15% Công.",
-        "rageBoardShape": "row_sweep",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Liệt Long Quyền (118 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -8634,9 +8929,7 @@
         "passiveNameVi": "Vương Miện Chữ V · Thức Tỉnh",
         "passiveDescVi": "Song quyền bọc giáp đỏ vàng và ấn sao lam giúp Starcrest vừa tung liên quyền chớp nhoáng vừa giữ vững giáp bảo hộ.",
         "rageNameVi": "Tinh Quang Liên Quyền",
-        "rageDescVi": "Starcrest giáng mưa nắm đấm quang tử xuống bàn cờ, thu gom Khiên phòng thủ kiên cố.",
-        "rageBoardShape": "meteor_rain",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Liệt Long Quyền (142 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -8731,9 +9024,7 @@
         "passiveNameVi": "Siêu Tân Tinh Hạch · Tối Thượng",
         "passiveDescVi": "Bờm băng quang phân nhánh và chưởng lực plasma trên tay phải giúp Novastriker bùng nổ sát thương cực đại ở đòn kết liễu.",
         "rageNameVi": "Tân Tinh Bát Hướng",
-        "rageDescVi": "Novastriker phóng chưởng lực sao băng nổ tám hướng từ tâm bàn cờ, thu gom tối đa ngọc Hệ Kim.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Liệt Long Quyền (170 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -8828,9 +9119,7 @@
         "passiveNameVi": "Đuôi Băng Tử Lam · Sơ Khởi",
         "passiveDescVi": "Chiếc đuôi tinh thể băng sắc nhọn và bờm trắng mềm giúp Mistpaw làm chậm nhịp đối phương bằng làn sương giá.",
         "rageNameVi": "Tử Lam Đột Kích · Sơ Kích",
-        "rageDescVi": "Mistpaw cuộn đuôi băng xoay xoáy sương lạnh trên bàn cờ, gom ngọc Hệ Thủy và tăng 12% Công.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (118 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -8911,9 +9200,7 @@
         "passiveNameVi": "Đuôi Băng Tử Lam · Thức Tỉnh",
         "passiveDescVi": "Đuôi băng răng cưa dài sắc cạnh giúp Dusklunge vừa áp chế hàng thủ địch vừa tăng mạnh sát thương đột kích.",
         "rageNameVi": "Hàn Vĩ Vây Trận",
-        "rageDescVi": "Dusklunge quét đuôi băng răng cưa đóng băng viền ngoài bàn ngọc, gom ngọc Kiếm tăng áp lực tấn công.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (142 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -9008,9 +9295,7 @@
         "passiveNameVi": "Bão Băng Dạ Miêu · Tối Thượng",
         "passiveDescVi": "Chiếc roi đuôi tinh thể băng dài uốn vồng như lưỡi giáo giúp Tempestlynx khóa chặt địch bằng bão tuyết tử lam.",
         "rageNameVi": "Băng Vĩ Thập Tự Trảm",
-        "rageDescVi": "Tempestlynx vồ xuống quật roi đuôi băng chém chữ thập khắp bàn ngọc, thu hồi Khiên bảo hộ.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Băng Nham Xiềng Xích (170 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -9113,9 +9398,7 @@
         "passiveNameVi": "Thiên Dực Tinh Huy · Sơ Khởi",
         "passiveDescVi": "Vương miện sao vàng và lõi ngọc lam trước ngực Pipwing tỏa ánh quang tinh khiết, gia tăng sát thương nguyên tố Kim.",
         "rageNameVi": "Quang Vũ Chấn Nhiếp · Sơ Kích",
-        "rageDescVi": "Pipwing vỗ bốn cánh pha lê phóng tia chéo chữ X trên bàn cờ, gom Nộ khí bùng nổ.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (118 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -9204,9 +9487,7 @@
         "passiveNameVi": "Thiên Dực Tinh Huy · Thức Tỉnh",
         "passiveDescVi": "Song chưởng phát tia băng quang từ lõi ngọc lam giúp Halosprite tăng sát thương xuyên phá và chí mạng cực chuẩn.",
         "rageNameVi": "Quang Tiễn Xuyên Cột",
-        "rageDescVi": "Halosprite giương đôi cánh trắng bắn luồng quang tiễn xuyên thẳng cột ngọc, thu gom Kiếm khí.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (142 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -9309,9 +9590,7 @@
         "passiveNameVi": "Tứ Dực Thánh Phán · Tối Thượng",
         "passiveDescVi": "Bốn đại cánh lông vũ nạm tinh kiếm băng lam và vương miện sao vàng đưa Seraphine lên đỉnh cao quang năng thiên sứ.",
         "rageNameVi": "Thánh Huy Kim Cương",
-        "rageDescVi": "Seraphine mở bốn cánh phát quang hình thoi rực rỡ trên bàn cờ, gom ngọc Khiên bảo hộ toàn diện.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (170 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -9414,9 +9693,7 @@
         "passiveNameVi": "Hoàng Kim Long Lân · Sơ Khởi",
         "passiveDescVi": "Vảy rồng vàng và viên hồng ngọc giữa trán Goldling phản xạ ánh kim, gia tăng độ cứng và sức mạnh hơi thở rồng.",
         "rageNameVi": "Kim Long Hô Hấp · Sơ Kích",
-        "rageDescVi": "Goldling phun luồng hơi thở hoàng kim quét chéo đường chính bàn ngọc, nhận Khiên và tăng Công.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (118 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -9505,9 +9782,7 @@
         "passiveNameVi": "Hoàng Kim Long Lân · Thức Tỉnh",
         "passiveDescVi": "Giáp cổ tay vàng nạm ngọc trai và cánh quạt gắn hồng ngọc giúp Aureldrake bứt phá phòng thủ và tích Nộ cực nhanh.",
         "rageNameVi": "Long Dực Trọng Chấn",
-        "rageDescVi": "Aureldrake vỗ cánh giáng chấn động vuông xuống bàn cờ, thu gom Nộ khí dồi dào.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (142 + 161% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -9610,9 +9885,7 @@
         "passiveNameVi": "Hoàng Đế Kim Long · Tối Thượng",
         "passiveDescVi": "Song dực hoàng kim nạm hồng ngọc và đuôi kích ba mũi ban cho Draconis uy quyền bá chủ, tăng mạnh công kích và lượng Nộ thu nhận.",
         "rageNameVi": "Kim Long Uy Áp Hoàn",
-        "rageDescVi": "Draconis sải đôi cánh rồng tạo vòng uy áp hoàng kim nghiền ép bàn ngọc, gom tối đa Nộ khí.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (170 + 170% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -9735,9 +10008,7 @@
         "passiveNameVi": "Âm Dương Cơ Long · Sơ Khởi",
         "passiveDescVi": "Cặp đầu rồng máy Hắc Bạch lơ lửng hai bên Silvia khai hỏa xen kẽ, cộng thêm sát thương Kim vào mỗi đợt tấn công.",
         "rageNameVi": "Song Long Tề Pháo · Sơ Kích",
-        "rageDescVi": "Silvia điều khiển hai đầu rồng máy bắn tia chéo ngược giao nhau trên bàn cờ, gom ngọc Hệ Kim và tăng Công.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Phi Đao Quang Học (132 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -9846,9 +10117,7 @@
         "passiveNameVi": "Âm Dương Cơ Long · Thức Tỉnh",
         "passiveDescVi": "Song Pháo Đầu Rồng Hắc Bạch khóa mục tiêu theo cánh tay chỉ lệnh của Argentia, vừa dựng khiên bảo vệ vừa nâng sức sát thương.",
         "rageNameVi": "Hắc Bạch Tứ Góc Pháo",
-        "rageDescVi": "Argentia chỉ huy hai đầu rồng máy khóa bắn đồng loạt bốn góc bàn ngọc, gom Khiên phòng tuyến vững vàng.",
-        "rageBoardShape": "corner_sigils",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Song Long Pháo Kích (158 + 147% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -9971,9 +10240,7 @@
         "passiveNameVi": "Nhật Thực Song Long · Tối Thượng",
         "passiveDescVi": "Song Pháo Hắc Bạch Cơ Long tối thượng cộng hưởng lõi lam ngọc trước ngực Celestblade, khai hỏa chùm tia âm dương bạo kích cực mạnh.",
         "rageNameVi": "Âm Dương Pháo Kích",
-        "rageDescVi": "Celestblade ra lệnh hai đầu rồng Hắc Bạch hội tụ hỏa lực hình nanh rồng trên bàn ngọc, gom trọn tinh hoa Hệ Kim.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Song Long Pháo Kích (190 + 174% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -10062,16 +10329,37 @@
           "scaleMul": 1.12,
           "spinSpeed": 1.1
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "obsidian_crescent_blade",
+          "trajectory": "melee_arc_cleave",
+          "primaryColor": "#DC2626",
+          "secondaryColor": "#E2E8F0",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 1.1,
+          "skyBackdropTint": "#110c24",
+          "atmosphereKind": "cyber_orbital_grid",
+          "climaxMotif": "obsidian_crescent_blade",
+          "quakeMul": 1.2
+        }
       },
       "gameplay": {
         "passiveNameVi": "Lõi Khớp Xích Thiết",
         "passiveDescVi": "Đầu lượt kích hoạt hai khớp năng lượng đỏ ở vai và hông, phủ lớp giáp hợp kim tạo Khiên che chắn cho Kurobot.",
         "rageNameVi": "Đuôi Thiết Trảm · Sơ Kích",
-        "rageDescVi": "Tiêu 100 Nộ quất đuôi cơ giới phân đốt càn quét hàng ngang ngọc Ngũ Hành, kích nổ áp suất thép lên mục tiêu.",
-        "rageBoardShape": "row_sweep",
-        "rageFocusGem": "elemental",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hắc Đao Nguyệt Trảm (152 + 138% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Hắc Thiết Song Trảm",
+          "descVi": "Tự động cắt chữ X giữa bàn cờ 8×8, dồn kiếm khí chém xuyên khiên mục tiêu.",
+          "ruleKind": "auto_pattern",
+          "favoredGem": "sword",
+          "boardShape": "x_slash",
+          "boardAnchor": "center",
+          "boardMode": "devour_focus",
+          "radius": 1,
+          "count": 5
+        }
       }
     },
     {
@@ -10145,16 +10433,37 @@
           "scaleMul": 1.34,
           "spinSpeed": 1.8
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "zigzag_phantom_blitz",
+          "primaryColor": "#EF4444",
+          "secondaryColor": "#E2E8F0",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.24,
+          "spinSpeed": 2.4,
+          "skyBackdropTint": "#180A12",
+          "atmosphereKind": "cyber_orbital_grid",
+          "climaxMotif": "obsidian_crescent_blade",
+          "quakeMul": 1.35
+        }
       },
       "gameplay": {
         "passiveNameVi": "Cạnh Huyết Xung Kích",
         "passiveDescVi": "Đôi phiến lưng bạc và lưỡi hông viền đỏ của Crimedge liên tục nạp áp suất, gia tăng tỷ lệ và sát thương chí mạng.",
         "rageNameVi": "Song Phiến Đoạt Mệnh",
-        "rageDescVi": "Vung lưỡi đao đỏ cắt chéo chữ X qua tâm bàn cờ, chuyển hóa ngọc thành Kiếm để nối chuỗi chém tốc độ cao.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "sword",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Pháo Điện Từ Cơ Giáp (182 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Huyết Đao Đoạn Không",
+          "descVi": "Tự động quét chữ X sắc bén trên bàn cờ 8×8, kích nổ đại pháo từ trường xuyên giáp.",
+          "ruleKind": "auto_pattern",
+          "favoredGem": "sword",
+          "boardShape": "x_slash",
+          "boardAnchor": "center",
+          "boardMode": "devour_focus",
+          "radius": 2,
+          "count": 6
+        }
       },
       "rankPreviewUltimate": {
         "motif": "mecha_pincer_railgun",
@@ -10242,16 +10551,37 @@
           "scaleMul": 1.54,
           "spinSpeed": 2.4
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "mecha_pincer_railgun",
+          "trajectory": "escalating_cannon_barrage",
+          "primaryColor": "#EF4444",
+          "secondaryColor": "#F8FAFC",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 10,
+          "scaleMul": 1.36,
+          "spinSpeed": 3.2,
+          "skyBackdropTint": "#12080E",
+          "atmosphereKind": "cyber_orbital_grid",
+          "climaxMotif": "mecha_pincer_railgun",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Đế Giáp Quá Tải",
         "passiveDescVi": "Cặp song đao cẳng tay của Kurokaiser tỏa xung nhiệt mỗi khi tung đòn nguyên tố, làm rạn giáp và suy yếu địch.",
         "rageNameVi": "Song Đao Cắt Không",
-        "rageDescVi": "Chém đôi đường chéo song song qua bàn cờ, chuyển hóa ngọc thành Kiếm và nạp toàn bộ năng lượng vào khớp vai đỏ.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "sword",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hắc Đao Nguyệt Trảm (218 + 156% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Hắc Hoàng Không Gian Trảm",
+          "descVi": "Khai mở Trảm Không Gian cắt chữ X cực đại trên bàn cờ 8×8, đoạt sinh lực và xuyên giáp địch.",
+          "ruleKind": "auto_pattern",
+          "favoredGem": "sword",
+          "boardShape": "x_slash",
+          "boardAnchor": "center",
+          "boardMode": "devour_focus",
+          "radius": 2,
+          "count": 6
+        }
       },
       "rankPreviewUltimate": {
         "motif": "mecha_pincer_railgun",
@@ -10345,9 +10675,7 @@
         "passiveNameVi": "Vỏ Giáp Tử Quang",
         "passiveDescVi": "Lớp giáp trắng xanh cổ vịt cùng vòng quang học tím giúp Tealpup tán xạ xung lực, giảm sát thương nhận vào.",
         "rageNameVi": "Tử Ngọc Xuyên Giáp · Sơ Kích",
-        "rageDescVi": "Khóa mục tiêu bằng mắt kính tím rồi húc thẳng một cột dọc, vừa công phá vừa củng cố giáp Khiên bản thân.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Song Thương Kỵ Sĩ (132 + 138% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -10428,9 +10756,7 @@
         "passiveNameVi": "Vòng Nạp Tử Thương",
         "passiveDescVi": "Đôi vòng năng lượng tím quanh cổ thương của Lancehound cộng hưởng mỗi khi gây sát thương nguyên tố, khắc ấn phá giáp.",
         "rageNameVi": "Kỵ Thương Đột Phá",
-        "rageDescVi": "Phi nước đại đâm thương xuyên dọc cột bàn cờ, chuyển hóa ngọc thành Kiếm và tăng tốc công kích.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Song Thương Kỵ Sĩ (158 + 147% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -10525,9 +10851,7 @@
         "passiveNameVi": "Song Thương Bất Khuất",
         "passiveDescVi": "Khi sinh lực xuống thấp, lõi ngọc tím giữa giáp ngực Halberdion bùng cháy, gia tăng mạnh uy lực xung phong.",
         "rageNameVi": "Tử Tinh Kỵ Trận",
-        "rageDescVi": "Phóng song thương song song tạo mũi giáo chữ V trên bàn cờ, gom ngọc Khiên và gia cố hộ thuẫn kỵ sĩ.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Song Thương Kỵ Sĩ (190 + 156% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -10630,9 +10954,7 @@
         "passiveNameVi": "Áo Lông Hắc Diện",
         "passiveDescVi": "Khởi đầu trận bọc lớp lông vũ ám ảnh quanh viên ngọc tím ở ngực, tạo Khiên và phản chấn khi bị tấn công.",
         "rageNameVi": "Hắc Diện Phi Vũ · Sơ Kích",
-        "rageDescVi": "Vỗ cánh phóng loạt lông đen sắc nhọn theo đường chéo, gặt ngọc Ngũ Hành và tăng Công cho Cinderbeak.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Vũ Dực Nhật Thực (132 + 132% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -10721,9 +11043,7 @@
         "passiveNameVi": "Vòng Nhật Thực Hư Không",
         "passiveDescVi": "Vòng nhật thực tím giữa ngực Ashwing hấp thụ xung kích tạo Khiên khởi trận và phản sát thương hắc ám.",
         "rageNameVi": "Hắc Vũ Quét Trời",
-        "rageDescVi": "Vẫy đôi cánh quạ đen quét viền bàn cờ, chuyển hóa ngọc thành Ngũ Hành và nạp khí tức nhật thực.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Vũ Dực Nhật Thực (158 + 141% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -10873,9 +11193,7 @@
         "passiveNameVi": "Hút Hồn Nhật Thực",
         "passiveDescVi": "Vòng nhật thực đa tầng giữa ngực Corvobsidian hút sinh lực đối thủ theo sát thương gây ra và càng mạnh khi máu thấp.",
         "rageNameVi": "Vòng Xoáy Lông Hư Không",
-        "rageDescVi": "Giải phóng bão lông quạ tím cuộn vòng rỗng trên bàn cờ, chuyển hóa ngọc thành Ngũ Hành và kích hoạt ấn hút hồn.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Vũ Dực Nhật Thực (190 + 164% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -10970,9 +11288,7 @@
         "passiveNameVi": "Nanh Lam Bạo Phát",
         "passiveDescVi": "Mầm sừng lam ngọc trên trán Nyxclaw phát sáng khi sinh lực giảm thấp, khuếch đại sức mạnh chồm vồ.",
         "rageNameVi": "Trùng Gai Địa Chấn · Sơ Kích",
-        "rageDescVi": "Húc mạnh sừng tinh thạch lam gây nứt mặt đất hình mũi nanh, thu nạp ngọc Ngũ Hành để kích nổ xung chấn.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Trụ Thạch Anh Tím (132 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -11053,9 +11369,7 @@
         "passiveNameVi": "Gai Lưng Huyền Lam",
         "passiveDescVi": "Cặp sừng lam cong và dải gai lưng của Cobaltrex khuếch đại mạch địa chấn, tăng sát thương kỹ năng nguyên tố.",
         "rageNameVi": "Địa Mạch Lam Gai",
-        "rageDescVi": "Lướt chém tạo đường chéo lam sắc trên bàn cờ, chuyển hóa ngọc thành Ngũ Hành và dồn xung lực địa tầng.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Trụ Thạch Anh Tím (158 + 161% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -11158,9 +11472,7 @@
         "passiveNameVi": "Giáp Mạch Thâm Uyên",
         "passiveDescVi": "Khởi đầu lượt các lõi ngọc lam nơi vai Dreadspire dựng lá chắn thạch tinh, tạo Khiên vững chắc chống xung kích.",
         "rageNameVi": "Cự Gai Xé Đất",
-        "rageDescVi": "Gầm vang giải phóng chùm gai xanh đêm bùng nổ hình thoi trên bàn cờ, chuyển hóa ngọc thành Kiếm và tăng áp lực công.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Trụ Thạch Anh Tím (190 + 170% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -11255,9 +11567,7 @@
         "passiveNameVi": "Đốm Lửa Bạch Linh",
         "passiveDescVi": "Chỏm lửa đỏ vàng trên đầu Flicker bừng sáng theo dòng khí hỏa, gia tăng sát thương các đòn nguyên tố.",
         "rageNameVi": "Bạch Viêm Phi Lụa · Sơ Kích",
-        "rageDescVi": "Vung dải lụa lửa đỏ quét hình vòng xoáy trên bàn cờ, gom ngọc Nộ và thiêu đốt đối thủ.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (132 + 148% ATK), xuyên thủng phòng tuyến và gây Phá Giáp 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -11355,9 +11665,7 @@
         "passiveNameVi": "Cầu Hỏa Tụ Linh",
         "passiveDescVi": "Quả cầu lửa cam xoay tròn bên cạnh Pyrabelle thu nạp Mana liên tục và hồi phục sinh lực mỗi lần liên hoàn ngọc.",
         "rageNameVi": "Áo Choàng Xích Viêm",
-        "rageDescVi": "Tung áo choàng đỏ viền vàng rải mưa sao băng lửa trên bàn cờ, chuyển hóa ngọc thành Mana và gia tăng hỏa thế.",
-        "rageBoardShape": "meteor_rain",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hỏa Phượng Dực (158 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -11452,9 +11760,7 @@
         "passiveNameVi": "Vương Miện Thái Dương",
         "passiveDescVi": "Viên ngọc hổ phách trên vương miện phượng hoàng của Ignisera tỏa hào quang hộ thể, giảm sát thương gánh chịu.",
         "rageNameVi": "Song Hỏa Xoắn Ốc",
-        "rageDescVi": "Tung hai luồng lửa xoắn ốc quét rực khung bàn cờ, chuyển hóa ngọc thành Ngũ Hành và kích bạo hỏa khí.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (190 + 166% ATK), xuyên thủng phòng tuyến và gây Phá Giáp 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -11549,9 +11855,7 @@
         "passiveNameVi": "Ánh Sao Hộ Mệnh",
         "passiveDescVi": "Ngôi sao vàng trên trán Starpip phát sáng đầu mỗi lượt, kết tụ lớp Khiên tinh quang che chở cho bản thân.",
         "rageNameVi": "Hiệp Sĩ Tinh Quang · Sơ Kích",
-        "rageDescVi": "Vung đuôi tinh thể lam tạo dấu cộng ánh sao giữa bàn cờ, gặt ngọc Khiên và tăng sức mạnh xung kích.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Liệt Long Quyền (132 + 138% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -11632,9 +11936,7 @@
         "passiveNameVi": "Tinh Giáp Hộ Thân",
         "passiveDescVi": "Giáp vàng khảm pha lê lam trên ngực và đầu gối Astraknight tán xạ sát thương, giảm mạnh thương tổn nhận vào.",
         "rageNameVi": "Sao Băng Xuyên Cột",
-        "rageDescVi": "Tung cú đấm găng trắng dọc cột bàn cờ, chuyển hóa ngọc thành Khiên và gia tăng sức mạnh đòn kế tiếp.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Liệt Long Quyền (158 + 147% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -11729,9 +12031,7 @@
         "passiveNameVi": "Quyền Ấn Tân Tinh",
         "passiveDescVi": "Ngôi sao lam giữa giáp ngực Novawarden bùng phát khi đánh trúng nguyên tố, phá giáp và làm choáng nhịp địch.",
         "rageNameVi": "Siêu Tân Tinh Quyền",
-        "rageDescVi": "Nện nắm đấm giáp trắng nổ tung tám tia tinh quang trên bàn cờ, chuyển hóa ngọc thành Khiên và nâng cao thế thủ.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Liệt Long Quyền (190 + 156% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -11826,9 +12126,7 @@
         "passiveNameVi": "Mũ Xương Nham Cổ",
         "passiveDescVi": "Mũ sừng ngà cứng cáp che trán Pebblet giúp hấp thụ lực va chạm và giảm sát thương nhận vào.",
         "rageNameVi": "Cự Thạch Nện Đất · Sơ Kích",
-        "rageDescVi": "Giậm hai chân gây hố chấn động giữa bàn cờ, thu gom ngọc Ngũ Hành để bùng nổ sức mạnh địa tầng.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Cự Giác Địa Chấn (132 + 152% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -11909,9 +12207,7 @@
         "passiveNameVi": "Cổ Giáp Xương Nham",
         "passiveDescVi": "Đòn đánh nguyên tố từ móng vuốt đen của Jadegolem gây dư chấn nứt đất, làm vỡ giáp phòng ngự của địch.",
         "rageNameVi": "Vỏ Xương Nghiền Nát",
-        "rageDescVi": "Đập mạnh hai cổ tay bọc xương tạo chấn động hình thoi, chuyển hóa ngọc thành Khiên và củng cố lớp giáp bụng.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Cự Giác Địa Chấn (158 + 141% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -12006,9 +12302,7 @@
         "passiveNameVi": "Pháo Đài Xương Cổ",
         "passiveDescVi": "Giáp xương ngà đa tầng và gai vai của Terragard tạo Khiên đầu trận đồng thời phản chấn sát thương mỗi khi bị công kích.",
         "rageNameVi": "Địa Liệt Cự Trảo",
-        "rageDescVi": "Gầm rống đập tan một khối vuông trung tâm bàn cờ, chuyển hóa ngọc thành Khiên và khuếch đại sức tàn phá.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Cự Giác Địa Chấn (190 + 150% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -12033,7 +12327,7 @@
       "visualAudit": "Super-chibi silver-blue-haired frost guardian facing front with a joyful open smile; sparkling cerulean eyes, golden-trimmed ice star hairclip, white-gold-and-ice-blue armor tunic with cyan chest star, fluffy white fox tail peeking right, gripping a diagonal golden starlight ice crystal wand with both hands on the left.",
       "rig": {
         "stance": "biped_staff_mage",
-        "facingInArt": "front",
+        "facingInArt": "left",
         "headAnchor": [
           0.52,
           0.34
@@ -12103,9 +12397,7 @@
         "passiveNameVi": "Tinh Quang Sương Lạnh",
         "passiveDescVi": "Ngôi sao băng trên trượng nhỏ của Glacia rắc hàn khí theo đòn nguyên tố, làm suy yếu sức phản công của đối thủ.",
         "rageNameVi": "Hàn Băng Kết Giới · Sơ Kích",
-        "rageDescVi": "Vẫy trượng sao băng dựng vòng kết giới bốn góc bàn cờ, thu gom ngọc Khiên và gia cố giáp sương giá.",
-        "rageBoardShape": "corner_sigils",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Quyền Trượng Băng Tinh (132 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -12186,9 +12478,7 @@
         "passiveNameVi": "Hàn Tâm Bất Khuất",
         "passiveDescVi": "Khi gặp hiểm nguy, vòng xoáy sương băng trong lòng bàn tay Frostia dâng trào, khuếch đại sức mạnh phép thuật.",
         "rageNameVi": "Tinh Băng Lưu Chuyển",
-        "rageDescVi": "Xoay trượng sao tám cánh kết vòng rỗng băng giá trên bàn cờ, chuyển hóa ngọc thành Mana để duy trì thế trận.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Quyền Trượng Băng Tinh (158 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -12283,9 +12573,7 @@
         "passiveNameVi": "Khúc Xạ Linh Băng",
         "passiveDescVi": "Trượng thương sao băng của Cryosaphira thu hoạch Mana dồi dào và hồi phục sinh lực mỗi lần liên hoàn ngọc.",
         "rageNameVi": "Tinh Tượng Đóng Băng",
-        "rageDescVi": "Giương thương sao vạch trận hình tám tia cực quang trên bàn cờ, chuyển hóa ngọc thành Mana và khóa nhịp đối thủ.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (190 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -12412,9 +12700,7 @@
         "passiveNameVi": "Xích Vàng Phẫn Nộ",
         "passiveDescVi": "Hai khối ngọc hồn hồng nối xích vàng của Amethys rực cháy khi sinh lực thấp, tăng mạnh sát thương trói buộc.",
         "rageNameVi": "Huyền Lụa Trói Hồn · Sơ Kích",
-        "rageDescVi": "Vung sợi xích vàng siết chéo hai đường trên bàn cờ, gom ngọc Nộ và gây chấn động linh hồn.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Xiềng Xích Hoàng Kim (132 + 152% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -12527,9 +12813,7 @@
         "passiveNameVi": "Ấn Xích Tỏa Hồn",
         "passiveDescVi": "Đôi cầu hồn hồng nối xích vàng của Chainwisp khắc lời nguyền làm suy yếu đối thủ sau mỗi đòn nguyên tố.",
         "rageNameVi": "Song Châu Câu Hồn",
-        "rageDescVi": "Quăng vòng xích vàng đan lưới ô bàn cờ, chuyển hóa ngọc thành Ngũ Hành và khóa chặt mục tiêu.",
-        "rageBoardShape": "checker_web",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Xiềng Xích Hoàng Kim (158 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -12656,9 +12940,7 @@
         "passiveNameVi": "Vòng Xích Hộ Linh",
         "passiveDescVi": "Vòng eo nạm vàng và đôi cầu hồn luân chuyển tạo lớp Khiên bảo vệ Umbrahorn ngay khi bắt đầu mỗi lượt.",
         "rageNameVi": "Xiềng Hồn Vĩnh Cửu",
-        "rageDescVi": "Siết chặt đôi vòng cầu vàng theo hình xoáy ốc trên bàn cờ, chuyển hóa ngọc thành Khiên và rút cạn sinh khí địch.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Xiềng Xích Hoàng Kim (190 + 170% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -12753,9 +13035,7 @@
         "passiveNameVi": "Lông Tuyết Phản Chấn",
         "passiveDescVi": "Bộ lông băng dày cùng giáp vai xích sắt giúp Yetikid nhận Khiên khởi trận và phản sát thương gai lạnh.",
         "rageNameVi": "Tuyết Sơn Bạo Kích · Sơ Kích",
-        "rageDescVi": "Kỵ sĩ lùn vung búa sấm băng dẫn Yetikid giáng cú nện vuông trên bàn cờ, thu gom ngọc Ngũ Hành gây nổ băng.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Băng Nham Xiềng Xích (132 + 132% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -12836,9 +13116,7 @@
         "passiveNameVi": "Xích Sắt Phản Công",
         "passiveDescVi": "Giáp vai có sừng và xiềng xích băng giá giúp Frostbrute khởi trận với Khiên dày và bật gai phản thương.",
         "rageNameVi": "Búa Lôi Kéo Xích",
-        "rageDescVi": "Kỵ sĩ râu cam giật xích bổ búa lôi băng dọc cột bàn cờ, chuyển hóa ngọc thành Khiên và đập nát phòng tuyến.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Băng Nham Xiềng Xích (158 + 141% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -12933,9 +13211,7 @@
         "passiveNameVi": "Thành Lũy Băng Hà",
         "passiveDescVi": "Thân hình khổng lồ bọc xích băng và đầu lâu cổ giúp Glaciatitan tạo Khiên kiên cố cùng gai lạnh phản đòn.",
         "rageNameVi": "Lôi Búa Phá Băng",
-        "rageDescVi": "Giáng song quyền tuyết sơn kết hợp tia sét búa lùn đánh nứt viền bàn cờ, chuyển hóa ngọc thành Khiên hộ thể.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Băng Nham Xiềng Xích (190 + 150% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -13043,9 +13319,7 @@
         "passiveNameVi": "Váy Ren Bóng Ma",
         "passiveDescVi": "Chú ma nhỏ màu cam lơ lửng bên Noirbun dệt dải ruy băng hộ vệ đầu mỗi lượt, tạo lớp Khiên che chở.",
         "rageNameVi": "Song Nhĩ Lụa Ảnh · Sơ Kích",
-        "rageDescVi": "Vung đôi tai dài bọc vòng sắt quét dấu X tinh nghịch trên bàn cờ, gom ngọc Nộ và phóng u linh cam công kích.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Dải Lụa U Linh (132 + 138% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -13139,9 +13413,7 @@
         "passiveNameVi": "Ruy Băng Ảo Ảnh",
         "passiveDescVi": "Đôi tai dài khổng lồ với nơ đỏ tím của Ribbonyx che chắn thân thể, giảm sát thương gánh chịu trong giao tranh.",
         "rageNameVi": "Vũ Điệu Ma Cam",
-        "rageDescVi": "Thả chú ma nhỏ màu cam lướt theo bốn góc bàn cờ, chuyển hóa ngọc thành Ngũ Hành và dẫn dụ linh khí.",
-        "rageBoardShape": "corner_sigils",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Dải Lụa U Linh (158 + 155% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -13166,7 +13438,7 @@
       "visualAudit": "Floating gothic-lolita demon-bunny summoner facing front; crimson-black crystal horns and ruby brow chain beneath a white lace maid headdress, glowing ruby-star eyes, black-and-white ruffled gothic gown, both hands casting twin glowing crimson and violet arcane magic circles, gigantic white ears terminating in massive clawed dark-purple monster fists bound in gold-black leather ribbon cuffs, with a detached grinning orange phantom bunny companion wearing a bow tie hovering top-right.",
       "rig": {
         "stance": "companion_summoner",
-        "facingInArt": "front",
+        "facingInArt": "left",
         "headAnchor": [
           0.53,
           0.4
@@ -13249,9 +13521,7 @@
         "passiveNameVi": "Song Trận U Linh",
         "passiveDescVi": "Hai pháp trận đỏ tím trên tay Monocrown cùng chú ma cam cười ranh mãnh khắc ấn suy yếu địch mỗi khi trúng đòn nguyên tố.",
         "rageNameVi": "Cự Trảo Đôi Tai",
-        "rageDescVi": "Vung đôi bàn tay quái thú khổng lồ ở chóp tai quét ngang tâm bàn cờ, chuyển hóa ngọc thành Kiếm và dồn áp lực ma trận.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Dải Lụa U Linh (190 + 156% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -13342,9 +13612,7 @@
         "passiveNameVi": "Hoàng Kim Tê Giáp",
         "passiveDescVi": "Bộ giáp trắng vàng nạm hồng ngọc giúp Spearkid đứng vững trước mọi công kích, giảm sát thương gánh chịu.",
         "rageNameVi": "Hoàng Kim Đột Phá · Sơ Kích",
-        "rageDescVi": "Đâm mũi thương tua nâu kết hợp nắm đấm lửa đâm xuyên hình mũi tên, gom ngọc Kiếm và tăng Công cho bản thân.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hồng Anh Thần Thương (132 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -13421,9 +13689,7 @@
         "passiveNameVi": "Tê Giác Xung Phong",
         "passiveDescVi": "Mũi thương hoàng kim và nắm đấm rực lửa của Gildlance liên tục tìm sơ hở, tăng cao tỷ lệ và sát thương chí mạng.",
         "rageNameVi": "Hỏa Quyền Phá Trận",
-        "rageDescVi": "Lao thương tua nâu vạch đường chéo rực lửa qua bàn cờ, chuyển hóa ngọc thành Kiếm và tăng áp lực áp sát.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hồng Anh Thần Thương (158 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -13514,9 +13780,7 @@
         "passiveNameVi": "Chiến Hồn Hoàng Đế",
         "passiveDescVi": "Đôi mắt lam rực và nắm đấm hỏa diễm giúp Aurumguard tung những đòn chí mạng bùng nổ sát thương cực đại.",
         "rageNameVi": "Hoàng Kim Thánh Thương",
-        "rageDescVi": "Quét trường thương hoàng kim theo hình chữ thập rực cháy trên bàn cờ, chuyển hóa ngọc thành Kiếm và tăng bạo kích.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hồng Anh Thần Thương (190 + 174% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -13611,9 +13875,7 @@
         "passiveNameVi": "Thanh Ngọc Đoản Đao",
         "passiveDescVi": "Đôi lưỡi cong gắn cẳng tay của Jadokid sắc bén lạ thường, khắc ấn phá giáp kẻ địch mỗi khi trúng đòn nguyên tố.",
         "rageNameVi": "Xích Phi Quyền Phong · Sơ Kích",
-        "rageDescVi": "Xoay người tung liên hoàn song đao cắt chéo bàn cờ, thu nạp ngọc Ngũ Hành để khuếch đại kình lực.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Song Quải Ngọc Bích (132 + 138% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -13694,9 +13956,7 @@
         "passiveNameVi": "Huyết Khí Võ Hồn",
         "passiveDescVi": "Võ công cự đao của Kenseki chuyển hóa sát thương gây ra thành sinh khí hồi phục và tăng mạnh khi sinh lực thấp.",
         "rageNameVi": "Song Đao Trảm Nguyệt",
-        "rageDescVi": "Vung đôi lưỡi bạc cẳng tay chém chữ X sắc lẹm trên bàn cờ, chuyển hóa ngọc thành Kiếm để nối nhịp tấn công.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Song Quải Ngọc Bích (158 + 155% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -13791,9 +14051,7 @@
         "passiveNameVi": "Long Nguyệt Võ Ý",
         "passiveDescVi": "Thế võ chùng gối kết hợp song đao ngọc bích giúp Ryugetsu hội tụ nội lực, khuếch đại toàn bộ sát thương nguyên tố.",
         "rageNameVi": "Bích Long Phá Phong",
-        "rageDescVi": "Tung cú đấm thẳng càn quét hàng ngang bàn cờ bằng lưỡi đao cẳng tay, chuyển hóa ngọc thành Kiếm và tăng khí thế.",
-        "rageBoardShape": "row_sweep",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Song Quải Ngọc Bích (190 + 156% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -13896,9 +14154,7 @@
         "passiveNameVi": "Tinh Giác Tụ Linh",
         "passiveDescVi": "Chiếc sừng xoắn pha lê vàng lam của Pegakid hấp thu Mana và hồi phục sinh lực mỗi lần liên hoàn ngọc.",
         "rageNameVi": "Bạch Dực Xuyên Vân · Sơ Kích",
-        "rageDescVi": "Tung cánh lướt chéo như cầu vồng qua bàn cờ, gom ngọc Mana và thúc đẩy nguồn năng lượng tinh vân.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Độc Giác Lăng Kính (132 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -13987,9 +14243,7 @@
         "passiveNameVi": "Hồng Ngọc Khúc Xạ",
         "passiveDescVi": "Viên hồng ngọc đa diện trên giáp cánh và ngực Galecorn thu hoạch Mana dồi dào, hồi máu theo từng chuỗi ngọc.",
         "rageNameVi": "Cực Quang Xung Kích",
-        "rageDescVi": "Giương sừng lăng kính rạch một cột sáng dọc bàn cờ, chuyển hóa ngọc thành Mana và gia tốc khí lưu.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Độc Giác Lăng Kính (158 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -14092,9 +14346,7 @@
         "passiveNameVi": "Thiên Dực Thánh Quang",
         "passiveDescVi": "Đôi cánh bạch ngân cùng bộ giáp hồng ngọc của Astralpegasus thu nạp Mana liên tục và hồi phục sinh lực theo chuỗi ngọc.",
         "rageNameVi": "Thiên Mã Lưu Quang",
-        "rageDescVi": "Phi thân hạ sừng lăng kính rải mưa lưu tinh khắp bàn cờ, chuyển hóa ngọc thành Mana và tăng tốc thiên mã.",
-        "rageBoardShape": "meteor_rain",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Độc Giác Lăng Kính (190 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -14232,9 +14484,7 @@
         "passiveNameVi": "Tinh Thạch Hộ Thân",
         "passiveDescVi": "Cụm tinh thạch hoàng kim sau lưng Boulderkid kết thành Khiên khởi trận và phản sát thương đá vụn khi bị đánh.",
         "rageNameVi": "Nham Thạch Chấn Địa · Sơ Kích",
-        "rageDescVi": "Nện bàn tay giáp khổng lồ tạo hố đá hình thoi trên bàn cờ, thu gom ngọc Khiên và tăng sức chống chịu.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Cự Giác Địa Chấn (132 + 132% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -14373,9 +14623,7 @@
         "passiveNameVi": "Hoàng Tinh Phản Giáp",
         "passiveDescVi": "Rừng tinh thạch hoàng kim trên mai đá của Cragpaw dựng Khiên khởi trận và phản sát thương địa chấn.",
         "rageNameVi": "Đá Bay Quét Cạnh",
-        "rageDescVi": "Điều khiển các mảnh nham thạch bay quanh thân quét rìa bàn cờ, chuyển hóa ngọc thành Khiên hộ vệ.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Cự Giác Địa Chấn (158 + 141% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -14528,9 +14776,7 @@
         "passiveNameVi": "Pháp Thân Hoàng Thạch",
         "passiveDescVi": "Pháp thân cự long tinh thạch hoàng kim sau lưng Monolithox hấp thụ chấn động, giảm mạnh mọi sát thương nhận vào.",
         "rageNameVi": "Cự Long Phá Nham",
-        "rageDescVi": "Triệu hồi bàn tay pha lê hoàng kim đập sụp khối vuông giữa bàn cờ, chuyển hóa ngọc thành Khiên và dồn chấn lực.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Cự Giác Địa Chấn (190 + 170% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -14555,7 +14801,7 @@
       "visualAudit": "Cheerful chibi blue-and-gold armored knight squire facing front; round teal helmet with golden winged crest and top spike, bright cerulean eyes and confident grin, fluttering royal-blue neck scarf streaming right, white-blue-gold tunic, wielding a glowing crystal-cyan broadsword raised diagonally up-left in his right hand.",
       "rig": {
         "stance": "biped_blade",
-        "facingInArt": "front",
+        "facingInArt": "left",
         "headAnchor": [
           0.54,
           0.38
@@ -14625,9 +14871,7 @@
         "passiveNameVi": "Kiếm Ý Tập Sự",
         "passiveDescVi": "Thanh kiếm pha lê lam của Chibiknight tụ ánh kim sắc bén, tăng tỷ lệ và sát thương chí mạng trong giao đấu.",
         "rageNameVi": "Sóng Kim Liên Trảm · Sơ Kích",
-        "rageDescVi": "Vung kiếm tinh thể rạch đường chéo sáng qua bàn cờ, thu gom ngọc Ngũ Hành để bùng nổ sóng kim khí.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Thánh Kiếm Cổ Ngữ (132 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -14708,9 +14952,7 @@
         "passiveNameVi": "Thiên Lụa Hộ Giáp",
         "passiveDescVi": "Dải lụa mũi đao vòng qua vai Ribbonpaladin tự động đón đỡ đòn đánh, giảm mạnh sát thương gánh chịu.",
         "rageNameVi": "Lụa Đao Xuyên Mây",
-        "rageDescVi": "Phóng dải lụa đầu nhọn kết hợp mũi đại thương vẽ chữ V trên bàn cờ, chuyển hóa ngọc thành Kiếm và tăng thế công.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (158 + 147% ATK), giáng đòn nặng và củng cố Giáp bản thân 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -14805,9 +15047,7 @@
         "passiveNameVi": "Đế Thương Đoạt Mệnh",
         "passiveDescVi": "Mũi đại thương khổng lồ và dải lụa lưỡi đao của Sovereigna liên tiếp đánh vào tử huyệt, nâng cao tỷ lệ và sát thương chí mạng.",
         "rageNameVi": "Thiên Lụa Đế Trảm",
-        "rageDescVi": "Lao xuống quét dải lụa lưỡi đao tám tia ánh kim trên bàn cờ, chuyển hóa ngọc thành Kiếm và bùng nổ khí thế hoàng đế.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Thiên Tinh Thần Thương (190 + 174% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -14902,9 +15142,7 @@
         "passiveNameVi": "Ấn Xoáy Hỏa Hồ · Sơ Khởi",
         "passiveDescVi": "Ấn lửa xoáy đỏ trên trán và chùm đuôi vàng trắng giúp Blazekit nhóm lửa ngũ sắc quanh vuốt bạc, tích tụ thêm sát thương Hỏa sau mỗi lượt đánh.",
         "rageNameVi": "Vây Lửa Cầu Vồng · Sơ Kích",
-        "rageDescVi": "Blazekit bật nhảy tung vuốt bạc kéo theo vây lửa ngũ sắc xé hình chữ V trên bàn cờ, ưu tiên tụ ngọc Kiếm và gia cường Công.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (132 + 146% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -14985,9 +15223,7 @@
         "passiveNameVi": "Vây Lửa Ngũ Sắc · Thức Tỉnh",
         "passiveDescVi": "Hoa văn xoáy lửa vàng trên vai và cặp vây lửa ngũ sắc rực cháy khi Pyretails xung kích, giúp mỗi đòn cào bạc tăng tốc nạp Nộ và chí mạng.",
         "rageNameVi": "Tam Tầng Hỏa Trảo",
-        "rageDescVi": "Pyretails vung cặp móng thép bạc cùng đuôi lửa khổng lồ càn quét cụm ngọc tấn công theo hình mũi nanh, thiêu rụi phòng thủ đối phương.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hỏa Phượng Dực (158 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -15082,9 +15318,7 @@
         "passiveNameVi": "Viêm Vương Bạch Bờm · Tối Thượng",
         "passiveDescVi": "Bờm tuyết trắng tung bay cùng năm tầng đuôi lửa vàng giúp Homurao bùng nổ sát thương Ngũ Hành và thiêu đốt kẻ thù mỗi khi xuất chiêu.",
         "rageNameVi": "Liệt Diễm Bát Phương Vĩ",
-        "rageDescVi": "Homurao gầm vang quét năm tầng đuôi lửa cùng vây cầu vồng bùng nổ hình sao tám cánh, tiêu hủy ngọc Hệ và bạo phát hỏa lực.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Hỏa Phượng Dực (190 + 164% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -15190,16 +15424,32 @@
           "scaleMul": 1.1,
           "spinSpeed": 5.2
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "clockwork_card_arena",
+          "primaryColor": "#873BFF",
+          "secondaryColor": "#5CE0FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 4,
+          "scaleMul": 1.12,
+          "spinSpeed": 5.2,
+          "skyBackdropTint": "#140e28",
+          "atmosphereKind": "clockwork_chronosphere",
+          "climaxMotif": "crystal_tarot_cards",
+          "quakeMul": 1.2
+        }
       },
       "gameplay": {
         "passiveNameVi": "Chuông Hề Ma Khói · Sơ Khởi",
         "passiveDescVi": "Đuôi khói tím lơ lửng và bốn đoản kiếm pha lê quay quanh tay giúp Ticklet hấp thụ thêm Mana mỗi lượt để tung ảo thuật.",
         "rageNameVi": "Pha Lê Đoản Đao · Sơ Kích",
-        "rageDescVi": "Ticklet cười vang phóng quạt đoản đao pha lê khắc hình bích cắt chéo chữ X trên bàn cờ, gom ngọc Mana và tăng Công.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "mana",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Ảo Bài Pha Lê (152 + 132% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Ấn Đồng Hồ Đếm Ngược",
+          "descVi": "Không phá bàn cờ: khắc Thiên Ấn Thời Gian 3 lượt (ngọc Mana khuếch đại); đủ 5 tầng hoặc hết giờ kích nổ Hố Đen.",
+          "ruleKind": "astral_seal",
+          "favoredGem": "mana"
+        }
       }
     },
     {
@@ -15320,16 +15570,32 @@
           "scaleMul": 1.3,
           "spinSpeed": 6.4
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "clockwork_card_arena",
+          "primaryColor": "#9845FF",
+          "secondaryColor": "#52D9FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 9,
+          "scaleMul": 1.24,
+          "spinSpeed": 7.6,
+          "skyBackdropTint": "#1A0E2E",
+          "atmosphereKind": "clockwork_chronosphere",
+          "climaxMotif": "crystal_tarot_cards",
+          "quakeMul": 1.35
+        }
       },
       "gameplay": {
         "passiveNameVi": "Tam Bích Ma Kiếm · Thức Tỉnh",
         "passiveDescVi": "Ba thanh đoản kiếm pha lê lơ lửng trên bàn tay găng tím xoay tròn theo nhịp đồng hồ, gia tăng sát thương chí mạng và hiệu suất Mana cho Chronojest.",
         "rageNameVi": "Ma Hề Loạn Trận",
-        "rageDescVi": "Chronojest vẩy tay phóng loạt đoản đao bích xuyên qua lưới bàn cờ dạng bàn cờ ô vuông, đánh dấu và phá ngọc Mana đối phương.",
-        "rageBoardShape": "checker_web",
-        "rageFocusGem": "mana",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Ảo Bài Pha Lê (182 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Thiên Ấn Luân Hồi Bài",
+          "descVi": "Không phá bàn cờ: khắc Thiên Ấn Tarot 3 lượt (ngọc Mana cộng bội); đủ 5 tầng giáng Hố Đen Nhật Thực Câm Lặng địch.",
+          "ruleKind": "astral_seal",
+          "favoredGem": "mana"
+        }
       },
       "rankPreviewUltimate": {
         "motif": "crystal_tarot_cards",
@@ -15449,16 +15715,32 @@
           "scaleMul": 1.48,
           "spinSpeed": 8
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "crystal_tarot_cards",
+          "trajectory": "clockwork_card_arena",
+          "primaryColor": "#9B44FF",
+          "secondaryColor": "#5CE6FF",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 10,
+          "scaleMul": 1.36,
+          "spinSpeed": 10.5,
+          "skyBackdropTint": "#160A2B",
+          "atmosphereKind": "clockwork_chronosphere",
+          "climaxMotif": "crystal_tarot_cards",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Vương Miện Đồng Hồ · Tối Thượng",
         "passiveDescVi": "Vương miện đồng hồ vàng cùng linh hồn tiểu hề ma mắt đỏ đồng hành xoay vòng tám lá bài pha lê, khuếch đại Mana và uy lực kỹ năng của Tempusarcan.",
         "rageNameVi": "Bát Quái Pha Lê Bài Trận",
-        "rageDescVi": "Tempusarcan vung hai tay trải vòng tám lá bài Tarot pha lê khóa chặt bốn góc bàn cờ, khuếch đại sức đánh theo lượng ngọc Mana.",
-        "rageBoardShape": "corner_sigils",
-        "rageFocusGem": "mana",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Ảo Bài Pha Lê (218 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Thời Không Nhật Thực Phán Quyết",
+          "descVi": "Không phá bàn cờ: khắc Thiên Ấn Đồng Hồ 3 lượt; đủ 5 tầng bộc phá Hố Đen Nhật Thực xuyên giáp & Câm Lặng.",
+          "ruleKind": "astral_seal",
+          "favoredGem": "mana"
+        }
       },
       "rankPreviewUltimate": {
         "motif": "crystal_tarot_cards",
@@ -15548,9 +15830,7 @@
         "passiveNameVi": "Lõi Ngọc Sinh Cơ · Sơ Khởi",
         "passiveDescVi": "Tinh thể lục giác xanh ngọc giữa ngực Sproutbot chuyển hóa năng lượng Mộc thành lớp Khiên cơ giới vững chắc đầu mỗi lượt.",
         "rageNameVi": "Thiết Quyền Lục Mạch · Sơ Kích",
-        "rageDescVi": "Sproutbot nện nắm đấm cơ giới làm nứt khối vuông trung tâm bàn cờ, gom ngọc Hệ để kích nổ năng lượng lõi.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Pháo Điện Từ Cơ Giáp (132 + 146% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -15627,9 +15907,7 @@
         "passiveNameVi": "Mạch Lục Giác Hắc Giáp · Thức Tỉnh",
         "passiveDescVi": "Hệ thống mạch lục giác phát sáng trên cặp khiên giáp đen giúp Viridmech gia cố Thủ và tích tụ năng lượng pha lê lam cho từng đòn đánh.",
         "rageNameVi": "Mộc Cơ Phá Giáp Trảo",
-        "rageDescVi": "Viridmech gồng trảo cơ giới ba móng đập mạnh tạo địa chấn hình thoi trên bàn cờ, hút năng lượng ngọc Hệ để nâng uy lực.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Pháo Điện Từ Cơ Giáp (158 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -15720,9 +15998,7 @@
         "passiveNameVi": "Cự Lõi Lục Bảo · Tối Thượng",
         "passiveDescVi": "Giáp vai mở tầng và song đao pha lê lam ở hai cổ tay giúp Verdantron dựng Khiên phản chấn bền bỉ đồng thời khuếch đại sức công phá Mộc.",
         "rageNameVi": "Song Đao Pha Lê Trấn Địa",
-        "rageDescVi": "Verdantron khóa hai nắm đấm gai pha lê giáng đòn chữ thập rung chuyển bàn cờ, càn quét tuyến giữa và tích tụ Khiên cơ giới.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Pháo Điện Từ Cơ Giáp (190 + 164% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -15817,9 +16093,7 @@
         "passiveNameVi": "Hồng Ngọc Giáp Trán · Sơ Khởi",
         "passiveDescVi": "Viên hồng ngọc giữa gờ giáp vàng trên trán Rubypaw phát sáng khi gánh đòn, giúp tăng sức bền và tích tụ thêm Nộ khi cận chiến.",
         "rageNameVi": "Xích Nha Xung Kích · Sơ Kích",
-        "rageDescVi": "Rubypaw ghì thấp cặp sừng cong và nanh trắng lao thẳng tới phá vỡ cụm ngọc Nộ theo hình mũi nanh.",
-        "rageBoardShape": "caret_fang",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Cự Giác Địa Chấn (132 + 156% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -15900,9 +16174,7 @@
         "passiveNameVi": "Song Đao Ngà Vàng · Thức Tỉnh",
         "passiveDescVi": "Cặp đao cong màu ngà viền vàng gắn trên hai chân trước giúp Magmalynx cắt xuyên giáp mục tiêu và nhận thêm Nộ mỗi lần lao vồ.",
         "rageNameVi": "Xích Thú Song Đao Trảm",
-        "rageDescVi": "Magmalynx chồm người vung đôi đao ngà vạch đường chéo chính lửa dung nham qua bàn cờ, tụ ngọc Nộ và gia tăng phòng thủ.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "rage",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Cự Giác Địa Chấn (158 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -15997,9 +16269,7 @@
         "passiveNameVi": "Cự Giác Minh Văn · Tối Thượng",
         "passiveDescVi": "Cặp sừng khắc cổ tự vàng cùng song đao ngà khổng lồ trên vai giúp Crimsonfang nghiền nát lớp giáp đối thủ và bùng nổ sát thương khi máu thấp.",
         "rageNameVi": "Dung Nham Bạo Đao Chấn",
-        "rageDescVi": "Crimsonfang vung đôi cự đao ngà và đuôi thương hồng ngọc xé toạc hàng ngang bàn cờ, làm vỡ ngọc Kiếm và tăng mạnh Công.",
-        "rageBoardShape": "row_sweep",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Cự Giác Địa Chấn (190 + 174% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -16094,9 +16364,7 @@
         "passiveNameVi": "Tuyết Hoa Hàn Quyền · Sơ Khởi",
         "passiveDescVi": "Hoa tuyết trắng in trên gò má và đôi nắm đấm băng tinh giúp Icetot tích tụ hàn khí, tăng thêm Khiên băng mỗi khi tấn công.",
         "rageNameVi": "Hàn Băng Liên Quyền · Sơ Kích",
-        "rageDescVi": "Icetot lao xoáy vung đôi quyền băng tinh kết tinh hình thoi giữa bàn cờ, thu gom ngọc Khiên và gia cường Công.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Quyền Trượng Băng Tinh (104 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -16209,9 +16477,7 @@
         "passiveNameVi": "Song Trảo Băng Phù · Thức Tỉnh",
         "passiveDescVi": "Đôi trảo băng tinh lơ lửng độc lập hai bên thân xoay quanh vương miện băng, giúp Frostclaw vừa hút Khiên vừa tăng lực cào băng giá.",
         "rageNameVi": "Băng Trảo Lốc Xoáy",
-        "rageDescVi": "Frostclaw điều khiển đôi trảo băng tách rời cuộn xoáy trôn ốc giữa bàn cờ, đóng băng ngọc và gia cố lớp Khiên.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Quyền Trượng Băng Tinh (126 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -16353,9 +16619,7 @@
         "passiveNameVi": "Vương Miện Cực Hàn · Tối Thượng",
         "passiveDescVi": "Vương miện băng chạm bạc cùng mảnh băng tinh quay quanh hai đại trảo giúp Cryocrown tỏa hàn khí đông cứng kẻ thù và nâng mạnh sát thương Hệ Thủy.",
         "rageNameVi": "Băng Tinh Tinh Tú Bạo",
-        "rageDescVi": "Cryocrown giải phóng bão tuyết từ đuôi sương mù và đôi đại trảo băng, kích nổ tám hướng sao băng phá nát ngọc Ngũ Hành.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Quyền Trượng Băng Tinh (150 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -16380,7 +16644,7 @@
       "visualAudit": "Chibi front-facing hooded masked rune-mage in sacred symmetry; cream pointed hood patterned with slate-blue rhombus runes and twin sky-blue feathered wing-ears, round ivory bone-mask with deep black eye sockets and crimson slit pupils flanked by gold sparkles inside indigo hood shadow, navy-lined cream cape tied with crossed brown cords, stubby dark-navy boots, and right palm raised holding a small golden spark.",
       "rig": {
         "stance": "biped_staff_mage",
-        "facingInArt": "front",
+        "facingInArt": "left",
         "headAnchor": [
           0.5,
           0.37
@@ -16446,9 +16710,7 @@
         "passiveNameVi": "Ấn Thoi Mũ Trùm · Sơ Khởi",
         "passiveDescVi": "Hoa văn hình thoi trên mũ trùm trắng và đôi mắt đỏ trong bóng áo chàm giúp Runetot tích tụ thêm Mana mỗi khi ghép ngọc.",
         "rageNameVi": "Kim Thoi Pháp Trận · Sơ Kích",
-        "rageDescVi": "Runetot giơ lòng bàn tay tụ tia sáng vàng phóng ấn hình thoi hội tụ trên bốn góc bàn cờ, khuếch đại sát thương theo ngọc Hệ.",
-        "rageBoardShape": "corner_sigils",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Ấn Lăng Kính (104 + 152% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -16459,7 +16721,7 @@
       "visualAudit": "Front-facing hooded masked rune-mage in wide battle stance; cream hood embroidered with golden geometric rhombus runes and twin slate-blue feathered ear-horns, ivory mask with black sockets and glowing crimson pupils surrounded by tiny golden stars, billowing gold-trimmed white-and-indigo cloak with braided brown cords and rune pouch at waist, and raised right fingers channeling a radiant glowing golden hollow rhombus prism sigil.",
       "rig": {
         "stance": "biped_staff_mage",
-        "facingInArt": "front",
+        "facingInArt": "left",
         "headAnchor": [
           0.5,
           0.35
@@ -16525,9 +16787,7 @@
         "passiveNameVi": "Quang Ấn Hình Thoi · Thức Tỉnh",
         "passiveDescVi": "Ấn thoi vàng rực xoay trên đầu ngón tay giúp Sigilmage dẫn truyền quang năng xuyên giáp và hồi thêm Mana sau mỗi đợt kích nổ.",
         "rageNameVi": "Tam Lăng Kim Ấn Hội Tụ",
-        "rageDescVi": "Sigilmage kết ấn phóng chùm tia hình thoi vàng-chàm xuyên qua hình thoi trung tâm bàn cờ, thu hoạch ngọc Mana và Ngũ Hành.",
-        "rageBoardShape": "diamond_burst",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Ấn Lăng Kính (126 + 161% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -16650,9 +16910,7 @@
         "passiveNameVi": "Đại Pháp Bào Kim Thoi · Tối Thượng",
         "passiveDescVi": "Áo choàng đa tầng thêu chỉ vàng và cụm ấn hình thoi lơ lửng giúp Rhombarch bẻ gãy phòng ngự đối thủ bằng những chùm tia hội tụ chuẩn xác.",
         "rageNameVi": "Vạn Lăng Ấn Hội Tụ",
-        "rageDescVi": "Rhombarch vén áo choàng khai mở vòng pháp trận hình thoi rỗng quanh bàn cờ, chuyển hóa năng lượng ngọc Mana thành sát thương Kim.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Ấn Lăng Kính (150 + 170% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -16764,9 +17022,7 @@
         "passiveNameVi": "Tam Vĩ Băng Tinh · Sơ Khởi",
         "passiveDescVi": "Viên ngọc băng hình thoi giữa trán và ba chóp đuôi pha lê lam giúp Kitfrost giữ nhịp tốc độ cao và tích tụ băng năng nhẹ nhàng.",
         "rageNameVi": "Hàn Hồ Tam Vĩ · Sơ Kích",
-        "rageDescVi": "Kitfrost xòe ba đuôi băng tinh phóng chùm mảnh băng theo đường chéo nghịch trên bàn cờ, gom ngọc Hệ Thủy và tăng Khiên.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (104 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -16847,9 +17103,7 @@
         "passiveNameVi": "Ngũ Vĩ Băng Giáp · Thức Tỉnh",
         "passiveDescVi": "Yếm giáp cổ viền vàng và năm chiếc đuôi chóp băng sắc nhọn giúp Yukigitsune giữ lớp Khiên sương lạnh và tăng sức mạnh đòn phép Thủy.",
         "rageNameVi": "Tuyết Hồ Ngũ Vĩ Trận",
-        "rageDescVi": "Yukigitsune vung năm đuôi băng tinh phóng mưa mảnh tuyết hình chữ V quét qua bàn cờ, tụ ngọc Hệ và giảm sát thương nhận vào.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (126 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -16944,9 +17198,7 @@
         "passiveNameVi": "Cửu Vĩ Nguyệt Hàn · Tối Thượng",
         "passiveDescVi": "Giáp ngực chàm viền vàng và chùm cửu vĩ băng lam rực sáng giúp Shirakitsune duy trì tốc độ vượt trội và khuếch đại toàn bộ sát thương nguyên tố Thủy.",
         "rageNameVi": "Cửu Hàn Bão Tuyết Vòng",
-        "rageDescVi": "Shirakitsune quét chùm cửu vĩ tạo vòng xoáy băng quanh viền bàn cờ, gom mạnh ngọc Hệ Thủy để bạo phát hàn khí.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (150 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -17058,9 +17310,7 @@
         "passiveNameVi": "Thủy Châu Vây Ngọc · Sơ Khởi",
         "passiveDescVi": "Quả cầu nước phép lơ lửng bên cạnh cùng cặp vây tai xanh ngọc giúp Wavelet dẫn dòng hồi Mana mượt mà sau mỗi lượt ghép ngọc.",
         "rageNameVi": "Thanh Ba Thủy Cầu · Sơ Kích",
-        "rageDescVi": "Wavelet đẩy quả cầu nước phép nổ tung thành sóng vòng ngang bàn cờ, thu gom ngọc Mana và gia tăng sức mạnh phép Thủy.",
-        "rageBoardShape": "row_sweep",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (104 + 132% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -17141,9 +17391,7 @@
         "passiveNameVi": "Hải Lụa Sóng Trong · Thức Tỉnh",
         "passiveDescVi": "Mào sóng nhiều lớp trong veo cùng dải khăn hồng tím giúp Tidescarf khúc xạ đòn đánh phép và tăng cường năng lượng Mana.",
         "rageNameVi": "Triều Dâng Thủy Lụa",
-        "rageDescVi": "Tidescarf vung đôi vây nước cuộn dải lụa sóng dọc trục chéo bàn cờ, quét ngọc Mana và tăng mạnh Công phép.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (126 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -17238,9 +17486,7 @@
         "passiveNameVi": "Mào Sóng Tam Tầng · Tối Thượng",
         "passiveDescVi": "Mào sóng ba tầng trong veo cùng hai luồng sóng uốn cong quanh hai tay giúp Pelagios khúc xạ sát thương và bùng nổ sức mạnh Hệ Thủy.",
         "rageNameVi": "Hải Vương Song Lãng Quét",
-        "rageDescVi": "Pelagios dang rộng đôi tay vây nước cuốn xoáy vòng biên bàn cờ, hút cạn năng lượng ngọc Hệ để giáng nộ triều.",
-        "rageBoardShape": "border_vortex",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (150 + 150% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -17335,9 +17581,7 @@
         "passiveNameVi": "Sừng Cầu Vồng Dị Sắc · Sơ Khởi",
         "passiveDescVi": "Đôi mắt dị sắc cam-lam cùng chiếc sừng lăng kính cầu vồng giúp Prispony cộng hưởng ánh sáng từ các viên ngọc Hệ trên bàn cờ.",
         "rageNameVi": "Cầu Vồng Thủy Giác · Sơ Kích",
-        "rageDescVi": "Prispony hạ sừng cầu vồng phóng tia quang phổ dọc theo một cột ngọc, kích nổ năng lượng Hệ và tăng tốc độ.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Độc Giác Lăng Kính (104 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -17418,9 +17662,7 @@
         "passiveNameVi": "Vĩ Ngọc Thất Sắc · Thức Tỉnh",
         "passiveDescVi": "Bảy viên pha lê thất sắc lấp lánh trên đuôi trắng giúp Skylance phi nước đại giữa không trung, tăng mạnh sát thương nguyên tố Thủy.",
         "rageNameVi": "Phi Mã Lăng Kính Xuyên",
-        "rageDescVi": "Skylance phóng ngang bầu trời tung tia cầu vồng xuyên chéo hình chữ X qua bàn cờ, bùng nổ ngọc Ngũ Hành.",
-        "rageBoardShape": "x_slash",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Độc Giác Lăng Kính (126 + 161% ATK), nghiền nát đối thủ bằng uy lực cực đại, Phá Giáp và tăng Công. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -17515,9 +17757,7 @@
         "passiveNameVi": "Cực Quang Lụa Pha Lê · Tối Thượng",
         "passiveDescVi": "Dải lụa cực quang đa sắc và trường giác cầu vồng giúp Iridescorn khuếch đại sát thương nguyên tố đồng thời đẩy tốc độ hành động lên đỉnh điểm.",
         "rageNameVi": "Thiên Hồng Cực Quang Bạo",
-        "rageDescVi": "Iridescorn tung sừng cầu vồng vẽ vòng quang phổ hình sao tám cánh trên bàn cờ, khuếch đại sức đánh theo ngọc Ngũ Hành.",
-        "rageBoardShape": "starburst8",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Độc Giác Lăng Kính (150 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -17612,9 +17852,7 @@
         "passiveNameVi": "Vòng San Hô Hải Tiên · Sơ Khởi",
         "passiveDescVi": "Vòng cổ san hô đỏ cùng đuôi vây trong suốt giúp Coralyn gom bong bóng nước tạo lớp Khiên bảo hộ nhẹ đầu mỗi lượt.",
         "rageNameVi": "Hải Tinh Xoáy Bọt · Sơ Kích",
-        "rageDescVi": "Coralyn vẫy tay tạo dòng xoáy nước vòng tròn giữa bàn cờ, thu tụ ngọc Khiên và hồi phục sức bền bản thân.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (104 + 150% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -17695,9 +17933,7 @@
         "passiveNameVi": "Song Lụa Xoáy Triều · Thức Tỉnh",
         "passiveDescVi": "Hai dải nước trong suốt quấn quanh thân cùng mái tóc sóng biếc giúp Veilwave hấp thụ sát thương và củng cố lớp Khiên liên tục.",
         "rageNameVi": "Bích Ba Xoáy Cuộn",
-        "rageDescVi": "Veilwave xoay mình khuấy động lốc xoáy nước theo đường xoắn ốc giữa bàn cờ, thu gom ngọc Khiên và giảm lực công của đối thủ.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (126 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -17792,9 +18028,7 @@
         "passiveNameVi": "Vương Miện Hải Công Chúa · Tối Thượng",
         "passiveDescVi": "Vương miện sóng ngọc và chuỗi san hô hồng ngọc giữa ngực giúp Nereidia điều khiển bản giao hưởng đại dương, vừa tăng Mana vừa hồi phục bền bỉ.",
         "rageNameVi": "Hải Thần Vĩ Sóng Cuồng",
-        "rageDescVi": "Nereidia vung đuôi sóng ba tầng phủ bọt trắng quét vòng cung qua trung tâm bàn cờ, hội tụ ngọc Mana và dội sóng thủy lực.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (150 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -17889,9 +18123,7 @@
         "passiveNameVi": "Kim Giác Băng Sư · Sơ Khởi",
         "passiveDescVi": "Chiếc sừng vàng non trên trán và bốn vòng kim loại cổ chân giúp Gildcub vững thế phòng thủ và nhận thêm Khiên đầu lượt.",
         "rageNameVi": "Lăng Kính Kim Giác · Sơ Kích",
-        "rageDescVi": "Gildcub cúi đầu húc sừng vàng phóng vệt băng chéo chính qua bàn cờ, gom ngọc Kiếm và gia cường Công.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Cự Giác Địa Chấn (132 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -17972,9 +18204,7 @@
         "passiveNameVi": "Giáp Kim Đuôi Lam · Thức Tỉnh",
         "passiveDescVi": "Bốn ống giáp vàng khắc cạnh cùng chùm đuôi lăng trụ sapphire giúp Prismmane giảm sát thương nhận vào và nâng uy lực cú húc sừng vàng.",
         "rageNameVi": "Hoàng Kim Băng Nha Xung",
-        "rageDescVi": "Prismmane lao tới phóng sừng vàng chẻ dọc cột ngọc Kiếm và dựng hàng cột băng tinh bảo vệ bản thân.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Cự Giác Địa Chấn (158 + 159% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -18069,9 +18299,7 @@
         "passiveNameVi": "Băng Vương Kim Giáp · Tối Thượng",
         "passiveDescVi": "Giáp vai hoàng kim khảm ngọc lam và đại sừng vàng cực bắc biến Borealrex thành pháo đài băng giá, phản chấn sát thương và gia tăng uy lực cận chiến.",
         "rageNameVi": "Cực Bắc Lăng Trụ Chấn",
-        "rageDescVi": "Borealrex gầm vang giáng móng trước cùng chùm đuôi lăng trụ khổng lồ làm sụp khối vuông bàn cờ, tụ ngọc Khiên và nghiền nát phòng tuyến.",
-        "rageBoardShape": "square_crater",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Cự Giác Địa Chấn (190 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -18160,16 +18388,37 @@
           "scaleMul": 1.12,
           "spinSpeed": 6.6
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF3E1A",
+          "secondaryColor": "#FFD438",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 3,
+          "scaleMul": 1.12,
+          "spinSpeed": 6.6,
+          "skyBackdropTint": "#291208",
+          "atmosphereKind": "heavens_cloud_palace",
+          "climaxMotif": "ruyi_jingu_staff",
+          "quakeMul": 1.2
+        }
       },
       "gameplay": {
         "passiveNameVi": "Tiểu Hầu Hỏa Nhãn · Sơ Khởi",
         "passiveDescVi": "Đôi mắt vàng sắc bén cùng đốm lửa nhảy múa trên đầu gậy Như Ý giúp Enzaru tăng tốc độ xuất chiêu và tỷ lệ chí mạng.",
         "rageNameVi": "Như Ý Bạo Côn · Sơ Kích",
-        "rageDescVi": "Enzaru xoay gậy Như Ý đỏ viền vàng quét thẳng một đường chéo rực lửa qua bàn cờ, gom ngọc Nộ và dồn lực Hỏa.",
-        "rageBoardShape": "slash_main",
-        "rageFocusGem": "rage",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Kim Cô Thiên Bổng (152 + 146% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Như Ý Thiên Trụ Giáng",
+          "descVi": "Chọn tâm vùng 3×3 giáng gậy Như Ý nện hố lửa trên bàn cờ 8×8 và thiêu đốt mục tiêu 2 lượt.",
+          "ruleKind": "select_zone",
+          "favoredGem": "rage",
+          "boardShape": "square_crater",
+          "boardAnchor": "center",
+          "boardMode": "devour",
+          "radius": 1,
+          "count": 6
+        }
       }
     },
     {
@@ -18239,16 +18488,37 @@
           "scaleMul": 1.34,
           "spinSpeed": 8.4
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF4B1A",
+          "secondaryColor": "#FFD438",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 8,
+          "scaleMul": 1.24,
+          "spinSpeed": 10,
+          "skyBackdropTint": "#2E160A",
+          "atmosphereKind": "heavens_cloud_palace",
+          "climaxMotif": "ruyi_jingu_staff",
+          "quakeMul": 1.35
+        }
       },
       "gameplay": {
         "passiveNameVi": "Kim Giáp Hỏa Hầu · Thức Tỉnh",
         "passiveDescVi": "Giáp ngực chạm rồng vàng và cầu lửa bùng cháy trên bàn tay trái giúp Kinkong liên tục tích tụ Nộ khí và xuyên phá phòng tuyến đối phương.",
         "rageNameVi": "Hỏa Hầu Toàn Phong Côn",
-        "rageDescVi": "Kinkong vung gậy Như Ý cuốn bão lửa tạo dấu thập rực cháy trên bàn cờ, gom mạnh ngọc Nộ và gia tăng chí mạng.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "rage",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Kim Cô Thiên Bổng (182 + 155% ATK), hấp thụ sinh lực, hồi HP và gây Độc xuyên khiên. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Tề Thiên Hỏa Vân Bổng",
+          "descVi": "Chọn tâm vùng 3×3 giáng thiên thạch cùng Kim Cô Bổng khổng lồ bùng nổ sát thương Hỏa diện rộng.",
+          "ruleKind": "select_zone",
+          "favoredGem": "rage",
+          "boardShape": "square_crater",
+          "boardAnchor": "center",
+          "boardMode": "devour_focus",
+          "radius": 1,
+          "count": 6
+        }
       },
       "rankPreviewUltimate": {
         "motif": "ruyi_jingu_staff",
@@ -18332,16 +18602,37 @@
           "scaleMul": 1.56,
           "spinSpeed": 11.5
         },
-        "ultimate": null
+        "ultimate": {
+          "motif": "ruyi_jingu_staff",
+          "trajectory": "sky_drop_colossus",
+          "primaryColor": "#FF3D14",
+          "secondaryColor": "#FFD638",
+          "coreColor": "#FFFFFF",
+          "salvoCount": 10,
+          "scaleMul": 1.36,
+          "spinSpeed": 14,
+          "skyBackdropTint": "#2E1308",
+          "atmosphereKind": "heavens_cloud_palace",
+          "climaxMotif": "ruyi_jingu_staff",
+          "quakeMul": 1.5
+        }
       },
       "gameplay": {
         "passiveNameVi": "Đấu Chiến Kim Cô · Tối Thượng",
         "passiveDescVi": "Giáp mây vàng rực lửa cùng vòng kim cô và hai dải trán ngọc bích giúp Gokuro xoay gậy Như Ý bạo kích liên hoàn, không thể ngăn cản.",
         "rageNameVi": "Như Ý Kinh Thiên Côn",
-        "rageDescVi": "Gokuro bật nhảy xoay tròn thiết bảng kéo theo mưa thiên thạch lửa giáng khắp bàn cờ, bùng nổ ngọc Nộ và công kích chí mạng.",
-        "rageBoardShape": "meteor_rain",
-        "rageFocusGem": "rage",
-        "ultimateCard": null
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Kim Cô Thiên Bổng (218 + 160% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
+        "ultimateCard": {
+          "nameVi": "Đại Thánh Thiên Thạch Trụ",
+          "descVi": "Chọn tâm vùng 3×3 giáng Mưa Thiên Thạch & Trụ Kim Cô khổng lồ nghiền nát chiến tuyến địch.",
+          "ruleKind": "select_zone",
+          "favoredGem": "rage",
+          "boardShape": "square_crater",
+          "boardAnchor": "center",
+          "boardMode": "devour_focus",
+          "radius": 1,
+          "count": 6
+        }
       },
       "rankPreviewUltimate": {
         "motif": "ruyi_jingu_staff",
@@ -18435,9 +18726,7 @@
         "passiveNameVi": "Vỏ Bạc Khúc Xạ · Sơ Khởi",
         "passiveDescVi": "Vỏ giáp bạc trắng lơ lửng cùng lõi tinh thể lam ở bụng giúp Carapip tự kích hoạt Khiên bảo vệ đầu lượt và ổn định xạ kích.",
         "rageNameVi": "Song Kìm Quang Pháo · Sơ Kích",
-        "rageDescVi": "Carapip mở đôi càng bạc bắn tia năng lượng cắt lưới bàn cờ dạng chữ thập, thu gom ngọc Khiên và gia cố giáp.",
-        "rageBoardShape": "cross_plus",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Pháo Điện Từ Cơ Giáp (132 + 148% ATK), xuyên thủng phòng tuyến và gây Phá Giáp 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -18518,9 +18807,7 @@
         "passiveNameVi": "Lõi Quang Bạch Ngân · Thức Tỉnh",
         "passiveDescVi": "Hai vòng năng lượng lam ở khớp càng giúp Prismclaw nạp pháo tăng dần uy lực mỗi đợt bắn đồng thời củng cố lớp Khiên phản xạ.",
         "rageNameVi": "Lưỡng Kìm Điện Từ Loạt",
-        "rageDescVi": "Prismclaw phóng loạt xung điện từ tạo mạng lưới ô vuông đan xen trên bàn cờ, chuyển hóa sức mạnh từ ngọc Khiên.",
-        "rageBoardShape": "checker_web",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 90 Nộ tung đòn cường hóa Pháo Điện Từ Cơ Giáp (158 + 165% ATK), chớp nhoáng xuyên Khiên, xuyên giáp và gây Trọng Thương. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -18615,9 +18902,7 @@
         "passiveNameVi": "Bạch Ngân Thánh Đối Xứng · Tối Thượng",
         "passiveDescVi": "Cặp cự kìm lưỡi liềm đối xứng và lõi pha lê đa diện giữa ngực giúp Argentis tích năng lượng pháo tăng tiến không ngừng kèm giáp phản đòn kiên cố.",
         "rageNameVi": "Song Kìm Quang Pháo Liên Xạ",
-        "rageDescVi": "Argentis khóa mục tiêu khai hỏa liên hoàn song pháo dọc trục trung tâm bàn cờ, xuyên phá hàng phòng ngự và thu tụ ngọc Kiếm.",
-        "rageBoardShape": "col_pierce",
-        "rageFocusGem": "sword",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Pháo Điện Từ Cơ Giáp (190 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -18740,9 +19025,7 @@
         "passiveNameVi": "Hạt Mầm Phiến Lá · Sơ Khởi",
         "passiveDescVi": "Những chiếc lá non vàng chanh bay quanh thân giúp Seedling hấp thụ sinh khí rừng xanh, hồi nhẹ sức bền sau từng lượt đấu.",
         "rageNameVi": "Phiến Lá Xoáy Gió · Sơ Kích",
-        "rageDescVi": "Seedling xoay tròn phóng chùm lá sắc cắt chéo bàn cờ, thu gom ngọc Hệ Mộc và gia tăng Công.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Dây Leo Lưỡi Kiếm (92 + 132% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -18823,9 +19106,7 @@
         "passiveNameVi": "Thuẫn Lá Rừng Xanh · Thức Tỉnh",
         "passiveDescVi": "Chiếc khiên lá lục bảo ôm trước ngực cùng chồi mầm trên đỉnh đầu giúp Fernpaw đỡ đòn bền bỉ và chuyển hóa sát thương thành Khiên Mộc.",
         "rageNameVi": "Bờm Lá Cuồng Phong Đột",
-        "rageDescVi": "Fernpaw dựng khiên lá lao vút về trước, mở vòng bảo hộ hình nhẫn rỗng trên bàn cờ thu gom ngọc Khiên và đẩy lùi địch.",
-        "rageBoardShape": "hollow_ring",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Dây Leo Lưỡi Kiếm (112 + 141% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -18920,9 +19201,7 @@
         "passiveNameVi": "Dương Xỉ Bờm Vương · Tối Thượng",
         "passiveDescVi": "Đuôi dương xỉ cuộn xoắn khổng lồ cùng ba chồi lá kiếm trên trán giúp Sylvamane phóng dây leo sắc bén xuyên giáp và hút sinh lực mạnh mẽ.",
         "rageNameVi": "Dương Xỉ Cuộn Trảo Xé Rừng",
-        "rageDescVi": "Sylvamane vung đuôi dương xỉ quất thành vòng xoắn ốc lưỡi lá xuyên qua bàn cờ, thu gom ngọc Hệ Mộc và tăng mạnh sát thương.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Dây Leo Lưỡi Kiếm (134 + 150% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -19017,9 +19296,7 @@
         "passiveNameVi": "Tiểu Miện Băng Hồ · Sơ Khởi",
         "passiveDescVi": "Vương miện vàng tí hon cùng vòng cổ tinh thể băng lam giúp Frosmi tích trữ Mana và làm chậm đối thủ bằng luồng sương lạnh.",
         "rageNameVi": "Song Lãng Băng Cuộn · Sơ Kích",
-        "rageDescVi": "Frosmi vẫy đôi đuôi sóng băng quét đường chéo nghịch trên bàn cờ, gom ngọc Mana và tăng sát thương Hệ Thủy.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (104 + 142% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -19100,9 +19377,7 @@
         "passiveNameVi": "Song Vĩ Băng Miện · Thức Tỉnh",
         "passiveDescVi": "Cặp mầm tinh thể bên vương miện vàng và xoáy nước trên bàn chân nâng cao giúp Twinwave chuyển hóa phép Thủy cực nhanh và tăng hiệu suất Mana.",
         "rageNameVi": "Song Triều Băng Hoa",
-        "rageDescVi": "Twinwave vẽ luồng sóng băng từ móng trước quét theo hình chữ V qua bàn cờ, gom ngọc Mana và dội sóng hàn băng.",
-        "rageBoardShape": "v_chevron",
-        "rageFocusGem": "mana",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (126 + 151% ATK), áp chế tinh thần đối thủ, gây Suy Nhược 2 lượt. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -19197,9 +19472,7 @@
         "passiveNameVi": "Tam Vĩ Băng Lộc Miện · Tối Thượng",
         "passiveDescVi": "Đôi gạc băng tinh phân nhánh bên vương miện vàng và ba đuôi sóng thần giúp Mitsunami cuộn băng triều tăng tốc độ cùng uy lực nguyên tố Thủy.",
         "rageNameVi": "Tam Vĩ Đại Lãng Xoáy",
-        "rageDescVi": "Mitsunami lướt sóng phóng ba luồng băng triều cuộn xoắn ốc giữa bàn cờ, thu gom ngọc Ngũ Hành và nghiền nát đối phương.",
-        "rageBoardShape": "spiral_coil",
-        "rageFocusGem": "elemental",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Hàn Vĩ Băng Hỏa (150 + 168% ATK), bộc phát năng lượng nguyên tố và làm Suy Nhược đối thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       },
       "rankPreviewUltimate": {
@@ -19315,9 +19588,7 @@
         "passiveNameVi": "Lưu Ly Mầm Giáp",
         "passiveDescVi": "Bốn cánh pha lê lưu ly nhỏ tỏa lớp Khiên hộ mệnh đầu mỗi lượt và phản lại một phần sát thương.",
         "rageNameVi": "Sóng Lưu Ly Sơ Kích",
-        "rageDescVi": "Tiêu 100 Nộ phóng tia lưu ly chéo nghịch qua bàn cờ, chuyển hóa ngọc Khiên và tăng Công cho Tidelet.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (152 + 132% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -19419,9 +19690,7 @@
         "passiveNameVi": "Lưu Ly Tinh Giáp",
         "passiveDescVi": "Lớp vảy lưu ly và bốn cánh băng khúc xạ đòn đánh, tạo Khiên đầu lượt và phản chấn sắc bén.",
         "rageNameVi": "Lăng Kính Lưu Ly Phá",
-        "rageDescVi": "Tiêu 100 Nộ phóng chuỗi tia băng lăng kính chéo nghịch qua bàn cờ, chuyển hóa ngọc Khiên và tăng Công.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (182 + 141% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     },
@@ -19540,9 +19809,7 @@
         "passiveNameVi": "Lưu Ly Băng Dực",
         "passiveDescVi": "Hai đôi cánh băng lưu ly lục giác và tinh tú vàng lơ lửng giúp Tidecrest dựng thành lũy Khiên bền bỉ đầu mỗi lượt và phản chấn sát thương.",
         "rageNameVi": "Tinh Tú Lưu Ly Phá",
-        "rageDescVi": "Tidecrest vung đôi cánh pha lê và tinh tú vàng phóng tia khúc xạ chéo nghịch qua cụm ngọc tấn công, chuyển hóa ngọc Khiên và hồi phục.",
-        "rageBoardShape": "slash_anti",
-        "rageFocusGem": "shield",
+        "rageDescVi": "Tiêu 100 Nộ tung đòn cường hóa Thủy Triều Giao Hưởng (218 + 150% ATK), phản kích nặng tay, hồi phục sinh lực và tăng Thủ. Không tác động bàn cờ.",
         "ultimateCard": null
       }
     }

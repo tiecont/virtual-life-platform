@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, readdir, copyFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { evolutionPrompt } from './evolution-prompt.mjs';
+import { evolutionPrompt, referencePrompt, growthPrompt } from './evolution-prompt.mjs';
 import sharp from 'sharp';
 const batch = process.argv[2];
 assert.match(batch, /^lo-\d+$/);
@@ -88,6 +88,30 @@ const styles = await json('style-refs.json').catch((error) => {
   if (error.code !== 'ENOENT') throw error;
   return {};
 });
+const styleAudit = await optional('growth/style-audit.txt');
+const poses = JSON.parse((await optional('growth/style-poses.json')) ?? '{}');
+const prior = new Map(),
+  corrections = new Map(),
+  verified = new Set();
+if (styleAudit !== null) {
+  await mkdir('../../style-review', { recursive: true });
+  const snapshot = await json('growth/style-baseline.json');
+  assert.equal(snapshot.batch, batch);
+  for (const row of snapshot.rows) prior.set(row.key, row);
+  assert.equal(prior.size, direction.length * 3);
+  const reviewed = new Set();
+  for (const line of styleAudit.trim().split(/\r?\n/)) {
+    const [id, stages, sample, ...reason] = line.split(' ');
+    assert(!reviewed.has(id) && direction.some((d) => d[0] === id) && reason.join(' ').trim(), line);
+    reviewed.add(id);
+    assert.match(stages, /^(?:-|1|2|3|12|13|23|123)$/);
+    if (stages === '-') continue;
+    if (stages.includes('1')) assert.match(sample, /^(1951|2997|2510|1367)$/);
+    for (const stage of stages) corrections.set(id + '-D' + stage, sample);
+  }
+  assert.equal(reviewed.size, direction.length, 'Review every trio before scheduling the style pass');
+  console.log({ reviewed: reviewed.size, corrections: corrections.size });
+}
 const seen = new Map(),
   queue = [],
   rows = [],
@@ -118,10 +142,22 @@ for (const file of await readdir('receipts'))
       excluded.delete(r.sha256);
       continue;
     }
+    const old = prior.get(r.key);
+    if (old?.sha256 === r.sha256) {
+      assert.equal(r.file, old.relative);
+      assert.equal(r.prompt, old.source.prompt);
+      assert.equal(r.url, old.source.url);
+      assert.deepEqual(r.parents, old.parents);
+      assert.equal(r.replaces, old.replaces);
+      assert(!verified.has(r.key));
+      verified.add(r.key);
+      if (corrections.has(r.key)) continue;
+    }
     const target = redo[r.key] === r.sha256 ? archived : seen;
     assert(!target.has(r.key), r.key);
     target.set(r.key, r);
   }
+assert.equal(verified.size, prior.size, 'Incomplete style baseline');
 for (const key of Object.keys(redo)) assert(archived.has(key), key);
 assert.equal(superseded.size, reruns.size);
 assert.equal(retired.size, 0, 'Missing revision receipt');
@@ -140,6 +176,15 @@ for (const [id, identity, d1, d2, d3, intermediateIdentity, matureIdentity] of d
     const key = id + '-D' + stage;
     const asset = (pet.forms[stage - 1] ?? pet.forms[2] ?? pet.forms[0] ?? pet.forms[1]).images[0].asset;
     const original = await input(asset, '../../original/assets/' + asset + '.png');
+    const correcting = corrections.has(key);
+    if (prior.size && !correcting) {
+      const old = prior.get(key);
+      assert.equal(checked.get(key), old.sha256, key);
+      assert.equal(seen.get(key).sha256, old.sha256, key);
+      assert.deepEqual(old.sources, [{ asset, sha256: original.sha256 }]);
+      rows.push(old);
+      continue;
+    }
     const parents = stage === 1 ? [] : stage === 3 ? [id + '-D1'] : [id + '-D1', id + '-D3'];
     if (!parents.every((k) => seen.has(k) && checked.get(k) === seen.get(k).sha256)) continue;
     const inputs = await Promise.all(
@@ -155,8 +200,39 @@ for (const [id, identity, d1, d2, d3, intermediateIdentity, matureIdentity] of d
     );
     if (stage === 1 || (pet.forms[stage - 1] && stage === 3)) inputs.push(original);
     const r = seen.get(key);
-    const style = stage === 1 && styles[id];
-    if (style) {
+    // Existing receipts retain their original prompt and reference contract.
+    // New lines must provide an explicit D1 style choice in style-refs.json.
+    const guided = correcting || (!prior.size && !audit && (!r || r.styleVersion >= 4));
+    const version = guided ? (r?.styleVersion ?? (stage === 1 ? 4 : 5)) : 3;
+    if (correcting) assert([4, 5].includes(version));
+    if (guided) await mkdir('../../style-review', { recursive: true });
+    if (version === 5 && stage === 2) {
+      const f = '../../style-review/Valkyron-D2-f0b0721dd7.png';
+      await copyFile('../../ke-kien-tao/form-2/concept_raw.png', f, constants.COPYFILE_EXCL).catch((e) => {
+        if (e.code !== 'EEXIST') throw e;
+      });
+      const example = await input('metal_aetherblade_02', f);
+      assert.equal(example.sha256, 'f0b0721dd7fb377f86a5c8d5c0b41b95e13777dbc2e910105cfb50ca253d9b3f');
+      inputs.push(example);
+    }
+    const style = stage === 1 && (correcting ? corrections.get(key) + '-D1' : styles[id]);
+    if (stage === 1 && guided) {
+      assert.match(style ?? '', /^(1951|2997|2510|1367)-D1$/, 'Missing approved D1 style for ' + id);
+      const series = style === '1367-D1' ? 'lo-03' : 'lo-02';
+      const { decisions } = await json('../../' + series + '/flow/approved.json');
+      const match = decisions.find((d) => d.key === style && d.status === 'approved');
+      assert.match(match?.sha256, /^[a-f0-9]{64}$/);
+      const dir = path.resolve(import.meta.dirname, '../../.asset-cache/intake/flow-library', match.sha256);
+      const { extension } = await json(path.join(dir, 'asset.json'));
+      assert.match(extension, /^(jpg|png)$/);
+      const f = '../../style-review/style-' + style + '.' + extension;
+      await copyFile(path.join(dir, 'original.' + extension), f, constants.COPYFILE_EXCL).catch((e) => {
+        if (e.code !== 'EEXIST') throw e;
+      });
+      const sample = await input(style, f);
+      assert.equal(sample.sha256, match.sha256);
+      inputs.push(sample);
+    } else if (style) {
       assert(['1951-D1', '2997-D1'].includes(style));
       const name =
         style === '1951-D1' ? 'Ve_lai_thu_non_2D_70eab24b.png' : 'Vẽ_lại_nhân_vật_pet_ff3daf80.png';
@@ -168,12 +244,12 @@ for (const [id, identity, d1, d2, d3, intermediateIdentity, matureIdentity] of d
     const historical = r && (r.styleVersion ?? 1) < 3;
     const prompt = historical
       ? r.prompt
-      : evolutionPrompt({
+      : (version === 5 ? growthPrompt : guided ? referencePrompt : evolutionPrompt)({
           stage,
           style,
           hasOriginal: inputs.length === 2,
           identity: [null, identity, intermediateIdentity, matureIdentity][stage] || identity,
-          pose: [null, d1, d2, d3][stage],
+          pose: (correcting && poses[key]) || [null, d1, d2, d3][stage],
         });
     if (historical && audit) {
       assert.equal(baseline.get(key)?.sha256, r.sha256, key);
@@ -185,11 +261,11 @@ for (const [id, identity, d1, d2, d3, intermediateIdentity, matureIdentity] of d
       stage,
       inputs,
       prompt,
-      project: routes[key] ?? project,
+      project: correcting ? project : (routes[key] ?? project),
       size: targetSize,
       refs: [asset],
-      styleVersion: 3,
-      replaces: reruns.get(key) ?? redo[key],
+      styleVersion: version,
+      replaces: correcting ? prior.get(key).sha256 : (reruns.get(key) ?? redo[key]),
     };
     if (!r) {
       assert.match(job.project, /^https:\/\/flow\.google\.com\/(u\/\d+\/)?project\/[a-f0-9-]+$/);
@@ -232,7 +308,10 @@ await save('queue.json', queue);
 // Keep prior versions visible while new endpoints are still being checked.
 const current = new Map(baseline);
 for (const row of revisions) current.set(row.key, row);
-for (const r of rows) current.set(r.key, r);
+for (const [key, row] of prior) current.set(key, row);
+// Expose only complete, inspected trios. Preserve old parents on retained forms.
+for (const r of rows)
+  if (!prior.size || rows.filter((x) => x.id === r.id).length === 3) current.set(r.key, r);
 await save('review.json', { batch, rows: [...current.values()] });
 await writeFile(
   'web/queue.html',

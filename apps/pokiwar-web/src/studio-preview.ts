@@ -136,7 +136,13 @@ function rigInfo() {
         clips: Object.fromEntries(
           Object.entries(data.clips).map(([name, clip]) => [
             name,
-            { frames: clip.frames.length, wind: clip.wind, contact: clip.contact },
+            {
+              frames: clip.frames.length,
+              wind: clip.wind,
+              release: clip.release,
+              contact: clip.contact,
+              kind: clip.kind,
+            },
           ]),
         ),
       }

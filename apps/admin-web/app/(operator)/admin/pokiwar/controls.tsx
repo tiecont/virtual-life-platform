@@ -164,6 +164,29 @@ const ULTIMATE_RULE_VI: Record<string, string> = {
   astral_seal: 'Thiên Ấn Đếm Ngược · Bộc Phá',
 };
 
+const DELIVERY_MODE_VI: Record<'dash' | 'wave' | 'field', string> = {
+  dash: 'Cận chiến · Lao tới chém → Nhảy lùi',
+  wave: 'Tầm xa · Đứng tại chỗ bắn → Đạn tới Boss trước → Boss trúng đòn',
+  field: 'Địa chấn · Dậm đất truyền sóng → Nổ dưới chân Boss',
+};
+
+const DELIVERY_TAG_VI: Record<string, string> = {
+  dash: 'Cận chiến · Lao áp sát',
+  wave: 'Tầm xa · Giữ vị trí',
+  field: 'Địa chấn · Dậm trụ',
+  body: 'Tại chỗ',
+};
+
+const IMPACT_ARCHETYPE_VI: Record<string, string> = {
+  anime_cross_cleave: 'Trảm Chữ Thập Anime (X-Cleave)',
+  mach_pierce_through: 'Xuyên Phá Sóng Siêu Thanh (Mach Pierce)',
+  crater_pillar_shatter: 'Hố Chấn & Trụ Đá Vỡ (Crater Shatter)',
+  plasma_beam_vaporize: 'Bốc Hơi Chùm Tia Plasma (Beam Vaporize)',
+  tidal_frost_eruption: 'Bùng Nổ Thủy Hàn Băng (Tidal Frost)',
+  arcane_chain_seal_burst: 'Ấn Xích Khóa Cổ Ngữ Nổ (Chain Seal)',
+  tempest_feather_blossom_vortex: 'Lốc Vũ Đao / Hoa Cánh (Tempest Vortex)',
+};
+
 const CINEMA_STYLE_VI: Record<string, string> = {
   apocalypse_meteor_rain: 'Mưa Thiên Thạch Toàn Màn',
   megiddo_water_lasers: 'Tia Nước Khúc Xạ Megiddo',
@@ -326,17 +349,62 @@ export function PetCombatSpecCard({
   card,
   rage,
   bespoke,
+  activeKind,
   compact = false,
 }: {
   pet: Pet;
   card?: CardEntry;
   rage?: RageSkillEntry;
   bespoke?: BespokeBadgeInfo;
+  activeKind?: Strike;
   compact?: boolean;
 }) {
   const effDef = Math.floor(((pet.def ?? 0) * (pet.def_efficiency_pm ?? 1000)) / 1000);
   const armorMit = (((effDef * 12) / (1000 + effDef * 12)) * 100).toFixed(1);
   const roleLabel = ROLE_VI[pet.combat_role ?? 'striker'] ?? (pet.combat_role ?? 'Đấu Sĩ');
+  const activeTierKey =
+    activeKind === 'sword_strike'
+      ? 'basic'
+      : activeKind === 'elemental_cast'
+        ? 'elemental'
+        : activeKind === 'rage_skill'
+          ? 'rage'
+          : activeKind === 'card_cast'
+            ? 'ultimate'
+            : null;
+  const skillRows: {
+    tier: 'basic' | 'elemental' | 'rage' | 'ultimate';
+    label: string;
+    extra?: string;
+    data: NonNullable<BespokeBadgeInfo['skills']>[keyof NonNullable<BespokeBadgeInfo['skills']>];
+  }[] = [
+    {
+      tier: 'basic',
+      label: 'Đánh thường',
+      extra: `Hệ số ${fmtPm(pet.normal_atk_pm, 1000)}`,
+      data: bespoke?.skills?.basic ?? null,
+    },
+    {
+      tier: 'elemental',
+      label: 'Chiêu hệ',
+      extra: `Ngũ hành ${fmtPm(pet.elemental_atk_pm, 1000)}`,
+      data: bespoke?.skills?.elemental ?? null,
+    },
+    {
+      tier: 'rage',
+      label: rage?.name ? `Nộ · ${rage.name}` : 'Kỹ năng Nộ',
+      extra: `Đòn Cường Hóa Thuần Túy · 0 Tác Động Bàn Cờ${rage?.atk_scale_pm ? ` · Nhân ${fmtPm(rage.atk_scale_pm, 1000)}` : ''}`,
+      data: bespoke?.skills?.rage ?? null,
+    },
+    {
+      tier: 'ultimate',
+      label: card?.name ? `Ultimate · ${card.name}` : 'Ultimate (Bậc S+)',
+      extra: card?.ultimate_rule
+        ? ULTIMATE_RULE_VI[card.ultimate_rule.kind] ?? card.ultimate_rule.kind
+        : 'Bậc D–A khóa Ultimate',
+      data: bespoke?.skills?.ultimate ?? null,
+    },
+  ];
   const pills = [
     ['Đánh thường', fmtPm(pet.normal_atk_pm, 1000)],
     ['Kỹ năng', fmtPm(pet.skill_power_pm, 1000)],
@@ -361,6 +429,60 @@ export function PetCombatSpecCard({
               <b>{v}</b>
             </span>
           ))}
+        </div>
+      )}
+      <div className={styles.rageRulePill} data-testid="studio-rage-pure-rule">
+        Kỹ năng Nộ: Đòn Cường Hóa Thuần Túy · 0 Tác Động Bàn Cờ
+      </div>
+      {bespoke?.skills && (
+        <div className={styles.skillAnatomy} data-testid="studio-skill-anatomy">
+          <div className={styles.skillAnatomyHead}>
+            <strong>Chi tiết 4 Chiêu · Tách Caster / Đạn / Boss Impact</strong>
+            {bespoke.facingInArt && <small>Hướng ảnh gốc: {bespoke.facingInArt}</small>}
+          </div>
+          {skillRows.map((row) => {
+            const isSelected = activeTierKey === row.tier;
+            return (
+              <div
+                key={row.tier}
+                className={styles.skillAnatomyRow}
+                data-active={isSelected ? 'true' : 'false'}
+                data-delivery={row.data?.deliveryMode ?? 'locked'}
+                data-tier={row.tier}
+              >
+                <div className={styles.skillRowTop}>
+                  <strong>{row.label}</strong>
+                  {row.data ? (
+                    <span className={styles.deliveryBadge} data-delivery={row.data.deliveryMode}>
+                      {DELIVERY_TAG_VI[row.data.deliveryMode]}
+                    </span>
+                  ) : (
+                    <span className={styles.deliveryBadge} data-delivery="locked">
+                      Khóa (Sub-S)
+                    </span>
+                  )}
+                </div>
+                {row.extra && <small className={styles.skillRowExtra}>{row.extra}</small>}
+                {row.data ? (
+                  <>
+                    <small className={styles.skillRowDelivery}>
+                      {DELIVERY_MODE_VI[row.data.deliveryMode]}
+                    </small>
+                    <small className={styles.skillRowMeta}>
+                      Motif: <b>{row.data.motif}</b> · Quỹ đạo: <b>{row.data.trajectory}</b> · Đợt: {row.data.salvoCount}× ({row.data.scaleMul.toFixed(2)}×)
+                    </small>
+                    <small className={styles.skillRowImpact}>
+                      Boss trúng đòn: <b>{IMPACT_ARCHETYPE_VI[row.data.impactArchetype] ?? row.data.impactArchetype}</b>
+                    </small>
+                  </>
+                ) : (
+                  <small className={styles.skillRowMeta}>
+                    Chỉ mở khóa Ultimate cho Linh Thú từ Bậc S trở lên (hoặc bật Rank Feel S+ để xem thử).
+                  </small>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
       {card?.ultimate_rule && (
@@ -398,7 +520,6 @@ export function PetCombatSpecCard({
         </div>
       )}
       {card?.board_impact && <MiniBoardPreview label="Ultimate 8×8" impact={card.board_impact} />}
-      {rage?.board_impact && <MiniBoardPreview label="Kỹ năng Nộ 8×8" impact={rage.board_impact} />}
     </section>
   );
 }
@@ -686,34 +807,61 @@ function Playhead({ rig, clip, playhead, seek, rest }: PlaybackControls) {
   const [frame, setFrame] = useState(0);
   useImperativeHandle(playhead, () => setFrame, []);
   const data = rig?.clips[clip];
+  const releaseFrame = data ? (data.release ?? Math.round((data.wind + data.contact) / 2)) : 0;
+  const endFrame = data ? Math.max(0, data.frames - 1) : 0;
+  const deliveryLabel = data?.kind ? (DELIVERY_TAG_VI[data.kind] ?? data.kind) : null;
   return (
     <>
       <div className={styles.line}>
         <strong>Nhịp chuyển động</strong>
+        {deliveryLabel && (
+          <span className={styles.deliveryBadge} data-delivery={data?.kind ?? 'body'}>
+            {deliveryLabel}
+          </span>
+        )}
         {data && (
           <>
             <small>
-              {frame} / {data.frames - 1} f · {rig!.fps} fps
+              {frame} / {endFrame} f · {rig!.fps} fps
             </small>
             <button onClick={rest}>Dáng chờ</button>
           </>
         )}
       </div>
       {data && (
-        <label className={styles.track}>
-          Khung hình
-          <input
-            type="range"
-            aria-label="Tua tư thế"
-            min={0}
-            max={data.frames - 1}
-            value={frame}
-            onChange={(e) => seek(e.target.valueAsNumber)}
-          />
-          <button title="Tới khung chạm" onClick={() => seek(data.contact)}>
-            Chạm {data.contact}
-          </button>
-        </label>
+        <>
+          <label className={styles.track}>
+            Khung hình
+            <input
+              type="range"
+              aria-label="Tua tư thế"
+              min={0}
+              max={endFrame}
+              value={frame}
+              onChange={(e) => seek(e.target.valueAsNumber)}
+            />
+            <button title="Tới khung chạm Boss" onClick={() => seek(data.contact)}>
+              Chạm {data.contact}
+            </button>
+          </label>
+          <div className={styles.phaseScrubber} data-testid="studio-phase-scrubber">
+            <button type="button" aria-pressed={frame === 0} onClick={() => seek(0)}>
+              ⓪ Thế Thủ (0)
+            </button>
+            <button type="button" aria-pressed={frame === data.wind} onClick={() => seek(data.wind)}>
+              ① Tụ Lực ({data.wind})
+            </button>
+            <button type="button" aria-pressed={frame === releaseFrame} onClick={() => seek(releaseFrame)}>
+              ② Xuất Chiêu / Đạn Bay ({releaseFrame})
+            </button>
+            <button type="button" aria-pressed={frame === data.contact} onClick={() => seek(data.contact)}>
+              ③ Chạm Boss ({data.contact})
+            </button>
+            <button type="button" aria-pressed={frame === endFrame} onClick={() => seek(endFrame)}>
+              ④ Thu Thế ({endFrame})
+            </button>
+          </div>
+        </>
       )}
     </>
   );

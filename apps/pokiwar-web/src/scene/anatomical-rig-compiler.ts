@@ -1,4 +1,4 @@
-import type { MotionClip, MotionCue, MotionPiece, Performance } from '@aetheria/pet-layer-rig'
+import type { MotionClip, MotionCue, MotionPiece, Performance, RigRole } from '@aetheria/pet-layer-rig'
 import type { Texture } from 'pixi.js'
 import { getBespokePetEntry, type BespokePetEntry } from '../combat/bespoke-registry'
 import { getRankIndex, type CombatRole, type PetForm, type PetRank, type RigArchetype } from '../combat/catalog'
@@ -38,6 +38,7 @@ export interface AnatomicalCompileSpec {
   combatRole?: CombatRole
   delivery?: string
   bespokeEntry?: BespokePetEntry
+  layerPivots?: Partial<Record<RigRole, [number, number]>>
 }
 
 export interface SilhouetteAnatomy {
@@ -810,6 +811,7 @@ export function compileAnatomicalPerformance(
       spec.rank,
       spec.form,
       texKey,
+      spec.layerPivots,
     )
     performanceCache.set(cacheKey, bespokePerf)
     return bespokePerf

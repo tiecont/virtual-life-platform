@@ -26,14 +26,29 @@ export type BoardImpact = {
   count: number;
   bonus_per_gem: number;
 };
+export type SkillChoreographySummary = {
+  deliveryMode: 'dash' | 'wave' | 'field';
+  motif: string;
+  trajectory: string;
+  impactArchetype: string;
+  salvoCount: number;
+  scaleMul: number;
+};
 export type BespokeBadgeInfo = {
   stance?: string;
+  facingInArt?: string;
   satCount: number;
   motif?: string;
   atmosphereKind?: string;
   hasRankPreviewUltimate?: boolean;
   previewMotif?: string;
   previewAtmosphereKind?: string;
+  skills?: {
+    basic?: SkillChoreographySummary | null;
+    elemental?: SkillChoreographySummary | null;
+    rage?: SkillChoreographySummary | null;
+    ultimate?: SkillChoreographySummary | null;
+  };
 };
 export type Pet = {
   id: string;
@@ -159,7 +174,13 @@ export const groups: Record<string, string> = {
 };
 export const tabs = ['Chuyển động', 'Timing', 'Catalog', 'Tài nguyên', 'Lịch sử'];
 
-export type Clip = { frames: number; wind: number; contact: number };
+export type Clip = {
+  frames: number;
+  wind: number;
+  release?: number;
+  contact: number;
+  kind?: 'body' | 'dash' | 'wave' | 'field';
+};
 export type Rig = { joints: string[]; fps: number; clips: Record<Strike, Clip> };
 export type Result = {
   seed: number;

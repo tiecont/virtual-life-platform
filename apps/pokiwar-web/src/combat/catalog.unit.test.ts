@@ -47,7 +47,7 @@ describe('pokiwar-web catalog bridge', () => {
     expect(CATALOG_PASSIVES).toHaveLength(CATALOG_PETS.length)
     expect(CATALOG_RAGE_SKILLS).toHaveLength(CATALOG_PETS.length)
     const sPlusCount = CATALOG_PETS.filter((p) => petHasUltimate(p.rank)).length
-    expect(sPlusCount).toBe(3)
+    expect(sPlusCount).toBe(33)
     expect(CATALOG_CARDS).toHaveLength(sPlusCount)
     expect(CATALOG_LOADOUTS).toHaveLength(CATALOG_PETS.length)
     expect(getEvolutionLineTrios()).toHaveLength(64)
@@ -166,7 +166,7 @@ describe('pokiwar-web catalog bridge', () => {
     expect(parsed.side_ultimate_cards[1].effect.shield).toBe(55)
     expect(getPetUltimateCard('tidecrest')?.pet_rank).toBe('S')
     expect(getPetUltimateCard('tidecrest')?.pet_form).toBe(3)
-    expect(parsed.side_rage_skills[0].board_impact).toBeTruthy()
+    expect(parsed.side_rage_skills[0].board_impact).toBeUndefined()
   })
 
   it('hot-reloads a newly released 3-form SOP v3.4 Pet Studio line into live catalog & compiled WASM without rebuilding WASM', () => {

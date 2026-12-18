@@ -156,7 +156,7 @@ describe('CodexPanel', () => {
     expect(rankSBtn).toBeTruthy()
     rankSBtn.onclick?.()
     const rankSCards = collectByDataset(host, 'codexPetId')
-    expect(rankSCards).toHaveLength(3)
+    expect(rankSCards).toHaveLength(9)
     expect(rankSCards.every((c) => c.dataset.rank === 'S')).toBe(true)
   })
 

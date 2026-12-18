@@ -1523,6 +1523,58 @@ fn combinatorial_board_impact_shapes_and_rpg_multipliers_execute_deterministical
 }
 
 #[test]
+fn rage_skill_deals_empowered_damage_without_mutating_board_cells() {
+    let mut cfg = four_layer_fixture();
+    // Even if a legacy config attaches a board_impact to Rage, the engine must ignore it and preserve every board gem.
+    if let Some(rage) = cfg
+        .side_rage_skills
+        .as_mut()
+        .and_then(|s| s[0].as_mut())
+    {
+        rage.board_impact = Some(BoardImpact {
+            shape: BoardPatternShape::CrossPlus,
+            anchor: BoardPatternAnchor::Center,
+            mode: BoardPatternMode::Devour,
+            focus_gem: GemKind::Sword,
+            radius: 2,
+            count: 9,
+            bonus_per_gem: 12,
+        });
+    }
+    let mut st = start(2026, &cfg);
+    st.pets[0].rage = st.pets[0].stats.max_rage;
+    let board_before = st.board.clone();
+    let hp_before = st.pets[1].hp;
+
+    let res = apply_action(
+        &st,
+        &cfg,
+        CombatAction::UseRageSkill {
+            actor: Side::Player,
+        },
+    )
+    .expect("rage skill executes");
+
+    assert_eq!(
+        res.next_state.board, board_before,
+        "Rage skill must NEVER mutate or devour gems on the 8x8 board"
+    );
+    assert!(
+        res.next_state.pets[1].hp < hp_before,
+        "Rage skill must still deliver heavy empowered damage"
+    );
+    assert!(
+        !res.events.iter().any(|e| matches!(
+            &e.event,
+            BattleEvent::BoardPatternResolved { .. }
+                | BattleEvent::BoardGemsTransformed { .. }
+                | BattleEvent::MatchCleared { .. }
+        )),
+        "Rage skill must not emit any board-mutation events"
+    );
+}
+
+#[test]
 fn tactical_ultimate_rules_targeted_board_and_domain_inner_qi_work() {
     // 1. SelectRow & SelectZone honor explicit target_cell and reject out-of-range cell >= 64.
     let mut cfg = four_layer_fixture();

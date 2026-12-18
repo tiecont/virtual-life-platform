@@ -12,6 +12,25 @@ process.chdir(
 const json = async (f) => JSON.parse(await readFile(f, 'utf8'));
 const originals = await json('../originals.json');
 const rows = new Map((await json('review.json')).rows.map((r) => [r.key, r]));
+// The public review snapshot holds the previous trio until the last correction.
+// Compare the new candidate to the actual checked parents used by Flow.
+if (wave && !filter.startsWith('--')) {
+  for (const job of await json('results' + wave + '.json')) {
+    if (![4, 5].includes(job.styleVersion)) continue;
+    for (const parent of job.inputs) {
+      if (!parent.key.startsWith(job.id + '-D')) continue;
+      const relative = resolve('refs', parent.name);
+      assert.equal(relative, parent.path);
+      assert.equal(
+        createHash('sha256')
+          .update(await readFile(relative))
+          .digest('hex'),
+        parent.sha256,
+      );
+      rows.set(parent.key, { relative, sha256: parent.sha256 });
+    }
+  }
+}
 if (filter === '--downloads') {
   assert.match(wave, /^\d+$/);
   const paths = (await readFile('paths' + wave, 'utf8')).trim().split('\n');

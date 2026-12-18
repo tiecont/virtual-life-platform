@@ -1,4 +1,4 @@
-import { createPetLayerRig } from '@aetheria/pet-layer-rig'
+import { createPetLayerRig, type RigRole } from '@aetheria/pet-layer-rig'
 import { Application, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { BOARD_X, BOARD_Y, coords, elementHue, gems, H, jewel, jewelSlots, PET_X, PET_Y, TILE, W } from './paint'
@@ -11,7 +11,8 @@ import {
 } from '../combat/catalog'
 import { loadLayerRigTextures } from './layered-pet-art'
 import { compileAnatomicalPerformance } from './anatomical-rig-compiler'
-import { getBespokePetEntry } from '../combat/bespoke-registry'
+import { isCompiledPerformance } from './bespoke-pet-rig'
+import { getBespokePetEntry, resolveCanonicalArtFacing } from '../combat/bespoke-registry'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 import type { Gem, Side } from '../combat/wire'
 import { studio } from '../studio-config'
@@ -323,13 +324,19 @@ export class Arena {
     const request = ++this.rigRequests[side]
     const resolved = this.assetResolver?.resolvePet(spec.id)
     const rig = this.rigs[side]
+    const canonicalFacing = resolveCanonicalArtFacing(
+      spec.id,
+      spec.nativeFacing ?? resolved?.nativeFacing ?? resolved?.facing,
+    )
     const enrichedSpec: PetVisualSpec = {
       ...spec,
-      nativeFacing: spec.nativeFacing ?? resolved?.nativeFacing ?? 'right',
+      nativeFacing: canonicalFacing,
       motionRig: spec.motionRig ?? resolved?.motionRig,
       delivery: spec.delivery ?? resolved?.delivery,
     }
-    rig.spriteHolder.scale.set(resolved?.facing === 'left' ? -1.36 : 1.36, 1.36)
+    // Horizontal mirroring is owned EXCLUSIVELY by PetRig.pivot.scale.x (`facingSign`);
+    // never negate spriteHolder.scale.x here or left-facing Pets get double-flipped backward!
+    rig.spriteHolder.scale.set(1.36, 1.36)
     rig.backAuraHolder.scale.set(1)
     const [layered, wholeSprite] = await Promise.all([
       this.assetResolver?.resolveLayerRig(spec.id).then(candidate => candidate ? loadLayerRigTextures(candidate, url => this.loadTextureSafe(url)) : undefined),
@@ -337,11 +344,16 @@ export class Arena {
       this.preloadEffects(spec.id),
     ])
     if (request !== this.rigRequests[side]) return
-    // 1. Hand-authored Blender performance rigs (e.g. tidecrest & original authored lines) stay 100% intact.
+    // 1. Hand-authored Blender performance rigs (e.g. tidecrest 28-piece contour rig) render
+    //    their native overlapping polygon meshes directly without clamping onto a rubber grid!
     if (layered?.rig.performance) {
+      const useSkinSheet = isCompiledPerformance(layered.rig.performance)
       this.rigs[side].rebuild(
         { ...enrichedSpec, rig_archetype: layered.rig.archetype },
-        { layered: { ...layered, wholeSprite }, sprite: wholeSprite },
+        {
+          layered: useSkinSheet ? { ...layered, wholeSprite } : { ...layered, wholeSprite: undefined },
+          sprite: wholeSprite,
+        },
       )
       rig.setEffects(this.battleEffects)
       return
@@ -353,34 +365,44 @@ export class Arena {
       const model = createPetLayerRig(spec.rig_archetype)
       model.layers = model.layers.filter(({ role }) => role === 'body' || role === 'head')
       model.performance = resolved.atlasMotion
+      const useSkinSheet = isCompiledPerformance(resolved.atlasMotion)
       this.rigs[side].rebuild(enrichedSpec, { layered: {
-        rig: model, textures: new Map([['body', sprite], ['head', sprite]]), wholeSprite: sprite,
+        rig: model,
+        textures: new Map([['body', sprite], ['head', sprite]]),
+        ...(useSkinSheet ? { wholeSprite: sprite } : {}),
       }, sprite })
       rig.setEffects(this.battleEffects)
       return
     }
 
     // 2. For all other Pets with an intact sprite, compile a bespoke, seam-free anatomical
-    //    Performance rig (preferring visually-audited bespoke choreography + detached satellites when present).
+    //    Performance rig (preferring visually-audited bespoke choreography + detached satellites
+    //    and real segmented part masks `parts/*.png` + `eyes_closed` when present).
     if (sprite) {
       const archetype = layered?.rig.archetype ?? enrichedSpec.rig_archetype
       const bespokeEntry = getBespokePetEntry(enrichedSpec.id)
+      const layerPivots: Partial<Record<RigRole, [number, number]>> = {}
+      if (layered?.rig.layers) {
+        for (const layer of layered.rig.layers) {
+          layerPivots[layer.role] = [layer.pivot.x, layer.pivot.y]
+        }
+      }
       const perf = compileAnatomicalPerformance(
-        { ...enrichedSpec, rig_archetype: archetype, bespokeEntry },
+        { ...enrichedSpec, rig_archetype: archetype, bespokeEntry, layerPivots },
         sprite,
       )
       const model = createPetLayerRig(archetype)
       model.layers = model.layers.filter(({ role }) => role === 'body' || role === 'head')
       model.performance = perf
+      const skinTextures = new Map<RigRole, Texture>(layered?.textures)
+      if (!skinTextures.has('body')) skinTextures.set('body', sprite)
+      if (!skinTextures.has('head')) skinTextures.set('head', sprite)
       this.rigs[side].rebuild(
         { ...enrichedSpec, rig_archetype: archetype },
         {
           layered: {
             rig: model,
-            textures: new Map([
-              ['body', sprite],
-              ['head', sprite],
-            ]),
+            textures: skinTextures,
             wholeSprite: sprite,
           },
           sprite,

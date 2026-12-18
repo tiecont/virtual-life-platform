@@ -1319,7 +1319,7 @@ mod tests {
     fn merges_sub_s_three_form_line_without_collapsing_ranks_and_skips_incomplete_draft() {
         let base = ProgressionCatalog::load_from_dir(&default_catalog_dir()).unwrap();
         assert_eq!(base.pets.len(), 192);
-        assert_eq!(base.cards.len(), 3);
+        assert_eq!(base.cards.len(), 33);
 
         let overlay = BlueprintCatalogOverlay {
             released_blueprints: vec![

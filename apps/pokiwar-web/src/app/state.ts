@@ -31,7 +31,7 @@ export interface MaterialReturnContext {
   petId: string
   petName: string
   resourceLabel: string
-  petSubTab: 'overview' | 'level' | 'evolve' | 'cards' | 'runes'
+  petSubTab: 'overview' | 'level' | 'evolve' | 'cards' | 'runes' | 'squad'
 }
 
 export interface ActiveWorldBossMatch {

@@ -495,6 +495,19 @@ function validateSkills(
       errors.push(`${label}.ends_turn must be a boolean`);
     }
     validateCardEffect(raw.effect, `${label}.effect`, errors);
+    if (
+      isRecord(raw.effect) &&
+      (raw.effect.type === 'gem_transform' || raw.effect.type === 'board_surge')
+    ) {
+      errors.push(
+        `${label}.effect.type ("${raw.effect.type}") is forbidden on rage_skills (Rage must be a pure combat strike/buff with 0 board mutation)`,
+      );
+    }
+    if (raw.board_impact !== undefined && raw.board_impact !== null) {
+      errors.push(
+        `${label}.board_impact must be null/omitted on rage_skills (board manipulation is reserved for S+ Ultimate cards)`,
+      );
+    }
     validateSkillModifiers(raw, label, errors);
 
     if (isNonEmptyString(raw.id) && !rageSkillsById.has(raw.id)) {
@@ -1598,6 +1611,13 @@ export function validateBespokeChoreography(
         !BESPOKE_ART_FACINGS.includes(r.facingInArt as never)
       ) {
         errors.push(`${entryTag}.rig.facingInArt is invalid: ${String(r.facingInArt)}`);
+      } else if (catalogPet) {
+        const expectedFacing = r.facingInArt === 'left' ? 'left' : 'right';
+        if (catalogPet.native_facing && catalogPet.native_facing !== expectedFacing) {
+          errors.push(
+            `${entryTag}.rig.facingInArt ("${r.facingInArt}") contradicts pets.json native_facing ("${catalogPet.native_facing}")`,
+          );
+        }
       }
       validateNormAnchor(r.headAnchor, `${entryTag}.rig.headAnchor`, errors);
       validateNormAnchor(r.chestCore, `${entryTag}.rig.chestCore`, errors);
@@ -1715,12 +1735,18 @@ export function validateBespokeChoreography(
       validateSafeText(g.rageNameVi, `${entryTag}.gameplay.rageNameVi`, errors);
       validateSafeText(g.rageDescVi, `${entryTag}.gameplay.rageDescVi`, errors);
       if (
-        typeof g.rageBoardShape !== 'string' ||
-        !BOARD_PATTERN_SHAPES.includes(g.rageBoardShape as never)
+        g.rageBoardShape !== undefined &&
+        g.rageBoardShape !== null &&
+        (typeof g.rageBoardShape !== 'string' ||
+          !BOARD_PATTERN_SHAPES.includes(g.rageBoardShape as never))
       ) {
         errors.push(`${entryTag}.gameplay.rageBoardShape is invalid: ${String(g.rageBoardShape)}`);
       }
-      if (typeof g.rageFocusGem !== 'string' || !GEM_KINDS.includes(g.rageFocusGem as never)) {
+      if (
+        g.rageFocusGem !== undefined &&
+        g.rageFocusGem !== null &&
+        (typeof g.rageFocusGem !== 'string' || !GEM_KINDS.includes(g.rageFocusGem as never))
+      ) {
         errors.push(`${entryTag}.gameplay.rageFocusGem is invalid: ${String(g.rageFocusGem)}`);
       }
 

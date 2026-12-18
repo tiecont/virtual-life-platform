@@ -647,7 +647,17 @@ export function createHubController(deps: HubControllerDeps) {
     refs.hubFooterMount,
   )
 
-  const pvePanel = new PvePanel(refs.hubPanelMount, {
+  const submodeHost = document.createElement('div')
+  submodeHost.style.display = 'flex'
+  submodeHost.style.justifyContent = 'center'
+  submodeHost.style.flex = 'none'
+  const panelMount = document.createElement('div')
+  panelMount.className = 'hub-panel-body'
+  refs.hubPanelMount.innerHTML = ''
+  refs.hubPanelMount.append(submodeHost, panelMount)
+
+  const pvePanel = new PvePanel(panelMount, {
+    assetResolver,
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     resolveArenaAssets: (regionId) => assetResolver.resolveArena(regionId),
     resolveCardAssets: (cardId, petId) => assetResolver.resolveCard(cardId, petId),
@@ -697,7 +707,8 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const petsSquadPanel = new PetsSquadPanel(refs.hubPanelMount, {
+  const petsSquadPanel = new PetsSquadPanel(panelMount, {
+    assetResolver,
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     resolveBoardIcons: safeResolveBoardIcons,
     onSelectActivePet(petId) {
@@ -905,7 +916,7 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const gachaBannersPanel = new GachaBannersPanel(refs.hubPanelMount, {
+  const gachaBannersPanel = new GachaBannersPanel(panelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     async onPull(bannerId, count) {
       const playerId = currentPlayerId()
@@ -965,7 +976,7 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const shopPanel = new ShopPanel(refs.hubPanelMount, {
+  const shopPanel = new ShopPanel(panelMount, {
     async onBuy(itemId, quantity) {
       const playerId = currentPlayerId()
       await mutateProfile(
@@ -999,7 +1010,7 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const towerPanel = new TowerPanel(refs.hubPanelMount, {
+  const towerPanel = new TowerPanel(panelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     async onSelectTower(towerId) {
       await refreshTower(towerId)
@@ -1027,7 +1038,7 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const coopFriendsPanel = new CoopFriendsPanel(refs.hubPanelMount, {
+  const coopFriendsPanel = new CoopFriendsPanel(panelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     resolveArenaAssets: (regionId) => assetResolver.resolveArena(regionId),
     async onAddFriend(username) {
@@ -1120,7 +1131,7 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const cardsPanel = new CardsPanel(refs.hubPanelMount, {
+  const cardsPanel = new CardsPanel(panelMount, {
     resolveCardAssets: (cardId, petId) => assetResolver.resolveCard(cardId, petId),
     onEquipCard(petId, cardId) {
       const playerId = currentPlayerId()
@@ -1164,7 +1175,7 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const orbsPanel = new OrbsPanel(refs.hubPanelMount, {
+  const orbsPanel = new OrbsPanel(panelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     onOpenOrb(tier, count) {
       if (!state.pveProfile) return
@@ -1222,7 +1233,7 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const pvpPanel = new PvpPanel(refs.hubPanelMount, {
+  const pvpPanel = new PvpPanel(panelMount, {
     onJoinQueue(opts) {
       deps.onSetHubNotice('')
       deps.getPvpWsClient().joinQueue(opts)
@@ -1239,7 +1250,7 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const leaderboardPanel = new LeaderboardPanel(refs.hubPanelMount, {
+  const leaderboardPanel = new LeaderboardPanel(panelMount, {
     onSelectMode() {
       void refreshLeaderboard()
     },
@@ -1258,7 +1269,7 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const questsPanel = new QuestsPanel(refs.hubPanelMount, {
+  const questsPanel = new QuestsPanel(panelMount, {
     onRefresh() {
       void refreshQuests()
     },
@@ -1351,14 +1362,14 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
-  const codexPanel = new CodexPanel(refs.hubPanelMount, {
+  const codexPanel = new CodexPanel(panelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     onSelectOwnedPet(petId) {
       void selectActivePet(petId).catch(deps.onShowError)
     },
   })
 
-  const worldBossPanel = new WorldBossPanel(refs.hubPanelMount, {
+  const worldBossPanel = new WorldBossPanel(panelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     resolveArenaAssets: (regionId) => assetResolver.resolveArena(regionId),
     onRefresh() {
@@ -1430,6 +1441,81 @@ export function createHubController(deps: HubControllerDeps) {
       returnContext: state.materialReturnContext,
     })
     const tab = hubShell.getActiveTab()
+
+    // Bind open painted fantasy backdrop directly onto hubMount
+    const backdropKey =
+      tab === 'campaign'
+        ? pvePanel.getActiveRegionId()
+        : tab === 'tower' || tab === 'world_boss' || tab === 'coop'
+          ? 'region_4'
+          : tab === 'pvp' || tab === 'leaderboard'
+            ? 'region_5'
+            : tab === 'orbs' || tab === 'banners' || tab === 'shop'
+              ? 'region_3'
+              : 'region_2'
+    const bgUrl = assetResolver.resolveArena(backdropKey)?.backdropUrl
+    if (bgUrl) {
+      refs.hubMount.style.backgroundImage = `url("${bgUrl}")`
+    }
+
+    // Render clean sub-mode pill switcher ONLY for merged room groups
+    const SUBMODE_GROUPS: { tabs: HubTab[]; items: { id: HubTab; label: string }[] }[] = [
+      {
+        tabs: ['campaign', 'tower'],
+        items: [
+          { id: 'campaign', label: 'Bản Đồ Phiêu Lưu' },
+          { id: 'tower', label: 'Tháp Cổ' },
+        ],
+      },
+      {
+        tabs: ['pets', 'cards'],
+        items: [
+          { id: 'pets', label: 'Linh Thú' },
+          { id: 'cards', label: 'Kho Thẻ' },
+        ],
+      },
+      {
+        tabs: ['orbs', 'banners', 'shop'],
+        items: [
+          { id: 'orbs', label: 'Tinh Cầu' },
+          { id: 'banners', label: 'Triệu Hồi Tinh Tú' },
+          { id: 'shop', label: 'Cửa Hàng' },
+        ],
+      },
+      {
+        tabs: ['world_boss', 'coop'],
+        items: [
+          { id: 'world_boss', label: 'Boss Thế Giới' },
+          { id: 'coop', label: 'Tổ Đội Co-op' },
+        ],
+      },
+    ]
+    submodeHost.innerHTML = ''
+    const group = SUBMODE_GROUPS.find((g) => g.tabs.includes(tab))
+    if (group) {
+      const bar = document.createElement('div')
+      bar.className = 'pk-submode-bar'
+      for (const item of group.items) {
+        const btn = document.createElement('button')
+        btn.type = 'button'
+        btn.className = tab === item.id ? 'is-active' : ''
+        btn.dataset.submodeTab = item.id
+        btn.disabled = busy
+        btn.textContent = item.label
+        btn.onclick = () => {
+          hubShell.setActiveTab(item.id)
+          if (item.id === 'banners') void refreshBanners()
+          if (item.id === 'shop') void refreshShop()
+          if (item.id === 'tower') void refreshTower()
+          if (item.id === 'coop') void refreshCoop()
+          if (item.id === 'world_boss' && state.backendMode === 'server') void refreshWorldBoss()
+          renderHub()
+        }
+        bar.append(btn)
+      }
+      submodeHost.append(bar)
+    }
+
     if (tab === 'campaign') {
       pvePanel.render(state.pveProfile, busy, state.activePveMatch?.stageId ?? null)
     } else if (tab === 'tower') {

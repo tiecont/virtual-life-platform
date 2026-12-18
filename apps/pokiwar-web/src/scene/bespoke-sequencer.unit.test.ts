@@ -13,6 +13,8 @@ import { validateBespokeChoreography } from '../../../../packages/pokiwar-catalo
 import {
   ALL_BESPOKE_ENTRIES,
   getBespokePetEntry,
+  resolveCanonicalArtFacing,
+  resolveDeliveryClass,
   type AtmosphereKind,
   type BespokePetEntry,
   type BespokeStance,
@@ -20,11 +22,13 @@ import {
   type TrajectoryPattern,
   type WeaponPropMotif,
 } from '../combat/bespoke-registry'
-import { CATALOG_PETS, isSPlusRank, petHasUltimate } from '../combat/catalog'
+import { CATALOG_PETS, isSPlusRank, petHasUltimate, toPetVisualSpec } from '../combat/catalog'
 import { clearAnatomicalPerformanceCache, compileAnatomicalPerformance } from './anatomical-rig-compiler'
 import { compileBespokePerformance } from './bespoke-pet-rig'
 import { BlenderRig } from './blender-rig'
 import { paintDeliveryAttack, paintDeliveryImpact, resolveRankGameFeel } from './delivery-fx'
+import { resolveImpactArchetype } from './delivery-fx/bespoke-sequencer'
+import { PetRig } from './pet-rig'
 import {
   SAT_SCAN_SIZE,
   SKIN_GRID,
@@ -441,6 +445,65 @@ describe('bespoke anatomical rig & connected-component detached satellite-bone s
     expect(restStats.minSignedArea).toBeGreaterThan(200)
     expect(restStats.maxEdgeRatio).toBeCloseTo(1, 4)
 
+    // Verify independent multi-part idle articulation across the full breath cycle
+    // (wing & wingR flap in opposite signs, tail lags torso out of phase!)
+    const pieceIdx = new Map(perf.pieces.map((p, i) => [p.name, i]))
+    expect(pieceIdx.has('wing')).toBe(true)
+    expect(pieceIdx.has('wingR')).toBe(true)
+    const idleFrames = perf.clips.idle.frames
+    const angleAt = (name: string, frameIndex: number) => {
+      const idx = pieceIdx.get(name)!
+      const row = idleFrames[frameIndex]
+      const j = 1 + 6 * idx
+      return Math.atan2(row[j + 1], row[j])
+    }
+    let wingPeakF = 0
+    let maxWingL = -1
+    let maxWingR = -1
+    let tailPeakF = 0
+    let tailPeakMag = -1
+    let torsoPeakF = 0
+    let torsoPeakMag = -1
+    for (let f = 0; f < idleFrames.length; f++) {
+      const tAng = angleAt('torso', f)
+      const wL = Math.abs(angleAt('wing', f) - tAng)
+      const wR = Math.abs(angleAt('wingR', f) - tAng)
+      const tailRel = Math.abs(angleAt('tail', f) - tAng)
+      if (wL > maxWingL) {
+        maxWingL = wL
+        wingPeakF = f
+      }
+      if (wR > maxWingR) maxWingR = wR
+      if (Math.abs(tAng) > torsoPeakMag) {
+        torsoPeakMag = Math.abs(tAng)
+        torsoPeakF = f
+      }
+      if (tailRel > tailPeakMag) {
+        tailPeakMag = tailRel
+        tailPeakF = f
+      }
+    }
+    const wingLAtPeak = angleAt('wing', wingPeakF) - angleAt('torso', wingPeakF)
+    const wingRAtPeak = angleAt('wingR', wingPeakF) - angleAt('torso', wingPeakF)
+    expect(maxWingL).toBeGreaterThan(0.12)
+    expect(maxWingR).toBeGreaterThan(0.11)
+    expect(wingLAtPeak * wingRAtPeak).toBeLessThan(0) // left & right wings flap symmetrically in opposite screen angles
+    expect(tailPeakMag).toBeGreaterThan(0.14)
+    expect(tailPeakF).not.toBe(torsoPeakF)
+    // Verify 2-joint S-curve tail chain (`tail` -> `tailTip`) where tip lags base out of phase!
+    expect(pieceIdx.has('tailTip')).toBe(true)
+    let tailTipPeakF = 0
+    let tailTipRelMag = -1
+    for (let f = 0; f < idleFrames.length; f++) {
+      const tipRel = Math.abs(angleAt('tailTip', f) - angleAt('tail', f))
+      if (tipRel > tailTipRelMag) {
+        tailTipRelMag = tipRel
+        tailTipPeakF = f
+      }
+    }
+    expect(tailTipRelMag).toBeGreaterThan(0.08)
+    expect(tailTipPeakF).not.toBe(tailPeakF)
+
     // Every frame across all 8 clips keeps minSignedArea > 55 and maxEdgeRatio < 1.75
     for (const cue of CUES) {
       const clip = perf.clips[cue]
@@ -605,7 +668,7 @@ describe('live 192-Pet bespoke-choreography.json coverage, 11-Rank game-feel esc
     }
   })
 
-  it('renders ALL 192/192 live ALL_BESPOKE_ENTRIES with 0 Ultimate on Sub-S, 3 Ultimates on Rank S, and 0 basic dimming', () => {
+  it('renders ALL 192/192 live ALL_BESPOKE_ENTRIES with 0 Ultimate on Sub-S, 33 Ultimates on Rank S, and 0 basic dimming', () => {
     expect(ALL_BESPOKE_ENTRIES).toHaveLength(192)
     expect(CATALOG_PETS).toHaveLength(192)
 
@@ -715,9 +778,48 @@ describe('live 192-Pet bespoke-choreography.json coverage, 11-Rank game-feel esc
       }
     }
 
-    expect(subSCount).toBe(189)
-    expect(sPlusCount).toBe(3)
-    expect(runs).toBe(189 * 3 + 3 * 4)
+    expect(subSCount).toBe(159)
+    expect(sPlusCount).toBe(33)
+    expect(runs).toBe(159 * 3 + 33 * 4)
+  })
+
+  it('enforces combat facing (player faces Right, opponent faces Left), ranged anchor discipline, and 7 distinct Boss impact archetypes across all 192 Pets', () => {
+    const archetypesSeen = new Set<string>()
+    for (const pet of CATALOG_PETS) {
+      const entry = getBespokePetEntry(pet.id)!
+      const canonical = resolveCanonicalArtFacing(pet.id, pet.native_facing)
+      const artDir = canonical === 'left' ? -1 : 1
+
+      // Verify PetRig horizontal mirroring: player (+1 screen forward), opponent (-1 screen forward)
+      const playerRig = new PetRig('player', { ...toPetVisualSpec(pet), nativeFacing: canonical })
+      const oppRig = new PetRig('opponent', { ...toPetVisualSpec(pet), nativeFacing: canonical })
+      const playerScreenForward = Math.sign(playerRig.pivot.scale.x) * artDir
+      const oppScreenForward = Math.sign(oppRig.pivot.scale.x) * artDir
+      expect(playerScreenForward, `${pet.id} on player side must face Right (+1)`).toBe(1)
+      expect(oppScreenForward, `${pet.id} on opponent side must face Left (-1)`).toBe(-1)
+
+      // Verify ranged ('wave') clips NEVER move forward after their projectile (`approach === 0`, `dx * artDir <= 2`)
+      const perf = compileBespokePerformance(entry, canonical, pet.rig_archetype, pet.rank, pet.form, `check:${pet.id}`)
+      const torsoRestX = perf.clips.idle.frames[0][5]
+      for (const [cue, spec] of [
+        ['sword_strike', entry.vfx.basic],
+        ['elemental_cast', entry.vfx.elemental],
+        ['rage_skill', entry.vfx.rage],
+      ] as const) {
+        const expectedKind = resolveDeliveryClass(spec.trajectory)
+        const clip = perf.clips[cue]
+        expect(clip.kind, `${pet.id}/${cue} clip kind must match trajectory ${spec.trajectory}`).toBe(expectedKind)
+        if (expectedKind === 'wave') {
+          for (let f = 0; f < clip.frames.length; f++) {
+            expect(clip.frames[f][0], `${pet.id}/${cue}@${f} ranged clip approach must be 0`).toBe(0)
+            const forwardDrift = (clip.frames[f][5] - torsoRestX) * artDir
+            expect(forwardDrift, `${pet.id}/${cue}@${f} ranged caster must not walk forward after projectile`).toBeLessThanOrEqual(4)
+          }
+        }
+        archetypesSeen.add(resolveImpactArchetype(spec.motif))
+      }
+    }
+    expect(archetypesSeen.size).toBe(7)
   })
 
   it('compiles valid satellite-skinned meshes (minSignedArea > 55, maxEdgeRatio < 1.75) for all detached-part Pets', () => {

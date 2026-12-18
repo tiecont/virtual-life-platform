@@ -974,8 +974,9 @@ impl<'a> Turn<'a> {
             rage_spent: skill.rage_cost,
         });
         self.events.barrier(Resources::delta(actor, before, pet));
+        // Rage is strictly an empowered combat strike/buff — it NEVER mutates or devours the 8x8 board.
         let modifiers = SkillModifiers {
-            board_impact: skill.board_impact,
+            board_impact: None,
             atk_scale_pm: skill.atk_scale_pm,
             armor_pierce_pm: skill.armor_pierce_pm,
             heal_max_hp_pm: skill.heal_max_hp_pm,

@@ -1238,15 +1238,26 @@ export function paintBespokeTrajectory(
     }
 
     case 'sky_drop_colossus': {
+      // Phase A: Caster raises skyward summon beacon from homeX before colossal impact falls on target!
+      if (q < 0.46) {
+        const callEnv = smooth(clamp(q / 0.16)) * (1 - smooth(clamp((q - 0.24) / 0.22)))
+        const o = emitters.castEmitter
+        if (callEnv > 0.01) {
+          frontGfx.moveTo(o.x, o.y).lineTo(o.x + dir * 24, -20)
+            .stroke({ color: primary, width: 14 * scale * callEnv, alpha: energy * 0.55 * callEnv })
+          frontGfx.moveTo(o.x, o.y).lineTo(o.x + dir * 24, -20)
+            .stroke({ color: core, width: 4.5 * scale * callEnv, alpha: energy * 0.92 * callEnv })
+        }
+      }
       const drops = Math.min(isBasic ? 1 : isUltimate ? 4 : 2, count)
       for (let i = 0; i < drops; i++) {
-        const dq = clamp((q - i * 0.14) / 0.72)
+        const dq = clamp((q - 0.16 - i * 0.12) / 0.72)
         if (dq <= 0) continue
         const dropX = targetX + (i - (drops - 1) * 0.5) * 86
         const dropY = -40 + (floorY - 22 + 40) * (dq * dq)
         // Ground target warning ring
-        backStage.placeRing(dropX, floorY, 44 + 62 * dq, primary, energy * 0.78, 0.28, time * 2)
-        drawDualRibbon(frontStage, dropX, -20, dropX, (dropY - 20) * 0.5, dropX, dropY, 18 * scale, primary, core, energy * 0.82)
+        backStage.placeRing(dropX, floorY, 44 + 62 * dq, primary, energy * 0.72, 0.28, time * 2)
+        drawDualRibbon(frontStage, dropX, -20, dropX, (dropY - 20) * 0.5, dropX, dropY, 18 * scale, primary, core, energy * 0.86)
         drawWeaponPropMotif(
           frontGfx,
           frontStage,
@@ -1390,43 +1401,62 @@ export function paintBespokeTrajectory(
     }
 
     case 'whirlpool_spiral_surge': {
-      // Logarithmic spiral vortex around target pulling props inward
-      const spirals = Math.max(3, Math.min(8, count))
-      backStage.placeRing(targetX, floorY, 68 + 118 * sweep, primary, energy * 0.84, 0.28, time * 3.5 * dir)
-      for (let i = 0; i < spirals; i++) {
-        const ang = (i / spirals) * TAU + sweep * 5.2 * dir + time * 2.4 * dir
-        const rad = (165 - 110 * sweep) * scale
-        const px = targetX + Math.cos(ang) * rad
-        const py = targetY + Math.sin(ang) * rad * 0.58 - (sweep * 36 * (i % 3))
-        frontStage.allocRibbon().setArc(
-          targetX,
-          targetY - (i % 3) * 18,
-          rad,
-          rad * 0.52,
-          ang - 1.1 * dir,
-          ang,
-          10 * scale,
-          i % 2 === 0 ? primary : secondary,
-          energy * 0.84,
-        )
-        drawWeaponPropMotif(frontGfx, frontStage, spec.motif, px, py, ang + Math.PI * 0.5, scale * 0.78, dir, primary, secondary, core, energy * 0.94, time, i)
+      // Phase A: Launch fast leading elemental torrent from Caster to Boss first!
+      const travelQ = smooth(clamp(q / 0.34))
+      const o = emitters.castEmitter
+      if (q < 0.55) {
+        const lx = o.x + (targetX - o.x) * travelQ
+        const ly = o.y + (targetY - o.y) * travelQ - 34 * Math.sin(travelQ * Math.PI)
+        const fadeLead = 1 - smooth(clamp((q - 0.32) / 0.23))
+        drawDualWaveRibbon(frontStage, o.x, o.y, lx, ly, 10, 2.2, time * 7, 13 * scale, primary, core, energy * 0.92 * fadeLead)
+        drawWeaponPropMotif(frontGfx, frontStage, spec.motif, lx, ly, Math.atan2(targetY - o.y, targetX - o.x), scale * 0.84, dir, primary, secondary, core, energy * fadeLead, time, 0)
+      }
+      // Phase B: Logarithmic spiral vortex erupts around target upon arrival!
+      const arriveQ = smooth(clamp((q - 0.24) / 0.76))
+      if (arriveQ > 0.01) {
+        const spirals = Math.max(3, Math.min(7, count))
+        backStage.placeRing(targetX, floorY, 52 + 120 * arriveQ, primary, energy * 0.78 * arriveQ, 0.28, time * 3.5 * dir)
+        for (let i = 0; i < spirals; i++) {
+          const ang = (i / spirals) * TAU + arriveQ * 5.0 * dir + time * 2.2 * dir
+          const rad = (158 - 96 * arriveQ) * scale
+          const px = targetX + Math.cos(ang) * rad
+          const py = targetY + Math.sin(ang) * rad * 0.56 - (arriveQ * 34 * (i % 3))
+          frontStage.allocRibbon().setArc(
+            targetX,
+            targetY - (i % 3) * 18,
+            rad,
+            rad * 0.52,
+            ang - 1.15 * dir,
+            ang,
+            11 * scale,
+            i % 2 === 0 ? primary : secondary,
+            energy * 0.86 * arriveQ,
+          )
+          drawWeaponPropMotif(frontGfx, frontStage, spec.motif, px, py, ang + Math.PI * 0.5, scale * 0.78, dir, primary, secondary, core, energy * 0.94 * arriveQ, time, i)
+        }
       }
       break
     }
 
     case 'clockwork_card_arena': {
-      // Orbiting ring of spinning tarot cards / sigils locking & snapping inward to detonate!
-      const ringCount = Math.max(4, Math.min(10, count + 2))
-      const lockPhase = smooth(clamp((q - 0.55) / 0.45))
-      const radius = (170 * (1 - lockPhase * 0.74) + 20) * Math.max(0.8, scale * 0.85)
-      backStage.placeRing(targetX, targetY, radius * 1.06, secondary, energy * 0.75, 0.92, time * 1.8 * dir)
+      // Phase A: Cards / sigils launch in an arc from Caster to surround target, then lock & snap inward!
+      const ringCount = Math.max(4, Math.min(8, count + 1))
+      const arriveQ = smooth(clamp(q / 0.44))
+      const lockPhase = smooth(clamp((q - 0.56) / 0.44))
+      const radius = (162 * (1 - lockPhase * 0.74) + 18) * Math.max(0.8, scale * 0.85)
+      const o = emitters.castEmitter
+      if (arriveQ > 0.35) {
+        backStage.placeRing(targetX, targetY, radius * 1.04, secondary, energy * 0.68 * arriveQ, 0.92, time * 1.8 * dir)
+      }
       for (let i = 0; i < ringCount; i++) {
-        const ang = (i / ringCount) * TAU + time * 2.6 * dir * (1 - lockPhase * 0.4)
-        const px = targetX + Math.cos(ang) * radius
-        const py = targetY + Math.sin(ang) * radius * 0.78
+        const ang = (i / ringCount) * TAU + time * 2.4 * dir * (1 - lockPhase * 0.4)
+        const tx = targetX + Math.cos(ang) * radius
+        const ty = targetY + Math.sin(ang) * radius * 0.76
+        const px = o.x + (tx - o.x) * arriveQ
+        const py = o.y + (ty - o.y) * arriveQ - 28 * Math.sin(arriveQ * Math.PI)
         if (lockPhase > 0.1) {
           frontGfx.moveTo(px, py).lineTo(targetX, targetY)
-            .stroke({ color: primary, width: 4 * scale * lockPhase, alpha: energy * 0.8 })
+            .stroke({ color: primary, width: 4.5 * scale * lockPhase, alpha: energy * 0.82 })
         }
         drawWeaponPropMotif(
           frontGfx,
@@ -1501,22 +1531,22 @@ export function paintBespokeTrajectory(
     )
   }
 
-  // Ambient motes for Elemental / Rage / Ultimate (never noisy on Basic, scaled by 11-Rank budget)
+  // Focused anime embers (restrained, never noisy robotic dot clouds)
   if (!isBasic) {
-    const baseMotes = isUltimate ? 24 : isRage ? 16 : 10
+    const baseMotes = isUltimate ? 14 : isRage ? 9 : 6
     scatterMotes(
       frontStage,
-      Math.max(4, Math.round(baseMotes * feel.moteScale)),
+      Math.max(3, Math.round(baseMotes * feel.moteScale)),
       targetX,
       targetY,
-      (isUltimate ? 220 : 140) * rScale,
-      (isUltimate ? 165 : 105) * rScale,
+      (isUltimate ? 190 : 120) * rScale,
+      (isUltimate ? 145 : 92) * rScale,
       dir,
       time,
       q,
       primary,
       secondary,
-      energy * Math.min(0.95, 0.62 + (feel.order / 10) * 0.34),
+      energy * Math.min(0.88, 0.56 + (feel.order / 10) * 0.3),
     )
   }
 }
@@ -1655,18 +1685,100 @@ export function paintBespokeAttack(ctx: DeliveryAttackContext): boolean {
     rankFeel,
   )
 
-  if (energy > 0.02 && !isBasic) {
-    const floorY = PET_Y + 76
-    const coreR = (10 + 18 * smooth(q)) * act.scale * rankFeel.vfxScale
-    frontGfx.circle(targetX, PET_Y - 32, coreR).fill({ color: secondary, alpha: 0.12 * energy * smooth(q) })
-    backGfx.ellipse(homeX, floorY, 64 * act.scale * rankFeel.vfxScale, 12 * act.scale * rankFeel.vfxScale).stroke({ color: primary, width: 1.5, alpha: 0.22 * energy })
-  }
-
   return true
 }
 
+export type BespokeImpactArchetype =
+  | 'anime_cross_cleave'
+  | 'mach_pierce_through'
+  | 'crater_pillar_shatter'
+  | 'plasma_beam_vaporize'
+  | 'tidal_frost_eruption'
+  | 'arcane_chain_seal_burst'
+  | 'tempest_feather_blossom_vortex'
+
+export function resolveImpactArchetype(motif: WeaponPropMotif): BespokeImpactArchetype {
+  switch (motif) {
+    case 'obsidian_crescent_blade':
+    case 'royal_runesword':
+    case 'cyber_floating_blades':
+    case 'jade_tonfa_blades':
+      return 'anime_cross_cleave'
+    case 'twin_cavalry_lances':
+    case 'imperial_tassel_spear':
+    case 'prismatic_unicorn_horn':
+    case 'abyssal_imp_trident':
+    case 'celestial_star_lance':
+      return 'mach_pierce_through'
+    case 'ruyi_jingu_staff':
+    case 'blazing_dragon_fist':
+    case 'yeti_chained_glacier':
+    case 'tectonic_horn_monolith':
+    case 'amethyst_crystal_spires':
+      return 'crater_pillar_shatter'
+    case 'yin_yang_dragon_cannons':
+    case 'mecha_pincer_railgun':
+    case 'rhombus_prism_sigils':
+      return 'plasma_beam_vaporize'
+    case 'siren_tidal_symphony':
+    case 'nine_tail_frost_fox':
+    case 'starlight_ice_scepter':
+      return 'tidal_frost_eruption'
+    case 'crystal_tarot_cards':
+    case 'sapphire_spider_web':
+    case 'golden_soul_chains':
+    case 'gothic_ribbon_phantom':
+      return 'arcane_chain_seal_burst'
+    case 'void_eclipse_feathers':
+    case 'crescent_moon_starfall':
+    case 'solar_phoenix_wings':
+    case 'royal_blossom_mandala':
+    case 'fern_razor_vines':
+      return 'tempest_feather_blossom_vortex'
+  }
+}
+
 /**
- * Renders Bespoke Impact Detonation matching the Pet's motif, colors, and 11-Rank × 3-Form game-feel budget.
+ * Draws a sharp tapered 2D anime crescent slash scar (saturated outer body + razor white core).
+ */
+function drawAnimeSlashScar(
+  g: Graphics,
+  cx: number,
+  cy: number,
+  angle: number,
+  halfLen: number,
+  thickness: number,
+  primary: number,
+  secondary: number,
+  core: number,
+  alpha: number,
+): void {
+  if (alpha <= 0.01) return
+  drawPolygon(g, cx, cy, angle, 1, 1, [
+    -halfLen, 0,
+    -halfLen * 0.35, -thickness,
+    halfLen * 0.25, -thickness * 0.85,
+    halfLen, 0,
+    halfLen * 0.25, thickness * 0.85,
+    -halfLen * 0.35, thickness,
+  ]).fill({ color: primary, alpha: alpha * 0.85 })
+  drawPolygon(g, cx, cy, angle, 1, 1, [
+    -halfLen * 0.86, 0,
+    0, -thickness * 0.56,
+    halfLen * 0.88, 0,
+    0, thickness * 0.56,
+  ]).fill({ color: secondary, alpha: alpha * 0.9 })
+  drawPolygon(g, cx, cy, angle, 1, 1, [
+    -halfLen * 0.72, 0,
+    0, -thickness * 0.26,
+    halfLen * 0.78, 0,
+    0, thickness * 0.26,
+  ]).fill({ color: core, alpha: Math.min(1, alpha * 1.05) })
+}
+
+/**
+ * Renders Bespoke Anime/Fantasy Target Impact Detonation with 7 distinct Boss hit archetypes
+ * mapped cleanly across all 29 WeaponPropMotifs (zero generic Fibonacci ring spam!).
  */
 export function paintBespokeImpact(ctx: DeliveryImpactContext): boolean {
   const entry = ctx.bespokeEntry
@@ -1683,7 +1795,7 @@ export function paintBespokeImpact(ctx: DeliveryImpactContext): boolean {
   const secondary = hex(spec.secondaryColor, ctx.secondary)
   const core = hex(spec.coreColor, 0xffffff)
   const rScale = rankFeel.vfxScale
-  const quakeMul = ultSpec ? (clamp(ultSpec.quakeMul / 3) * 1.45 + 0.7) * Math.max(0.95, rScale) : rScale
+  const quakeMul = ultSpec ? (clamp(ultSpec.quakeMul / 3) * 1.4 + 0.72) * Math.max(0.95, rScale) : rScale
 
   const {
     actionKind,
@@ -1705,84 +1817,302 @@ export function paintBespokeImpact(ctx: DeliveryImpactContext): boolean {
   const act = actionScale(actionKind)
   const decay = 1 - smooth(q)
   const blast = easeOut(q)
-  const advBoost = elementRelation === 'advantage' ? 1.22 : 1.0
-  const burstSize = (charged ? 235 : 160) * act.scale * rScale * advBoost * (actionKind === 'card_cast' && ultSpec ? Math.max(1, quakeMul * 0.85) : 1)
+  const advBoost = elementRelation === 'advantage' ? 1.2 : 1.0
+  const s = act.scale * rScale * advBoost
+  const impactMotif = ultSpec?.climaxMotif ?? spec.motif
+  const archetype = resolveImpactArchetype(impactMotif)
 
   flash.clear()
   backFlash.clear()
 
-  pressure(backFlash, targetX, clamp(q * 1.15), primary, (charged ? 188 : 118) * act.scale * quakeMul)
-
-  if (flare > 0.02) {
-    flash.circle(0, 0, (20 + 42 * (1 - flare)) * act.scale * quakeMul).fill({ color: core, alpha: 0.42 * flare })
+  // Crisp anime hit-flash contact star (brief & sharp, never a muddy white fog blob)
+  if (flare > 0.03) {
+    drawStarPoly(flash, 0, 0, 4, (36 + 34 * (1 - flare)) * s, (7 + 5 * flare) * s, recoil * 0.25)
+      .fill({ color: core, alpha: flare * 0.92 })
   }
   if (shieldAbsorbed > 0) {
-    flash.ellipse(0, 0, 62 + 32 * blast, 72 + 24 * blast).stroke({ color: 0xffe49e, width: 3.2 * decay, alpha: 0.8 * decay })
+    drawPolygon(flash, 0, 0, 0, 1 + 0.35 * blast, 1 + 0.25 * blast, [
+      0, -56, 48, -28, 48, 28, 0, 56, -48, 28, -48, -28,
+    ]).stroke({ color: 0xffe49e, width: 3.5 * decay, alpha: 0.88 * decay })
   }
 
   const frontStage = frontContainer ? getDeliveryStage(frontContainer) : undefined
   const backStage = backContainer ? getDeliveryStage(backContainer) : undefined
+  const floorLocalY = PET_Y + 74 - pointY
 
   if (backStage) {
     backStage.beginFrame()
-    backStage.placeGlow(pointX, pointY, burstSize * (0.62 + 0.42 * blast), primary, decay * 0.78)
-    backStage.placeRing(targetX, PET_Y + 76, (56 + 165 * blast) * act.scale * quakeMul, primary, decay * 0.9, 0.28)
+    backStage.placeGlow(pointX, pointY, (118 + 85 * blast) * s, primary, decay * 0.62)
   }
-
   if (frontStage) {
     frontStage.beginFrame()
-    frontStage.placeRing(pointX, pointY, (42 + 168 * blast) * act.scale * rScale * advBoost, secondary, decay * 0.94)
-    if (q > 0.14) {
-      const q2 = clamp((q - 0.14) / 0.86)
-      frontStage.placeRing(pointX, pointY, (32 + 205 * easeOut(q2)) * act.scale * advBoost * quakeMul, primary, (1 - smooth(q2)) * 0.8)
-    }
-    if (flare > 0.01) {
-      frontStage.placeGlow(pointX, pointY, 96 * act.scale * flare * quakeMul, core, flare * 0.92)
-      frontStage.placeFlare(pointX, pointY, 134 * act.scale * rScale * (0.6 + 0.6 * flare), secondary, flare * 0.98, recoil * q * 0.8)
-    }
+  }
 
-    // Bespoke motif impact shard echo right in the impact flash (local 0,0 = pointX,pointY)
-    const impactMotif = ultSpec?.climaxMotif ?? spec.motif
-    drawWeaponPropMotif(
-      flash,
-      undefined,
-      impactMotif,
-      0,
-      0,
-      recoil * (0.35 + blast * 0.65),
-      Math.max(0.55, spec.scaleMul * act.scale * rScale * (0.55 + 0.5 * blast)),
-      recoil,
-      primary,
-      secondary,
-      core,
-      decay * 0.88,
-      q * 2,
-      0,
-    )
-
-    // Radiating sparks (scaled by rank mote budget)
-    const sparkCount = Math.max(6, Math.round((charged ? 24 : 14) * act.countMul * rankFeel.moteScale))
-    for (let i = 0; i < sparkCount; i++) {
-      const theta = i * 2.39996 + recoil * 0.4
-      const speed = (68 + (i % 5) * 44) * act.scale * advBoost * quakeMul
-      const dist = speed * blast
-      const sx = pointX + Math.cos(theta) * dist + recoil * 34 * blast
-      const sy = pointY + Math.sin(theta) * dist * 0.82 + 95 * q * q
-      const r = (4.5 + (i % 4) * 2.8) * (1 - q * 0.65)
-      if (i % 4 === 0) {
-        frontStage.placeFlare(sx, sy, r * 2.2, secondary, decay * 0.95, theta)
-      } else {
-        frontStage.placeMote(sx, sy, r, i % 2 === 0 ? primary : secondary, decay * 0.94, 2.2, 0.55, theta)
+  switch (archetype) {
+    case 'anime_cross_cleave': {
+      // Razor diagonal anime sword scar cutting through Boss + parting wind-slash crescents
+      const slashLen = (88 + 112 * blast) * s
+      const slashW = (14 + 8 * (1 - q)) * s * (charged ? 1.25 : 0.95)
+      const mainAng = recoil > 0 ? -0.56 : 0.56
+      drawAnimeSlashScar(flash, 0, 0, mainAng, slashLen, slashW, primary, secondary, core, decay * 0.98)
+      if (charged || actionKind === 'elemental_cast') {
+        const secondQ = smooth(clamp((q - 0.08) / 0.92))
+        drawAnimeSlashScar(
+          flash,
+          recoil * 12,
+          -6,
+          -mainAng * 0.92,
+          slashLen * 0.88 * (0.4 + 0.6 * secondQ),
+          slashW * 0.84,
+          secondary,
+          primary,
+          core,
+          (1 - secondQ) * 0.96,
+        )
       }
+      // Parting crescent blade waves + directional shear streaks along cut angle
+      for (const side of [-1, 1]) {
+        const push = (26 + 86 * blast) * s * side
+        const nx = -Math.sin(mainAng) * push
+        const ny = Math.cos(mainAng) * push
+        frontStage?.placeSlash(pointX + nx, pointY + ny, (56 + 44 * blast) * s, side > 0 ? primary : secondary, decay * 0.82, mainAng, recoil, 0.85)
+      }
+      for (let i = 0; i < (charged ? 8 : 5); i++) {
+        const dirSign = i % 2 === 0 ? 1 : -1
+        const dist = (38 + (i * 29 + 74) * blast) * s
+        const ang = mainAng + (dirSign > 0 ? 0 : Math.PI) + ((i - 3) * 0.09)
+        const sx = Math.cos(ang) * dist
+        const sy = Math.sin(ang) * dist
+        const len = (24 + (i % 3) * 14) * decay * s
+        flash.moveTo(sx, sy).lineTo(sx - Math.cos(ang) * len, sy - Math.sin(ang) * len)
+          .stroke({ color: i % 2 === 0 ? core : secondary, width: 2.8 * decay * s, alpha: decay * 0.92 })
+      }
+      break
     }
 
-    // Ultimate Climax Quake Shockwave (S+ only)
-    if (actionKind === 'card_cast' && ultSpec) {
-      const dome = (95 + 225 * blast) * quakeMul
-      frontStage.placeRing(pointX, pointY, dome, core, decay * 0.96, 1)
-      frontStage.placeGlow(pointX, pointY, dome * 1.15, secondary, decay * 0.72)
-      flash.circle(0, 0, Math.min(280, dome * 0.52)).stroke({ color: secondary, width: 6 * decay, alpha: 0.9 * decay })
+    case 'mach_pierce_through': {
+      // Entry shock cone in front of Boss + piercing spear-ray punching cleanly OUT THE BOSS'S BACK!
+      const pierceLen = (115 + 145 * blast) * s
+      const thick = (15 * (1 - q * 0.55)) * s * (charged ? 1.28 : 1.0)
+      drawAnimeSlashScar(flash, recoil * pierceLen * 0.34, 0, recoil > 0 ? 0 : Math.PI, pierceLen * 0.68, thick, primary, secondary, core, decay * 0.96)
+      // Entry & Exit Mach shock rings tilted perpendicular to piercing vector
+      for (let r = 0; r < (charged ? 3 : 2); r++) {
+        const rx = recoil * (-24 + r * 58 * blast) * s
+        const ry = (34 + 54 * blast + r * 14) * s
+        flash.ellipse(rx, 0, ry * 0.32, ry).stroke({
+          color: r === 0 ? core : r === 1 ? secondary : primary,
+          width: (4.2 - r) * decay * s,
+          alpha: decay * (0.94 - r * 0.16),
+        })
+      }
+      // Exit debris jet blasting behind Boss's spine
+      for (let i = -2; i <= 2; i++) {
+        const spread = i * 0.22
+        const d0 = (32 + 52 * blast) * s
+        const d1 = d0 + (48 + Math.abs(i) * 14) * (0.4 + 0.6 * blast) * s
+        flash.moveTo(recoil * Math.cos(spread) * d0, Math.sin(spread) * d0)
+          .lineTo(recoil * Math.cos(spread) * d1, Math.sin(spread) * d1)
+          .stroke({ color: i === 0 ? core : primary, width: (i === 0 ? 4.2 : 2.6) * decay, alpha: decay * 0.9 })
+      }
+      break
     }
+
+    case 'crater_pillar_shatter': {
+      // Heavy crushing impact: ground crater wave + jagged erupting rock/glacier/crystal spires around Boss!
+      pressure(backFlash, targetX, clamp(q * 1.15), primary, (charged ? 196 : 132) * s * quakeMul)
+      backStage?.placeRing(targetX, PET_Y + 76, (58 + 160 * blast) * s * quakeMul, secondary, decay * 0.9, 0.25)
+      const spireCount = charged ? 5 : 3
+      for (let i = 0; i < spireCount; i++) {
+        const frac = i / (spireCount - 1) - 0.5
+        const sx = frac * 118 * s + recoil * 18 * blast
+        const rise = easeOut(clamp(q * 2.1 - Math.abs(frac) * 0.3))
+        const h = (82 + (1 - Math.abs(frac)) * 78) * rise * s * (charged ? 1.18 : 0.92)
+        const w = (16 + (i % 2) * 8) * s
+        const tilt = frac * 34 * s
+        flash.poly([
+          sx - w, floorLocalY,
+          sx + tilt - w * 0.35, floorLocalY - h * 0.72,
+          sx + tilt, floorLocalY - h,
+          sx + tilt + w * 0.4, floorLocalY - h * 0.65,
+          sx + w, floorLocalY,
+        ])
+          .fill({ color: i % 2 === 0 ? primary : 0x261e28, alpha: decay * 0.92 })
+          .stroke({ color: i % 2 === 0 ? core : secondary, width: 2.6 * decay, alpha: decay * 0.95 })
+      }
+      // Flying shattered monolith chunks with gravity arc
+      for (let k = 0; k < (charged ? 7 : 4); k++) {
+        const side = k % 2 === 0 ? 1 : -1
+        const vx = (32 + k * 22) * side + recoil * 36
+        const vy = -(78 + (k % 3) * 34)
+        const cx = vx * blast * s * 0.8
+        const cy = vy * blast * s * 0.75 + 120 * q * q
+        const sz = (8 + (k % 3) * 4) * decay * s
+        drawPolygon(flash, cx, cy, q * 5 * side + k, sz / 10, sz / 10, [-10, -6, 2, -12, 11, -2, 6, 10, -8, 8])
+          .fill({ color: k % 2 === 0 ? secondary : primary, alpha: decay * 0.94 })
+      }
+      break
+    }
+
+    case 'plasma_beam_vaporize': {
+      // Anime concentrated laser-detonation hemisphere + wide anamorphic lens-flare streak!
+      const domeR = (54 + 108 * blast) * s * (charged ? 1.24 : 0.96)
+      frontStage?.placeGlow(pointX, pointY, domeR * 1.45, primary, decay * 0.85)
+      flash.circle(0, 0, domeR * 0.76).fill({ color: primary, alpha: decay * 0.34 })
+        .stroke({ color: secondary, width: 5.5 * decay * s, alpha: decay * 0.94 })
+      flash.circle(0, 0, domeR * 0.44).fill({ color: core, alpha: decay * 0.72 })
+      // Wide horizontal anime lens-flare streak
+      const flareW = (135 + 140 * blast) * s
+      const flareH = (12 + 10 * (1 - q)) * s * decay
+      drawAnimeSlashScar(flash, 0, 0, 0, flareW, flareH, primary, secondary, core, decay * 0.98)
+      if (charged) {
+        drawAnimeSlashScar(flash, 0, 0, Math.PI * 0.5, flareW * 0.55, flareH * 0.75, secondary, primary, core, decay * 0.88)
+      }
+      frontStage?.placeRing(pointX, pointY, domeR * 1.18, core, decay * 0.9, 0.78, recoil * q * 1.1)
+      break
+    }
+
+    case 'tidal_frost_eruption': {
+      // Crashing Megiddo water-splash crown / jagged frost-lotus crystals encasing & shattering off Boss!
+      const petalCount = charged ? 7 : 5
+      for (let i = 0; i < petalCount; i++) {
+        const ang = -Math.PI * 0.92 + (i / Math.max(1, petalCount - 1)) * Math.PI * 0.84
+        const len = (68 + 88 * blast) * s * (i % 2 === 0 ? 1.12 : 0.86)
+        const baseW = (14 + 6 * (1 - q)) * s
+        drawPolygon(flash, 0, 18 * s, ang, 1, 1, [
+          0, -baseW * 0.5,
+          len * 0.55, -baseW,
+          len, 0,
+          len * 0.55, baseW,
+          0, baseW * 0.5,
+        ])
+          .fill({ color: i % 2 === 0 ? primary : secondary, alpha: decay * 0.84 })
+          .stroke({ color: core, width: 2.2 * decay, alpha: decay * 0.95 })
+      }
+      // Swirling tidal crest ribbons wrapping Boss
+      for (const sign of [-1, 1]) {
+        frontStage?.allocRibbon().setArc(
+          pointX,
+          pointY + 10,
+          (58 + 78 * blast) * s,
+          (34 + 42 * blast) * s,
+          sign * 0.4 + q * 1.4,
+          sign * 0.4 + q * 1.4 + 2.2,
+          12 * s * decay,
+          sign > 0 ? primary : core,
+          decay * 0.88,
+        )
+      }
+      backStage?.placeRing(targetX, PET_Y + 76, (54 + 130 * blast) * s, secondary, decay * 0.86, 0.28)
+      break
+    }
+
+    case 'arcane_chain_seal_burst': {
+      // Glowing X-crossed binding chains / tarot rune seal clamping Boss then shattering outward!
+      const lockPhase = q < 0.38
+      const span = (lockPhase ? 128 - 54 * smooth(q / 0.38) : 74 + 135 * easeOut((q - 0.38) / 0.62)) * s
+      for (const ang of [-0.68, 0.68]) {
+        flash.moveTo(-Math.cos(ang) * span, -Math.sin(ang) * span)
+          .lineTo(Math.cos(ang) * span, Math.sin(ang) * span)
+          .stroke({ color: primary, width: (lockPhase ? 9 : 5) * decay * s, alpha: decay * 0.9 })
+        flash.moveTo(-Math.cos(ang) * span, -Math.sin(ang) * span)
+          .lineTo(Math.cos(ang) * span, Math.sin(ang) * span)
+          .stroke({ color: core, width: 3 * decay * s, alpha: decay * 0.98 })
+      }
+      // Rotating diamond arcane seal frame
+      const sealR = (44 + 72 * blast) * s
+      drawPolygon(flash, 0, 0, recoil * q * 0.9, 1, 1, [
+        0, -sealR, sealR * 0.82, 0, 0, sealR, -sealR * 0.82, 0,
+      ]).stroke({ color: secondary, width: 3.8 * decay * s, alpha: decay * 0.92 })
+      if (!lockPhase) {
+        const shQ = easeOut((q - 0.38) / 0.62)
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * TAU + recoil * 0.35
+          const d = (42 + 112 * shQ) * s
+          drawPolygon(flash, Math.cos(a) * d, Math.sin(a) * d, a + q * 3, 1, 1, [
+            0, -14 * decay * s, 9 * decay * s, 0, 0, 14 * decay * s, -9 * decay * s, 0,
+          ]).fill({ color: i % 2 === 0 ? secondary : core, alpha: decay * 0.94 })
+        }
+      }
+      break
+    }
+
+    case 'tempest_feather_blossom_vortex': {
+      // Sweeping diagonal anime cyclone ribbons + swirling motif blades/petals/feathers around Boss!
+      const bandCount = charged ? 4 : 2
+      for (let i = 0; i < bandCount; i++) {
+        const yOff = (i - (bandCount - 1) * 0.5) * 34 * s
+        const rx = (68 + 86 * blast + i * 16) * s
+        const ry = (24 + 18 * blast) * s
+        const startA = recoil * (q * 3.8 + i * 1.4)
+        frontStage?.allocRibbon().setArc(
+          pointX,
+          pointY + yOff,
+          rx,
+          ry,
+          startA,
+          startA + 2.45,
+          (12 - i * 1.4) * s * decay,
+          i % 2 === 0 ? primary : secondary,
+          decay * 0.9,
+        )
+      }
+      // Swirling tapered elemental shards orbiting outward from Boss
+      const shardCount = charged ? 6 : 4
+      for (let i = 0; i < shardCount; i++) {
+        const a = (i / shardCount) * TAU + recoil * q * 2.8
+        const r = (46 + 98 * blast) * s
+        const sx = Math.cos(a) * r
+        const sy = Math.sin(a) * r * 0.68 - 18 * blast * s
+        drawPolygon(flash, sx, sy, a + Math.PI * 0.5, decay * s, decay * s, [
+          -20, 0, -4, -9, 22, 0, -4, 9,
+        ])
+          .fill({ color: i % 2 === 0 ? primary : secondary, alpha: decay * 0.95 })
+          .stroke({ color: core, width: 1.5, alpha: decay * 0.9 })
+      }
+      break
+    }
+  }
+
+  // Bespoke motif signature imprint right at the Boss impact center
+  drawWeaponPropMotif(
+    flash,
+    undefined,
+    impactMotif,
+    0,
+    0,
+    recoil * (0.28 + blast * 0.45),
+    Math.max(0.52, spec.scaleMul * s * (0.48 + 0.36 * blast)),
+    recoil,
+    primary,
+    secondary,
+    core,
+    decay * 0.82,
+    q * 2,
+    0,
+  )
+
+  // Focused directional anime impact flares (crisp directional shear, never a circular Fibonacci dot grid!)
+  if (frontStage) {
+    if (flare > 0.01) {
+      frontStage.placeGlow(pointX, pointY, 82 * s * flare, core, flare * 0.9)
+      frontStage.placeFlare(pointX, pointY, 118 * s * (0.65 + 0.5 * flare), secondary, flare * 0.96, recoil * q * 0.5)
+    }
+    const streakCount = charged ? 6 : 4
+    for (let i = 0; i < streakCount; i++) {
+      const spread = (i / Math.max(1, streakCount - 1) - 0.5) * 1.35
+      const ang = (recoil > 0 ? 0 : Math.PI) + spread
+      const dist = (34 + (64 + (i % 3) * 32) * blast) * s
+      const sx = pointX + Math.cos(ang) * dist
+      const sy = pointY + Math.sin(ang) * dist * 0.72
+      frontStage.placeMote(sx, sy, (5.5 + (i % 2) * 2.5) * decay * s, i % 2 === 0 ? core : primary, decay * 0.92, 3.2, 0.35, ang)
+    }
+  }
+
+  // S+ Ultimate Climax Quake Shockwave (strictly gated on Rank S+)
+  if (actionKind === 'card_cast' && ultSpec) {
+    const dome = (92 + 210 * blast) * quakeMul
+    frontStage?.placeRing(pointX, pointY, dome, core, decay * 0.94, 1)
+    frontStage?.placeGlow(pointX, pointY, dome * 1.05, secondary, decay * 0.68)
   }
 
   return true

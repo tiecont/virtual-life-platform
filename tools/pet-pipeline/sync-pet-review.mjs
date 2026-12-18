@@ -92,14 +92,20 @@ async function load() {
         add(batch + '-cu', row, path.resolve(base, '../flow', row.relative), vote);
       }
     }
-    if (restore && batch === 'lo-09') {
-      const prior = (
-        await Promise.all(
-          ['review-pre21.json', 'audit50/review.json', 'growth/baseline.json'].map((name) =>
-            parse(path.join(base, name)),
-          ),
-        )
-      ).flatMap((snapshot) => snapshot.rows);
+    if (restore && batch >= 'lo-09') {
+      const legacy =
+        batch === 'lo-09' ? ['review-pre21.json', 'audit50/review.json', 'growth/baseline.json'] : [];
+      const prior = (await Promise.all(legacy.map((name) => parse(path.join(base, name))))).flatMap(
+        (snapshot) => snapshot.rows,
+      );
+      const snapshot = await parse(path.join(base, 'growth/style-baseline.json')).catch((error) => {
+        if (error.code !== 'ENOENT') throw error;
+        return null;
+      });
+      if (snapshot) {
+        assert.equal(snapshot.batch, batch);
+        prior.push(...snapshot.rows);
+      }
       prior.push(
         ...(await parse(path.join(base, 'growth/revisions.json')).catch((error) => {
           if (error.code === 'ENOENT') return [];
@@ -265,58 +271,83 @@ let finished = 0;
 function archiveGroup(batch, index) {
   return batch + (index ? '-v' + (index + 1) : '') + '-cu';
 }
-async function sync(r) {
+// Only retry transient transport failures on content-addressed, conditional R2 writes
+// and digest-verified reads. Never replay a local transaction automatically.
+async function transfer(operation) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (
+        attempt >= 3 ||
+        (!['ECONNRESET', 'ETIMEDOUT', 'EPIPE'].includes(error.code) &&
+          error.message !== 'R2 request timed out')
+      )
+        throw error;
+    }
+  }
+}
+async function prepareImage(r) {
   const { bytes, preview } = await makePreview(r);
-  const key = await storeOriginal(r, r.status, r.extension, bytes);
+  const key = await transfer(() => storeOriginal(r, r.status, r.extension, bytes));
   // Keep the original object and its audit row. Never archive an operator decision.
   let archive;
   if (r.previous) {
-    const original = await media.readOriginal(r.previous.r2_key, r.previous.sha256);
+    const original = await transfer(() => media.readOriginal(r.previous.r2_key, r.previous.sha256));
     const batch = r.archiveBatch;
     const ext = path.extname(r.previous.r2_key).slice(1);
-    const archivedKey = await storeOriginal({ ...r.previous, batch }, 'pending', ext, original);
+    const archivedKey = await transfer(() =>
+      storeOriginal({ ...r.previous, batch }, 'pending', ext, original),
+    );
     archive = { batch, archivedKey };
   }
+  return { r, key, archive, preview };
+}
+async function sync(group) {
+  const prepared = [];
+  for (const r of group) prepared.push(await prepareImage(r));
   const client = await db.connect();
   try {
     await client.query('BEGIN');
-    if (archive) {
-      const changed = await client.query(
-        `WITH archived AS (
+    for (const { r, key, archive, preview } of prepared) {
+      if (archive) {
+        const changed = await client.query(
+          `WITH archived AS (
            UPDATE pet_review_images SET batch=$5,r2_key=$6,revision=revision+1,updated_at=now()
            WHERE sha256=$1 AND batch=$2 AND pet=$3 AND form=$4
              AND revision=1 AND status='pending' AND note='' AND r2_key=$7
            RETURNING sha256,revision,status,note,r2_key)
          INSERT INTO pet_review_history(sha256,revision,actor,status,note,r2_key)
          SELECT sha256,revision,'archive-pending',status,note,r2_key FROM archived`,
-        [r.replaces, r.batch, r.pet, r.form, archive.batch, archive.archivedKey, r.previous.r2_key],
-      );
-      assert.equal(changed.rowCount, 1, 'Pending version changed');
-    }
-    const result = await client.query(
-      `WITH inserted AS (
+          [r.replaces, r.batch, r.pet, r.form, archive.batch, archive.archivedKey, r.previous.r2_key],
+        );
+        assert.equal(changed.rowCount, 1, 'Pending version changed');
+      }
+      const result = await client.query(
+        `WITH inserted AS (
  INSERT INTO pet_review_images (sha256,batch,pet,form,title,rank,width,height,source,preview,status,note,r2_key)
  VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT(sha256) DO NOTHING
  RETURNING sha256,revision,status,note,r2_key)
  INSERT INTO pet_review_history (sha256,revision,actor,status,note,r2_key)
  SELECT sha256,revision,'import',status,note,r2_key FROM inserted`,
-      [
-        r.sha256,
-        r.batch,
-        r.pet,
-        r.form,
-        r.title,
-        r.rank,
-        r.width,
-        r.height,
-        r.source,
-        preview,
-        r.status,
-        r.note,
-        key,
-      ],
-    );
-    if (result.rowCount !== 1) throw Error('Concurrent import, restart to reconcile');
+        [
+          r.sha256,
+          r.batch,
+          r.pet,
+          r.form,
+          r.title,
+          r.rank,
+          r.width,
+          r.height,
+          r.source,
+          preview,
+          r.status,
+          r.note,
+          key,
+        ],
+      );
+      if (result.rowCount !== 1) throw Error('Concurrent import, restart to reconcile');
+    }
     await client.query('COMMIT');
   } catch (error) {
     await client.query('ROLLBACK');
@@ -324,7 +355,8 @@ async function sync(r) {
   } finally {
     client.release();
   }
-  if (++finished % 20 === 0) console.log('Verified', finished);
+  finished += prepared.length;
+  if (finished % 20 === 0) console.log('Verified', finished);
 }
 async function run() {
   await load();
@@ -373,14 +405,15 @@ async function run() {
   console.log('New', pending.length);
   if (args.includes('--sync')) {
     const failures = [];
+    const groups = Object.values(Object.groupBy(pending, (r) => r.batch + '/' + r.pet));
     await Promise.all(
-      Array.from({ length: 6 }, async () => {
-        while (pending.length && !failures.length) {
-          const r = pending.shift();
+      Array.from({ length: args.includes('--archive-pending') ? 3 : 6 }, async () => {
+        while (groups.length && !failures.length) {
+          const group = groups.shift();
           try {
-            await sync(r);
+            await sync(group);
           } catch (e) {
-            failures.push(r.batch + '/' + r.pet + '/' + r.form + ': ' + e.message);
+            failures.push(group[0].batch + '/' + group[0].pet + ': ' + e.message);
           }
         }
       }),

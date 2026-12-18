@@ -1,28 +1,23 @@
 /* ============================================================================
-   POKIWAR CYBER-ASTRAL & FANTASY GAME CLIENT CHROME
-   Full-Viewport 16:9 Game Window · Zero Admin-Dashboard Scroll · 100% Original CSS/SVG
+   POKIWAR — MINIMALIST FANTASY FLOATING-GLASS GAME UI
+   Clean · Open Painted Scenery · Soft Warm Glass · Zero Admin Clutter
    ============================================================================ */
 
 :root {
-  --pk-bg-void: #040915;
-  --pk-bg-cosmos: #071327;
-  --pk-cyan: #32e5ff;
-  --pk-cyan-bright: #8ef5ff;
-  --pk-cyan-mid: #1690d8;
-  --pk-cyan-deep: #082c58;
-  --pk-royal: #091d3d;
-  --pk-emerald: #28f48a;
-  --pk-gold: #ffd984;
-  --pk-gold-deep: #b88435;
-  --pk-orange: #f59b25;
-  --pk-crimson: #b82d38;
-  --pk-crimson-deep: #7f1b24;
-  --pk-glass: rgba(7, 23, 52, 0.86);
-  --pk-glass-strong: rgba(5, 16, 38, 0.94);
-  --pk-border-cyan: rgba(50, 229, 255, 0.62);
-  --pk-border-gold: rgba(255, 217, 132, 0.68);
-  --pk-glow-cyan: 0 0 18px rgba(50, 229, 255, 0.34), inset 0 0 18px rgba(34, 168, 240, 0.18);
-  --pk-glow-gold: 0 0 18px rgba(255, 217, 132, 0.3);
+  --pk-bg-void: #050914;
+  --pk-glass: rgba(11, 19, 36, 0.72);
+  --pk-glass-strong: rgba(9, 16, 32, 0.88);
+  --pk-glass-soft: rgba(16, 27, 50, 0.56);
+  --pk-border-soft: rgba(255, 232, 188, 0.22);
+  --pk-border-gold: rgba(255, 217, 134, 0.62);
+  --pk-gold: #ffd986;
+  --pk-gold-warm: #f2b450;
+  --pk-ivory: #fff6e4;
+  --pk-sky: #a9d8ff;
+  --pk-cyan: #5ce1ff;
+  --pk-emerald: #5eeea8;
+  --pk-crimson: #c63846;
+  --pk-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
 }
 
 .sr-only {
@@ -38,7 +33,7 @@
 }
 
 /* ============================================================================
-   1. FULL-VIEWPORT 16:9 LOCKED GAME FRAME + FULLSCREEN BUTTON
+   1. FULL-VIEWPORT 16:9 GAME WINDOW + FULLSCREEN PILL
    ============================================================================ */
 html,
 body {
@@ -47,7 +42,7 @@ body {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 42%, #0c1f3d 0%, #040915 78%);
+  background: radial-gradient(ellipse at 50% 40%, #101d36 0%, #050914 78%);
 }
 
 #app {
@@ -71,11 +66,8 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 20% 15%, rgba(36, 152, 232, 0.16), transparent 44%),
-    radial-gradient(circle at 82% 84%, rgba(245, 168, 66, 0.12), transparent 46%),
-    linear-gradient(180deg, #07152c 0%, #040a18 100%);
-  box-shadow: 0 0 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(50, 229, 255, 0.24);
+  background: #070e1f;
+  box-shadow: 0 0 72px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 224, 166, 0.14);
 }
 
 .app-shell.is-pseudo-fullscreen {
@@ -102,211 +94,193 @@ body {
   position: relative;
 }
 
-/* Bottom-right 'Toàn màn hình' / 'Thoát toàn màn hình' pill (matching Pokiwar refs) */
 .pk-fullscreen-btn {
   position: fixed;
   right: 12px;
   bottom: 8px;
   z-index: 62;
-  padding: 5px 14px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(235, 198, 120, 0.78);
-  background: rgba(8, 15, 29, 0.88);
-  color: #f4ebd2;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.62);
-  backdrop-filter: blur(6px);
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 162, 0.42);
+  background: rgba(9, 15, 30, 0.78);
+  color: #efe4cc;
+  font-size: 11px;
+  font-weight: 650;
+  backdrop-filter: blur(8px);
 }
 .pk-fullscreen-btn:hover:not(:disabled) {
-  border-color: #ffe8a8;
-  background: rgba(16, 30, 56, 0.95);
-  color: #fff8e2;
-  box-shadow: 0 0 14px rgba(255, 217, 132, 0.32);
+  border-color: var(--pk-gold);
+  color: #fff;
 }
 
-/* Floating Dev Overlay Drawer (inside .app-shell, strictly below the 52px Top RPG Bar) */
 .dev-drawer {
   position: absolute;
   top: 56px;
-  right: 12px;
-  bottom: 66px;
-  width: min(326px, calc(100% - 24px));
+  right: 14px;
+  bottom: 72px;
+  width: min(324px, calc(100% - 28px));
   z-index: 58;
   overflow-y: auto;
-  border-radius: 14px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78);
+  border-radius: 16px;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.78);
 }
 
-/* Floating Top-Center Holographic Toast Notice */
 .hub-mount > [data-hub-notice] {
   position: absolute;
-  top: 56px;
+  top: 58px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 46;
+  z-index: 48;
   margin: 0;
-  max-width: min(720px, 86%);
-  padding: 6px 16px;
+  max-width: min(640px, 84%);
+  padding: 7px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(50, 229, 255, 0.7);
-  background: rgba(6, 22, 48, 0.94);
-  color: #daf8ff;
+  border: 1px solid rgba(255, 217, 134, 0.55);
+  background: rgba(11, 19, 38, 0.92);
+  color: #fff4da;
   font-size: 12px;
   font-weight: 650;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 16px rgba(50, 229, 255, 0.25);
-  backdrop-filter: blur(8px);
-}
-
-/* ============================================================================
-   2. REUSABLE POKIWAR CYBER-ASTRAL PRIMITIVES
-   ============================================================================ */
-.pk-frame {
-  position: relative;
-  border: 1.5px solid var(--pk-border-cyan);
-  border-radius: 14px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(42, 178, 255, 0.16), transparent 62%),
-    linear-gradient(175deg, rgba(8, 28, 62, 0.88) 0%, rgba(4, 14, 34, 0.94) 100%);
-  box-shadow: var(--pk-glow-cyan), 0 12px 32px rgba(0, 0, 0, 0.52);
-}
-
-.pk-frame::before {
-  content: '';
-  position: absolute;
-  inset: 3px;
-  border-radius: 11px;
-  border: 1px solid rgba(114, 238, 255, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(12px);
   pointer-events: none;
 }
 
-.pk-cyan-pill {
-  background: linear-gradient(180deg, #35c6ff 0%, #1078c9 55%, #0c5aa3 100%) !important;
-  border: 1.5px solid #a8f4ff !important;
-  border-radius: 999px !important;
-  color: #f6fdff !important;
+/* ============================================================================
+   2. SHARED MINIMALIST GLASS PRIMITIVES & ETHEREAL FLOOR AURA
+   ============================================================================ */
+.pk-glass {
+  background: var(--pk-glass);
+  border: 1px solid var(--pk-border-soft);
+  border-radius: 20px;
+  box-shadow: var(--pk-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.pk-btn-gold {
+  background: linear-gradient(180deg, #f6c45a 0%, #cf8324 100%) !important;
+  border: 1px solid #ffe8ad !important;
+  border-radius: 12px !important;
+  color: #1f1104 !important;
   font-weight: 800 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  text-shadow: 0 1px 4px rgba(3, 20, 48, 0.8);
-  box-shadow: 0 0 14px rgba(50, 229, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px rgba(215, 136, 36, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.52);
 }
-.pk-cyan-pill:hover:not(:disabled) {
-  filter: brightness(1.12);
-  box-shadow: 0 0 20px rgba(80, 236, 255, 0.58);
+.pk-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(242, 170, 62, 0.5);
 }
 
-.pk-crimson-cta {
-  background: linear-gradient(180deg, #c23640 0%, #9b222c 52%, #7d1922 100%) !important;
-  border: 1.5px solid #e4eefc !important;
-  border-radius: 8px !important;
-  color: #fff9f5 !important;
+.pk-btn-battle {
+  background: linear-gradient(180deg, #de4854 0%, #a52230 100%) !important;
+  border: 1px solid rgba(255, 224, 196, 0.75) !important;
+  border-radius: 14px !important;
+  color: #fffaf5 !important;
   font-weight: 850 !important;
-  letter-spacing: 0.03em;
-  text-shadow: 0 2px 6px rgba(40, 4, 8, 0.72);
-  box-shadow: 0 6px 22px rgba(175, 34, 48, 0.5), inset 0 1px 0 rgba(255, 210, 215, 0.42);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 6px rgba(45, 5, 10, 0.65);
+  box-shadow: 0 10px 28px rgba(196, 44, 58, 0.48), inset 0 1px 0 rgba(255, 214, 214, 0.45);
 }
-.pk-crimson-cta:hover:not(:disabled) {
-  filter: brightness(1.12);
-  border-color: #ffe9b8 !important;
-  box-shadow: 0 0 24px rgba(236, 70, 86, 0.65);
+.pk-btn-battle:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px rgba(226, 62, 78, 0.62);
 }
 
-/* Illuminated 3D Circular Pedestal + Vertical Plasma Beams */
-.pk-pedestal-stage {
+.pk-btn-soft {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 11px !important;
+  color: #e8f1ff !important;
+  font-weight: 650 !important;
+}
+.pk-btn-soft:hover:not(:disabled) {
+  background: rgba(255, 232, 184, 0.14) !important;
+  border-color: rgba(255, 217, 134, 0.55) !important;
+  color: #fff6df !important;
+}
+
+/* Soft, Ethereal Glowing Floor Aura (replaces clunky 3D CSS ovals) */
+.pk-aura-stage {
   position: relative;
   display: grid;
   place-items: center;
   isolation: isolate;
 }
 
-.pk-pedestal-beams {
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  width: 76%;
-  height: 112px;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 8%,
-      rgba(50, 229, 255, 0.24) 8% 12%,
-      transparent 12% 20%
-    ),
-    radial-gradient(ellipse at 50% 100%, rgba(44, 224, 255, 0.54) 0%, rgba(28, 165, 245, 0.14) 55%, transparent 78%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.3) 65%, transparent 100%);
-}
-
-.pk-pedestal-stage.is-emerald .pk-pedestal-beams {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 9%,
-      rgba(48, 248, 164, 0.26) 9% 13%,
-      transparent 13% 21%
-    ),
-    radial-gradient(ellipse at 50% 100%, rgba(40, 244, 138, 0.58) 0%, rgba(26, 200, 175, 0.18) 56%, transparent 78%);
-}
-
-.pk-pedestal-ring {
-  position: absolute;
-  left: 50%;
-  bottom: 4px;
-  transform: translateX(-50%);
-  width: 86%;
-  height: 44px;
-  border-radius: 50%;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse at 50% 42%, #76f7ff 0%, #1ba6e8 42%, #0a2d5a 66%, #1c2c44 82%, #0c1728 100%);
-  border: 2.5px solid #68ebff;
-  box-shadow:
-    0 8px 0 #132136,
-    0 12px 24px rgba(0, 0, 0, 0.78),
-    0 0 26px rgba(50, 229, 255, 0.55),
-    inset 0 0 18px rgba(175, 252, 255, 0.72);
-}
-
-.pk-pedestal-ring::after {
+.pk-aura-stage::before {
   content: '';
   position: absolute;
-  inset: 7px 14%;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 34px;
   border-radius: 50%;
-  border: 2px solid rgba(190, 253, 255, 0.85);
-  box-shadow: 0 0 12px rgba(72, 236, 255, 0.85);
+  background: radial-gradient(ellipse, rgba(114, 216, 255, 0.42) 0%, rgba(74, 168, 255, 0.14) 52%, transparent 78%);
+  border: 1px solid rgba(154, 232, 255, 0.34);
+  box-shadow: 0 0 28px rgba(82, 198, 255, 0.28);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.pk-pedestal-stage.is-emerald .pk-pedestal-ring {
-  background:
-    radial-gradient(ellipse at 50% 42%, #a8ff9e 0%, #24e874 44%, #0f6858 70%, #1d3964 88%, #0f1e38 100%);
-  border-color: #74ffba;
-  box-shadow:
-    0 10px 0 #18365e,
-    0 16px 28px rgba(0, 0, 0, 0.75),
-    0 0 30px rgba(40, 244, 138, 0.58),
-    inset 0 0 22px rgba(196, 255, 198, 0.78);
+.pk-aura-stage.is-gold::before {
+  background: radial-gradient(ellipse, rgba(255, 217, 134, 0.44) 0%, rgba(242, 168, 66, 0.14) 54%, transparent 78%);
+  border-color: rgba(255, 224, 152, 0.42);
+  box-shadow: 0 0 32px rgba(255, 200, 96, 0.26);
 }
 
-.pk-pedestal-sprite {
+.pk-aura-sprite {
   position: relative;
   z-index: 2;
   object-fit: contain;
-  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.65));
-  animation: pkHoverFloat 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.62));
+  animation: pkSoftFloat 3.8s ease-in-out infinite;
 }
 
-@keyframes pkHoverFloat {
+.pk-live-pet-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.pk-live-pet-wrap .pk-live-pet-fallback {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 84%;
+  max-height: 84%;
+  transition: opacity 0.2s ease;
+}
+
+.pk-live-pet-wrap .pk-live-pet-canvas {
+  position: relative;
+  z-index: 3;
+  width: 100% !important;
+  height: 100% !important;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.62));
+}
+
+.pk-aura-sprite.is-flipped {
+  animation: pkSoftFloatFlip 3.8s ease-in-out infinite;
+}
+
+@keyframes pkSoftFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-7px); }
 }
 
+@keyframes pkSoftFloatFlip {
+  0%, 100% { transform: scaleX(-1) translateY(0); }
+  50% { transform: scaleX(-1) translateY(-7px); }
+}
+
 /* ============================================================================
-   3. ILLUSTRATED TITLE SPLASH SCREEN (AUTH)
+   3. CLEAN ILLUSTRATED TITLE SPLASH (AUTH)
    ============================================================================ */
 .pk-splash {
   width: 100%;
@@ -316,9 +290,9 @@ body {
   grid-template-rows: auto 1fr;
   align-items: center;
   justify-items: center;
-  padding: 18px 28px 34px;
+  padding: 26px 32px 34px;
   overflow: hidden;
-  background-color: #06142b;
+  background-color: #071225;
   background-size: cover;
   background-position: center;
 }
@@ -328,10 +302,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 34%, rgba(28, 128, 212, 0.24), transparent 58%),
-    radial-gradient(circle at 18% 72%, rgba(44, 218, 255, 0.2), transparent 36%),
-    radial-gradient(circle at 82% 72%, rgba(255, 178, 72, 0.18), transparent 36%),
-    linear-gradient(180deg, rgba(4, 11, 26, 0.72) 0%, rgba(5, 14, 34, 0.52) 48%, rgba(4, 10, 24, 0.88) 100%);
+    radial-gradient(ellipse at 50% 42%, rgba(12, 22, 46, 0.22), rgba(5, 10, 22, 0.68) 78%),
+    linear-gradient(180deg, rgba(6, 12, 26, 0.52) 0%, rgba(6, 12, 26, 0.26) 48%, rgba(5, 10, 22, 0.78) 100%);
   z-index: 0;
 }
 
@@ -340,8 +312,7 @@ body {
   z-index: 2;
   display: grid;
   justify-items: center;
-  gap: 6px;
-  text-align: center;
+  gap: 8px;
 }
 
 .pk-crest-title {
@@ -352,13 +323,13 @@ body {
 
 .pk-crest-title h1 {
   margin: 0;
-  font: 900 clamp(30px, 3.6vw, 48px)/1 Georgia, 'Times New Roman', serif;
-  letter-spacing: 0.1em;
-  background: linear-gradient(180deg, #fff9de 0%, #ffd578 52%, #e08d2d 100%);
+  font: 900 clamp(32px, 3.8vw, 48px)/1 Georgia, serif;
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #fffaf0 0%, #ffda84 55%, #d68d2e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.85));
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.75));
 }
 
 .pk-crest-sub {
@@ -367,25 +338,25 @@ body {
   gap: 10px;
   padding: 4px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(50, 229, 255, 0.55);
-  background: rgba(6, 20, 44, 0.84);
-  color: #c9f4ff;
-  font-size: 11.5px;
-  font-weight: 750;
+  background: rgba(9, 16, 32, 0.68);
+  border: 1px solid rgba(255, 228, 172, 0.28);
+  color: #e6eefc;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  backdrop-filter: blur(10px);
 }
 
 .pk-splash-stage {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1260px;
+  max-width: 1180px;
   display: grid;
-  grid-template-columns: minmax(170px, 1fr) minmax(380px, 450px) minmax(170px, 1fr);
+  grid-template-columns: minmax(180px, 1fr) minmax(360px, 410px) minmax(180px, 1fr);
   align-items: center;
-  gap: 20px;
-  min-height: 0;
+  gap: 24px;
 }
 
 .pk-guardian-col {
@@ -394,107 +365,106 @@ body {
   gap: 8px;
 }
 
-.pk-guardian-col .pk-pedestal-stage {
-  width: 220px;
+.pk-guardian-col .pk-aura-stage {
+  width: 230px;
   height: 220px;
 }
 
-.pk-guardian-col .pk-pedestal-sprite {
-  width: 178px;
-  height: 178px;
-}
-
-.pk-guardian-col.is-right .pk-pedestal-sprite {
-  transform: scaleX(-1);
-  animation: pkHoverFloatFlipped 3.8s ease-in-out infinite;
-}
-
-@keyframes pkHoverFloatFlipped {
-  0%, 100% { transform: scaleX(-1) translateY(0); }
-  50% { transform: scaleX(-1) translateY(-7px); }
+.pk-guardian-col .pk-aura-sprite {
+  width: 184px;
+  height: 184px;
 }
 
 .pk-guardian-tag {
   padding: 4px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(50, 229, 255, 0.45);
-  background: rgba(6, 18, 40, 0.84);
-  color: #e4f7ff;
+  background: rgba(9, 16, 32, 0.68);
+  border: 1px solid rgba(255, 232, 188, 0.24);
+  color: #f3e9d2;
   font-size: 11.5px;
-  font-weight: 750;
+  font-weight: 650;
+  backdrop-filter: blur(8px);
 }
 
 .pk-auth-gate {
-  padding: 18px 20px;
-  max-height: calc(100dvh - 150px);
+  padding: 22px 24px;
+  max-height: calc(100dvh - 165px);
   overflow-y: auto;
   display: grid;
-  gap: 11px;
+  gap: 14px;
 }
 
 .pk-auth-gate .auth-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(5, 10, 22, 0.62);
 }
 
 .pk-auth-gate .auth-tabs button {
   padding: 7px 6px;
-  border-radius: 8px;
-  background: rgba(8, 24, 52, 0.9);
-  border: 1px solid rgba(72, 168, 228, 0.35);
-  color: #b7d7f4;
-  font-size: 11.5px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: #b4c6e2;
+  font-size: 12px;
+  font-weight: 700;
 }
+
 .pk-auth-gate .auth-tabs button[aria-pressed="true"] {
-  background: linear-gradient(180deg, #1b6eb2 0%, #0d3c74 100%);
-  border-color: var(--pk-cyan);
-  color: #fff;
-  box-shadow: 0 0 12px rgba(50, 229, 255, 0.34);
+  background: rgba(255, 217, 134, 0.18);
+  color: #fff4d6;
+  box-shadow: inset 0 0 0 1px rgba(255, 217, 134, 0.45);
 }
 
 .pk-auth-gate .auth-form {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .pk-auth-gate .auth-form label {
   display: grid;
-  gap: 3px;
-  font-size: 11px;
-  font-weight: 650;
-  color: #c2e3ff;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #cfddf4;
 }
 
 .pk-auth-gate .auth-form input {
-  padding: 7px 10px;
-  border-radius: 8px;
-  background: rgba(4, 13, 30, 0.88);
-  border: 1px solid rgba(68, 172, 232, 0.42);
-  color: #f4faff;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(5, 11, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.pk-auth-gate .auth-form input:focus {
+  border-color: var(--pk-gold);
 }
 
 .pk-auth-gate .starter-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
-  max-height: 152px;
+  max-height: 148px;
   overflow-y: auto;
   padding: 2px;
 }
 
 .pk-auth-gate .starter-option {
   padding: 6px 4px;
-  border-radius: 10px;
-  background: radial-gradient(circle at 50% 62%, rgba(30, 118, 198, 0.28), rgba(6, 16, 36, 0.92));
-  border: 1px solid rgba(68, 174, 232, 0.34);
+  border-radius: 12px;
+  background: rgba(9, 17, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   display: grid;
   justify-items: center;
   gap: 2px;
 }
 .pk-auth-gate .starter-option[aria-pressed="true"] {
   border-color: var(--pk-gold);
-  box-shadow: 0 0 12px rgba(255, 217, 132, 0.42), inset 0 0 12px rgba(255, 217, 132, 0.18);
+  background: rgba(255, 217, 134, 0.14);
 }
 .pk-auth-gate .starter-option img {
   width: 38px;
@@ -504,35 +474,42 @@ body {
 .pk-auth-gate .starter-option strong {
   font-size: 10px;
   color: #fff3db;
-  line-height: 1.15;
 }
 .pk-auth-gate .starter-option small {
   font-size: 9px;
-  color: #9ec8ee;
+  color: #a9c4e6;
 }
 
 /* ============================================================================
-   4. HUB 3-ZONE GAME LAYOUT: TOP RPG HUD + CENTER STAGE + BOTTOM ICON DOCK
+   4. HUB AIRY FLOATING CHROME: TRANSPARENT TOP HUD + 6-ICON FLOATING DOCK
    ============================================================================ */
 .hub-mount {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 0;
-  background: #050f23;
+  background-color: #071022;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hub-mount::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(8, 16, 34, 0.12), rgba(5, 10, 22, 0.54) 84%),
+    linear-gradient(180deg, rgba(5, 10, 24, 0.58) 0%, rgba(6, 12, 26, 0.12) 22%, rgba(6, 12, 26, 0.16) 76%, rgba(5, 10, 24, 0.68) 100%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .hub-shell-header {
   position: static;
 }
 
-.pk-top-hud {
-  position: relative;
-  z-index: 30;
-}
-
 .hub-content-grid {
   position: relative;
-  z-index: 5;
+  z-index: 4;
   min-height: 0;
   height: 100%;
   overflow: hidden;
@@ -547,40 +524,56 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .hub-shell-footer {
   position: relative;
-  z-index: 32;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding: 2px 16px 10px;
+  pointer-events: none;
 }
 
-/* Top RPG Status Bar */
+/* Single Floating Top Bar (Transparent backdrop — lets painted sky show!) */
 .pk-top-hud {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  position: relative;
+  z-index: 28;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
-  background:
-    linear-gradient(180deg, rgba(11, 32, 68, 0.96) 0%, rgba(6, 17, 38, 0.95) 100%);
-  border-bottom: 1.5px solid rgba(50, 229, 255, 0.48);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px 6px;
 }
 
-.pk-trainer-plaque {
+.pk-top-left {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-width: 0;
+}
+
+.pk-trainer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 999px;
+  background: rgba(10, 18, 36, 0.76);
+  border: 1px solid rgba(255, 228, 174, 0.26);
+  backdrop-filter: blur(12px);
 }
 
 .pk-trainer-avatar {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 2px solid var(--pk-gold);
-  background: radial-gradient(circle, #1c4e8a 0%, #091933 78%);
-  box-shadow: 0 0 10px rgba(255, 217, 132, 0.36);
+  border: 1.5px solid var(--pk-gold);
+  background: radial-gradient(circle, #213e6c, #0b152a);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -588,15 +581,14 @@ body {
 }
 
 .pk-trainer-avatar img {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
 }
 
 .pk-trainer-meta {
   display: grid;
-  gap: 1px;
-  min-width: 0;
+  line-height: 1.15;
 }
 
 .pk-trainer-name-row {
@@ -606,80 +598,111 @@ body {
 }
 
 .pk-trainer-name-row strong {
-  font: 750 13.5px/1.1 Georgia, serif;
-  color: #fff4da;
-  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--pk-ivory);
 }
 
-.pk-trainer-sub-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.pk-trainer-sub {
   font-size: 10.5px;
-  color: #9ec5ea;
+  color: #a9c0e0;
 }
 
-.pk-top-hud .backend-badge {
-  padding: 1px 7px;
-  font-size: 9.5px;
-}
-
-/* Sleek Game Currency Capsules */
-.pk-top-hud .pve-resources {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: nowrap;
-  gap: 7px;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.pk-top-hud .pve-chip {
-  flex: 0 1 auto;
+/* Compact Integrated Companion Pill (replaces entire 2nd header bar!) */
+.pk-companion-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 9px;
+  gap: 7px;
+  padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(50, 229, 255, 0.36);
-  background: linear-gradient(180deg, rgba(10, 29, 60, 0.92), rgba(5, 15, 34, 0.95));
-  box-shadow: inset 0 1px 0 rgba(160, 240, 255, 0.16);
+  background: rgba(10, 18, 36, 0.72);
+  border: 1px solid rgba(255, 224, 162, 0.28);
+  color: #f4e8cd;
+  font-size: 11.5px;
+  font-weight: 650;
+  backdrop-filter: blur(12px);
+}
+.pk-companion-pill:hover {
+  border-color: var(--pk-gold);
+  background: rgba(20, 32, 58, 0.86);
+}
+.pk-companion-pill .pk-dot-alert {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff5868;
+  box-shadow: 0 0 8px #ff5868;
+}
+
+.pk-top-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pk-top-right .pve-resources {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pk-top-right .pve-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(10, 18, 36, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
   white-space: nowrap;
 }
 
-.pk-top-hud .pve-chip span {
-  font-size: 10px;
-  color: #8cc4ea;
+.pk-top-right .pve-chip span {
+  font-size: 10.5px;
+  color: #9cb4d6;
   text-transform: none;
   letter-spacing: 0;
 }
 
-.pk-top-hud .pve-chip strong {
+.pk-top-right .pve-chip strong {
   font-size: 12px;
-  color: #ffe8b0;
+  color: #ffebc0;
   font-variant-numeric: tabular-nums;
 }
 
-.pk-top-hud .currency-plus-btn {
-  width: 18px;
-  height: 18px;
+.pk-top-right .currency-plus-btn {
+  width: 17px;
+  height: 17px;
   padding: 0;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 12px;
-  line-height: 1;
-  border-color: rgba(255, 217, 132, 0.55);
-  background: linear-gradient(180deg, #2774ba, #103d75);
-  color: #fff6d8;
+  font-size: 11px;
+  border: 1px solid rgba(255, 217, 134, 0.45);
+  background: rgba(255, 217, 134, 0.14);
+  color: var(--pk-gold);
 }
 
-/* Right Circular Utility Icons */
-.pk-top-utilities {
-  display: flex;
+.pk-top-pill-btn {
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(10, 18, 36, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #dce8fa;
+  font-size: 11.5px;
+  font-weight: 650;
+  backdrop-filter: blur(12px);
+}
+.pk-top-pill-btn[aria-pressed="true"],
+.pk-top-pill-btn:hover:not(:disabled) {
+  border-color: var(--pk-gold);
+  background: rgba(255, 217, 134, 0.16);
+  color: #fff6dc;
 }
 
 .pk-icon-btn {
@@ -689,1260 +712,775 @@ body {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(50, 229, 255, 0.45);
-  background: radial-gradient(circle at 35% 25%, #19457c, #081833 78%);
-  color: #d6f4ff;
-  font-size: 14px;
+  background: rgba(10, 18, 36, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #d6e4fa;
+  backdrop-filter: blur(12px);
 }
 .pk-icon-btn:hover:not(:disabled),
 .pk-icon-btn[aria-pressed="true"] {
   border-color: var(--pk-gold);
-  color: #fff2c6;
-  box-shadow: 0 0 12px rgba(255, 217, 132, 0.36);
+  color: #fff4d4;
 }
 
-/* Floating Vault Popover */
-.pk-vault-popover {
+/* Floating Popovers (Vault / Welfare / Guest Link) */
+.pk-popover {
   position: absolute;
-  top: 52px;
+  top: 56px;
+  z-index: 44;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(10, 18, 36, 0.94);
+  border: 1px solid rgba(255, 224, 162, 0.34);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(16px);
+}
+
+.pk-popover.is-center {
   left: 50%;
   transform: translateX(-50%);
-  z-index: 48;
-  width: min(760px, calc(100% - 28px));
+  width: min(660px, calc(100% - 32px));
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 7px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(6, 20, 46, 0.96);
-  border: 1.5px solid var(--pk-border-cyan);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), var(--pk-glow-cyan);
-  backdrop-filter: blur(10px);
+  gap: 8px;
 }
 
-/* Compact Integrated Sky-Island Companion Strip (on campaign) */
-.pk-sanctuary-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 4px 14px;
-  background: linear-gradient(90deg, rgba(8, 30, 68, 0.92) 0%, rgba(7, 21, 48, 0.86) 50%, rgba(12, 34, 72, 0.92) 100%);
-  border-bottom: 1px solid rgba(50, 229, 255, 0.3);
-}
-
-.pk-sanctuary-strip-left {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-
-.pk-sanctuary-mini-pad {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1.5px solid var(--pk-cyan);
-  background: radial-gradient(circle, rgba(50, 229, 255, 0.28), rgba(6, 18, 42, 0.92));
+.pk-popover.is-left {
+  left: 18px;
+  width: 320px;
   display: grid;
-  place-items: center;
-  flex: none;
-  overflow: hidden;
+  gap: 10px;
 }
 
-.pk-sanctuary-mini-pad img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-}
-
-.pk-sanctuary-strip-title {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-  font-size: 12px;
-}
-
-.pk-sanctuary-strip-title strong {
-  color: #fff3d6;
-  font-size: 13px;
-}
-
-.pk-sanctuary-strip-actions {
-  display: flex;
+/* Floating Centered 6-Icon Bottom Pill Dock (strictly single-row) */
+.hub-nav.pk-floating-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  width: auto;
   align-items: center;
   gap: 6px;
-  flex-wrap: nowrap;
-}
-
-.pk-sanctuary-strip-actions button {
-  padding: 4px 10px;
+  padding: 6px 10px;
   border-radius: 999px;
-  font-size: 11px;
-  border-color: rgba(50, 229, 255, 0.42);
-  background: rgba(9, 28, 60, 0.88);
-  color: #d8f4ff;
-  white-space: nowrap;
+  background: rgba(10, 18, 36, 0.84);
+  border: 1px solid rgba(255, 226, 168, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
 }
 
-/* Full-Stage Sky-Island Sanctuary Mode (when user clicks Ngắm Cảnh) */
-.pk-sanctuary-fullstage {
-  position: absolute;
-  inset: 50px 0 60px 0;
-  z-index: 38;
-  display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(300px, 420px);
-  align-items: center;
-  gap: 24px;
-  padding: 24px 40px;
-  background-size: cover;
-  background-position: center;
-  overflow: hidden;
-}
-
-.pk-sanctuary-fullstage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(4, 14, 34, 0.42) 0%, rgba(5, 16, 38, 0.78) 60%, rgba(4, 12, 28, 0.92) 100%);
-  z-index: 0;
-}
-
-.pk-sanctuary-fullstage > * {
+.hub-nav.pk-floating-dock button {
+  flex: 0 0 auto;
   position: relative;
-  z-index: 1;
-}
-
-.pk-sanctuary-fullstage .pk-pedestal-stage {
-  width: 340px;
-  height: 340px;
-  margin: auto;
-}
-
-.pk-sanctuary-fullstage .pk-pedestal-sprite {
-  width: 270px;
-  height: 270px;
-}
-
-/* Bottom Pokiwar RPG Icon Dock (all 13 game tabs visible cleanly without cutoff) */
-.hub-nav.pk-bottom-dock {
-  display: grid;
-  grid-template-columns: repeat(13, minmax(0, 1fr));
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px 6px;
-  background:
-    linear-gradient(180deg, rgba(10, 31, 68, 0.95) 0%, rgba(4, 12, 28, 0.98) 100%);
-  border-top: 1.5px solid rgba(50, 229, 255, 0.5);
-  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.65);
-  overflow: visible;
-}
-
-.hub-nav.pk-bottom-dock button {
-  position: relative;
-  min-width: 0;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  padding: 4px 3px 5px;
-  border-radius: 10px;
-  border: 1px solid rgba(62, 162, 228, 0.32);
-  background: linear-gradient(180deg, rgba(14, 38, 78, 0.85), rgba(6, 18, 40, 0.95));
-  color: #b7daf8;
-  font-size: 9.5px;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #bed0ec;
+  font-size: 12.5px;
   font-weight: 700;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.hub-nav.pk-bottom-dock button .pk-dock-glyph {
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  color: #69e2ff;
+.hub-nav.pk-floating-dock button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff6e0;
+  border-color: transparent;
+  box-shadow: none;
 }
 
-.hub-nav.pk-bottom-dock button[aria-pressed="true"] {
-  border-color: var(--pk-gold);
-  background: linear-gradient(180deg, rgba(44, 118, 194, 0.95), rgba(16, 52, 108, 0.98));
-  color: #fff6d4;
-  box-shadow: 0 0 14px rgba(50, 229, 255, 0.42), inset 0 0 10px rgba(255, 217, 132, 0.25);
-  transform: translateY(-2px);
+.hub-nav.pk-floating-dock button[aria-pressed="true"] {
+  background: linear-gradient(180deg, rgba(246, 196, 90, 0.24), rgba(207, 131, 36, 0.2));
+  border-color: rgba(255, 217, 134, 0.65);
+  color: #fff6d9;
+  box-shadow: 0 0 18px rgba(255, 206, 108, 0.22);
 }
 
-.hub-nav.pk-bottom-dock button[aria-pressed="true"] .pk-dock-glyph {
-  color: #ffe294;
-}
-
-.hub-nav.pk-bottom-dock .nav-badge {
+.hub-nav.pk-floating-dock .nav-badge,
+.pk-top-pill-btn .nav-badge {
   position: absolute;
-  top: -4px;
+  top: -3px;
   right: -2px;
-  min-width: 16px;
-  height: 16px;
+  min-width: 17px;
+  height: 17px;
   padding: 0 4px;
   border-radius: 999px;
   font-size: 9.5px;
   font-weight: 800;
   display: grid;
   place-items: center;
-  background: #e5394d;
+  background: #e33e50;
   color: #fff;
-  border: 1px solid #ffd9df;
+  border: 1.5px solid #121c33;
+}
+
+/* Sub-Mode Segmented Switch (for merged rooms like Bản Đồ | Tháp Cổ, Tinh Cầu | Tinh Tú | Cửa Hàng) */
+.pk-submode-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  margin: 4px auto 0;
+  border-radius: 999px;
+  background: rgba(9, 17, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.pk-submode-bar button {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #b4c8e6;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.pk-submode-bar button.is-active {
+  background: rgba(255, 217, 134, 0.2);
+  color: #fff6dc;
+  box-shadow: inset 0 0 0 1px rgba(255, 217, 134, 0.45);
 }
 
 /* ============================================================================
-   5. WORLD MAP TRAIL + POKIWAR 'VS' BATTLE PREP ROOM (REF IMAGE #1)
+   5. PHIÊU LƯU — CLEAN 5-ISLAND TRAIL + AIRY 1v1 VISUAL ENCOUNTER
    ============================================================================ */
-.pk-world-stage {
-  position: relative;
+.pk-adventure-stage {
   height: 100%;
   min-height: 0;
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
-  gap: 8px;
-  padding: 8px 16px 10px;
-  background-color: #061328;
-  background-size: cover;
-  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 24px 12px;
   overflow: hidden;
 }
 
-.pk-world-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 48%, rgba(18, 72, 148, 0.22), rgba(4, 12, 30, 0.64) 76%),
-    linear-gradient(180deg, rgba(4, 12, 28, 0.56) 0%, rgba(4, 13, 32, 0.42) 48%, rgba(4, 10, 26, 0.72) 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.pk-world-stage > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* 5-Region Island Compass Bar */
-.pk-world-stage .pve-regions {
+.pk-adventure-stage .pve-regions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  flex-wrap: nowrap;
-}
-
-.pk-world-stage .pve-regions button {
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(50, 229, 255, 0.42);
-  background: rgba(7, 22, 48, 0.88);
-  color: #bee4ff;
-  font-size: 11px;
-  font-weight: 750;
-  white-space: nowrap;
-}
-
-.pk-world-stage .pve-regions button[aria-pressed="true"] {
-  border-color: var(--pk-gold);
-  background: linear-gradient(180deg, #1b69b2 0%, #0d3a72 100%);
-  color: #fff7dc;
-  box-shadow: 0 0 14px rgba(50, 229, 255, 0.42);
-}
-
-/* Winding 6-Stage Adventure Node Strip */
-.pk-stage-trail {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
-  align-items: center;
-  padding: 5px 10px;
-  border-radius: 12px;
-  background: rgba(5, 17, 38, 0.76);
-  border: 1px solid rgba(50, 229, 255, 0.3);
+  flex-wrap: wrap;
 }
 
-.pk-stage-trail::before {
-  content: '';
+.pk-adventure-stage .pve-regions button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(10, 18, 36, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #c8daf4;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+}
+
+.pk-adventure-stage .pve-regions button[aria-pressed="true"] {
+  background: rgba(255, 217, 134, 0.2);
+  border-color: var(--pk-gold);
+  color: #fff6db;
+}
+
+/* 6 Clean Circular Stage Portrait Medallions on Winding Fantasy Expedition Trail */
+.pk-stage-pins {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 10px 18px 14px;
+  min-width: min(620px, 94%);
+}
+
+.pk-trail-svg {
   position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 50%;
-  height: 2px;
-  background: repeating-linear-gradient(90deg, rgba(50, 229, 255, 0.65) 0 10px, transparent 10px 18px);
+  inset: 6px 26px 18px;
+  width: calc(100% - 52px);
+  height: calc(100% - 24px);
   z-index: 0;
   pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(92, 225, 255, 0.35));
 }
 
-.pk-stage-node {
+.pk-stage-pin {
   position: relative;
   z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 8px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(64, 172, 232, 0.42);
-  background: linear-gradient(180deg, rgba(11, 32, 68, 0.94), rgba(6, 17, 38, 0.96));
+  display: grid;
+  justify-items: center;
+  gap: 4px;
   cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.pk-stage-node:hover {
-  border-color: var(--pk-cyan);
-  transform: translateY(-1px);
+.pk-stage-pin:nth-of-type(odd) {
+  transform: translateY(-5px);
 }
 
-.pk-stage-node.is-selected {
-  border-color: var(--pk-gold);
-  background: linear-gradient(180deg, rgba(24, 72, 128, 0.96), rgba(10, 30, 66, 0.98));
-  box-shadow: 0 0 14px rgba(255, 217, 132, 0.42);
+.pk-stage-pin:nth-of-type(even) {
+  transform: translateY(7px);
 }
 
-.pk-stage-node.is-boss {
-  border-color: rgba(255, 132, 92, 0.75);
-}
-
-.pk-stage-node.is-locked {
-  opacity: 0.56;
-}
-
-.pk-stage-node-avatar {
-  width: 34px;
-  height: 34px;
+.pk-pin-badge {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  z-index: 3;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 1.5px solid rgba(90, 224, 255, 0.65);
-  background: radial-gradient(circle, rgba(40, 152, 232, 0.32), #07142b);
   display: grid;
   place-items: center;
-  flex: none;
-  overflow: hidden;
-}
-
-.pk-stage-node-avatar img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-}
-
-.pk-stage-node-meta {
-  min-width: 0;
-  flex: 1;
-  display: grid;
-  gap: 1px;
-}
-
-.pk-stage-node-meta strong {
-  font-size: 10.5px;
-  color: #eef7ff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.pk-stage-node-meta small {
-  font-size: 9.5px;
-  color: #8fd2ff;
-}
-
-.pk-node-quickfight {
-  padding: 3px 6px !important;
-  border-radius: 6px !important;
-  font-size: 10px !important;
-  flex: none;
-}
-
-/* Main Pokiwar 'VS' Battle Prep Room (Direct Tribute to media_1797581939490_f7697db9.jpg) */
-.pk-vs-room {
-  min-height: 0;
-  height: 100%;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 8px;
-  padding: 10px 16px 12px;
-  border: 2px solid rgba(50, 229, 255, 0.76);
-  border-radius: 16px;
-  background:
-    radial-gradient(circle at 26% 42%, rgba(28, 136, 228, 0.24), transparent 44%),
-    radial-gradient(circle at 76% 44%, rgba(30, 174, 245, 0.24), transparent 42%),
-    radial-gradient(circle at 50% 50%, rgba(12, 46, 98, 0.42), rgba(4, 14, 34, 0.72) 78%);
-  box-shadow:
-    0 0 28px rgba(30, 184, 255, 0.28),
-    inset 0 0 28px rgba(24, 140, 232, 0.22);
-  overflow: hidden;
-}
-
-.pk-vs-room-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(50, 229, 255, 0.34);
-  font-size: 12px;
-  color: #d6f1ff;
-}
-
-.pk-vs-room-topbar-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pk-vs-room-topbar-left strong {
-  color: #fff6d9;
-  font-size: 13.5px;
-}
-
-.pk-vs-room-topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pk-vs-arena-row {
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.38fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
-}
-
-/* Left 3 Illuminated Holographic Party Pods */
-.pk-party-pods {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  height: 100%;
-  max-height: 280px;
-  align-items: stretch;
-}
-
-.pk-party-pod {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: center;
-  align-items: center;
-  padding: 8px 8px 10px;
-  border-radius: 12px;
-  border: 1.5px solid rgba(74, 198, 245, 0.38);
-  background:
-    radial-gradient(ellipse at 50% 88%, rgba(74, 228, 255, 0.32), transparent 56%),
-    linear-gradient(180deg, rgba(16, 48, 86, 0.72) 0%, rgba(7, 22, 46, 0.9) 100%);
-  box-shadow: inset 0 0 18px rgba(42, 188, 255, 0.14);
-  overflow: hidden;
-}
-
-.pk-party-pod.is-host {
-  border-color: var(--pk-cyan);
-  background:
-    radial-gradient(ellipse at 50% 86%, rgba(50, 236, 255, 0.45), transparent 58%),
-    linear-gradient(180deg, rgba(14, 72, 128, 0.78) 0%, rgba(6, 26, 56, 0.94) 100%);
-  box-shadow: 0 0 20px rgba(50, 229, 255, 0.3), inset 0 0 20px rgba(50, 229, 255, 0.22);
-}
-
-.pk-party-pod::after {
-  content: '';
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: 10px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(130, 244, 255, 0.65);
-  background: radial-gradient(ellipse, rgba(160, 252, 255, 0.42), rgba(26, 152, 235, 0.12) 70%, transparent 100%);
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
   pointer-events: none;
 }
 
-.pk-pod-head {
-  font-size: 10.5px;
-  font-weight: 750;
-  color: #c2ebff;
-  text-align: center;
-  z-index: 2;
+.pk-pin-badge.is-star {
+  background: linear-gradient(180deg, #ffe27a, #d98c1e);
+  color: #211002;
+  border: 1px solid #fff4c8;
 }
 
-.pk-pod-plus {
-  width: 44px;
-  height: 44px;
+.pk-pin-badge.is-boss {
+  background: linear-gradient(180deg, #ff707e, #b01e31);
+  color: #fff5d6;
+  border: 1px solid #ffd986;
+}
+
+.pk-stage-pin-circle {
+  width: 52px;
+  height: 52px;
+  padding: 0;
   border-radius: 50%;
-  border: 2px solid rgba(90, 220, 255, 0.55);
-  background: rgba(8, 34, 68, 0.85);
-  color: #8eeeff;
-  font-size: 24px;
-  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  background: radial-gradient(circle, rgba(28, 48, 86, 0.92), rgba(10, 18, 36, 0.96));
   display: grid;
   place-items: center;
-  z-index: 2;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.pk-pod-sprite {
-  width: 112px;
-  height: 112px;
+.pk-stage-pin-circle img {
+  width: 44px;
+  height: 44px;
   object-fit: contain;
-  position: relative;
-  z-index: 2;
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.68));
 }
 
-.pk-pod-power {
-  position: relative;
-  z-index: 3;
-  font: 900 20px/1 'Segoe UI', system-ui, sans-serif;
-  color: #78f8ff;
-  text-shadow: 0 0 10px rgba(50, 229, 255, 0.85), 0 2px 4px #031024;
-  font-variant-numeric: tabular-nums;
+.pk-stage-pin.is-selected .pk-stage-pin-circle {
+  border-color: var(--pk-gold);
+  transform: scale(1.12);
+  box-shadow: 0 0 22px rgba(255, 217, 134, 0.5);
 }
 
-.pk-pod-foot {
-  position: relative;
-  z-index: 3;
-  padding: 2px 10px;
-  border-radius: 6px;
-  background: rgba(4, 15, 34, 0.88);
-  border: 1px solid rgba(72, 210, 255, 0.45);
-  color: #eef8ff;
-  font-size: 10.5px;
-  font-weight: 750;
+.pk-stage-pin.is-boss .pk-stage-pin-circle {
+  border-color: rgba(255, 136, 112, 0.72);
 }
 
-/* Center VS Emblem */
-.pk-vs-center {
+.pk-stage-pin.is-locked .pk-stage-pin-circle {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+}
+
+.pk-stage-pin-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #e4efff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.pk-stage-pin.is-selected .pk-stage-pin-label {
+  color: var(--pk-gold);
+}
+
+/* Spacious Centered 1v1 Encounter Card */
+.pk-encounter-card {
+  width: min(880px, 94%);
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.pk-encounter-card.pk-encounter-crystal {
+  border: 1.5px solid rgba(114, 216, 255, 0.36);
+  background: linear-gradient(180deg, rgba(10, 22, 46, 0.8) 0%, rgba(7, 15, 34, 0.88) 100%);
+  box-shadow:
+    var(--pk-shadow),
+    0 0 32px rgba(72, 186, 255, 0.16),
+    inset 0 1px 0 rgba(168, 232, 255, 0.22);
+}
+
+.pk-fighter-col {
   display: grid;
   justify-items: center;
   gap: 8px;
+  text-align: center;
 }
 
-.pk-vs-emblem {
-  font: 900 32px/1 Georgia, serif;
-  letter-spacing: 0.06em;
-  background: linear-gradient(180deg, #fffdf0 0%, #ffe094 52%, #cf8f34 100%);
+.pk-fighter-col .pk-aura-stage {
+  width: 210px;
+  height: 196px;
+}
+
+.pk-fighter-col .pk-aura-sprite {
+  width: 170px;
+  height: 170px;
+}
+
+.pk-fighter-title {
+  font: 800 18px/1.15 Georgia, serif;
+  color: var(--pk-ivory);
+}
+
+.pk-fighter-sub {
+  font-size: 12px;
+  color: #b4cae8;
+}
+
+.pk-encounter-mid {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.pk-vs-text {
+  font: 900 34px/1 Georgia, serif;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #fffaf0 0%, #ffda82 55%, #cf892c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.72));
 }
 
-/* Right Giant Boss Pedestal Stage */
-.pk-boss-showcase {
+.pk-encounter-mid .pk-btn-battle {
+  min-width: 172px;
+  padding: 13px 28px;
+  font-size: 16px;
+}
+
+.pk-capture-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 217, 134, 0.12);
+  border: 1px solid rgba(255, 217, 134, 0.34);
+  color: #ffebc2;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* ============================================================================
+   6. LINH THÚ — CLEAN 2-COLUMN LIVING PET SANCTUARY + GLASS UPGRADE CARD
+   ============================================================================ */
+.pk-pet-sanctuary {
+  height: 100%;
+  min-height: 0;
+  width: min(1080px, 94%);
+  margin: 0 auto;
+  padding: 10px 0 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(380px, 460px);
+  align-items: center;
+  gap: 28px;
+  overflow: hidden;
+}
+
+.pk-pet-showcase {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 6px;
+  gap: 12px;
   text-align: center;
 }
 
-.pk-boss-banner {
-  width: min(300px, 95%);
-  padding: 5px 16px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, transparent, rgba(102, 46, 36, 0.92) 14%, rgba(102, 46, 36, 0.92) 86%, transparent);
-  border-block: 1px solid rgba(255, 198, 128, 0.45);
-  color: #fff2d4;
-  font: 800 18px/1.15 Georgia, serif;
-  text-shadow: 0 2px 6px #000;
-}
-
-.pk-boss-showcase .pk-pedestal-stage {
-  width: 245px;
-  height: 176px;
-}
-
-.pk-boss-showcase .pk-pedestal-sprite {
-  width: 146px;
-  height: 146px;
-  transform: scaleX(-1);
-  animation: pkHoverFloatFlipped 3.6s ease-in-out infinite;
-}
-
-.pk-boss-meta {
+.pk-pet-showcase-head {
   display: grid;
-  gap: 2px;
-  font-size: 11px;
-  color: #c9e6ff;
-}
-
-.pk-boss-capture-line {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: #fff6dc;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-}
-
-/* Bottom Loadout Dock (6 Card Slots + Companion Pet Slot + Crimson 'Vào trận') */
-.pk-loadout-dock {
-  display: grid;
-  grid-template-columns: auto auto minmax(180px, 1fr);
-  align-items: center;
-  gap: 16px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 1.5px solid rgba(50, 229, 255, 0.56);
-  background: linear-gradient(180deg, rgba(6, 23, 52, 0.92) 0%, rgba(4, 13, 30, 0.96) 100%);
-  box-shadow: inset 0 0 18px rgba(32, 168, 240, 0.16);
-}
-
-.pk-dock-group {
-  display: grid;
+  gap: 4px;
   justify-items: center;
-  gap: 6px;
 }
 
-.pk-card-slots-row {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+.pk-pet-showcase-head h2 {
+  margin: 0;
+  font: 800 26px/1.1 Georgia, serif;
+  color: var(--pk-ivory);
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
 }
 
-.pk-card-slot {
-  position: relative;
-  width: 52px;
-  height: 66px;
-  border-radius: 8px;
-  border: 1.5px solid rgba(114, 212, 255, 0.58);
-  background:
-    radial-gradient(circle at 50% 40%, rgba(36, 128, 216, 0.34), rgba(6, 18, 42, 0.94));
-  display: grid;
-  place-items: center;
-  padding: 3px;
-  text-align: center;
-  color: #c2ebff;
-  font-size: 9px;
-  font-weight: 700;
-  overflow: hidden;
-  box-shadow: inset 0 0 10px rgba(42, 178, 255, 0.18);
-}
-
-.pk-card-slot.is-filled {
-  border-color: var(--pk-cyan-bright);
-  background: linear-gradient(160deg, rgba(24, 96, 174, 0.88), rgba(8, 28, 64, 0.96));
-}
-
-.pk-card-slot.is-gold {
-  width: 66px;
-  height: 66px;
-  border-color: var(--pk-gold);
-  box-shadow: 0 0 12px rgba(255, 217, 132, 0.3);
-}
-
-.pk-card-slot img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-}
-
-.pk-card-slot span {
-  font-size: 8.5px;
-  line-height: 1.05;
-  color: #fff2ce;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pk-dock-cta-col {
-  display: grid;
-  justify-items: end;
-  gap: 6px;
-}
-
-.pk-dock-cta-meta {
-  font-size: 11px;
-  color: #bfe4ff;
+.pk-pet-showcase-badges {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: center;
 }
 
-.pk-dock-cta-buttons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pk-dock-cta-buttons .pk-crimson-cta {
-  min-width: 168px;
-  padding: 12px 24px;
-  font-size: 16px;
-}
-
-/* ============================================================================
-   6. POKIWAR REACTOR PEDESTAL & CURVED 6-POD UPGRADE CHAMBER (REF IMAGE #2)
-   ============================================================================ */
-.pk-upgrade-chamber {
-  position: relative;
-  height: 100%;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 6px;
-  padding: 8px 16px 10px;
-  overflow: hidden;
-  background-color: #06213c;
-  background-image:
-    radial-gradient(circle at 50% 42%, rgba(44, 218, 255, 0.2), transparent 52%),
-    radial-gradient(circle at 50% 42%, transparent 30%, rgba(40, 198, 255, 0.12) 30.5%, transparent 31.5%),
-    radial-gradient(circle at 50% 42%, transparent 43%, rgba(40, 198, 255, 0.14) 43.5%, transparent 44.5%),
-    linear-gradient(180deg, #07284b 0%, #05162c 68%, #040f20 100%);
-}
-
-/* Subtle hex tech-grid overlay */
-.pk-upgrade-chamber::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.22;
-  pointer-events: none;
-  background-image:
-    linear-gradient(30deg, rgba(64, 212, 255, 0.25) 12%, transparent 12.5%, transparent 87%, rgba(64, 212, 255, 0.25) 87.5%, rgba(64, 212, 255, 0.25)),
-    linear-gradient(150deg, rgba(64, 212, 255, 0.25) 12%, transparent 12.5%, transparent 87%, rgba(64, 212, 255, 0.25) 87.5%, rgba(64, 212, 255, 0.25)),
-    linear-gradient(60deg, rgba(32, 164, 232, 0.18) 25%, transparent 25.5%, transparent 75%, rgba(32, 164, 232, 0.18) 75%, rgba(32, 164, 232, 0.18));
-  background-size: 36px 62px;
-  background-position: 0 0, 0 0, 18px 31px;
-}
-
-.pk-upgrade-chamber > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Top Bar: Mode Pills (Left) + Quick-Buy Charm Cards & Squad Bar (Right) */
-.pk-chamber-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: nowrap;
-}
-
-.pk-chamber-modes {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.pk-chamber-modes button {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(50, 229, 255, 0.45);
-  background: rgba(6, 26, 56, 0.88);
-  color: #bce6ff;
-  font-size: 11.5px;
-  font-weight: 750;
-}
-
-.pk-chamber-modes button.is-active {
-  border-color: var(--pk-gold);
-  background: linear-gradient(180deg, #1b6eb4, #0c3b73);
-  color: #fff8de;
-  box-shadow: 0 0 12px rgba(50, 229, 255, 0.42);
-}
-
-.pk-charm-strip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pk-charm-card {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  border: 1.5px solid rgba(64, 220, 235, 0.52);
-  background: linear-gradient(180deg, rgba(10, 44, 62, 0.92), rgba(5, 22, 36, 0.95));
-  font-size: 10.5px;
-}
-
-.pk-charm-tag {
-  width: 24px;
-  height: 28px;
-  border-radius: 4px;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 900;
-  color: #fff6c8;
-  background: linear-gradient(180deg, #c63932, #861d1c);
-  border: 1px solid #ffd57a;
-}
-
-.pk-charm-tag.is-green {
-  background: linear-gradient(180deg, #2ca35a, #176938);
-}
-
-.pk-charm-card-meta {
-  display: grid;
-  line-height: 1.15;
-}
-
-.pk-charm-card-meta strong {
-  color: #ffe28e;
-  font-size: 11px;
-}
-
-.pk-charm-card-meta small {
-  color: #a8e4ee;
-  font-size: 9.5px;
-}
-
-.pk-charm-buy-btn {
-  padding: 3px 9px !important;
-  border-radius: 6px !important;
-  font-size: 10px !important;
-  font-weight: 800 !important;
-  border-color: rgba(100, 232, 212, 0.65) !important;
-  background: linear-gradient(180deg, #1b6d6c, #0f4148) !important;
-  color: #e4fffb !important;
-}
-
-/* Main 3-Column Chamber Stage: Left Holographic Wing | Center Reactor Pedestal | Right Sockets + 4x3 Grid */
-.pk-chamber-stage {
-  min-height: 0;
-  height: 100%;
-  display: grid;
-  grid-template-columns: minmax(255px, 295px) minmax(0, 1fr) minmax(295px, 340px);
-  gap: 14px;
-  align-items: stretch;
-}
-
-/* Left Angled Translucent Cyan Holographic Info Wing */
-.pk-left-wing-col {
-  min-height: 0;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 8px;
-}
-
-.pk-holo-wing {
-  min-height: 0;
-  overflow-y: auto;
-  padding: 12px 14px;
-  border: 2px solid rgba(50, 229, 255, 0.72);
-  border-radius: 12px 18px 18px 12px;
-  background:
-    linear-gradient(160deg, rgba(10, 62, 134, 0.82) 0%, rgba(5, 32, 82, 0.9) 100%);
-  box-shadow: 0 0 22px rgba(32, 184, 255, 0.25), inset 0 0 22px rgba(64, 212, 255, 0.18);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.pk-holo-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.pk-holo-stat {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: rgba(4, 19, 48, 0.68);
-  border: 1px solid rgba(82, 206, 255, 0.28);
-  font-size: 11px;
-}
-.pk-holo-stat span { color: #9fd8ff; }
-.pk-holo-stat strong { color: #fff6dc; font-variant-numeric: tabular-nums; }
-
-.pk-beri-plaque {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1.5px solid rgba(124, 232, 255, 0.68);
-  background: linear-gradient(90deg, rgba(84, 186, 226, 0.45), rgba(34, 110, 174, 0.55));
-  color: #f4fcff;
-  font-size: 12px;
-  font-weight: 750;
-}
-
-/* Center Reactor Pedestal + Curved 6-Pod Metal-and-Orange Pet Carousel */
-.pk-reactor-center {
-  min-height: 0;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  align-items: end;
-  justify-items: center;
-  position: relative;
-}
-
-.pk-radar-backdrop {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 240px;
-  display: grid;
-  place-items: center;
-}
-
-.pk-radar-ring {
-  position: absolute;
-  width: 270px;
-  height: 270px;
-  border-radius: 50%;
-  border: 2px dashed rgba(68, 224, 255, 0.38);
-  box-shadow:
-    0 0 0 18px rgba(32, 180, 240, 0.06),
-    inset 0 0 0 28px rgba(48, 210, 255, 0.07),
-    inset 0 0 0 29px rgba(84, 230, 255, 0.28);
-  pointer-events: none;
-}
-
-.pk-gauge-badge {
-  position: absolute;
-  top: 8px;
-  left: 10%;
-  padding: 4px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(84, 230, 255, 0.56);
-  background: rgba(6, 26, 56, 0.86);
-  text-align: left;
-  z-index: 4;
-}
-
-.pk-gauge-badge strong {
-  display: block;
-  font-size: 20px;
-  line-height: 1;
-  color: #fff9e4;
-  font-variant-numeric: tabular-nums;
-}
-
-.pk-gauge-badge small {
-  font-size: 9.5px;
-  color: #9be5ff;
-}
-
-.pk-reactor-center .pk-pedestal-stage {
+.pk-pet-showcase .pk-aura-stage {
   width: 280px;
+  height: 256px;
+}
+
+.pk-pet-showcase .pk-aura-sprite {
+  width: 224px;
   height: 224px;
 }
 
-.pk-reactor-center .pk-pedestal-sprite {
-  width: 168px;
-  height: 168px;
-  margin-bottom: 16px;
-}
-
-.pk-pedestal-console-row {
-  position: relative;
-  z-index: 6;
-  margin-top: -16px;
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pk-pedestal-console-btn {
-  min-width: 156px;
-  padding: 9px 22px !important;
-  border-radius: 8px !important;
-  border: 2px solid #9cf2ff !important;
-  background: linear-gradient(180deg, #1b4c7c 0%, #0d2b4e 52%, #081c36 100%) !important;
-  color: #eef9ff !important;
-  font-size: 16px !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72), 0 0 18px rgba(50, 229, 255, 0.42);
-}
-
-.pk-pedestal-console-btn:hover:not(:disabled) {
-  border-color: var(--pk-gold) !important;
-  background: linear-gradient(180deg, #2564a0 0%, #113a68 100%) !important;
-}
-
-/* Curved 6-Pod Metal-and-Orange Pet Carousel Tray */
-.pk-curved-carousel {
-  width: 100%;
-  max-width: 560px;
-  padding: 10px 18px 8px;
-  border-radius: 50% 50% 24px 24px / 28px 28px 18px 18px;
-  border: 2.5px solid #cfdced;
-  background:
-    linear-gradient(180deg, #ffaa2b 0%, #eb7f14 48%, #c75c08 54%, #95a8bf 56%, #d5e2f0 74%, #6a7d95 100%);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78), inset 0 2px 0 rgba(255, 240, 198, 0.72);
-  display: grid;
-  gap: 6px;
-}
-
-.pk-carousel-pods {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  align-items: center;
-}
-
-.pk-carousel-pod {
-  position: relative;
-  height: 54px;
-  padding: 3px !important;
-  border-radius: 50% / 44% !important;
-  border: 2px solid #9ce8ff !important;
-  background: radial-gradient(ellipse at 50% 56%, #29b4ff 0%, #0d4b8c 55%, #071d3d 100%) !important;
-  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.68), 0 2px 6px rgba(0, 0, 0, 0.55);
-  display: grid;
-  place-items: center;
-  overflow: visible;
-}
-
-.pk-carousel-pod.is-active {
-  border-color: #ffe996 !important;
-  box-shadow: 0 0 16px rgba(255, 224, 120, 0.85), inset 0 0 14px rgba(102, 245, 255, 0.72);
-  transform: translateY(-4px) scale(1.06);
-}
-
-.pk-carousel-pod.is-empty {
-  opacity: 0.48;
-  cursor: default;
-}
-
-.pk-carousel-pod img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  margin-top: -10px;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
-}
-
-.pk-carousel-pod-lv {
-  position: absolute;
-  bottom: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0 5px;
-  border-radius: 999px;
-  background: rgba(5, 16, 36, 0.94);
-  border: 1px solid rgba(114, 226, 255, 0.65);
-  color: #fff4d2;
-  font-size: 8.5px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.pk-carousel-pager {
+/* Clean Owned Pet Avatar Strip (NO fake empty holes!) */
+.pk-pet-strip {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-size: 11px;
-  font-weight: 800;
-  color: #132238;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(9, 17, 34, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  overflow-x: auto;
 }
 
-.pk-carousel-pager button {
-  padding: 1px 10px;
-  border-radius: 6px;
-  border: 1px solid #355275;
-  background: rgba(14, 34, 62, 0.9);
-  color: #e6f6ff;
-  font-size: 11px;
-}
-
-/* Right Column: 3 Vertical Material Sockets + Chamfered 4x3 Glowing Inventory Grid */
-.pk-right-bay {
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
-  gap: 10px;
-  align-items: start;
-  align-content: center;
-}
-
-.pk-socket-col {
-  display: grid;
-  gap: 10px;
-}
-
-.pk-socket-slot {
-  height: 68px;
+.pk-pet-thumb-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
   padding: 4px !important;
-  border-radius: 10px !important;
-  border: 1.5px solid rgba(68, 220, 255, 0.68) !important;
-  background: linear-gradient(180deg, rgba(10, 48, 86, 0.88), rgba(5, 22, 48, 0.94)) !important;
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(15, 26, 48, 0.84) !important;
   display: grid;
   place-items: center;
-  gap: 2px;
-  text-align: center;
-  color: #d6f5ff;
-  font-size: 9.5px;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.pk-socket-slot.is-deficit {
-  border-color: #ff6e7e !important;
-  background: linear-gradient(180deg, rgba(94, 24, 42, 0.9), rgba(46, 12, 22, 0.95)) !important;
-  color: #ffd9de;
-}
-
-.pk-socket-slot.is-ready {
-  border-color: var(--pk-emerald) !important;
-  box-shadow: 0 0 10px rgba(40, 244, 138, 0.3);
-}
-
-.pk-inv-grid-box {
-  padding: 10px;
-  border-radius: 14px;
-  border: 2px solid rgba(50, 229, 255, 0.72);
-  background: linear-gradient(170deg, rgba(9, 46, 92, 0.86), rgba(4, 20, 48, 0.94));
-  box-shadow: var(--pk-glow-cyan);
-  display: grid;
-  gap: 8px;
-}
-
-.pk-inv-grid-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 10.5px;
-  font-weight: 750;
-  color: #a6e6ff;
-}
-
-.pk-inv-4x3 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.pk-inv-cell {
-  position: relative;
-  aspect-ratio: 1;
-  padding: 4px !important;
-  border-radius: 10px !important;
-  border: 1.5px solid rgba(110, 224, 255, 0.68) !important;
-  background: radial-gradient(circle at 42% 35%, #2ba8df 0%, #10558c 58%, #092c54 100%) !important;
-  box-shadow: inset 0 0 10px rgba(154, 244, 255, 0.34);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.pk-inv-cell.is-zero {
-  opacity: 0.45;
-  filter: saturate(0.5);
-}
-
-.pk-inv-cell img {
-  width: 78%;
-  height: 78%;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
-}
-
-.pk-inv-cell-glyph {
-  font-size: 20px;
-  line-height: 1;
-}
-
-.pk-inv-cell-qty {
-  position: absolute;
-  right: 3px;
-  bottom: 1px;
-  font-size: 12px;
-  font-weight: 900;
-  color: #ffb838;
-  text-shadow: 0 1px 3px #000, 0 0 5px #000;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Floating PvP Squad Drawer inside Upgrade Chamber */
-.pk-squad-popover {
-  position: absolute;
-  top: 46px;
-  right: 16px;
-  z-index: 30;
-  width: min(520px, calc(100% - 32px));
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 2px solid var(--pk-border-cyan);
-  background: rgba(6, 20, 46, 0.96);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.8), var(--pk-glow-cyan);
-  display: grid;
-  gap: 8px;
-}
-
-/* ============================================================================
-   7. BOUNDED GAME CHAMBERS FOR SUMMON, CODEX, TOWER, PVP, SHOP, QUESTS, CO-OP
-   ============================================================================ */
-.pk-chamber-scroll {
-  height: 100%;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 12px 18px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(36, 152, 232, 0.18), transparent 52%),
-    linear-gradient(180deg, rgba(6, 20, 46, 0.92) 0%, rgba(4, 12, 28, 0.97) 100%);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(50, 229, 255, 0.45) rgba(6, 18, 40, 0.8);
-}
-
-.pk-chamber-scroll.has-backdrop {
-  background-size: cover;
-  background-position: center;
-  position: relative;
-}
-
-.pk-chamber-scroll.has-backdrop::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(5, 16, 36, 0.74) 0%, rgba(4, 12, 28, 0.86) 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.pk-chamber-scroll.has-backdrop > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Astral Magic Circle inside Summon Altar */
-.pk-summon-circle {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 170px;
-  height: 170px;
   flex: none;
 }
 
-.pk-summon-circle::before {
+.pk-pet-thumb-btn.is-active {
+  border-color: var(--pk-gold) !important;
+  background: rgba(255, 217, 134, 0.16) !important;
+  box-shadow: 0 0 18px rgba(255, 217, 134, 0.34);
+  transform: translateY(-2px);
+}
+
+.pk-pet-thumb-btn img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.pk-pet-thumb-lv {
+  position: absolute;
+  bottom: -5px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #0b1428;
+  border: 1px solid rgba(255, 224, 162, 0.45);
+  color: #ffebc0;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* Right Focused Glass Upgrade Card */
+.pk-pet-card {
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pk-pet-card-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pk-seg-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(5, 10, 22, 0.62);
+}
+
+.pk-seg-tabs button {
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: #aec2e0;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.pk-seg-tabs button.is-active {
+  background: rgba(255, 217, 134, 0.2);
+  color: #fff6dc;
+  box-shadow: inset 0 0 0 1px rgba(255, 217, 134, 0.45);
+}
+
+.pk-stat-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pk-stat-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(5, 11, 24, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+}
+
+.pk-stat-pill span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a9c0e0;
+}
+
+.pk-stat-pill strong {
+  color: var(--pk-ivory);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pk-section-box {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(5, 11, 24, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 10px;
+}
+
+.pk-cost-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pk-cost-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px !important;
+  border-radius: 10px !important;
+  background: rgba(16, 28, 52, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #e4efff !important;
+  font-size: 11.5px !important;
+  font-weight: 650 !important;
+}
+
+.pk-cost-chip.is-short {
+  border-color: rgba(255, 110, 126, 0.65) !important;
+  background: rgba(74, 22, 34, 0.72) !important;
+  color: #ffd6dc !important;
+}
+
+.pk-evo-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pk-evo-card {
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: rgba(9, 17, 34, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.pk-evo-card.is-current {
+  border-color: var(--pk-gold);
+  background: rgba(255, 217, 134, 0.12);
+}
+
+.pk-evo-card img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+/* ============================================================================
+   7. CLEAN SCROLLABLE CHAMBERS (TRIỆU HỒI, SỔ TAY, BOSS, ĐẤU TRƯỜNG, NHIỆM VỤ)
+   ============================================================================ */
+.pk-chamber-body {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 217, 134, 0.35) transparent;
+}
+
+.pk-chamber-inner {
+  width: min(1080px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Clean Orb Summon Cards */
+.pk-orb-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pk-orb-card {
+  padding: 22px 18px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.pk-orb-card h3 {
+  margin: 0;
+  font: 800 17px/1.2 Georgia, serif;
+  color: var(--pk-ivory);
+}
+
+/* Clean Banner Hero Card */
+.pk-banner-hero {
+  padding: 26px 32px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 230px;
+  align-items: center;
+  gap: 26px;
+}
+
+.pk-banner-art {
+  width: 210px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.pk-banner-art::before {
   content: '';
   position: absolute;
-  inset: 4px;
+  inset: 8px;
   border-radius: 50%;
-  border: 2px dashed rgba(80, 232, 255, 0.72);
-  box-shadow: 0 0 24px rgba(50, 229, 255, 0.42), inset 0 0 22px rgba(255, 217, 132, 0.25);
-  animation: pkSpinSlow 18s linear infinite;
+  background: radial-gradient(circle, rgba(255, 217, 134, 0.24), transparent 68%);
+  border: 1px dashed rgba(255, 224, 152, 0.42);
+  animation: pkSpinSlow 24s linear infinite;
 }
 
 @keyframes pkSpinSlow {
   to { transform: rotate(360deg); }
 }
 
-/* Clean Scrollable Bounded Container for all other legacy panel roots */
+.pk-banner-art img {
+  width: 178px;
+  height: 178px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.6));
+}
+
+/* Clean Visual Codex Portrait Album (2-Column Family Grid!) */
+.pk-codex-album {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pk-codex-family {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(11, 19, 36, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  display: grid;
+  gap: 10px;
+}
+
+.pk-codex-family-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pk-codex-family-head strong {
+  font-size: 12.5px;
+  color: var(--pk-ivory);
+}
+
+.pk-codex-portraits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pk-codex-tile {
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: rgba(6, 12, 26, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.pk-codex-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--pk-gold);
+}
+
+.pk-codex-tile.is-owned {
+  border-color: rgba(255, 217, 134, 0.42);
+  background: rgba(255, 217, 134, 0.08);
+}
+
+.pk-codex-tile.is-unowned img {
+  opacity: 0.78;
+}
+
+.pk-codex-tile img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.pk-codex-tile strong {
+  font-size: 11.5px;
+  color: #f4f7ff;
+  line-height: 1.15;
+}
+
+.pk-codex-tile small {
+  font-size: 10px;
+  color: #9bb4d8;
+}
+
+/* Harmonize other panel containers inside bounded scroll area */
 .hub-panel-body > .pve-tab-body,
 .hub-panel-body > .commercial-panel,
 .hub-panel-body > .wb-wrap,
@@ -1953,83 +1491,93 @@ body {
   height: 100%;
   min-height: 0;
   overflow-y: auto;
-  padding: 12px 18px 20px;
+  padding: 12px 26px 20px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(50, 229, 255, 0.45) rgba(6, 18, 40, 0.8);
+  scrollbar-color: rgba(255, 217, 134, 0.35) transparent;
 }
 
-/* Override harsh gray admin boxes inside game panels with Pokiwar sapphire cyber-glass */
 .hub-panel-body .commercial-card,
 .hub-panel-body .commercial-hero-card,
-.hub-panel-body .pve-orb-card,
 .hub-panel-body .pvp-mode-card,
 .hub-panel-body .pvp-squad-preview,
 .hub-panel-body .pvp-queue-box,
 .hub-panel-body .wb-hero-card,
-.hub-panel-body .quest-card,
-.hub-panel-body .codex-pet-card {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(42, 168, 248, 0.12), transparent 60%),
-    linear-gradient(170deg, rgba(10, 31, 68, 0.9) 0%, rgba(5, 16, 38, 0.95) 100%);
-  border-color: rgba(64, 198, 255, 0.36);
-}
-
-/* Orb Pedestal Glows */
-.pve-orb-card.orb-tier-1 {
-  border-color: rgba(84, 214, 255, 0.65);
-  box-shadow: 0 0 18px rgba(50, 200, 255, 0.22);
-}
-.pve-orb-card.orb-tier-2 {
-  border-color: rgba(188, 132, 255, 0.72);
-  box-shadow: 0 0 18px rgba(170, 112, 255, 0.24);
-}
-.pve-orb-card.orb-tier-3 {
-  border-color: rgba(255, 214, 112, 0.78);
-  box-shadow: 0 0 22px rgba(255, 196, 82, 0.28);
+.hub-panel-body .quest-card {
+  background: rgba(11, 19, 36, 0.74);
+  border-color: rgba(255, 232, 188, 0.2);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
 }
 
 /* ============================================================================
-   8. AUTHENTIC FULL-VIEWPORT 16:9 POKIWAR ARCADE BATTLE HUD
+   8. CLEAN, FOCUSED FULL-VIEWPORT 16:9 ARCADE BATTLE HUD
    ============================================================================ */
 .battle-mount {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: radial-gradient(ellipse at 50% 50%, #162b4d 0%, #050b18 78%);
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(28, 52, 96, 0.55) 0%, rgba(8, 16, 36, 0.92) 64%, #050a16 100%);
 }
 
 .battle-mount .battle-topbar {
-  flex: none;
-  width: 100%;
+  position: absolute;
+  inset: auto 12px 10px 12px;
+  width: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 4px 12px;
+  padding: 0;
   border-radius: 0;
   border: 0;
-  border-bottom: 1px solid rgba(50, 229, 255, 0.42);
-  background: linear-gradient(180deg, rgba(10, 28, 60, 0.96), rgba(5, 15, 34, 0.96));
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-  z-index: 8;
+  background: transparent;
+  pointer-events: none;
+  z-index: 14;
+}
+
+.battle-mount .battle-topbar-left,
+.battle-mount .battle-topbar-right {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(8, 16, 34, 0.84);
+  border: 1px solid rgba(255, 224, 162, 0.28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.battle-mount .battle-topbar-right {
+  margin-right: 112px;
 }
 
 .battle-mount .battle-topbar button {
-  padding: 4px 9px;
+  padding: 4px 10px;
   font-size: 11px;
-  border-radius: 7px;
+  border-radius: 999px;
+}
+
+/* Keep technical debug buttons out of sight on the clean battle bar */
+.battle-mount [data-battle-formula-btn],
+.battle-mount [data-battle-log-toggle] {
+  display: none !important;
 }
 
 .battle-stage-wrap {
   container-type: size;
   flex: 1 1 0;
   width: 100%;
+  height: 100%;
   min-height: 0;
   display: grid;
   place-items: center;
   position: relative;
   overflow: hidden;
-  padding: 4px 8px;
+  padding: 2px 6px;
 }
 
 .battle-mount .stage {
@@ -2039,9 +1587,9 @@ body {
   max-width: 100%;
   max-height: 100%;
   aspect-ratio: 1088 / 720;
-  border-radius: 12px;
-  border: 2px solid rgba(240, 204, 126, 0.52);
-  box-shadow: 0 0 44px rgba(0, 0, 0, 0.85), 0 0 18px rgba(50, 229, 255, 0.2);
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 217, 134, 0.42);
+  box-shadow: 0 0 48px rgba(0, 0, 0, 0.85);
 }
 
 .battle-mount .stage::after {
@@ -2049,11 +1597,11 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(rgba(4, 11, 33, 0.78) 0%, transparent 20%, transparent 77%, rgba(6, 11, 26, 0.94) 98%);
+  background: linear-gradient(rgba(5, 11, 26, 0.72) 0%, transparent 19%, transparent 78%, rgba(5, 10, 22, 0.9) 98%);
   z-index: 1;
 }
 
-/* Circular Golden Fighter Portraits + Skewed -24deg Pokiwar HP Bars */
+/* Circular Golden Portraits + Skewed -24deg Pokiwar HP Bars */
 .battle-mount .pet {
   --portrait: 6.7cqw;
   top: 1.5%;
@@ -2067,15 +1615,8 @@ body {
   z-index: 4;
 }
 
-.battle-mount .pet.player {
-  left: 1.3%;
-  padding-left: 6.4cqw;
-}
-
-.battle-mount .pet.opponent {
-  right: 1.3%;
-  padding-right: 6.4cqw;
-}
+.battle-mount .pet.player { left: 1.3%; padding-left: 6.4cqw; }
+.battle-mount .pet.opponent { right: 1.3%; padding-right: 6.4cqw; }
 
 .battle-mount .pet .portrait {
   position: absolute;
@@ -2095,16 +1636,8 @@ body {
   overflow: hidden;
 }
 
-.battle-mount .pet.opponent .portrait {
-  left: auto;
-  right: 0;
-}
-
-.battle-mount .pet .portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+.battle-mount .pet.opponent .portrait { left: auto; right: 0; }
+.battle-mount .pet .portrait img { width: 100%; height: 100%; object-fit: contain; }
 
 .battle-mount .pet-heading {
   padding-inline: 1cqw;
@@ -2112,23 +1645,15 @@ body {
   align-items: center;
   text-shadow: 0 0.13cqw 0.22cqw #000;
 }
-
 .battle-mount .pet.opponent .pet-heading,
-.battle-mount .pet.opponent .pet-bars {
-  direction: rtl;
-}
-
-.battle-mount .pet-heading h2 {
-  font: 700 1.62cqw/1.2 Georgia, serif;
-  color: #fff2d0;
-}
-
+.battle-mount .pet.opponent .pet-bars { direction: rtl; }
+.battle-mount .pet-heading h2 { font: 700 1.62cqw/1.2 Georgia, serif; color: #fff2d0; }
 .battle-mount .pet-heading > span {
   font-size: 1.02cqw;
   font-weight: 750;
   padding: 0.1cqw 0.45cqw;
   border: 0.09cqw solid currentColor;
-  background: rgba(8, 15, 36, 0.85);
+  background: rgba(8, 15, 36, 0.82);
 }
 
 .battle-mount .pet-bars {
@@ -2139,26 +1664,16 @@ body {
   padding-inline: 0.45cqw 0.2cqw;
 }
 
-.battle-mount .meter {
-  direction: ltr;
-  font-size: 0.98cqw;
-  font-weight: 700;
-  gap: 0.14cqw;
-}
-
-.battle-mount .meter-title {
-  color: #eef5ff;
-}
-
+.battle-mount .meter { direction: ltr; font-size: 0.98cqw; font-weight: 700; gap: 0.14cqw; }
+.battle-mount .meter-title { color: #eef5ff; }
 .battle-mount .meter .track {
   background: #050c1d;
   height: 0.46cqw;
   border-radius: 3px;
-  box-shadow: 0 0 0 0.09cqw rgba(152, 180, 220, 0.58);
+  box-shadow: 0 0 0 0.09cqw rgba(152, 180, 220, 0.55);
 }
-
 .battle-mount .track > i {
-  background: linear-gradient(rgba(255, 255, 255, 0.55), transparent 52%, rgba(0, 0, 0, 0.15)), var(--fill);
+  background: linear-gradient(rgba(255, 255, 255, 0.52), transparent 52%, rgba(0, 0, 0, 0.15)), var(--fill);
 }
 
 .battle-mount .meter.hp {
@@ -2173,11 +1688,7 @@ body {
   text-shadow: 0 0.1cqw 0.25cqw #000;
   --fill: #ed3248;
 }
-
-.battle-mount .pet.opponent .meter.hp {
-  --fill: #2db47a;
-}
-
+.battle-mount .pet.opponent .meter.hp { --fill: #2db47a; }
 .battle-mount .hp .track {
   position: absolute;
   inset: 0;
@@ -2187,14 +1698,8 @@ body {
   box-shadow: 0 0 0 0.16cqw #15192e;
   transform: skew(-24deg);
 }
-
-.battle-mount .pet.opponent .track {
-  transform: scaleX(-1);
-}
-
-.battle-mount .pet.opponent .hp .track {
-  transform: scaleX(-1) skew(-24deg);
-}
+.battle-mount .pet.opponent .track { transform: scaleX(-1); }
+.battle-mount .pet.opponent .hp .track { transform: scaleX(-1) skew(-24deg); }
 
 .battle-mount .pet-passive {
   position: absolute;
@@ -2204,27 +1709,13 @@ body {
   border: 0;
   padding: 0.26cqw 0.9cqw;
   margin: 0;
-  background: linear-gradient(90deg, rgba(7, 17, 41, 0.92), rgba(21, 37, 77, 0.58));
+  background: linear-gradient(90deg, rgba(7, 17, 41, 0.88), rgba(21, 37, 77, 0.45));
   color: #ffe7bb;
 }
+.battle-mount .pet.opponent .pet-passive { left: auto; right: 0; }
+.battle-mount .statuses { position: absolute; top: 9.7cqw; left: 0; }
+.battle-mount .pet.opponent .statuses { left: auto; right: 0; }
 
-.battle-mount .pet.opponent .pet-passive {
-  left: auto;
-  right: 0;
-}
-
-.battle-mount .statuses {
-  position: absolute;
-  top: 9.7cqw;
-  left: 0;
-}
-
-.battle-mount .pet.opponent .statuses {
-  left: auto;
-  right: 0;
-}
-
-/* Central Circular Golden Round Medallion + Turn Ribbon */
 .battle-round-crest {
   position: absolute;
   z-index: 5;
@@ -2247,17 +1738,8 @@ body {
   color: #ffdda0;
   pointer-events: none;
 }
-
-.battle-round-crest small {
-  font-size: 0.82cqw;
-  letter-spacing: 0.12em;
-  font-weight: 800;
-}
-
-.battle-round-crest strong {
-  font: 700 3cqw/1 Georgia, serif;
-  color: #ffebaf;
-}
+.battle-round-crest small { font-size: 0.82cqw; letter-spacing: 0.12em; font-weight: 800; }
+.battle-round-crest strong { font: 700 3cqw/1 Georgia, serif; color: #ffebaf; }
 
 .battle-turn-ribbon {
   position: absolute;
@@ -2266,7 +1748,7 @@ body {
   top: 7.85cqw;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, rgba(16, 27, 53, 0.94) 16% 84%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(16, 27, 53, 0.92) 16% 84%, transparent);
   padding: 0.22cqw 2.6cqw;
   text-align: center;
   font-size: 1.22cqw;
@@ -2275,12 +1757,8 @@ body {
   white-space: nowrap;
   pointer-events: none;
 }
+[data-actor="opponent"] .battle-turn-ribbon { color: #baf6ff; }
 
-[data-actor="opponent"] .battle-turn-ribbon {
-  color: #baf6ff;
-}
-
-/* Horizontal Gem Legend Pill right beneath the 8x8 board */
 .battle-mount .gem-guide {
   position: absolute;
   left: 50%;
@@ -2292,65 +1770,81 @@ body {
   gap: 0.9cqw;
   padding: 0.28cqw 1.1cqw;
   border-left: 0;
-  border: 0.1cqw solid rgba(218, 183, 118, 0.72);
-  border-radius: 0.4cqw 0.4cqw 1cqw 1cqw;
-  background: linear-gradient(180deg, rgba(24, 48, 82, 0.92), rgba(7, 20, 42, 0.94));
-  font-size: 1.02cqw;
+  border: 0.1cqw solid rgba(218, 183, 118, 0.65);
+  border-radius: 999px;
+  background: rgba(10, 19, 38, 0.84);
+  font-size: 1cqw;
   font-weight: 700;
   white-space: nowrap;
   pointer-events: none;
 }
 
-.battle-mount .board-hit {
-  z-index: 4;
-}
+.battle-mount .board-hit { z-index: 4; }
 
-/* Bottom Integrated Pokiwar Skill Card Dock inside .stage */
+/* Sleek Compact Pokiwar Tactical Skill Dock directly below 8x8 board */
 .battle-mount .stage > .cards {
   position: absolute;
-  left: 2.4%;
-  right: 2.4%;
-  bottom: 1.1%;
+  left: 4%;
+  right: 4%;
+  bottom: 1.6%;
   z-index: 5;
   display: flex;
   justify-content: center;
   align-items: stretch;
-  gap: 1cqw;
+  gap: 0.85cqw;
   pointer-events: none;
 }
 
 .battle-mount .stage > .cards .card {
   pointer-events: auto;
-  flex: 0 1 280px;
-  min-height: 5.4cqw;
-  padding: 0.55cqw 0.9cqw;
-  border-radius: 0.75cqw;
-  border: 0.14cqw solid rgba(218, 183, 118, 0.65);
-  background: linear-gradient(160deg, rgba(20, 42, 78, 0.95), rgba(8, 18, 38, 0.97));
-  box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.7);
+  flex: 0 1 238px;
+  min-height: 0;
+  padding: 0.48cqw 0.95cqw;
+  border-radius: 12px;
+  border: 0.14cqw solid rgba(255, 217, 134, 0.56);
+  background: linear-gradient(180deg, rgba(16, 28, 56, 0.9), rgba(9, 17, 36, 0.94));
+  box-shadow: 0 0.45cqw 1.3cqw rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
 }
 
-/* Compact Floating Overlays inside Battle (never collapse .battle-stage-wrap) */
+.battle-mount .stage > .cards .card.passive-crest-chip {
+  flex: 0 1 196px;
+  border-color: rgba(122, 216, 255, 0.42);
+  background: linear-gradient(180deg, rgba(12, 26, 52, 0.84), rgba(8, 16, 34, 0.88));
+  cursor: default;
+}
+
+.battle-mount .stage > .cards .card:not(:disabled):not(.passive-crest-chip):not(.ultimate-locked) {
+  border-color: #ffe28c;
+  box-shadow:
+    0 0 1.2cqw rgba(255, 206, 94, 0.46),
+    0 0.45cqw 1.3cqw rgba(0, 0, 0, 0.68);
+}
+
+.battle-mount .stage > .cards .card small {
+  display: none;
+}
+
 .battle-mount [data-battle-banner],
 .battle-mount .sandbox-roster-bar,
 .battle-mount .replay-bar,
 .battle-mount .team-roster-strip {
   position: absolute;
-  top: 40px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 12;
   margin: 0;
-  background: rgba(6, 20, 46, 0.92);
-  border: 1px solid var(--pk-border-cyan);
-  backdrop-filter: blur(8px);
+  background: rgba(9, 17, 34, 0.92);
+  border: 1px solid rgba(255, 224, 162, 0.34);
+  backdrop-filter: blur(10px);
 }
 
 .battle-mount [data-battle-banner] {
-  padding: 4px 14px;
+  padding: 5px 16px;
   border-radius: 999px;
   font-size: 11px;
   pointer-events: none;
-  max-width: min(760px, 90%);
+  max-width: min(740px, 90%);
   text-align: center;
 }

@@ -78,12 +78,18 @@ describe('pokiwar-catalog 11-Rank x 3-Form validator', () => {
     expect(bundle.petsFile.pets.filter((p) => p.rank === 'D')).toHaveLength(3);
     expect(bundle.petsFile.pets.filter((p) => p.rank === 'C')).toHaveLength(24);
     expect(bundle.petsFile.pets.filter((p) => p.rank === 'B')).toHaveLength(60);
-    expect(bundle.petsFile.pets.filter((p) => p.rank === 'A')).toHaveLength(102);
-    expect(bundle.petsFile.pets.filter((p) => p.rank === 'S')).toHaveLength(3);
+    expect(bundle.petsFile.pets.filter((p) => p.rank === 'A')).toHaveLength(72);
+    expect(bundle.petsFile.pets.filter((p) => p.rank === 'S')).toHaveLength(33);
 
     expect(bundle.skillsFile.passives).toHaveLength(192);
     expect(bundle.skillsFile.rage_skills).toHaveLength(192);
-    expect(bundle.cardsFile.cards).toHaveLength(3);
+    expect(bundle.skillsFile.rage_skills.every((r) => r.board_impact == null)).toBe(true);
+    expect(
+      bundle.skillsFile.rage_skills.every(
+        (r) => r.effect.type !== 'gem_transform' && r.effect.type !== 'board_surge',
+      ),
+    ).toBe(true);
+    expect(bundle.cardsFile.cards).toHaveLength(33);
     expect(bundle.loadoutsFile.schema_version).toBe(2);
     expect(bundle.loadoutsFile.loadouts).toHaveLength(192);
 
@@ -91,14 +97,14 @@ describe('pokiwar-catalog 11-Rank x 3-Form validator', () => {
       const pet = bundle.petsFile.pets.find((p) => p.id === entry.pet_id);
       return pet && isSubSRank(pet.rank);
     });
-    expect(subSLoadouts).toHaveLength(189);
+    expect(subSLoadouts).toHaveLength(159);
     expect(subSLoadouts.every((entry) => entry.ultimate_card_id === null)).toBe(true);
 
     const sPlusLoadouts = bundle.loadoutsFile.loadouts.filter((entry) => {
       const pet = bundle.petsFile.pets.find((p) => p.id === entry.pet_id);
       return pet && isSPlusRank(pet.rank);
     });
-    expect(sPlusLoadouts).toHaveLength(3);
+    expect(sPlusLoadouts).toHaveLength(33);
     expect(sPlusLoadouts.every((entry) => typeof entry.ultimate_card_id === 'string')).toBe(true);
 
     expect(bundle.campaignsFile.regions).toHaveLength(5);

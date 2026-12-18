@@ -52,3 +52,39 @@ export function parseBespokeHex(hex: string | undefined, fallback: number): numb
   const n = Number.parseInt(hex.slice(1), 16)
   return Number.isFinite(n) ? n : fallback
 }
+
+/**
+ * Single source of truth for a Pet sprite's native artwork facing direction.
+ * Prefers the visually-audited `bespoke-choreography.json` `rig.facingInArt` so
+ * Left (`player`) ALWAYS faces Right and Right (`opponent` / Boss) ALWAYS faces Left.
+ */
+export function resolveCanonicalArtFacing(
+  petId: string,
+  fallback?: 'left' | 'right',
+): 'left' | 'right' {
+  const entry = getBespokePetEntry(petId)
+  if (entry?.rig.facingInArt === 'left') return 'left'
+  if (entry?.rig.facingInArt === 'right') return 'right'
+  return fallback === 'left' ? 'left' : 'right'
+}
+
+/**
+ * Classifies a skill's `TrajectoryPattern` into its physical delivery rig class:
+ * - `dash`: true melee strike (Pet dashes across arena to contact target, then leaps back)
+ * - `field`: grounded seismic shockwave (Pet stomps at home, floor pillars erupt toward target)
+ * - `wave`: ranged cast / beam / salvo / skyfall (Pet stays anchored at home with cast recoil while projectile travels to target first)
+ */
+export function resolveDeliveryClass(
+  trajectory: TrajectoryPattern | undefined,
+): 'dash' | 'wave' | 'field' {
+  switch (trajectory) {
+    case 'melee_arc_cleave':
+    case 'polearm_pierce_rush':
+    case 'zigzag_phantom_blitz':
+      return 'dash'
+    case 'ground_erupting_wave':
+      return 'field'
+    default:
+      return 'wave'
+  }
+}

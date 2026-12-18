@@ -1208,6 +1208,19 @@ export class BattleRuntime {
     this.cardButtons = []
     this.rageButton = null
     const inputAllowed = this.canAcceptInput()
+    const playerPassive = resolution.passives?.[0] ?? null
+
+    if (playerPassive) {
+      const chip = document.createElement('div')
+      chip.className = 'card passive-crest-chip'
+      chip.dataset.passiveCrest = playerPassive.id
+      chip.title = `${playerPassive.name}: ${playerPassive.description}`
+      chip.innerHTML =
+        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><span class="cost">Nội Tại · Luôn Kích Hoạt</span></span>'
+      chip.querySelector('.card-icon')!.innerHTML = icon('shield')
+      chip.querySelector('strong')!.textContent = `Nội Tại · ${playerPassive.name}`
+      nodes.push(chip)
+    }
 
     if (rageSkill) {
       const button = document.createElement('button')
@@ -1215,6 +1228,7 @@ export class BattleRuntime {
       button.className = 'card rage-skill-btn'
       button.dataset.rageSkill = rageSkill.id
       button.disabled = !inputAllowed || !rageSkill.available
+      button.title = `${rageSkill.name} (${rageSkill.rage_cost} Nộ · Đòn Cường Hóa, 0 Phá Cờ): ${rageSkill.description}`
       button.onclick = () => {
         this.unlockAudio()
         this.clearBoardHighlights()
@@ -1234,7 +1248,7 @@ export class BattleRuntime {
       button.querySelector('.card-icon')!.innerHTML = icon('rage')
       button.querySelector('strong')!.textContent = `Đánh Nộ · ${rageSkill.name}`
       button.querySelector('small')!.textContent = rageSkill.description
-      button.querySelector('.cost')!.textContent = `${rageSkill.rage_cost} Nộ`
+      button.querySelector('.cost')!.textContent = `${rageSkill.rage_cost} Nộ · Cường Hóa (0 Phá Cờ)`
       this.rageButton = button
       nodes.push(button)
     }
@@ -1262,6 +1276,7 @@ export class BattleRuntime {
         if (cardRank) button.dataset.rank = cardRank
         button.dataset.slot = String(index)
         button.disabled = !inputAllowed || !card.available
+        button.title = `${baseName}: ${entry.summary}`
         const ultImpact = catalogCard?.board_impact
         const ultRule = catalogCard?.ultimate_rule
         const interactiveKind =

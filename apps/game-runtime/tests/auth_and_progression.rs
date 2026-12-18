@@ -215,6 +215,14 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
                 equipped_runes: std::collections::BTreeMap::new(),
             },
         );
+        prof.owned_cards.insert(
+            "tide_ripple_guard".into(),
+            pokiwar_progression::OwnedCard {
+                card_id: "tide_ripple_guard".into(),
+                level: 1,
+                copies: 1,
+            },
+        );
         prof.element_stones
             .add(pokiwar_combat_core::Element::Water, 6);
         state.store.save_profile(&player_id, prof).await.unwrap();

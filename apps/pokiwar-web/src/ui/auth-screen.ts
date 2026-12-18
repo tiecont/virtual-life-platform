@@ -95,29 +95,24 @@ export class AuthScreen {
     col.className = `pk-guardian-col is-${side}`
     if (!pet) return col
 
-    const pedestal = document.createElement('div')
-    pedestal.className = `pk-pedestal-stage ${side === 'left' ? 'is-emerald' : ''}`
-    const beams = document.createElement('div')
-    beams.className = 'pk-pedestal-beams'
-    const ring = document.createElement('div')
-    ring.className = 'pk-pedestal-ring'
-    pedestal.append(beams, ring)
+    const stage = document.createElement('div')
+    stage.className = `pk-aura-stage ${side === 'left' ? 'is-gold' : ''}`
 
     const art = this.handlers.resolvePetAssets?.(pet.id)
     const imgUrl = art?.spriteUrl ?? art?.portraitUrl
     if (imgUrl) {
       const img = document.createElement('img')
-      img.className = 'pk-pedestal-sprite'
+      img.className = `pk-aura-sprite ${side === 'right' ? 'is-flipped' : ''}`
       img.src = imgUrl
       img.alt = pet.name
       img.onerror = () => img.remove()
-      pedestal.append(img)
+      stage.append(img)
     }
 
     const tag = document.createElement('span')
     tag.className = 'pk-guardian-tag'
     tag.textContent = `${art?.displayName ?? pet.name} · ${petLabel(pet)} · ${ELEMENT_LABELS[pet.element]}`
-    col.append(pedestal, tag)
+    col.append(stage, tag)
     return col
   }
 
@@ -163,7 +158,7 @@ export class AuthScreen {
     const [leftGuardian, rightGuardian] = pickGuardianPair()
 
     const gate = document.createElement('div')
-    gate.className = 'pk-frame pk-auth-gate'
+    gate.className = 'pk-glass pk-auth-gate'
 
     const tabs = document.createElement('div')
     tabs.className = 'auth-tabs'
@@ -233,8 +228,8 @@ export class AuthScreen {
       <label>Tên Đấu Sĩ <input name="username" required minlength="3" maxlength="32" autocomplete="username" placeholder="vd: dev_trainer"></label>
       <label>Mật Khẩu <input name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••"></label>
       <div class="auth-actions">
-        <button type="submit" class="pk-crimson-cta" style="flex:1" data-auth-submit="login">Vào Thế Giới Pokiwar</button>
-        <button type="button" class="btn-ghost" data-fill-dev="true" title="Điền nhanh tài khoản dev_trainer / pokiwar123">Điền Nhanh</button>
+        <button type="submit" class="pk-btn-gold" style="flex:1;padding:10px 14px" data-auth-submit="login">Vào Thế Giới Pokiwar</button>
+        <button type="button" class="pk-btn-soft" data-fill-dev="true" title="Điền nhanh tài khoản dev_trainer / pokiwar123">Điền Nhanh</button>
       </div>
     `
     const userInput = form.querySelector<HTMLInputElement>('input[name="username"]')!
@@ -264,7 +259,8 @@ export class AuthScreen {
     form.append(this.buildStarterPicker(starters))
     const submit = document.createElement('button')
     submit.type = 'submit'
-    submit.className = 'pk-crimson-cta'
+    submit.className = 'pk-btn-gold'
+    submit.style.padding = '10px 16px'
     submit.dataset.authSubmit = 'register'
     submit.disabled = this.busy
     submit.textContent = 'Khởi Hành & Nhận Linh Thú'
@@ -290,7 +286,8 @@ export class AuthScreen {
     form.append(this.buildStarterPicker(starters))
     const submit = document.createElement('button')
     submit.type = 'submit'
-    submit.className = 'pk-crimson-cta'
+    submit.className = 'pk-btn-gold'
+    submit.style.padding = '10px 16px'
     submit.dataset.authSubmit = 'guest'
     submit.disabled = this.busy
     submit.textContent = 'Vào Chơi Ngay'
