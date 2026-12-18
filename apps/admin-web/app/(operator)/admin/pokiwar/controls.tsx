@@ -1,6 +1,6 @@
 import { useImperativeHandle, useState, type Ref } from 'react';
 import styles from './studio.module.css';
-import type { Body, Pet, Strike, Rig, Joint, Cue, Result, BoardImpact, CardEntry, RageSkillEntry } from './model';
+import type { Body, Pet, Strike, Rig, Joint, Cue, Result, BoardImpact, CardEntry, RageSkillEntry, BespokeBadgeInfo } from './model';
 import { groups, stages } from './model';
 export function Field({
   title,
@@ -325,11 +325,13 @@ export function PetCombatSpecCard({
   pet,
   card,
   rage,
+  bespoke,
   compact = false,
 }: {
   pet: Pet;
   card?: CardEntry;
   rage?: RageSkillEntry;
+  bespoke?: BespokeBadgeInfo;
   compact?: boolean;
 }) {
   const effDef = Math.floor(((pet.def ?? 0) * (pet.def_efficiency_pm ?? 1000)) / 1000);
@@ -372,6 +374,20 @@ export function PetCombatSpecCard({
               <small>
                 Không ăn ô ngay · Ăn ngọc đúng hệ tích Nội Năng ({String(card.ultimate_rule.stacks_needed ?? 4)} tầng) tự kích hoạt Thiên Phạt!
               </small>
+            )}
+          </div>
+        </div>
+      )}
+      {bespoke && (
+        <div className={styles.boardPreviewRow} data-testid="studio-bespoke-vfx-badge">
+          <div className={styles.boardPreviewMeta}>
+            <strong>
+              Bespoke Rig: {bespoke.stance ?? 'custom'}
+              {bespoke.satCount > 0 ? ` · ${bespoke.satCount} vệ tinh` : ''}
+            </strong>
+            <span>Motif: {bespoke.motif ?? '—'}</span>
+            {bespoke.atmosphereKind && (
+              <small>Khí quyển Ultimate: {bespoke.atmosphereKind}</small>
             )}
           </div>
         </div>

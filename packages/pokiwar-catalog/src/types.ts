@@ -485,3 +485,187 @@ export interface ValidationResult {
   valid: boolean;
   errors: string[];
 }
+
+export const DETACHED_PART_BEHAVIORS = [
+  'orbit_cannon',
+  'hover_companion',
+  'orbit_sigils',
+  'floating_mantle',
+] as const;
+export type DetachedPartBehavior = (typeof DETACHED_PART_BEHAVIORS)[number];
+
+export interface DetachedPartSpec {
+  id: string;
+  box: [number, number, number, number];
+  anchor: [number, number];
+  behavior: DetachedPartBehavior;
+  phaseOffset?: number;
+}
+
+export const BESPOKE_STANCES = [
+  'biped_blade',
+  'biped_polearm',
+  'biped_staff_mage',
+  'biped_brawler',
+  'quadruped_pounce',
+  'quadruped_colossus',
+  'quadruped_gallop',
+  'winged_predator',
+  'winged_seraph',
+  'floating_spirit',
+  'floating_construct',
+  'serpentine_siren',
+  'rider_cavalry',
+  'companion_summoner',
+] as const;
+export type BespokeStance = (typeof BESPOKE_STANCES)[number];
+
+export const WEAPON_PROP_MOTIFS = [
+  'obsidian_crescent_blade',
+  'royal_runesword',
+  'cyber_floating_blades',
+  'yin_yang_dragon_cannons',
+  'ruyi_jingu_staff',
+  'crystal_tarot_cards',
+  'rhombus_prism_sigils',
+  'twin_cavalry_lances',
+  'imperial_tassel_spear',
+  'jade_tonfa_blades',
+  'blazing_dragon_fist',
+  'amethyst_crystal_spires',
+  'sapphire_spider_web',
+  'void_eclipse_feathers',
+  'golden_soul_chains',
+  'gothic_ribbon_phantom',
+  'yeti_chained_glacier',
+  'nine_tail_frost_fox',
+  'starlight_ice_scepter',
+  'prismatic_unicorn_horn',
+  'siren_tidal_symphony',
+  'crescent_moon_starfall',
+  'solar_phoenix_wings',
+  'abyssal_imp_trident',
+  'fern_razor_vines',
+  'royal_blossom_mandala',
+  'mecha_pincer_railgun',
+  'tectonic_horn_monolith',
+  'celestial_star_lance',
+] as const;
+export type WeaponPropMotif = (typeof WEAPON_PROP_MOTIFS)[number];
+
+export const TRAJECTORY_PATTERNS = [
+  'melee_arc_cleave',
+  'polearm_pierce_rush',
+  'multi_fan_salvo',
+  'orbital_converge_beams',
+  'sky_drop_colossus',
+  'zigzag_phantom_blitz',
+  'ground_erupting_wave',
+  'refracting_lens_matrix',
+  'escalating_cannon_barrage',
+  'whirlpool_spiral_surge',
+  'clockwork_card_arena',
+  'chain_bind_detonation',
+] as const;
+export type TrajectoryPattern = (typeof TRAJECTORY_PATTERNS)[number];
+
+export const ATMOSPHERE_KINDS = [
+  'clockwork_chronosphere',
+  'yin_yang_eclipse',
+  'heavens_cloud_palace',
+  'abyssal_void_eye',
+  'crystalline_spider_cathedral',
+  'aurora_prism_firmament',
+  'nine_tail_blizzard_moon',
+  'deep_sea_siren_sanctuary',
+  'molten_hellfire_rift',
+  'cyber_orbital_grid',
+  'ancient_worldtree_canopy',
+  'golden_imperial_throne',
+] as const;
+export type AtmosphereKind = (typeof ATMOSPHERE_KINDS)[number];
+
+export const BESPOKE_ART_FACINGS = ['right', 'left', 'front'] as const;
+export type BespokeArtFacing = (typeof BESPOKE_ART_FACINGS)[number];
+
+export interface BespokeRigSpec {
+  stance: BespokeStance;
+  facingInArt: BespokeArtFacing;
+  headAnchor: [number, number];
+  chestCore: [number, number];
+  weaponGrip: [number, number];
+  weaponTip: [number, number];
+  castEmitter: [number, number];
+  tailTip?: [number, number] | null;
+  wingLeftTip?: [number, number] | null;
+  wingRightTip?: [number, number] | null;
+  detachedParts?: DetachedPartSpec[] | null;
+  idleHoverPx: number;
+  idleBreathHz: number;
+  windupLeanDeg: number;
+  strikeArcDeg: number;
+  leapHeightPx: number;
+  dashGapPx: number;
+  weaponSpinDeg: number;
+}
+
+export interface TierActionSpec {
+  motif: WeaponPropMotif;
+  trajectory: TrajectoryPattern;
+  primaryColor: string;
+  secondaryColor: string;
+  coreColor: string;
+  salvoCount: number;
+  scaleMul: number;
+  spinSpeed: number;
+}
+
+export interface UltimateGrandFinaleSpec extends TierActionSpec {
+  skyBackdropTint: string;
+  atmosphereKind: AtmosphereKind;
+  climaxMotif: WeaponPropMotif;
+  quakeMul: number;
+}
+
+export interface BespokeGameplayUltimateCard {
+  nameVi: string;
+  descVi: string;
+  ruleKind: UltimateRuleKind;
+  favoredGem: GemKind;
+  altGem?: GemKind | null;
+  boardShape?: BoardPatternShape | null;
+  boardAnchor?: BoardPatternAnchor | null;
+  boardMode?: BoardPatternMode | null;
+  radius?: number | null;
+  count?: number | null;
+}
+
+export interface BespokeGameplaySpec {
+  passiveNameVi: string;
+  passiveDescVi: string;
+  rageNameVi: string;
+  rageDescVi: string;
+  rageBoardShape: BoardPatternShape;
+  rageFocusGem: GemKind;
+  ultimateCard: BespokeGameplayUltimateCard | null;
+}
+
+export interface BespokePetEntry {
+  petId: string;
+  evolutionLine: string;
+  formIndex: number;
+  visualAudit: string;
+  rig: BespokeRigSpec;
+  vfx: {
+    basic: TierActionSpec;
+    elemental: TierActionSpec;
+    rage: TierActionSpec;
+    ultimate: UltimateGrandFinaleSpec | null;
+  };
+  gameplay: BespokeGameplaySpec;
+}
+
+export interface BespokeChoreographyFile {
+  schema_version: '1.0.0';
+  entries: BespokePetEntry[];
+}

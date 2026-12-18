@@ -26,6 +26,12 @@ export type BoardImpact = {
   count: number;
   bonus_per_gem: number;
 };
+export type BespokeBadgeInfo = {
+  stance?: string;
+  satCount: number;
+  motif?: string;
+  atmosphereKind?: string;
+};
 export type Pet = {
   id: string;
   name: string;

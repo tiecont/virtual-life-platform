@@ -6,6 +6,8 @@ import { cinderEcho, pressure, ribbon } from './performance-fx'
 import { playAttack, smooth } from './attack-motion'
 import { drawElementImpact, drawStatusAura, elementGlow, impactShader, ShaderVfx } from './vfx'
 import { hasCustomDeliveryAttack, paintDeliveryGuard, paintDeliveryImpact } from './delivery-fx'
+import { getBespokePetEntry } from '../combat/bespoke-registry'
+import { isCompiledPerformance } from './skinned-pet-mesh'
 import { wait, type Playback } from '../combat/timing'
 import { CATALOG_CARDS_BY_ID, CATALOG_RAGE_SKILLS_BY_ID, getPet, getPetUltimateCard } from '../combat/catalog'
 import { SHAPE_LABELS_VI, ULTIMATE_RULE_LABELS_VI } from '../combat/pet-specs'
@@ -571,7 +573,23 @@ export class Cues {
       this.attackKind === 'card_cast'
         ? (this.activeCinemaStyle ?? getPetUltimateCard(this.arena.rigs[event.actor].spec.id)?.cinema_style ?? undefined)
         : undefined
-    const customImpact = hasCustomDeliveryAttack(art?.delivery) || (this.attackKind === 'card_cast' && Boolean(cinemaStyle))
+    const isAuthoredWingChannel = Boolean(
+      emitter &&
+        !isCompiledPerformance(emitter.data) &&
+        emitter.data.emitter &&
+        emitter.data.wingL &&
+        emitter.data.wingR &&
+        emitter.clip.kind === 'wave',
+    )
+    const rawBespoke = getBespokePetEntry(this.arena.rigs[event.actor].spec.id)
+    const bespokeEntry =
+      rawBespoke && this.attackKind !== 'guard_buff' && !isAuthoredWingChannel
+        ? rawBespoke
+        : undefined
+    const customImpact =
+      hasCustomDeliveryAttack(art?.delivery) ||
+      (this.attackKind === 'card_cast' && Boolean(cinemaStyle)) ||
+      Boolean(bespokeEntry)
     const impactBack = customImpact ? this.arena.lighting.addChild(new Container()) : undefined
     const burst = customImpact ? undefined : this.arena.effectSprite(art?.impactUrl)
     burst?.position.copyFrom(point)
@@ -582,8 +600,8 @@ export class Cues {
     }
     flash.position.copyFrom(point)
     flash.circle(0, 0, 19).fill({ color: 0xffffff, alpha: 0.9 })
-    this.arena.effects.addChild(flash)
-    const impactFront = customImpact ? this.arena.effects.addChild(new Container()) : undefined
+    this.arena.effects.addChildAt(flash, 0)
+    const impactFront = customImpact ? this.arena.effects.addChildAt(new Container(), 1) : undefined
     try {
       // Keep the contact pose for hit stop, but let the light and idle layers run.
       const hold = p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`] * (finisher ? 1.45 : 1))
@@ -593,7 +611,11 @@ export class Cues {
       const target = this.arena.pets[event.target]
       const targetRig = this.arena.rigs[event.target]
       const targetHome = PET_X[event.target]
-      const quakeBoost = this.finisherQuake ? 1.85 : this.attackKind === 'card_cast' ? 1.35 : 1
+      const bespokeQuake =
+        this.attackKind === 'card_cast' && bespokeEntry?.vfx.ultimate?.quakeMul
+          ? Math.max(1, bespokeEntry.vfx.ultimate.quakeMul)
+          : 1
+      const quakeBoost = (this.finisherQuake ? 1.85 : this.attackKind === 'card_cast' ? 1.35 : 1) * bespokeQuake
       const amplitude = !this.arena.battleEffects ? 0 : rhythm.shake * impact[`shake_px_${event.hit_stop_tier}`] * quakeBoost
       const vfx = rhythm.linger*Math.max(impact.hit_flash_ms, echo ? 450 : 0, impact.vfx_linger_ms * (finisher ? 3.2 : charged ? 1.55 : 1))
       const shaderDuration = Math.min(impact.hit_flash_ms, 130)
@@ -640,6 +662,7 @@ export class Cues {
             if (customImpact) {
               paintDeliveryImpact({
                 delivery: art?.delivery,
+                bespokeEntry,
                 vfxOverrides: art?.vfxOverrides,
                 cinemaStyle,
                 actionKind: this.attackKind,

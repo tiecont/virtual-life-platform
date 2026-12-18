@@ -1,14 +1,230 @@
 import { Container, MeshSimple, type Texture } from 'pixi.js'
 import type { Performance, PetLayerRig, RigRole } from '@aetheria/pet-layer-rig'
+import type { DetachedPartSpec } from '../combat/bespoke-registry'
 
 export const SKIN_GRID = 24
 export const SKIN_STRIDE = SKIN_GRID + 1
 export const SKIN_VERTEX_COUNT = SKIN_STRIDE * SKIN_STRIDE
 export const SKIN_CANVAS_SIZE = 512
+export const SAT_SCAN_SIZE = 64
+export const MAX_SATELLITE_BONES = 3
 
 const MAX_DIFF_RAD = 0.26
 const MAX_DIFF_PX = 12
+const MAX_DIFF_SCALE = 0.14
+const MAX_SAT_DIFF_RAD = 0.12
+const MAX_SAT_DIFF_PX = 5.5
+const MAX_SAT_DIFF_SCALE = 0.06
 const MAX_BONES_PER_VERTEX = 4
+
+export const SATELLITE_BONE_ROLES = ['sat0', 'sat1', 'sat2'] as const
+export type SatelliteBoneRole = (typeof SATELLITE_BONE_ROLES)[number]
+export type LayeredBoneRole = RigRole | 'ground' | SatelliteBoneRole
+
+export interface PerformanceBespokeMeta {
+  readonly detachedParts: readonly DetachedPartSpec[]
+  readonly chestCore: [number, number]
+}
+
+const COMPILED_PERFORMANCES = new WeakSet<Performance>()
+const PERFORMANCE_BESPOKE_META = new WeakMap<Performance, PerformanceBespokeMeta>()
+
+export function markCompiledPerformance(perf: Performance, meta?: PerformanceBespokeMeta): void {
+  COMPILED_PERFORMANCES.add(perf)
+  if (meta) PERFORMANCE_BESPOKE_META.set(perf, meta)
+}
+
+export function isCompiledPerformance(perf: Performance | undefined): boolean {
+  return Boolean(perf && COMPILED_PERFORMANCES.has(perf))
+}
+
+export function getPerformanceBespokeMeta(perf: Performance | undefined): PerformanceBespokeMeta | undefined {
+  return perf ? PERFORMANCE_BESPOKE_META.get(perf) : undefined
+}
+
+export interface DetachedSatelliteMasks {
+  readonly satMasks: Float32Array[]
+  readonly mainBodyMask: Float32Array
+  readonly islandPixelCounts: number[]
+}
+
+/**
+ * Runs a fast 64x64 8-connected alpha flood-fill on a Pet sprite to isolate
+ * truly detached floating islands inside each `detachedPart.box` without EVER
+ * tearing pixels connected to the main torso component.
+ */
+export function detectDetachedSatelliteMasks(
+  wholeSprite: Texture | undefined,
+  detachedParts: readonly DetachedPartSpec[],
+  chestCore: [number, number] = [0.5, 0.55],
+  explicitAlpha64?: Float32Array | null,
+): DetachedSatelliteMasks | null {
+  const parts = detachedParts.slice(0, MAX_SATELLITE_BONES)
+  if (parts.length === 0) return null
+
+  const alpha64 =
+    explicitAlpha64 !== undefined
+      ? explicitAlpha64
+      : sampleTextureAlphaGrid(wholeSprite, SAT_SCAN_SIZE)
+  if (!alpha64 || alpha64.length !== SAT_SCAN_SIZE * SAT_SCAN_SIZE) return null
+
+  const N = SAT_SCAN_SIZE
+  const total = N * N
+  const labels = new Int32Array(total).fill(-1)
+  const compSizes: number[] = []
+  const queue = new Int32Array(total)
+  const clampIdx = (v: number) => Math.max(0, Math.min(N - 1, v))
+
+  const ALPHA_THRESH = 0.14
+  for (let start = 0; start < total; start++) {
+    if (labels[start] !== -1 || alpha64[start] <= ALPHA_THRESH) continue
+    const compId = compSizes.length
+    let head = 0
+    let tail = 0
+    labels[start] = compId
+    queue[tail++] = start
+    while (head < tail) {
+      const idx = queue[head++]
+      const cx = idx % N
+      const cy = (idx - cx) / N
+      for (let dy = -1; dy <= 1; dy++) {
+        const ny = cy + dy
+        if (ny < 0 || ny >= N) continue
+        for (let dx = -1; dx <= 1; dx++) {
+          if (dx === 0 && dy === 0) continue
+          const nx = cx + dx
+          if (nx < 0 || nx >= N) continue
+          const nIdx = ny * N + nx
+          if (labels[nIdx] === -1 && alpha64[nIdx] > ALPHA_THRESH) {
+            labels[nIdx] = compId
+            queue[tail++] = nIdx
+          }
+        }
+      }
+    }
+    compSizes.push(tail)
+  }
+
+  if (compSizes.length === 0) return null
+
+  let largestComp = 0
+  for (let c = 1; c < compSizes.length; c++) {
+    if (compSizes[c] > compSizes[largestComp]) largestComp = c
+  }
+  const coreX = clampIdx(Math.round(chestCore[0] * (N - 1)))
+  const coreY = clampIdx(Math.round(chestCore[1] * (N - 1)))
+  let mainComp = labels[coreY * N + coreX]
+  if (mainComp < 0 || compSizes[mainComp] < compSizes[largestComp] * 0.25) {
+    let bestLocal = -1
+    let bestLocalSize = -1
+    for (let dy = -4; dy <= 4; dy++) {
+      for (let dx = -4; dx <= 4; dx++) {
+        const nx = clampIdx(coreX + dx)
+        const ny = clampIdx(coreY + dy)
+        const c = labels[ny * N + nx]
+        if (c >= 0 && compSizes[c] > bestLocalSize) {
+          bestLocal = c
+          bestLocalSize = compSizes[c]
+        }
+      }
+    }
+    mainComp =
+      bestLocal >= 0 && bestLocalSize >= compSizes[largestComp] * 0.25 ? bestLocal : largestComp
+  }
+
+  const claimedComps = new Set<number>([mainComp])
+  const partComps: Set<number>[] = []
+  const islandPixelCounts: number[] = []
+
+  for (const part of parts) {
+    const ix0 = clampIdx(Math.floor(part.box[0] * N))
+    const iy0 = clampIdx(Math.floor(part.box[1] * N))
+    const ix1 = clampIdx(Math.ceil(part.box[2] * N))
+    const iy1 = clampIdx(Math.ceil(part.box[3] * N))
+
+    const comps = new Set<number>()
+    let pxCount = 0
+    for (let y = iy0; y <= iy1; y++) {
+      const row = y * N
+      for (let x = ix0; x <= ix1; x++) {
+        const c = labels[row + x]
+        if (c >= 0 && !claimedComps.has(c)) comps.add(c)
+      }
+    }
+    for (const c of comps) {
+      claimedComps.add(c)
+      pxCount += compSizes[c]
+    }
+    partComps.push(comps)
+    islandPixelCounts.push(pxCount)
+  }
+
+  const mainBodyMask = new Float32Array(SKIN_VERTEX_COUNT)
+  const satMasks = parts.map(() => new Float32Array(SKIN_VERTEX_COUNT))
+
+  for (let row = 0; row < SKIN_STRIDE; row++) {
+    const cy = Math.round((row / SKIN_GRID) * (N - 1))
+    for (let col = 0; col < SKIN_STRIDE; col++) {
+      const cx = Math.round((col / SKIN_GRID) * (N - 1))
+      const vIdx = row * SKIN_STRIDE + col
+
+      let touchesMain = false
+      for (let dy = -1; dy <= 1 && !touchesMain; dy++) {
+        const ny = clampIdx(cy + dy)
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = clampIdx(cx + dx)
+          if (labels[ny * N + nx] === mainComp) {
+            touchesMain = true
+            break
+          }
+        }
+      }
+      if (touchesMain) {
+        mainBodyMask[vIdx] = 1
+        continue
+      }
+
+      for (let p = 0; p < parts.length; p++) {
+        const comps = partComps[p]
+        if (comps.size === 0) continue
+        let hits = 0
+        for (let dy = -1; dy <= 1; dy++) {
+          const ny = clampIdx(cy + dy)
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = clampIdx(cx + dx)
+            if (comps.has(labels[ny * N + nx])) hits++
+          }
+        }
+        if (hits > 0) satMasks[p][vIdx] = Math.min(1, hits / 3)
+      }
+    }
+  }
+
+  for (let p = 0; p < parts.length; p++) {
+    if (islandPixelCounts[p] === 0) continue
+    const src = new Float32Array(satMasks[p])
+    for (let row = 0; row < SKIN_STRIDE; row++) {
+      for (let col = 0; col < SKIN_STRIDE; col++) {
+        const idx = row * SKIN_STRIDE + col
+        if (mainBodyMask[idx] > 0 || src[idx] > 0) continue
+        let maxNbr = 0
+        for (let dy = -1; dy <= 1; dy++) {
+          const nr = row + dy
+          if (nr < 0 || nr >= SKIN_STRIDE) continue
+          for (let dx = -1; dx <= 1; dx++) {
+            const nc = col + dx
+            if (nc < 0 || nc >= SKIN_STRIDE) continue
+            const nv = src[nr * SKIN_STRIDE + nc]
+            if (nv > maxNbr) maxNbr = nv
+          }
+        }
+        if (maxNbr > 0.25) satMasks[p][idx] = maxNbr * 0.72
+      }
+    }
+  }
+
+  return { satMasks, mainBodyMask, islandPixelCounts }
+}
 
 export interface Affine2D {
   a: number
@@ -90,22 +306,26 @@ function clampDifferentialAffine(
   refInv: Affine2D,
   pivotX: number,
   pivotY: number,
+  isSatellite = false,
 ): Affine2D {
   // Express bone delta in the reference torso/body frame so whole-character
   // root motion stays 100% unclamped while internal shear stays bounded.
   const local = multiplyAffine(refInv, delta)
   const scaleX = Math.hypot(local.a, local.b) || 1
   const scaleY = Math.hypot(local.c, local.d) || 1
-  const safeScaleX = 1 + softLimit(scaleX - 1, 0.14)
-  const safeScaleY = 1 + softLimit(scaleY - 1, 0.14)
+  const maxScale = isSatellite ? MAX_SAT_DIFF_SCALE : MAX_DIFF_SCALE
+  const maxRad = isSatellite ? MAX_SAT_DIFF_RAD : MAX_DIFF_RAD
+  const maxPx = isSatellite ? MAX_SAT_DIFF_PX : MAX_DIFF_PX
+  const safeScaleX = 1 + softLimit(scaleX - 1, maxScale)
+  const safeScaleY = 1 + softLimit(scaleY - 1, maxScale)
   const rawAngle = Math.atan2(local.b, local.a)
-  const safeAngle = softLimit(rawAngle, MAX_DIFF_RAD)
+  const safeAngle = softLimit(rawAngle, maxRad)
 
   // Translation of the bone's rest pivot under the local differential matrix.
   const movedX = local.a * pivotX + local.c * pivotY + local.tx
   const movedY = local.b * pivotX + local.d * pivotY + local.ty
-  const safeDx = softLimit(movedX - pivotX, MAX_DIFF_PX)
-  const safeDy = softLimit(movedY - pivotY, MAX_DIFF_PX)
+  const safeDx = softLimit(movedX - pivotX, maxPx)
+  const safeDy = softLimit(movedY - pivotY, maxPx)
 
   const cos = Math.cos(safeAngle)
   const sin = Math.sin(safeAngle)
@@ -368,6 +588,7 @@ export class SkinnedPetMesh {
   readonly boneIndices: Uint8Array
   readonly boneWeights: Float32Array
   private readonly workMatrices: Affine2D[]
+  private readonly satelliteBoneIndices?: ReadonlySet<number>
 
   constructor(
     wholeSprite: Texture,
@@ -375,6 +596,7 @@ export class SkinnedPetMesh {
     boneCount: number,
     boneIndices: Uint8Array,
     boneWeights: Float32Array,
+    satelliteBoneIndices?: ReadonlySet<number>,
   ) {
     const geom = createBaseGridGeometry()
     this.restVertices = geom.restVertices
@@ -382,6 +604,7 @@ export class SkinnedPetMesh {
     this.indices = geom.indices
     this.boneIndices = boneIndices
     this.boneWeights = boneWeights
+    this.satelliteBoneIndices = satelliteBoneIndices
     this.workMatrices = Array.from({ length: boneCount }, () => ({ ...IDENTITY_AFFINE }))
 
     this.mesh = new MeshSimple({
@@ -422,7 +645,8 @@ export class SkinnedPetMesh {
         this.workMatrices[i] = refDelta
       } else {
         const [px, py] = pivots[i] ?? [256, 256]
-        this.workMatrices[i] = clampDifferentialAffine(raw, refDelta, refInv, px, py)
+        const isSat = Boolean(this.satelliteBoneIndices?.has(i))
+        this.workMatrices[i] = clampDifferentialAffine(raw, refDelta, refInv, px, py, isSat)
       }
     }
 
@@ -471,12 +695,117 @@ export class SkinnedPetMesh {
   }
 }
 
-export interface LayeredSkinController {
-  readonly skin: SkinnedPetMesh
-  update(transforms: ReadonlyMap<RigRole, RelativeBoneInput>, eyesVisible: boolean): void
+function smoothSatelliteMaskHarmonic(
+  rawMask: Float32Array,
+  mainBodyMask: Float32Array,
+  stride = SKIN_STRIDE,
+  passes = 4,
+): Float32Array {
+  const cur = new Float32Array(rawMask)
+  const tmp = new Float32Array(rawMask.length)
+  for (let pass = 0; pass < passes; pass++) {
+    for (let y = 0; y < stride; y++) {
+      const row = y * stride
+      for (let x = 0; x < stride; x++) {
+        const idx = row + x
+        if (mainBodyMask[idx] > 0) {
+          tmp[idx] = 0
+        } else if (rawMask[idx] >= 0.9) {
+          tmp[idx] = 1
+        } else {
+          const l = cur[row + Math.max(0, x - 1)]
+          const c = cur[idx]
+          const r = cur[row + Math.min(stride - 1, x + 1)]
+          tmp[idx] = (l + c * 2 + r) * 0.25
+        }
+      }
+    }
+    for (let y = 0; y < stride; y++) {
+      const y0 = Math.max(0, y - 1) * stride
+      const y1 = y * stride
+      const y2 = Math.min(stride - 1, y + 1) * stride
+      for (let x = 0; x < stride; x++) {
+        const idx = y1 + x
+        if (mainBodyMask[idx] > 0) {
+          cur[idx] = 0
+        } else if (rawMask[idx] >= 0.9) {
+          cur[idx] = 1
+        } else {
+          cur[idx] = (tmp[y0 + x] + tmp[idx] * 2 + tmp[y2 + x]) * 0.25
+        }
+      }
+    }
+  }
+  return cur
 }
 
-const LAYERED_BONE_ROLES: readonly (RigRole | 'ground')[] = [
+function packWeightChannels(
+  smoothed: readonly Float32Array[],
+  fallbackBone: number,
+  vertexCount = SKIN_VERTEX_COUNT,
+): { boneIndices: Uint8Array; boneWeights: Float32Array } {
+  const boneIndices = new Uint8Array(vertexCount * MAX_BONES_PER_VERTEX)
+  const boneWeights = new Float32Array(vertexCount * MAX_BONES_PER_VERTEX)
+  const topIdx = new Int32Array(MAX_BONES_PER_VERTEX)
+  const topVal = new Float32Array(MAX_BONES_PER_VERTEX)
+
+  for (let v = 0; v < vertexCount; v++) {
+    topIdx.fill(fallbackBone)
+    topVal.fill(0)
+
+    for (let b = 0; b < smoothed.length; b++) {
+      const w = smoothed[b][v]
+      if (w <= 1e-5) continue
+      let pos = -1
+      for (let k = 0; k < MAX_BONES_PER_VERTEX; k++) {
+        if (w > topVal[k]) {
+          pos = k
+          break
+        }
+      }
+      if (pos >= 0) {
+        for (let k = MAX_BONES_PER_VERTEX - 1; k > pos; k--) {
+          topVal[k] = topVal[k - 1]
+          topIdx[k] = topIdx[k - 1]
+        }
+        topVal[pos] = w
+        topIdx[pos] = b
+      }
+    }
+
+    let sum = 0
+    for (let k = 0; k < MAX_BONES_PER_VERTEX; k++) sum += topVal[k]
+    const base = v * MAX_BONES_PER_VERTEX
+    if (sum <= 1e-6) {
+      boneIndices[base] = fallbackBone
+      boneWeights[base] = 1
+      for (let k = 1; k < MAX_BONES_PER_VERTEX; k++) {
+        boneIndices[base + k] = fallbackBone
+        boneWeights[base + k] = 0
+      }
+    } else {
+      const inv = 1 / sum
+      for (let k = 0; k < MAX_BONES_PER_VERTEX; k++) {
+        boneIndices[base + k] = topIdx[k]
+        boneWeights[base + k] = topVal[k] * inv
+      }
+    }
+  }
+  return { boneIndices, boneWeights }
+}
+
+export interface LayeredSkinOptions {
+  readonly detachedParts?: readonly DetachedPartSpec[]
+  readonly chestCore?: [number, number]
+  readonly alpha64?: Float32Array | null
+}
+
+export interface LayeredSkinController {
+  readonly skin: SkinnedPetMesh
+  update(transforms: ReadonlyMap<RigRole | SatelliteBoneRole, RelativeBoneInput>, eyesVisible: boolean): void
+}
+
+export const LAYERED_BONE_ROLES: readonly LayeredBoneRole[] = [
   'ground',
   'body',
   'head',
@@ -484,19 +813,29 @@ const LAYERED_BONE_ROLES: readonly (RigRole | 'ground')[] = [
   'wing_l',
   'wing_r',
   'front_fx',
+  'sat0',
+  'sat1',
+  'sat2',
 ]
 
 export function createLayeredSkinController(
   rig: PetLayerRig,
   textures: ReadonlyMap<RigRole, Texture>,
   wholeSprite: Texture,
+  options?: LayeredSkinOptions,
 ): LayeredSkinController {
   const layerMap = new Map(rig.layers.map((layer) => [layer.role, layer]))
   const wholeAlpha = sampleTextureAlphaGrid(wholeSprite)
   const channels = LAYERED_BONE_ROLES.map(() => new Float32Array(SKIN_VERTEX_COUNT))
+  const satParts = (options?.detachedParts ?? []).slice(0, MAX_SATELLITE_BONES)
 
   const pivots: [number, number][] = LAYERED_BONE_ROLES.map((role) => {
     if (role === 'ground') return [256, 468]
+    if (role === 'sat0' || role === 'sat1' || role === 'sat2') {
+      const idx = Number(role.slice(3))
+      const part = satParts[idx]
+      return part ? [part.anchor[0] * SKIN_CANVAS_SIZE, part.anchor[1] * SKIN_CANVAS_SIZE] : [256, 256]
+    }
     const layer = layerMap.get(role)
     return layer ? [layer.pivot.x * SKIN_CANVAS_SIZE, layer.pivot.y * SKIN_CANVAS_SIZE] : [256, 256]
   })
@@ -537,7 +876,7 @@ export function createLayeredSkinController(
       }
 
       // Bones 1..6: body, head, tail, wing_l, wing_r, front_fx (bound cleanly with body continuity)
-      for (let b = 1; b < LAYERED_BONE_ROLES.length; b++) {
+      for (let b = 1; b <= 6; b++) {
         const role = LAYERED_BONE_ROLES[b] as RigRole
         const layer = layerMap.get(role)
         if (!layer) continue
@@ -559,13 +898,43 @@ export function createLayeredSkinController(
     }
   }
 
-  const { boneIndices, boneWeights } = smoothAndPackWeights(channels, 1, SKIN_STRIDE, 4)
+  const satMasks =
+    satParts.length > 0
+      ? detectDetachedSatelliteMasks(wholeSprite, satParts, options?.chestCore, options?.alpha64)
+      : null
+
+  const smoothed = channels.map((ch, idx) => (idx <= 6 ? smoothChannel(ch, SKIN_STRIDE, 4) : ch))
+  const satBoneSet = new Set<number>([7, 8, 9])
+
+  if (satMasks) {
+    for (let s = 0; s < satParts.length; s++) {
+      if (satMasks.islandPixelCounts[s] === 0) continue
+      const mask = smoothSatelliteMaskHarmonic(satMasks.satMasks[s], satMasks.mainBodyMask, SKIN_STRIDE, 4)
+      const boneIdx = 7 + s
+      for (let v = 0; v < SKIN_VERTEX_COUNT; v++) {
+        const m = mask[v]
+        if (m <= 0.005 || satMasks.mainBodyMask[v] > 0) continue
+        let bodySum = 0
+        for (let b = 0; b <= 6; b++) bodySum += smoothed[b][v]
+        const baseScale = Math.max(0.1, bodySum)
+        // Smoothly transition across transparent gap strictly between satK and torso (bone 1)
+        for (let b = 0; b <= 6; b++) {
+          smoothed[b][v] *= (1 - m) * (b === 1 ? 1 : 1 - m)
+        }
+        smoothed[1][v] += baseScale * (1 - m) * m
+        smoothed[boneIdx][v] = baseScale * m
+      }
+    }
+  }
+
+  const { boneIndices, boneWeights } = packWeightChannels(smoothed, 1, SKIN_VERTEX_COUNT)
   const skin = new SkinnedPetMesh(
     wholeSprite,
     textures.get('eyes_closed'),
     LAYERED_BONE_ROLES.length,
     boneIndices,
     boneWeights,
+    satBoneSet,
   )
 
   const deltas: Affine2D[] = LAYERED_BONE_ROLES.map(() => ({ ...IDENTITY_AFFINE }))
@@ -575,7 +944,7 @@ export function createLayeredSkinController(
     update(transforms, eyesVisible) {
       deltas[0] = IDENTITY_AFFINE
       for (let b = 1; b < LAYERED_BONE_ROLES.length; b++) {
-        const role = LAYERED_BONE_ROLES[b] as RigRole
+        const role = LAYERED_BONE_ROLES[b] as RigRole | SatelliteBoneRole
         const input = transforms.get(role)
         deltas[b] = input ? buildPivotAffine(input) : IDENTITY_AFFINE
       }
@@ -583,6 +952,12 @@ export function createLayeredSkinController(
       skin.setEyesClosed(eyesVisible)
     },
   }
+}
+
+export interface PerformanceSkinOptions {
+  readonly detachedParts?: readonly DetachedPartSpec[]
+  readonly chestCore?: [number, number]
+  readonly alpha64?: Float32Array | null
 }
 
 export interface PerformanceSkinController {
@@ -594,6 +969,7 @@ export function createPerformanceSkinController(
   data: Performance,
   textures: ReadonlyMap<RigRole, Texture>,
   wholeSprite: Texture,
+  options?: PerformanceSkinOptions,
 ): PerformanceSkinController {
   const pieces = data.pieces
   const restFrame = data.clips.idle.frames[0]
@@ -604,6 +980,8 @@ export function createPerformanceSkinController(
   if (refBoneIndex < 0) refBoneIndex = pieces.findIndex((p) => p.role === 'body')
   if (refBoneIndex < 0) refBoneIndex = 0
 
+  const satelliteBoneIndices = new Set<number>()
+  const satPieceOrder: number[] = []
   for (let i = 0; i < pieces.length; i++) {
     const j = 1 + 6 * i
     const a = restFrame[j] ?? 1
@@ -614,7 +992,22 @@ export function createPerformanceSkinController(
     const ty = restFrame[j + 5] ?? 256
     restInverses.push(invertAffine(a, b, c, d, tx, ty))
     pivots.push([tx, ty])
+    if (/^sat[0-2]$/.test(pieces[i].name)) {
+      satelliteBoneIndices.add(i)
+      satPieceOrder.push(i)
+    }
   }
+
+  const bespokeMeta = getPerformanceBespokeMeta(data)
+  const detachedParts = (options?.detachedParts ?? bespokeMeta?.detachedParts ?? []).slice(
+    0,
+    MAX_SATELLITE_BONES,
+  )
+  const chestCore = options?.chestCore ?? bespokeMeta?.chestCore ?? [0.5, 0.55]
+  const satMasks =
+    satPieceOrder.length > 0 && detachedParts.length > 0
+      ? detectDetachedSatelliteMasks(wholeSprite, detachedParts, chestCore, options?.alpha64)
+      : null
 
   const roleAlphas = new Map<RigRole, Float32Array | null>()
   for (const piece of pieces) {
@@ -627,6 +1020,10 @@ export function createPerformanceSkinController(
 
   for (let i = 0; i < pieces.length; i++) {
     const piece = pieces[i]
+    // When real 64x64 connected-component masks exist, satellite bones are assigned
+    // exclusively from proven disconnected islands below (never tearing connected torso pixels).
+    if (satMasks && satelliteBoneIndices.has(i)) continue
+
     const fullQuad = isFullCanvasQuad(piece.uv)
     const alphaGrid = fullQuad ? roleAlphas.get(piece.role) ?? null : null
     const [px, py] = pivots[i]
@@ -662,13 +1059,42 @@ export function createPerformanceSkinController(
     refChannel[v] += 0.05
   }
 
-  const { boneIndices, boneWeights } = smoothAndPackWeights(channels, refBoneIndex, SKIN_STRIDE, 5)
+  const smoothed = channels.map((ch, i) =>
+    satMasks && satelliteBoneIndices.has(i) ? ch : smoothChannel(ch, SKIN_STRIDE, 5),
+  )
+
+  if (satMasks) {
+    for (let s = 0; s < satPieceOrder.length && s < satMasks.satMasks.length; s++) {
+      if (satMasks.islandPixelCounts[s] === 0) continue
+      const boneIdx = satPieceOrder[s]
+      const mask = smoothSatelliteMaskHarmonic(satMasks.satMasks[s], satMasks.mainBodyMask, SKIN_STRIDE, 4)
+      for (let v = 0; v < SKIN_VERTEX_COUNT; v++) {
+        const m = mask[v]
+        if (m <= 0.005 || satMasks.mainBodyMask[v] > 0) continue
+        let bodySum = 0
+        for (let b = 0; b < smoothed.length; b++) {
+          if (!satelliteBoneIndices.has(b)) bodySum += smoothed[b][v]
+        }
+        const baseScale = Math.max(0.1, bodySum)
+        // Harmonic membrane across transparent gap: blend strictly between satK and torso (refBoneIndex)
+        for (let b = 0; b < smoothed.length; b++) {
+          if (b === boneIdx || satelliteBoneIndices.has(b)) continue
+          smoothed[b][v] *= (1 - m) * (b === refBoneIndex ? 1 : 1 - m)
+        }
+        smoothed[refBoneIndex][v] += baseScale * (1 - m) * m
+        smoothed[boneIdx][v] = baseScale * m
+      }
+    }
+  }
+
+  const { boneIndices, boneWeights } = packWeightChannels(smoothed, refBoneIndex, SKIN_VERTEX_COUNT)
   const skin = new SkinnedPetMesh(
     wholeSprite,
     textures.get('eyes_closed'),
     pieces.length,
     boneIndices,
     boneWeights,
+    satelliteBoneIndices.size > 0 ? satelliteBoneIndices : undefined,
   )
 
   const deltas: Affine2D[] = pieces.map(() => ({ ...IDENTITY_AFFINE }))

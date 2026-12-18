@@ -1,8 +1,12 @@
 import {
+  ATMOSPHERE_KINDS,
+  BESPOKE_ART_FACINGS,
+  BESPOKE_STANCES,
   BOARD_PATTERN_ANCHORS,
   BOARD_PATTERN_MODES,
   BOARD_PATTERN_SHAPES,
   COMBAT_ROLES,
+  DETACHED_PART_BEHAVIORS,
   ELEMENTS,
   GEM_KINDS,
   ORB_REWARD_KINDS,
@@ -10,16 +14,21 @@ import {
   RIG_ARCHETYPES,
   STAGE_KINDS,
   STATUS_KINDS,
+  TRAJECTORY_PATTERNS,
   ULTIMATE_CINEMA_STYLES,
   ULTIMATE_RULE_KINDS,
+  WEAPON_PROP_MOTIFS,
   type CardCatalogEntry,
   type CardEffectSpec,
+  type CardsFile,
   type CatalogBundle,
   type Element,
+  type LoadoutsFile,
   type OrbRewardKind,
   type PassiveCatalogEntry,
   type PetCatalogEntry,
   type PetTier,
+  type PetsFile,
   type RageSkillCatalogEntry,
   type StageKind,
   type StatusInstance,
@@ -1279,6 +1288,392 @@ export function validateCatalog(bundle: CatalogBundle | unknown): ValidationResu
   validateLoadouts(bundle.loadoutsFile, petsById, cardsById, passivesById, rageSkillsById, errors);
   const maxLevel = validateProgression(bundle.progressionFile, errors);
   validateCampaigns(bundle.campaignsFile, petsById, maxLevel, errors);
+
+  return {
+    valid: errors.length === 0,
+    errors,
+  };
+}
+
+const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+
+function isFiniteInRange(value: unknown, min: number, max: number): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
+}
+
+function validateSafeText(value: unknown, label: string, errors: string[]): void {
+  if (!isNonEmptyString(value)) {
+    errors.push(`${label} must be a non-empty string`);
+    return;
+  }
+  if (value.includes('<')) {
+    errors.push(`${label} must not contain "<"`);
+  }
+}
+
+function validateHexColor(value: unknown, label: string, errors: string[]): void {
+  if (typeof value !== 'string' || !HEX_COLOR_RE.test(value)) {
+    errors.push(`${label} must be a #RRGGBB hex color, got ${String(value)}`);
+  }
+}
+
+function validateNormAnchor(value: unknown, label: string, errors: string[]): void {
+  if (
+    !Array.isArray(value) ||
+    value.length !== 2 ||
+    !isFiniteInRange(value[0], 0, 1) ||
+    !isFiniteInRange(value[1], 0, 1)
+  ) {
+    errors.push(`${label} must be a [x, y] pair in 0..1`);
+  }
+}
+
+function validateTierActionSpec(value: unknown, label: string, errors: string[]): void {
+  if (!isRecord(value)) {
+    errors.push(`${label} must be an object`);
+    return;
+  }
+  if (typeof value.motif !== 'string' || !WEAPON_PROP_MOTIFS.includes(value.motif as never)) {
+    errors.push(`${label}.motif is invalid: ${String(value.motif)}`);
+  }
+  if (
+    typeof value.trajectory !== 'string' ||
+    !TRAJECTORY_PATTERNS.includes(value.trajectory as never)
+  ) {
+    errors.push(`${label}.trajectory is invalid: ${String(value.trajectory)}`);
+  }
+  validateHexColor(value.primaryColor, `${label}.primaryColor`, errors);
+  validateHexColor(value.secondaryColor, `${label}.secondaryColor`, errors);
+  validateHexColor(value.coreColor, `${label}.coreColor`, errors);
+  if (!isFiniteInRange(value.salvoCount, 1, 24)) {
+    errors.push(`${label}.salvoCount must be in 1..24`);
+  }
+  if (!isFiniteInRange(value.scaleMul, 0.25, 4.0)) {
+    errors.push(`${label}.scaleMul must be in 0.25..4.0`);
+  }
+  if (!isFiniteInRange(value.spinSpeed, -30, 30)) {
+    errors.push(`${label}.spinSpeed must be in -30..30`);
+  }
+}
+
+export function validateBespokeChoreography(
+  file: unknown,
+  pets?: readonly PetCatalogEntry[] | PetsFile,
+  options?: {
+    requireFullCoverage?: boolean;
+    cards?: readonly CardCatalogEntry[] | CardsFile;
+    loadouts?: LoadoutsFile | readonly { pet_id: string; ultimate_card_id: string | null }[];
+  },
+): ValidationResult {
+  const errors: string[] = [];
+  if (!isRecord(file) || file.schema_version !== '1.0.0' || !Array.isArray(file.entries)) {
+    return {
+      valid: false,
+      errors: ['bespoke-choreography.json must have schema_version === "1.0.0" and an entries array'],
+    };
+  }
+
+  const petList: readonly PetCatalogEntry[] | undefined = Array.isArray(pets)
+    ? pets
+    : isRecord(pets) && Array.isArray(pets.pets)
+      ? (pets.pets as PetCatalogEntry[])
+      : undefined;
+  const petsById = new Map<string, PetCatalogEntry>();
+  if (petList) {
+    for (const pet of petList) petsById.set(pet.id, pet);
+  }
+
+  const cardList: readonly CardCatalogEntry[] | undefined = Array.isArray(options?.cards)
+    ? options.cards
+    : isRecord(options?.cards) && Array.isArray(options.cards.cards)
+      ? (options.cards.cards as CardCatalogEntry[])
+      : undefined;
+  const cardsById = new Map<string, CardCatalogEntry>();
+  if (cardList) {
+    for (const card of cardList) cardsById.set(card.id, card);
+  }
+  const loadoutList = Array.isArray(options?.loadouts)
+    ? options.loadouts
+    : isRecord(options?.loadouts) && Array.isArray(options.loadouts.loadouts)
+      ? (options.loadouts.loadouts as readonly { pet_id: string; ultimate_card_id: string | null }[])
+      : undefined;
+  const ultimateCardByPetId = new Map<string, CardCatalogEntry>();
+  if (loadoutList && cardsById.size > 0) {
+    for (const l of loadoutList) {
+      if (l.ultimate_card_id) {
+        const card = cardsById.get(l.ultimate_card_id);
+        if (card) ultimateCardByPetId.set(l.pet_id, card);
+      }
+    }
+  } else if (cardList) {
+    for (const card of cardList) {
+      if (card.owner_pet_id) ultimateCardByPetId.set(card.owner_pet_id, card);
+    }
+  }
+
+  const isDefensiveGuardUltimate = (pet: PetCatalogEntry | undefined): boolean => {
+    if (!pet) return false;
+    const assignedCard = ultimateCardByPetId.get(pet.id);
+    if (assignedCard && assignedCard.effect?.type === 'guard_buff' && !assignedCard.ultimate_rule) {
+      return true;
+    }
+    return Boolean(pet.studio_key);
+  };
+
+  const seenPetIds = new Set<string>();
+
+  for (const [idx, raw] of file.entries.entries()) {
+    const label = `entries[${idx}]`;
+    if (!isRecord(raw)) {
+      errors.push(`${label} must be an object`);
+      continue;
+    }
+
+    const petId = raw.petId;
+    if (!isNonEmptyString(petId)) {
+      errors.push(`${label}.petId must be a non-empty string`);
+    } else if (seenPetIds.has(petId)) {
+      errors.push(`Duplicate bespoke entry for petId "${petId}"`);
+    } else {
+      seenPetIds.add(petId);
+      if (petList && !petsById.has(petId)) {
+        errors.push(`${label}.petId "${petId}" is not in pets.json`);
+      }
+    }
+
+    const entryTag = isNonEmptyString(petId) ? `${label}(${petId})` : label;
+    validateSafeText(raw.evolutionLine, `${entryTag}.evolutionLine`, errors);
+    if (!isIntInRange(raw.formIndex, 1, 5)) {
+      errors.push(`${entryTag}.formIndex must be an integer in 1..=5`);
+    }
+    validateSafeText(raw.visualAudit, `${entryTag}.visualAudit`, errors);
+
+    // 1. Rig validation
+    if (!isRecord(raw.rig)) {
+      errors.push(`${entryTag}.rig must be an object`);
+    } else {
+      const r = raw.rig;
+      if (typeof r.stance !== 'string' || !BESPOKE_STANCES.includes(r.stance as never)) {
+        errors.push(`${entryTag}.rig.stance is invalid: ${String(r.stance)}`);
+      }
+      if (
+        typeof r.facingInArt !== 'string' ||
+        !BESPOKE_ART_FACINGS.includes(r.facingInArt as never)
+      ) {
+        errors.push(`${entryTag}.rig.facingInArt is invalid: ${String(r.facingInArt)}`);
+      }
+      validateNormAnchor(r.headAnchor, `${entryTag}.rig.headAnchor`, errors);
+      validateNormAnchor(r.chestCore, `${entryTag}.rig.chestCore`, errors);
+      validateNormAnchor(r.weaponGrip, `${entryTag}.rig.weaponGrip`, errors);
+      validateNormAnchor(r.weaponTip, `${entryTag}.rig.weaponTip`, errors);
+      validateNormAnchor(r.castEmitter, `${entryTag}.rig.castEmitter`, errors);
+      if (r.tailTip !== undefined && r.tailTip !== null) {
+        validateNormAnchor(r.tailTip, `${entryTag}.rig.tailTip`, errors);
+      }
+      if (r.wingLeftTip !== undefined && r.wingLeftTip !== null) {
+        validateNormAnchor(r.wingLeftTip, `${entryTag}.rig.wingLeftTip`, errors);
+      }
+      if (r.wingRightTip !== undefined && r.wingRightTip !== null) {
+        validateNormAnchor(r.wingRightTip, `${entryTag}.rig.wingRightTip`, errors);
+      }
+      if (r.detachedParts !== undefined && r.detachedParts !== null) {
+        if (!Array.isArray(r.detachedParts)) {
+          errors.push(`${entryTag}.rig.detachedParts must be an array`);
+        } else {
+          for (const [pIdx, part] of r.detachedParts.entries()) {
+            const pLabel = `${entryTag}.rig.detachedParts[${pIdx}]`;
+            if (!isRecord(part)) {
+              errors.push(`${pLabel} must be an object`);
+              continue;
+            }
+            validateSafeText(part.id, `${pLabel}.id`, errors);
+            if (
+              !Array.isArray(part.box) ||
+              part.box.length !== 4 ||
+              !isFiniteInRange(part.box[0], 0, 1) ||
+              !isFiniteInRange(part.box[1], 0, 1) ||
+              !isFiniteInRange(part.box[2], 0, 1) ||
+              !isFiniteInRange(part.box[3], 0, 1) ||
+              part.box[0] >= part.box[2] ||
+              part.box[1] >= part.box[3]
+            ) {
+              errors.push(`${pLabel}.box must be [x0, y0, x1, y1] in 0..1 with x0 < x1 and y0 < y1`);
+            }
+            validateNormAnchor(part.anchor, `${pLabel}.anchor`, errors);
+            if (
+              typeof part.behavior !== 'string' ||
+              !DETACHED_PART_BEHAVIORS.includes(part.behavior as never)
+            ) {
+              errors.push(`${pLabel}.behavior is invalid: ${String(part.behavior)}`);
+            }
+            if (
+              part.phaseOffset !== undefined &&
+              part.phaseOffset !== null &&
+              !isFiniteInRange(part.phaseOffset, -100, 100)
+            ) {
+              errors.push(`${pLabel}.phaseOffset must be a finite number`);
+            }
+          }
+        }
+      }
+      if (!isFiniteInRange(r.idleHoverPx, 0, 64)) {
+        errors.push(`${entryTag}.rig.idleHoverPx must be in 0..64`);
+      }
+      if (!isFiniteInRange(r.idleBreathHz, 0.1, 6)) {
+        errors.push(`${entryTag}.rig.idleBreathHz must be in 0.1..6`);
+      }
+      if (!isFiniteInRange(r.windupLeanDeg, -60, 60)) {
+        errors.push(`${entryTag}.rig.windupLeanDeg must be in -60..60`);
+      }
+      if (!isFiniteInRange(r.strikeArcDeg, -180, 180)) {
+        errors.push(`${entryTag}.rig.strikeArcDeg must be in -180..180`);
+      }
+      if (!isFiniteInRange(r.leapHeightPx, 0, 160)) {
+        errors.push(`${entryTag}.rig.leapHeightPx must be in 0..160`);
+      }
+      if (!isFiniteInRange(r.dashGapPx, 40, 480)) {
+        errors.push(`${entryTag}.rig.dashGapPx must be in 40..480`);
+      }
+      if (!isFiniteInRange(r.weaponSpinDeg, -720, 720)) {
+        errors.push(`${entryTag}.rig.weaponSpinDeg must be in -720..720`);
+      }
+    }
+
+    // 2. VFX validation
+    const catalogPet = isNonEmptyString(petId) ? petsById.get(petId) : undefined;
+    if (!isRecord(raw.vfx)) {
+      errors.push(`${entryTag}.vfx must be an object`);
+    } else {
+      validateTierActionSpec(raw.vfx.basic, `${entryTag}.vfx.basic`, errors);
+      validateTierActionSpec(raw.vfx.elemental, `${entryTag}.vfx.elemental`, errors);
+      validateTierActionSpec(raw.vfx.rage, `${entryTag}.vfx.rage`, errors);
+      if (raw.vfx.ultimate !== null) {
+        if (catalogPet?.tier === 'basic') {
+          errors.push(`${entryTag}.vfx.ultimate must be null for basic-tier pet`);
+        }
+        validateTierActionSpec(raw.vfx.ultimate, `${entryTag}.vfx.ultimate`, errors);
+        if (isRecord(raw.vfx.ultimate)) {
+          validateHexColor(
+            raw.vfx.ultimate.skyBackdropTint,
+            `${entryTag}.vfx.ultimate.skyBackdropTint`,
+            errors,
+          );
+          if (
+            typeof raw.vfx.ultimate.atmosphereKind !== 'string' ||
+            !ATMOSPHERE_KINDS.includes(raw.vfx.ultimate.atmosphereKind as never)
+          ) {
+            errors.push(
+              `${entryTag}.vfx.ultimate.atmosphereKind is invalid: ${String(raw.vfx.ultimate.atmosphereKind)}`,
+            );
+          }
+          if (
+            typeof raw.vfx.ultimate.climaxMotif !== 'string' ||
+            !WEAPON_PROP_MOTIFS.includes(raw.vfx.ultimate.climaxMotif as never)
+          ) {
+            errors.push(
+              `${entryTag}.vfx.ultimate.climaxMotif is invalid: ${String(raw.vfx.ultimate.climaxMotif)}`,
+            );
+          }
+          if (!isFiniteInRange(raw.vfx.ultimate.quakeMul, 0.5, 4.0)) {
+            errors.push(`${entryTag}.vfx.ultimate.quakeMul must be in 0.5..4.0`);
+          }
+        }
+      } else if (
+        catalogPet &&
+        (catalogPet.tier === 's' || catalogPet.tier === 'mega') &&
+        !isDefensiveGuardUltimate(catalogPet)
+      ) {
+        errors.push(`${entryTag}.vfx.ultimate must not be null for ${catalogPet.tier}-tier pet`);
+      }
+    }
+
+    // 3. Gameplay validation
+    if (!isRecord(raw.gameplay)) {
+      errors.push(`${entryTag}.gameplay must be an object`);
+    } else {
+      const g = raw.gameplay;
+      validateSafeText(g.passiveNameVi, `${entryTag}.gameplay.passiveNameVi`, errors);
+      validateSafeText(g.passiveDescVi, `${entryTag}.gameplay.passiveDescVi`, errors);
+      validateSafeText(g.rageNameVi, `${entryTag}.gameplay.rageNameVi`, errors);
+      validateSafeText(g.rageDescVi, `${entryTag}.gameplay.rageDescVi`, errors);
+      if (
+        typeof g.rageBoardShape !== 'string' ||
+        !BOARD_PATTERN_SHAPES.includes(g.rageBoardShape as never)
+      ) {
+        errors.push(`${entryTag}.gameplay.rageBoardShape is invalid: ${String(g.rageBoardShape)}`);
+      }
+      if (typeof g.rageFocusGem !== 'string' || !GEM_KINDS.includes(g.rageFocusGem as never)) {
+        errors.push(`${entryTag}.gameplay.rageFocusGem is invalid: ${String(g.rageFocusGem)}`);
+      }
+
+      if (g.ultimateCard !== null) {
+        if (catalogPet?.tier === 'basic') {
+          errors.push(`${entryTag}.gameplay.ultimateCard must be null for basic-tier pet`);
+        }
+        if (!isRecord(g.ultimateCard)) {
+          errors.push(`${entryTag}.gameplay.ultimateCard must be an object or null`);
+        } else {
+          const u = g.ultimateCard;
+          validateSafeText(u.nameVi, `${entryTag}.gameplay.ultimateCard.nameVi`, errors);
+          validateSafeText(u.descVi, `${entryTag}.gameplay.ultimateCard.descVi`, errors);
+          if (typeof u.ruleKind !== 'string' || !ULTIMATE_RULE_KINDS.includes(u.ruleKind as never)) {
+            errors.push(`${entryTag}.gameplay.ultimateCard.ruleKind is invalid: ${String(u.ruleKind)}`);
+          }
+          if (typeof u.favoredGem !== 'string' || !GEM_KINDS.includes(u.favoredGem as never)) {
+            errors.push(`${entryTag}.gameplay.ultimateCard.favoredGem is invalid: ${String(u.favoredGem)}`);
+          }
+          if (
+            u.altGem !== undefined &&
+            u.altGem !== null &&
+            (typeof u.altGem !== 'string' || !GEM_KINDS.includes(u.altGem as never))
+          ) {
+            errors.push(`${entryTag}.gameplay.ultimateCard.altGem is invalid: ${String(u.altGem)}`);
+          }
+          if (
+            u.boardShape !== undefined &&
+            u.boardShape !== null &&
+            (typeof u.boardShape !== 'string' || !BOARD_PATTERN_SHAPES.includes(u.boardShape as never))
+          ) {
+            errors.push(`${entryTag}.gameplay.ultimateCard.boardShape is invalid: ${String(u.boardShape)}`);
+          }
+          if (
+            u.boardAnchor !== undefined &&
+            u.boardAnchor !== null &&
+            (typeof u.boardAnchor !== 'string' || !BOARD_PATTERN_ANCHORS.includes(u.boardAnchor as never))
+          ) {
+            errors.push(`${entryTag}.gameplay.ultimateCard.boardAnchor is invalid: ${String(u.boardAnchor)}`);
+          }
+          if (
+            u.boardMode !== undefined &&
+            u.boardMode !== null &&
+            (typeof u.boardMode !== 'string' || !BOARD_PATTERN_MODES.includes(u.boardMode as never))
+          ) {
+            errors.push(`${entryTag}.gameplay.ultimateCard.boardMode is invalid: ${String(u.boardMode)}`);
+          }
+          if (u.radius !== undefined && u.radius !== null && !isIntInRange(u.radius, 1, 4)) {
+            errors.push(`${entryTag}.gameplay.ultimateCard.radius must be in 1..=4`);
+          }
+          if (u.count !== undefined && u.count !== null && !isIntInRange(u.count, 1, 24)) {
+            errors.push(`${entryTag}.gameplay.ultimateCard.count must be in 1..=24`);
+          }
+        }
+      } else if (
+        catalogPet &&
+        (catalogPet.tier === 's' || catalogPet.tier === 'mega') &&
+        !isDefensiveGuardUltimate(catalogPet)
+      ) {
+        errors.push(`${entryTag}.gameplay.ultimateCard must not be null for ${catalogPet.tier}-tier pet`);
+      }
+    }
+  }
+
+  if (options?.requireFullCoverage && petList) {
+    for (const pet of petList) {
+      if (!seenPetIds.has(pet.id)) {
+        errors.push(`Missing bespoke entry for pet "${pet.id}"`);
+      }
+    }
+  }
 
   return {
     valid: errors.length === 0,

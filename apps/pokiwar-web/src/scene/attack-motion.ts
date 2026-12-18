@@ -9,6 +9,8 @@ import { breath, wingCascade, leafVortex } from './signature-fx'
 import { pressure, ribbon } from './performance-fx'
 import { drawElementActionChannel } from './vfx'
 import { hasCustomDeliveryAttack, paintDeliveryAttack } from './delivery-fx'
+import { getBespokePetEntry, parseBespokeHex } from '../combat/bespoke-registry'
+import { isCompiledPerformance } from './skinned-pet-mesh'
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t))
 export function smooth(t: number) {
@@ -126,12 +128,33 @@ export async function playAttack(
     }
   }
 
+  // Preserve hand-authored Blender winged emitter channels (e.g. wingCascade) untouched,
+  // 100% data-driven without Pet-ID branching (SOP v3.3 Rule 7).
+  const isAuthoredWingChannel = Boolean(
+    motion &&
+      !isCompiledPerformance(motion.data) &&
+      motion.data.emitter &&
+      motion.data.wingL &&
+      motion.data.wingR &&
+      clip?.kind === 'wave',
+  )
+  const rawBespoke = getBespokePetEntry(rig.spec.id)
+  const bespokeEntry =
+    rawBespoke && event.action_kind !== 'guard_buff' && !isAuthoredWingChannel
+      ? rawBespoke
+      : undefined
   const customDelivery =
-    hasCustomDeliveryAttack(art?.delivery) || (event.action_kind === 'card_cast' && Boolean(cinemaStyle))
+    hasCustomDeliveryAttack(art?.delivery) ||
+    (event.action_kind === 'card_cast' && Boolean(cinemaStyle)) ||
+    Boolean(bespokeEntry)
   const back = arena.lighting.addChild(new Container())
   const front = arena.effects.addChild(new Container())
   front.alpha=back.alpha=rhythm.opacity
-  const tint = back.addChild(new Graphics().rect(0, 0, W, H).fill(art?.backdropTint ?? 0x131935))
+  const backdropTint =
+    event.action_kind === 'card_cast' && bespokeEntry?.vfx.ultimate?.skyBackdropTint
+      ? parseBespokeHex(bespokeEntry.vfx.ultimate.skyBackdropTint, art?.backdropTint ?? 0x131935)
+      : (art?.backdropTint ?? 0x131935)
+  const tint = back.addChild(new Graphics().rect(0, 0, W, H).fill(backdropTint))
   const rune = (charged || customDelivery) && arena.effectSprite(art?.runeUrl, back)
   const trail = back.addChild(new Graphics())
   const accents = front.addChild(new Graphics())
@@ -179,6 +202,7 @@ export async function playAttack(
       }
       paintDeliveryAttack({
         delivery: art?.delivery,
+        bespokeEntry,
         vfxOverrides: art?.vfxOverrides,
         boardStyle: art?.boardStyle,
         cinemaStyle,
@@ -202,7 +226,7 @@ export async function playAttack(
         dir,
         primary: art?.accent ?? hue,
         secondary: art?.secondaryAccent ?? 0xfff5d7,
-        backdropTint: art?.backdropTint ?? 0x131935,
+        backdropTint,
         wind,
         q,
         decay,

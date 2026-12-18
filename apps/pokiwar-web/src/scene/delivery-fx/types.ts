@@ -1,4 +1,5 @@
 import type { Container, Graphics, Sprite, Texture } from 'pixi.js'
+import type { BespokePetEntry } from '../../combat/bespoke-registry'
 import type { EventOf } from '../../combat/wire'
 import type { BlenderRig } from '../blender-rig'
 import type { DeliveryStage, SocketSample } from '../vfx-textures'
@@ -80,6 +81,7 @@ export interface DeliverySignature {
 
 export interface DeliveryAttackContext {
   delivery?: string
+  bespokeEntry?: BespokePetEntry
   vfxOverrides?: DeliverySignatureOverrides
   boardStyle?: string
   cinemaStyle?: string
@@ -115,6 +117,7 @@ export interface DeliveryAttackContext {
 
 export interface DeliveryImpactContext {
   delivery?: string
+  bespokeEntry?: BespokePetEntry
   vfxOverrides?: DeliverySignatureOverrides
   cinemaStyle?: string
   actionKind: StrikeKind

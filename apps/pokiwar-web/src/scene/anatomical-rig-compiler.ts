@@ -1,8 +1,10 @@
 import type { MotionClip, MotionCue, MotionPiece, Performance } from '@aetheria/pet-layer-rig'
 import type { Texture } from 'pixi.js'
+import { getBespokePetEntry, type BespokePetEntry } from '../combat/bespoke-registry'
 import type { CombatRole, PetTier, RigArchetype } from '../combat/catalog'
 import type { Element } from '../combat/wire'
-import { sampleTextureAlphaGrid } from './skinned-pet-mesh'
+import { compileBespokePerformance } from './bespoke-pet-rig'
+import { markCompiledPerformance, sampleTextureAlphaGrid } from './skinned-pet-mesh'
 
 export const MOTION_FAMILIES = [
   'iaido_katana_slash',
@@ -35,6 +37,7 @@ export interface AnatomicalCompileSpec {
   combatRole?: CombatRole
   form?: number | null
   delivery?: string
+  bespokeEntry?: BespokePetEntry
 }
 
 export interface SilhouetteAnatomy {
@@ -793,10 +796,23 @@ export function compileAnatomicalPerformance(
   spec: AnatomicalCompileSpec,
   wholeSprite: Texture | undefined,
 ): Performance {
+  const bespokeEntry = spec.bespokeEntry ?? getBespokePetEntry(spec.id)
   const texKey = wholeSprite ? `${wholeSprite.width}x${wholeSprite.height}:${wholeSprite.uid}` : 'headless'
-  const cacheKey = `${spec.id}|${spec.delivery ?? ''}|${spec.motionRig ?? ''}|${spec.combatRole ?? ''}|${texKey}`
+  const cacheKey = `${spec.id}|${bespokeEntry ? `bespoke:${bespokeEntry.rig.stance}` : 'anat'}|${spec.delivery ?? ''}|${spec.motionRig ?? ''}|${spec.combatRole ?? ''}|${texKey}`
   const cached = performanceCache.get(cacheKey)
   if (cached) return cached
+
+  if (bespokeEntry) {
+    const bespokePerf = compileBespokePerformance(
+      bespokeEntry,
+      spec.nativeFacing ?? 'right',
+      spec.rig_archetype,
+      spec.tier,
+      texKey,
+    )
+    performanceCache.set(cacheKey, bespokePerf)
+    return bespokePerf
+  }
 
   const anatomy = analyzePetAnatomy(wholeSprite, spec.nativeFacing, spec.rig_archetype)
   const familyId = selectMotionFamily(spec, anatomy)
@@ -1332,6 +1348,7 @@ export function compileAnatomicalPerformance(
     clips,
   }
 
+  markCompiledPerformance(perf)
   performanceCache.set(cacheKey, perf)
   return perf
 }

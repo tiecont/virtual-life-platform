@@ -11,6 +11,7 @@ import {
 } from '../combat/catalog'
 import { loadLayerRigTextures } from './layered-pet-art'
 import { compileAnatomicalPerformance } from './anatomical-rig-compiler'
+import { getBespokePetEntry } from '../combat/bespoke-registry'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 import type { Gem, Side } from '../combat/wire'
 import { studio } from '../studio-config'
@@ -359,12 +360,13 @@ export class Arena {
       return
     }
 
-    // 2. For all other Pets with an intact sprite, compile a bespoke, seam-free 7-bone, 8-clip
-    //    anatomical Performance rig driven by that Pet's real silhouette & 16 motion families.
+    // 2. For all other Pets with an intact sprite, compile a bespoke, seam-free anatomical
+    //    Performance rig (preferring visually-audited bespoke choreography + detached satellites when present).
     if (sprite) {
       const archetype = layered?.rig.archetype ?? enrichedSpec.rig_archetype
+      const bespokeEntry = getBespokePetEntry(enrichedSpec.id)
       const perf = compileAnatomicalPerformance(
-        { ...enrichedSpec, rig_archetype: archetype },
+        { ...enrichedSpec, rig_archetype: archetype, bespokeEntry },
         sprite,
       )
       const model = createPetLayerRig(archetype)

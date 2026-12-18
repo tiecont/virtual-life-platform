@@ -20,6 +20,7 @@ import {
   type Result,
   type Cue,
   type Profile,
+  type BespokeBadgeInfo,
 } from './model';
 import { Field, Catalog, Timing, Timeline, JointEditor, Outcome, PetCombatSpecCard } from './controls';
 async function request(
@@ -74,7 +75,13 @@ function formatTier(tier: string) {
   return tierLabels[tier] ?? tier.toUpperCase();
 }
 
-export default function Studio({ game }: { game: string }) {
+export default function Studio({
+  game,
+  bespokeBadges,
+}: {
+  game: string;
+  bespokeBadges?: Record<string, BespokeBadgeInfo>;
+}) {
   const { session, adminFetch, assetMode } = useAdminSession();
   const [ws, setWs] = useState<Workspace | undefined>(() =>
     getAdminCache<Workspace>('pokiwar-workspace'),
@@ -787,7 +794,7 @@ export default function Studio({ game }: { game: string }) {
                 </div>
                 {kind === 'card_cast' && <p>{card?.description}</p>}
                 {(kind === 'card_cast' || kind === 'rage_skill') && (
-                  <PetCombatSpecCard pet={pet} card={card} rage={rage} compact />
+                  <PetCombatSpecCard pet={pet} card={card} rage={rage} bespoke={bespokeBadges?.[pet.id]} compact />
                 )}
                 <Field title="Nhịp chờ" min={0.2} value={profile.idle} change={(idle) => update({ idle })} />
                 {Object.entries(stages)
@@ -880,7 +887,7 @@ export default function Studio({ game }: { game: string }) {
             {tab === 1 && <Timing doc={model} patch={patch} />}
             {tab === 2 && (
               <>
-                <PetCombatSpecCard pet={pet} card={card} rage={rage} />
+                <PetCombatSpecCard pet={pet} card={card} rage={rage} bespoke={bespokeBadges?.[pet.id]} />
                 <Catalog doc={model} pet={pet} patch={patch} />
                 {file}
               </>

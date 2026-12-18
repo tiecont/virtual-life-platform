@@ -3,6 +3,7 @@ import { pressure } from './performance-fx'
 import { getDeliveryStage } from './vfx-textures'
 import { paintMartialFormation } from './delivery-fx/attack-martial'
 import { paintMysticFormation } from './delivery-fx/attack-mystic'
+import { paintBespokeAttack } from './delivery-fx/bespoke-sequencer'
 import {
   paintBasicStrike,
   paintRageCinema,
@@ -34,6 +35,13 @@ export {
   ULTIMATE_CINEMA_STYLES,
   type UltimateCinemaStyleName,
 } from './delivery-fx/cinema-ultimates'
+export {
+  drawWeaponPropMotif,
+  paintBespokeAtmosphere,
+  paintBespokeAttack,
+  paintBespokeImpact,
+  paintBespokeTrajectory,
+} from './delivery-fx/bespoke-sequencer'
 
 const CINEMA_FALLBACK_SIGNATURE: DeliverySignature = {
   id: 'cinema_ultimate',
@@ -50,6 +58,9 @@ const CINEMA_FALLBACK_SIGNATURE: DeliverySignature = {
 }
 
 export function paintDeliveryAttack(ctx: DeliveryAttackContext): boolean {
+  if (ctx.bespokeEntry && ctx.actionKind !== 'guard_buff') {
+    return paintBespokeAttack(ctx)
+  }
   const resolvedSig = resolveDeliverySignature(ctx.delivery, ctx.vfxOverrides)
   const sig = resolvedSig ?? (ctx.actionKind === 'card_cast' && ctx.cinemaStyle ? CINEMA_FALLBACK_SIGNATURE : undefined)
   if (!sig) return false

@@ -1,6 +1,7 @@
 import { PET_Y } from '../paint'
 import { pressure } from '../performance-fx'
 import { getDeliveryStage } from '../vfx-textures'
+import { paintBespokeImpact } from './bespoke-sequencer'
 import { resolveUltimateCinemaStyle } from './cinema-ultimates'
 import { actionScale } from './primitives'
 import { resolveDeliverySignature } from './signatures'
@@ -28,6 +29,9 @@ const IMPACT_CINEMA_FALLBACK: DeliverySignature = {
 }
 
 export function paintDeliveryImpact(ctx: DeliveryImpactContext): boolean {
+  if (ctx.bespokeEntry && ctx.actionKind !== 'guard_buff') {
+    return paintBespokeImpact(ctx)
+  }
   const sig =
     resolveDeliverySignature(ctx.delivery, ctx.vfxOverrides) ??
     (ctx.actionKind === 'card_cast' && ctx.cinemaStyle ? IMPACT_CINEMA_FALLBACK : undefined)
