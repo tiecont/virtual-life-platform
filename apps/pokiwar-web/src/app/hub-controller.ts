@@ -918,6 +918,7 @@ export function createHubController(deps: HubControllerDeps) {
 
   const gachaBannersPanel = new GachaBannersPanel(panelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    assetResolver,
     async onPull(bannerId, count) {
       const playerId = currentPlayerId()
       await mutateProfile(
@@ -1012,6 +1013,7 @@ export function createHubController(deps: HubControllerDeps) {
 
   const towerPanel = new TowerPanel(panelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    assetResolver,
     async onSelectTower(towerId) {
       await refreshTower(towerId)
     },
@@ -1133,6 +1135,7 @@ export function createHubController(deps: HubControllerDeps) {
 
   const cardsPanel = new CardsPanel(panelMount, {
     resolveCardAssets: (cardId, petId) => assetResolver.resolveCard(cardId, petId),
+    resolvePetAssets: (petId) => assetResolver.resolvePet(petId),
     onEquipCard(petId, cardId) {
       const playerId = currentPlayerId()
       void mutateProfile(
@@ -1234,6 +1237,7 @@ export function createHubController(deps: HubControllerDeps) {
   })
 
   const pvpPanel = new PvpPanel(panelMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
     onJoinQueue(opts) {
       deps.onSetHubNotice('')
       deps.getPvpWsClient().joinQueue(opts)
@@ -1372,6 +1376,7 @@ export function createHubController(deps: HubControllerDeps) {
   const worldBossPanel = new WorldBossPanel(panelMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     resolveArenaAssets: (regionId) => assetResolver.resolveArena(regionId),
+    assetResolver,
     onRefresh() {
       void refreshWorldBoss()
     },

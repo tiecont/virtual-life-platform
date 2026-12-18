@@ -69,6 +69,18 @@ export function resolveCanonicalArtFacing(
 }
 
 /**
+ * Returns `true` when a static `<img>` portrait/sprite needs horizontal CSS mirroring (`scaleX(-1)`)
+ * to face `desiredFacing` (`'right'` for left challenger/player, `'left'` for right Boss/opponent).
+ */
+export function shouldFlipPetArt(
+  petId: string,
+  desiredFacing: 'left' | 'right',
+  fallback?: 'left' | 'right',
+): boolean {
+  return resolveCanonicalArtFacing(petId, fallback) !== desiredFacing
+}
+
+/**
  * Classifies a skill's `TrajectoryPattern` into its physical delivery rig class:
  * - `dash`: true melee strike (Pet dashes across arena to contact target, then leaps back)
  * - `field`: grounded seismic shockwave (Pet stomps at home, floor pillars erupt toward target)

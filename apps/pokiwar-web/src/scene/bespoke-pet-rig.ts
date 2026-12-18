@@ -368,15 +368,16 @@ function bakeIdleClip(
   },
 ): MotionClip {
   const frames: number[][] = []
-  // Match real Pokiwar flight propulsion: flyers dip slightly on wing-raise, then rise high on power downstroke!
+  // Grounded Pets keep feet firmly planted with subtle chest breathing and expressive arm/weapon/wing/tail rhythm;
+  // airborne flyers use genuine aerodynamic wing-beat propulsion.
   const hoverAmp = grounded
-    ? Math.min(params.idleHover, 6.5)
-    : clamp(params.idleHover * 1.45, 11, 22)
-  const wingBaseDeg = (params.winged || !grounded ? 16.5 : 7.5) * params.wm
-  const wingAmpRad = clamp(wingBaseDeg, 5, 20) * RAD
-  const tailAmpRad = clamp(15.0 * params.tm, 7, 19) * RAD
-  const headAmpRad = clamp(6.2, 4, 8.5) * RAD
-  const weaponAmpRad = clamp(11.0 * params.sm, 6, 15.5) * RAD
+    ? clamp(params.idleHover * 0.42, 1.4, 3.2)
+    : clamp(params.idleHover * 1.45, 11, 20)
+  const wingBaseDeg = (params.winged || !grounded ? 18.5 : 8.0) * params.wm
+  const wingAmpRad = clamp(wingBaseDeg, 5.5, 22) * RAD
+  const tailAmpRad = clamp(17.5 * params.tm, 8, 21) * RAD
+  const headAmpRad = clamp(grounded ? 3.2 : 5.4, 2.2, 6.8) * RAD
+  const weaponAmpRad = clamp(14.0 * params.sm, 8.5, 17.5) * RAD
   const rearLegAmpRad = clamp(9.5 * params.lm, 4, 14) * RAD
   const leadLegAmpRad = clamp(8.5 * params.lm, 4, 13) * RAD
 
@@ -384,40 +385,35 @@ function bakeIdleClip(
     const u = f / idleFrames
     const theta = u * Math.PI * 2
     const breathLift = 0.5 - 0.5 * Math.cos(theta) // 0 at f=0, 1 at f=idleFrames/2, 0 at f=idleFrames
-    const dx = dir * (grounded ? 1.4 : 2.6) * Math.sin(theta)
-    // On flyers, body dips subtly during upstroke intake, then lifts strongly after wing downstroke!
+    const dx = dir * (grounded ? 0.5 : 2.6) * Math.sin(theta)
+    // Grounded Pets breathe cleanly in the chest without floating off the circle; flyers surge on wing downstroke.
     const dy = grounded
       ? -hoverAmp * breathLift
       : -hoverAmp * (0.72 * breathLift - 0.22 * Math.sin(theta))
-    // Alert forward combat-ready stance: subtle forward poise + breathing rhythm (never rocking stiffly).
-    const combatPoiseRad = (grounded ? 2.1 : 1.3) * dir * RAD
-    const spineRad = combatPoiseRad + (grounded ? 1.1 : 1.5) * params.sm * Math.sin(theta) * dir * RAD
-    const scaleY = 1 + (grounded ? 0.028 : 0.022) * Math.sin(theta)
-    const legPlant = grounded ? 0.9 : 0
+    // Alert forward combat-ready stance: steady poise with restrained spine breathing (no whole-body wobbling).
+    const combatPoiseRad = (grounded ? 1.8 : 1.3) * dir * RAD
+    const spineRad = combatPoiseRad + (grounded ? 0.75 : 1.5) * params.sm * Math.sin(theta) * dir * RAD
+    const scaleY = 1 + (grounded ? 0.024 : 0.022) * Math.sin(theta)
+    const legPlant = grounded ? 0.96 : 0
 
     // Independent phase-offset limb chains (exact 0 at f=0 & f=idleFrames -> seamless loop!)
-    // Wing beats ahead of body lift (upstroke during descent, downstroke drives altitude surge!)
     const wingBeat = params.winged
       ? 0.84 * phaseWave(theta, -0.62) + 0.16 * Math.sin(2 * theta)
       : phaseWave(theta, -0.55)
     const wingFlapRad = wingAmpRad * wingBeat
     const wingLRad = -wingLSide * wingFlapRad
-    // Outer wingtip feathers lag inner wing by +0.58 rad for authentic aerodynamic flex & wide unfurl!
-    const wingTipChildRad = -wingLSide * (wingAmpRad * 0.56 * phaseWave(theta, -0.04))
+    const wingTipChildRad = -wingLSide * (wingAmpRad * 0.58 * phaseWave(theta, -0.04))
     const wingRRad = -wingRSide * wingFlapRad * 0.94
 
     // 2-joint S-curve tail whip ("chóp đuôi đổi chiều sau gốc" — combat-presentation.md)
     const tailRad = tailAmpRad * phaseWave(theta, 1.15) * dir
-    const tailTipChildRad = tailAmpRad * 0.68 * phaseWave(theta, 1.98) * dir
+    const tailTipChildRad = tailAmpRad * 0.72 * phaseWave(theta, 1.98) * dir
 
-    const headRad = headAmpRad * phaseWave(theta, 0.62) * dir - (spineRad - combatPoiseRad) * 0.65 - combatPoiseRad * 0.45
-    const weaponRad = weaponAmpRad * phaseWave(theta, 0.95) * dir - combatPoiseRad * 0.35
-    const rearLegRad = grounded
-      ? -5.0 * breathLift * dir * RAD
-      : rearLegAmpRad * phaseWave(theta, 1.05) * dir
-    const leadLegRad = grounded
-      ? 5.4 * breathLift * dir * RAD
-      : -leadLegAmpRad * phaseWave(theta, 0.85) * dir
+    const headRad = headAmpRad * phaseWave(theta, 0.62) * dir - (spineRad - combatPoiseRad) * 0.72 - combatPoiseRad * 0.55
+    const weaponRad = weaponAmpRad * phaseWave(theta, 0.92) * dir - combatPoiseRad * 0.35
+    // Planted grounded feet remain completely motionless during idle ("những chỗ cần chuyển động mới chuyển động").
+    const rearLegRad = grounded ? 0 : rearLegAmpRad * phaseWave(theta, 1.05) * dir
+    const leadLegRad = grounded ? 0 : -leadLegAmpRad * phaseWave(theta, 0.85) * dir
 
     const angleByName: Record<string, number> = {
       torso: 0,
@@ -516,13 +512,13 @@ function bakeBespokeClip(
     const airborneNow = !grounded || Math.abs(dy) > 6 || approach > 0.12
     const legPlant = airborneNow ? 0 : Math.max(0, 0.34 - Math.abs(spineRad) * 0.7)
 
-    const wingMagRad = clamp(p.wing * 0.44, -13, 13) * RAD
-    const wingLagRad = clamp(pLag.wing * 0.32, -9, 9) * RAD
+    const wingMagRad = clamp(p.wing * 0.46, -13.5, 13.5) * RAD
+    const wingLagRad = clamp(pLag.wing * 0.33, -9.2, 9.2) * RAD
     const wingLCombatRad = -wingLSide * wingMagRad
     const wingTipCombatRad = -wingLSide * wingLagRad * 0.55
-    const wingRCombatRad = p.wing < 0 ? -wingRSide * wingMagRad * 0.42 : wingMagRad * 0.35 * dir
-    const tailCombatRad = p.tail * 0.48 * dir * RAD
-    const tailTipCombatRad = clamp(pLag.tail * 0.34, -9, 9) * dir * RAD
+    const wingRCombatRad = p.wing < 0 ? -wingRSide * wingMagRad * 0.44 : wingMagRad * 0.36 * dir
+    const tailCombatRad = p.tail * 0.5 * dir * RAD
+    const tailTipCombatRad = clamp(pLag.tail * 0.35, -9.2, 9.2) * dir * RAD
 
     const angleByName: Record<string, number> = {
       torso: 0,
@@ -533,8 +529,8 @@ function bakeBespokeClip(
       wing: wingLCombatRad,
       wingTip: wingTipCombatRad,
       wingR: wingRCombatRad,
-      head: p.head * 0.46 * dir * RAD,
-      weaponArm: p.weapon * 0.48 * dir * RAD,
+      head: p.head * 0.48 * dir * RAD,
+      weaponArm: p.weapon * 0.5 * dir * RAD,
     }
 
     const baked: [number, number, number, number, number, number][] = []
@@ -822,7 +818,7 @@ export function compileBespokePerformance(
   const strikeArc = clamp(rig.strikeArcDeg, -45, 45) || 26
   const leapH = clamp(rig.leapHeightPx, 4, 62)
   const gap = clamp(Math.round(rig.dashGapPx), 100, 480)
-  const weaponSwing = clamp(rig.weaponSpinDeg * 0.16, -34, 34) || 26
+  const weaponSwing = clamp(rig.weaponSpinDeg * 0.18, -34, 34) || 26
   const sm = Math.min(1.12, stanceProfile.spineMul * tierAmp)
   const wm = Math.min(1.12, stanceProfile.wingMul * tierAmp)
   const tm = Math.min(1.12, stanceProfile.tailMul * tierAmp)

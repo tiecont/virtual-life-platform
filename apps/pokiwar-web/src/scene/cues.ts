@@ -31,6 +31,7 @@ interface CueHud {
   showResource(side: Side, resource: Resource, value: number): boolean
   point(side: Side, resource: Resource): Point
   flash(side: Side, resource: Resource, duration: number): Promise<void>
+  showQteCombo?(grade: 'good' | 'perfect', durationMs?: number): void
 }
 export class Cues {
   private attackElement: Element | null = null
@@ -115,7 +116,16 @@ export class Cues {
         const clip = profile.soundSlot
           ? this.assetResolver?.resolveSharedAudio(profile.soundSlot)
           : this.assetResolver?.resolveSkillAudio(petId, key) ?? this.assetResolver?.resolveEffect('card')
-        const playSound = () => void this.audio.playClipOrCue(clip, 'card', t, 1, profile.sound)
+        const bespokeSkill = getBespokePetEntry(petId)
+        const skillTraj = card
+          ? (bespokeSkill?.vfx.ultimate?.trajectory ?? bespokeSkill?.vfx.rage.trajectory)
+          : bespokeSkill?.vfx.rage.trajectory
+        const playSound = () =>
+          void this.audio.playClipOrCue(clip, 'card', t, 1, profile.sound, {
+            trajectory: skillTraj,
+            element: this.arena.rigs[event.actor].spec.element,
+            actionKind: card ? 'card_cast' : 'rage_skill',
+          })
         this.skillSounds.delete(event.actor)
         const delayedGuard = profile.soundAt && effect?.type === 'guard_buff'
         if (profile.soundAt && (surge || effect?.type === 'power_strike' || hasCustomBoardOrRule))
@@ -123,6 +133,8 @@ export class Cues {
         else if (!delayedGuard) playSound()
         const art = this.assetResolver?.resolvePet(petId)
         const carry = !card && p.chain?.previous && this.arena.rigs[event.actor].performance
+        this.hud.showQteCombo?.(card ? 'perfect' : 'good', p.ms(card ? 920 : 760))
+        this.audio.playUiCue?.(card ? 'qte_perfect' : 'qte_good')
         await Promise.all([
           carry && animate(p.ms(120), q => carry.connect('rage_skill', .58*q)),
           card ? this.cardCutIn.show(event, p, art?.displayName ?? getPet(petId).name, art?.skillArt || art?.spriteUrl)
@@ -492,7 +504,17 @@ export class Cues {
         ? this.assetResolver?.resolveSharedAudio(cue.soundSlot)
         : this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ??
           this.assetResolver?.resolveEffect('attack_normal', rig.spec.element)
-      onset = ()=>void this.audio.playClipOrCue(clip, 'card', p.settings,1,cue.sound)
+      const bespoke = getBespokePetEntry(rig.spec.id)
+      const traj =
+        event.action_kind === 'elemental_cast'
+          ? bespoke?.vfx.elemental.trajectory
+          : bespoke?.vfx.basic.trajectory
+      onset = () =>
+        void this.audio.playClipOrCue(clip, 'card', p.settings, 1, cue.sound, {
+          trajectory: traj,
+          element: rig.spec.element,
+          actionKind: event.action_kind,
+        })
     } else {
       onset = this.skillSounds.get(event.actor)
       this.skillSounds.delete(event.actor)
@@ -544,7 +566,20 @@ export class Cues {
       y: edge?.tip.y ?? PET_Y + (floorHit ? 21 : shoulder ? -4 : -31),
     }
     const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice ?? this.assetResolver?.resolveEffect('hit', charged ? this.attackElement ?? undefined : undefined)
-    void this.audio.playClipOrCue(hitClip, 'hit', p.settings,1,rhythm.sound)
+    const attackerBespoke = getBespokePetEntry(this.arena.rigs[event.actor].spec.id)
+    const impactTraj =
+      this.attackKind === 'card_cast'
+        ? (attackerBespoke?.vfx.ultimate?.trajectory ?? attackerBespoke?.vfx.rage.trajectory)
+        : this.attackKind === 'rage_skill'
+          ? attackerBespoke?.vfx.rage.trajectory
+          : this.attackKind === 'elemental_cast'
+            ? attackerBespoke?.vfx.elemental.trajectory
+            : attackerBespoke?.vfx.basic.trajectory
+    void this.audio.playClipOrCue(hitClip, 'hit', p.settings, 1, rhythm.sound, {
+      trajectory: impactTraj,
+      element: this.attackElement ?? this.arena.rigs[event.actor].spec.element,
+      actionKind: this.attackKind,
+    })
     this.hud.update(event)
     const lifetime = p.ms(impact.damage_number_pop_ms * 1.95)
     if (event.shield_absorbed) {

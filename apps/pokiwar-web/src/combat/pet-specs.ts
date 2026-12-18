@@ -1,5 +1,6 @@
 import {
   CATALOG_PROGRESSION,
+  getPet,
   getPetPassive,
   getPetRageSkill,
   getPetUltimateCard,
@@ -8,6 +9,7 @@ import {
   type CatalogCard,
   type CatalogPet,
   type CatalogRageSkill,
+  type CatalogStage,
   type CombatRole,
 } from './catalog'
 
@@ -219,6 +221,40 @@ export function computePetFullSpecs(
     rage: getPetRageSkill(pet.id),
     ultimate: getPetUltimateCard(pet.id),
   }
+}
+
+/**
+ * Computes the authentic Pokiwar recommended Merit (`Chiến Tích`) threshold for a PvE stage
+ * directly from its enemy Pet stats, enemy level, and Boss status.
+ */
+export function computeStageRecommendedMerit(stage: CatalogStage): number {
+  const enemy = getPet(stage.enemy_pet_id)
+  const specs = computePetFullSpecs(enemy, Math.max(1, stage.enemy_level), stage.stage_kind === 'boss' ? 2 : 1)
+  const factor = stage.stage_kind === 'boss' ? 1.04 : 0.86
+  return Math.max(1200, Math.round((specs.meritEstimate * factor) / 50) * 50)
+}
+
+/**
+ * Returns a concise Vietnamese combat trait badge for a PvE stage Boss/enemy
+ * derived strictly from its authored `combat_role` and `element` (0 Pet-ID hardcoding).
+ */
+export function resolveStageBossTraitVi(stage: CatalogStage): string {
+  const enemy = getPet(stage.enemy_pet_id)
+  const role = enemy.combat_role ?? 'striker'
+  if (stage.stage_kind === 'boss') {
+    const bossByRole: Record<CombatRole, string> = {
+      vanguard: 'Boss Thánh Giáp',
+      striker: 'Boss Cuồng Chiến',
+      assassin: 'Boss Sát Thủ Bạo',
+      arcanist: 'Boss Pháp Trận',
+      controller: 'Boss Khống Chế',
+      warden: 'Boss Phản Đòn',
+      vampiric: 'Boss Huyết Thệ',
+      juggernaut: 'Boss Hủy Diệt',
+    }
+    return bossByRole[role] ?? 'Boss Thủ Lĩnh'
+  }
+  return ROLE_LABELS_VI[role]?.badge ?? 'Đấu Sĩ'
 }
 
 /**

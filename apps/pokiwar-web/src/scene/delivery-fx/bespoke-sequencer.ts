@@ -1226,46 +1226,73 @@ export function paintBespokeTrajectory(
         const ex = sx + (targetX - sx) * bq
         const ey = sy + (targetY - sy) * bq
         const ang = Math.atan2(targetY - sy, targetX - sx)
+        // Rotating arcane turret halo around each orbital emitter
+        backStage.placeRing(sx, sy, (28 + 14 * bq) * scale, secondary, energy * 0.82, 1, time * 3.2 * (i % 2 === 0 ? 1 : -1))
         drawWeaponPropMotif(backGfx, backStage, spec.motif, sx, sy, ang, scale * 0.78, dir, primary, secondary, core, energy * 0.95, time, i)
         if (bq > 0.04) {
-          frontGfx.moveTo(sx, sy).lineTo(ex, ey).stroke({ color: primary, width: 15 * scale * bq, alpha: energy * 0.65 })
-          frontGfx.moveTo(sx, sy).lineTo(ex, ey).stroke({ color: core, width: 5 * scale * bq, alpha: energy * 0.96 })
-          drawDualWaveRibbon(frontStage, sx, sy, ex, ey, 8, 2.4, time * 8 + i, 9 * scale, primary, secondary, energy * 0.82)
-          frontStage.placeFlare(ex, ey, 28 * scale, core, energy * 0.92, time * 4 + i)
+          frontGfx.moveTo(sx, sy).lineTo(ex, ey).stroke({ color: primary, width: 16 * scale * bq, alpha: energy * 0.68 })
+          frontGfx.moveTo(sx, sy).lineTo(ex, ey).stroke({ color: core, width: 5.5 * scale * bq, alpha: energy * 0.98 })
+          drawDualWaveRibbon(frontStage, sx, sy, ex, ey, 10, 2.8, time * 9 + i, 9 * scale, primary, secondary, energy * 0.85)
+          drawDualWaveRibbon(frontStage, sx, sy, ex, ey, -9, 2.8, -time * 9 + i, 6 * scale, secondary, core, energy * 0.72)
+          frontStage.placeFlare(ex, ey, 30 * scale, core, energy * 0.94, time * 4 + i)
         }
+      }
+      if (q > 0.45) {
+        const convQ = smooth(clamp((q - 0.45) / 0.55))
+        frontStage.placeGlow(targetX, targetY, (64 + 88 * convQ) * scale, primary, energy * 0.68 * convQ)
+        frontStage.placeRing(targetX, targetY, (32 + 92 * convQ) * scale, core, energy * 0.9 * (1 - convQ * 0.3), 1, time * 4 * dir)
       }
       break
     }
 
     case 'sky_drop_colossus': {
-      // Phase A: Caster raises skyward summon beacon from homeX before colossal impact falls on target!
-      if (q < 0.46) {
-        const callEnv = smooth(clamp(q / 0.16)) * (1 - smooth(clamp((q - 0.24) / 0.22)))
+      // Phase A: Glowing diagonal sky-rift portal tears open high in the upper sky before colossal meteors rain diagonally!
+      const portalX = targetX - dir * 165
+      const portalY = 44
+      const riftEnv = smooth(clamp(q / 0.18)) * (1 - smooth(clamp((q - 0.78) / 0.22)))
+      if (riftEnv > 0.01) {
+        backStage.placeGlow(portalX, portalY, 185 * scale, primary, energy * 0.65 * riftEnv, 0.45)
+        backStage.placeRing(portalX, portalY, (95 + 48 * riftEnv) * scale, secondary, energy * 0.88 * riftEnv, 0.34, time * 2.4 * dir)
+        backStage.placeRing(portalX, portalY, (62 + 30 * riftEnv) * scale, core, energy * 0.94 * riftEnv, 0.3, -time * 3.1 * dir)
+      }
+      if (q < 0.42) {
+        const callEnv = smooth(clamp(q / 0.15)) * (1 - smooth(clamp((q - 0.22) / 0.2)))
         const o = emitters.castEmitter
         if (callEnv > 0.01) {
-          frontGfx.moveTo(o.x, o.y).lineTo(o.x + dir * 24, -20)
-            .stroke({ color: primary, width: 14 * scale * callEnv, alpha: energy * 0.55 * callEnv })
-          frontGfx.moveTo(o.x, o.y).lineTo(o.x + dir * 24, -20)
-            .stroke({ color: core, width: 4.5 * scale * callEnv, alpha: energy * 0.92 * callEnv })
+          frontGfx.moveTo(o.x, o.y).lineTo(portalX, portalY)
+            .stroke({ color: primary, width: 12 * scale * callEnv, alpha: energy * 0.52 * callEnv })
+          frontGfx.moveTo(o.x, o.y).lineTo(portalX, portalY)
+            .stroke({ color: core, width: 4 * scale * callEnv, alpha: energy * 0.9 * callEnv })
         }
       }
-      const drops = Math.min(isBasic ? 1 : isUltimate ? 4 : 2, count)
+      const drops = Math.min(isBasic ? 1 : isUltimate ? 5 : 3, Math.max(isBasic ? 1 : 2, count))
       for (let i = 0; i < drops; i++) {
-        const dq = clamp((q - 0.16 - i * 0.12) / 0.72)
+        const dq = clamp((q - 0.12 - i * 0.1) / 0.68)
         if (dq <= 0) continue
-        const dropX = targetX + (i - (drops - 1) * 0.5) * 86
-        const dropY = -40 + (floorY - 22 + 40) * (dq * dq)
-        // Ground target warning ring
-        backStage.placeRing(dropX, floorY, 44 + 62 * dq, primary, energy * 0.72, 0.28, time * 2)
-        drawDualRibbon(frontStage, dropX, -20, dropX, (dropY - 20) * 0.5, dropX, dropY, 18 * scale, primary, core, energy * 0.86)
+        const spread = (i - (drops - 1) * 0.5) * 78
+        const startX = portalX + spread * 0.65
+        const startY = portalY - 26 - (i % 2) * 28
+        const landX = targetX + spread
+        const landY = floorY - 22
+        const easeDrop = dq * dq
+        const dropX = startX + (landX - startX) * easeDrop
+        const dropY = startY + (landY - startY) * easeDrop
+        const fallAng = Math.atan2(landY - startY, landX - startX)
+        // Concentric target-locking warning runes on arena floor
+        backStage.placeRing(landX, floorY, (42 + 64 * dq) * scale, primary, energy * 0.78, 0.28, time * 2.4 + i)
+        backStage.placeRing(landX, floorY, (22 + 34 * dq) * scale, core, energy * 0.85, 0.26, -time * 3 + i)
+        // Burning/crystalline diagonal atmospheric wake plume
+        drawDualRibbon(frontStage, startX, startY, (startX + dropX) * 0.5, (startY + dropY) * 0.5, dropX, dropY, 20 * scale, primary, secondary, energy * 0.9)
+        frontGfx.moveTo(startX, startY).lineTo(dropX, dropY)
+          .stroke({ color: core, width: 4.5 * scale, alpha: energy * 0.88 })
         drawWeaponPropMotif(
           frontGfx,
           frontStage,
           spec.motif,
           dropX,
           dropY,
-          Math.PI * 0.5 + spin * 0.1,
-          scale * (i === 0 ? 1.25 : 0.9),
+          fallAng + spin * 0.08,
+          scale * (i === 0 ? 1.28 : 0.92),
           dir,
           primary,
           secondary,
@@ -1274,10 +1301,17 @@ export function paintBespokeTrajectory(
           time,
           i,
         )
-        if (dq > 0.78) {
-          const slam = smooth((dq - 0.78) / 0.22)
-          pressure(groundGfx, dropX, slam, primary, 145 * scale)
-          frontStage.placeRing(dropX, floorY, 55 + 140 * slam, secondary, energy * (1 - slam * 0.4), 0.28)
+        if (dq > 0.72) {
+          const slam = smooth((dq - 0.72) / 0.28)
+          pressure(groundGfx, landX, slam, primary, 155 * scale)
+          frontStage.placeRing(landX, floorY, (58 + 148 * slam) * scale, secondary, energy * (1 - slam * 0.38), 0.28)
+          // Flying molten/crystal crater shards
+          for (let s = -2; s <= 2; s++) {
+            const sx = landX + s * (26 + 44 * slam) * scale
+            const sy = floorY - (18 + (3 - Math.abs(s)) * 28) * Math.sin(slam * Math.PI)
+            drawPolygon(frontGfx, sx, sy, s * 0.6 + slam * 3, scale * 0.6, scale * 0.6, [-9, -5, 2, -10, 10, 0, 3, 9, -8, 6])
+              .fill({ color: s % 2 === 0 ? core : secondary, alpha: energy * (1 - slam * 0.5) })
+          }
         }
       }
       break
@@ -1312,15 +1346,42 @@ export function paintBespokeTrajectory(
     }
 
     case 'ground_erupting_wave': {
-      const pillars = Math.max(2, Math.min(7, count))
+      // Glowing jagged tectonic fault-line fissure racing along floorY ahead of progressively taller monolith spires!
+      const faultEndX = homeX + dir * 50 + (targetX - homeX - dir * 20) * smooth(clamp(q * 1.25))
+      const segs = 7
+      let fx0 = homeX + dir * 48
+      let fy0 = floorY + 2
+      for (let s = 1; s <= segs; s++) {
+        const t = s / segs
+        const fx1 = homeX + dir * 48 + (faultEndX - (homeX + dir * 48)) * t
+        const fy1 = floorY + (s % 2 === 0 ? -7 : 8) * Math.sin(t * Math.PI)
+        groundGfx.moveTo(fx0, fy0).lineTo(fx1, fy1).stroke({ color: primary, width: (7 + t * 5) * scale, alpha: energy * 0.78 })
+        groundGfx.moveTo(fx0, fy0).lineTo(fx1, fy1).stroke({ color: core, width: 2.6 * scale, alpha: energy * 0.96 })
+        fx0 = fx1
+        fy0 = fy1
+      }
+      const pillars = Math.max(3, Math.min(7, count))
       for (let i = 0; i < pillars; i++) {
         const frac = (i + 1) / pillars
-        const pq = clamp((q - frac * 0.38) / 0.55)
+        const pq = clamp((q - frac * 0.34) / 0.56)
         if (pq <= 0) continue
         const rise = easeOut(pq)
-        const px = homeX + dir * 70 + (targetX - homeX - dir * 55) * frac
-        const py = floorY + 24 - (96 + frac * 70) * rise
-        pressure(groundGfx, px, rise, primary, (72 + frac * 68) * scale)
+        const px = homeX + dir * 68 + (targetX - homeX - dir * 52) * frac
+        const spireHeight = (88 + frac * 112) * rise * scale
+        const py = floorY + 20 - spireHeight
+        const spireScale = scale * (0.62 + frac * 0.76)
+        pressure(groundGfx, px, rise, primary, (74 + frac * 78) * scale)
+        // Jagged crystal/thorn/tectonic monolith body rising from floorY
+        const baseW = (18 + frac * 16) * scale
+        frontGfx.poly([
+          px - baseW, floorY + 12,
+          px - baseW * 0.45 + dir * 10, py + spireHeight * 0.32,
+          px + dir * 16 * frac, py - 14 * scale,
+          px + baseW * 0.55 + dir * 8, py + spireHeight * 0.38,
+          px + baseW, floorY + 12,
+        ])
+          .fill({ color: i % 2 === 0 ? primary : secondary, alpha: energy * 0.85 * rise })
+          .stroke({ color: core, width: 2.2 * scale, alpha: energy * 0.95 * rise })
         drawWeaponPropMotif(
           frontGfx,
           frontStage,
@@ -1328,7 +1389,7 @@ export function paintBespokeTrajectory(
           px,
           py,
           -Math.PI * 0.5 + dir * 0.16,
-          scale * (0.76 + frac * 0.34),
+          spireScale,
           dir,
           primary,
           secondary,
@@ -1342,95 +1403,125 @@ export function paintBespokeTrajectory(
     }
 
     case 'refracting_lens_matrix': {
-      // Prism lenses around arena bouncing lasers into targetX, targetY!
-      const nodes = Math.max(3, Math.min(6, count))
+      // Rimuru Megiddo-style suspended hexagonal water/crystal mirror-prism lenses firing converging high-pressure kill-beams!
+      const nodes = Math.max(4, Math.min(7, count + 1))
       const lenses: Vec2[] = []
       for (let i = 0; i < nodes; i++) {
-        const ang = -Math.PI * 0.82 + (i / Math.max(1, nodes - 1)) * Math.PI * 0.95
-        const lx = (homeX + targetX) * 0.5 + Math.cos(ang) * 235 * dir
-        const ly = PET_Y - 120 + Math.sin(ang) * 145
+        const ang = -Math.PI * 0.86 + (i / Math.max(1, nodes - 1)) * Math.PI * 0.88
+        const lx = (homeX + targetX) * 0.5 + Math.cos(ang) * 245 * dir
+        const ly = PET_Y - 135 + Math.sin(ang) * 145
         lenses.push({ x: lx, y: ly })
       }
       let prev = emitters.castEmitter
       for (let i = 0; i < lenses.length; i++) {
-        const lq = smooth(clamp((q - i * 0.08) / 0.45))
+        const lq = smooth(clamp((q - i * 0.06) / 0.38))
         if (lq <= 0.01) continue
         const node = lenses[i]
-        // Relay beam between lenses
+        // Thin luminous relay beam charging each suspended mirror lens
         frontGfx.moveTo(prev.x, prev.y).lineTo(node.x, node.y)
-          .stroke({ color: secondary, width: 6 * scale * lq, alpha: energy * 0.72 })
-        drawWeaponPropMotif(frontGfx, frontStage, spec.motif, node.x, node.y, spin + i * 0.7, scale * 0.76, dir, primary, secondary, core, energy * lq, time, i)
-        // Refracted kill-beam straight from lens into target!
-        if (q > 0.25) {
-          const fq = smooth(clamp((q - 0.25 - i * 0.05) / 0.55))
+          .stroke({ color: secondary, width: 5.5 * scale * lq, alpha: energy * 0.78 })
+        frontGfx.moveTo(prev.x, prev.y).lineTo(node.x, node.y)
+          .stroke({ color: core, width: 2 * scale * lq, alpha: energy * 0.96 })
+        // Hexagonal suspended mirror-prism frame
+        const lensR = (24 + 8 * lq) * scale
+        drawPolygon(frontGfx, node.x, node.y, spin * 0.4 + i * 0.5, 1, 1, [
+          0, -lensR, lensR * 0.86, -lensR * 0.5, lensR * 0.86, lensR * 0.5, 0, lensR, -lensR * 0.86, lensR * 0.5, -lensR * 0.86, -lensR * 0.5,
+        ])
+          .fill({ color: secondary, alpha: energy * 0.28 * lq })
+          .stroke({ color: core, width: 2.6 * scale, alpha: energy * 0.95 * lq })
+        drawWeaponPropMotif(frontGfx, frontStage, spec.motif, node.x, node.y, spin + i * 0.7, scale * 0.72, dir, primary, secondary, core, energy * lq, time, i)
+        // Pressurized refracted kill-beams slicing straight through (targetX, targetY)!
+        if (q > 0.24) {
+          const fq = smooth(clamp((q - 0.24 - i * 0.04) / 0.5))
           const bx = node.x + (targetX - node.x) * fq
           const by = node.y + (targetY - node.y) * fq
           frontGfx.moveTo(node.x, node.y).lineTo(bx, by)
-            .stroke({ color: primary, width: 12 * scale * fq, alpha: energy * 0.75 })
+            .stroke({ color: primary, width: 15 * scale * fq, alpha: energy * 0.72 })
           frontGfx.moveTo(node.x, node.y).lineTo(bx, by)
-            .stroke({ color: core, width: 4 * scale * fq, alpha: energy * 0.98 })
-          frontStage.placeFlare(bx, by, 24 * scale, core, energy * fq, time * 4)
+            .stroke({ color: secondary, width: 8 * scale * fq, alpha: energy * 0.88 })
+          frontGfx.moveTo(node.x, node.y).lineTo(bx, by)
+            .stroke({ color: core, width: 3.5 * scale * fq, alpha: energy * 0.98 })
+          frontStage.placeFlare(bx, by, 28 * scale, core, energy * fq, time * 5 + i)
         }
         prev = node
+      }
+      if (q > 0.52) {
+        const domeQ = smooth(clamp((q - 0.52) / 0.48))
+        frontStage.placeRing(targetX, targetY, (44 + 118 * domeQ) * scale, core, energy * (1 - domeQ * 0.35), 0.82, time * 4)
+        frontStage.placeGlow(targetX, targetY, (72 + 95 * domeQ) * scale, secondary, energy * 0.72 * domeQ)
       }
       break
     }
 
     case 'escalating_cannon_barrage': {
-      // 4-step crescendo barrage scaling up in width & intensity (launches from satellites!)
+      // Multi-shot escalating laser salvo ("bắn nhiều phát, phát sau tăng dần"): each wave escalates in width, rings & detonation!
       const waves = isBasic ? 2 : isUltimate ? 4 : 3
       for (let w = 0; w < waves; w++) {
         const wq = clamp((q - w * 0.16) / 0.52)
         if (wq <= 0) continue
-        const crescendo = 0.65 + (w / Math.max(1, waves - 1)) * 0.85
+        const crescendo = 0.62 + (w / Math.max(1, waves - 1)) * 1.05
         const o = emitterFor(w)
-        const offY = (w % 2 === 0 ? -1 : 1) * (18 + w * 8)
+        const offY = (w % 2 === 0 ? -1 : 1) * (16 + w * 9)
         const ease = easeOut(wq)
         const ex = o.x + (targetX - o.x) * ease
         const ey = o.y + (targetY + offY - o.y) * ease
         const ang = Math.atan2(targetY + offY - o.y, targetX - o.x)
+        // Stacked focusing muzzle rings ahead of emitter
+        for (let m = 0; m < 2; m++) {
+          const mx = o.x + Math.cos(ang) * (24 + m * 28) * crescendo
+          const my = o.y + Math.sin(ang) * (24 + m * 28) * crescendo
+          frontStage.placeRing(mx, my, (18 + m * 12) * scale * crescendo, m === 0 ? core : secondary, energy * 0.88, 0.38, ang)
+        }
         drawWeaponPropMotif(backGfx, backStage, spec.motif, o.x, o.y, ang, scale * 0.82 * crescendo, dir, primary, secondary, core, energy, time, w)
         frontGfx.moveTo(o.x, o.y).lineTo(ex, ey)
-          .stroke({ color: w % 2 === 0 ? primary : secondary, width: 14 * scale * crescendo, alpha: energy * 0.74 })
+          .stroke({ color: w % 2 === 0 ? primary : secondary, width: 15 * scale * crescendo, alpha: energy * 0.76 })
         frontGfx.moveTo(o.x, o.y).lineTo(ex, ey)
-          .stroke({ color: core, width: 5 * scale * crescendo, alpha: energy * 0.98 })
-        drawDualRibbon(frontStage, o.x, o.y, (o.x + ex) * 0.5, (o.y + ey) * 0.5 + offY * 0.4, ex, ey, 12 * scale * crescendo, primary, secondary, energy * 0.85)
-        frontStage.placeFlare(ex, ey, 26 * scale * crescendo, core, energy * 0.95, time * 5 + w)
+          .stroke({ color: core, width: 5.5 * scale * crescendo, alpha: energy * 0.98 })
+        drawDualWaveRibbon(frontStage, o.x, o.y, ex, ey, 10 * crescendo, 3.0, time * 10 + w, 10 * scale * crescendo, primary, secondary, energy * 0.86)
+        frontStage.placeFlare(ex, ey, (26 + w * 12) * scale * crescendo, core, energy * 0.96, time * 5 + w)
+        if (ease > 0.7) {
+          const det = smooth((ease - 0.7) / 0.3)
+          frontStage.placeRing(targetX, targetY + offY, (42 + w * 38) * scale * det, w === waves - 1 ? core : secondary, energy * (1 - det * 0.45), 0.78, ang)
+        }
       }
       break
     }
 
     case 'whirlpool_spiral_surge': {
-      // Phase A: Launch fast leading elemental torrent from Caster to Boss first!
-      const travelQ = smooth(clamp(q / 0.34))
+      // Phase A: Surging multi-crest anime tidal/dragon torrent racing across the arena floor!
+      const travelQ = smooth(clamp(q / 0.38))
       const o = emitters.castEmitter
-      if (q < 0.55) {
+      if (q < 0.62) {
         const lx = o.x + (targetX - o.x) * travelQ
-        const ly = o.y + (targetY - o.y) * travelQ - 34 * Math.sin(travelQ * Math.PI)
-        const fadeLead = 1 - smooth(clamp((q - 0.32) / 0.23))
-        drawDualWaveRibbon(frontStage, o.x, o.y, lx, ly, 10, 2.2, time * 7, 13 * scale, primary, core, energy * 0.92 * fadeLead)
-        drawWeaponPropMotif(frontGfx, frontStage, spec.motif, lx, ly, Math.atan2(targetY - o.y, targetX - o.x), scale * 0.84, dir, primary, secondary, core, energy * fadeLead, time, 0)
+        const ly = o.y + (targetY - o.y) * travelQ - 38 * Math.sin(travelQ * Math.PI)
+        const fadeLead = 1 - smooth(clamp((q - 0.36) / 0.26))
+        drawDualWaveRibbon(frontStage, o.x, o.y, lx, ly, 16, 2.8, time * 8, 18 * scale, primary, core, energy * 0.94 * fadeLead)
+        drawDualWaveRibbon(frontStage, o.x, o.y + 24, lx, ly + 18, -14, 2.4, time * 6.5, 13 * scale, secondary, primary, energy * 0.82 * fadeLead)
+        drawWeaponPropMotif(frontGfx, frontStage, spec.motif, lx, ly, Math.atan2(targetY - o.y, targetX - o.x), scale * 0.88, dir, primary, secondary, core, energy * fadeLead, time, 0)
       }
-      // Phase B: Logarithmic spiral vortex erupts around target upon arrival!
+      // Phase B: Rising multi-ring elemental maelstrom column engulfing the target!
       const arriveQ = smooth(clamp((q - 0.24) / 0.76))
       if (arriveQ > 0.01) {
-        const spirals = Math.max(3, Math.min(7, count))
-        backStage.placeRing(targetX, floorY, 52 + 120 * arriveQ, primary, energy * 0.78 * arriveQ, 0.28, time * 3.5 * dir)
+        const spirals = Math.max(4, Math.min(7, count))
+        backStage.placeRing(targetX, floorY, (58 + 132 * arriveQ) * scale, primary, energy * 0.82 * arriveQ, 0.28, time * 3.8 * dir)
+        backStage.placeRing(targetX, targetY - 24 * arriveQ, (42 + 86 * arriveQ) * scale, core, energy * 0.74 * arriveQ, 0.26, -time * 4.5 * dir)
         for (let i = 0; i < spirals; i++) {
-          const ang = (i / spirals) * TAU + arriveQ * 5.0 * dir + time * 2.2 * dir
-          const rad = (158 - 96 * arriveQ) * scale
+          const level = i / Math.max(1, spirals - 1)
+          const ang = (i / spirals) * TAU + arriveQ * 5.2 * dir + time * 2.6 * dir
+          const rad = (158 - 76 * arriveQ - level * 34) * scale
+          const ringY = floorY - 18 - level * 155 * arriveQ
           const px = targetX + Math.cos(ang) * rad
-          const py = targetY + Math.sin(ang) * rad * 0.56 - (arriveQ * 34 * (i % 3))
+          const py = ringY + Math.sin(ang) * rad * 0.38
           frontStage.allocRibbon().setArc(
             targetX,
-            targetY - (i % 3) * 18,
+            ringY,
             rad,
-            rad * 0.52,
-            ang - 1.15 * dir,
+            rad * 0.36,
+            ang - 1.35 * dir,
             ang,
-            11 * scale,
-            i % 2 === 0 ? primary : secondary,
-            energy * 0.86 * arriveQ,
+            (13 - level * 3) * scale,
+            i % 2 === 0 ? primary : core,
+            energy * 0.88 * arriveQ,
           )
           drawWeaponPropMotif(frontGfx, frontStage, spec.motif, px, py, ang + Math.PI * 0.5, scale * 0.78, dir, primary, secondary, core, energy * 0.94 * arriveQ, time, i)
         }

@@ -311,8 +311,8 @@ export class Arena {
     sprite.scale.set(coverScale)
     sprite.alpha = 1
 
-    const shade = new Graphics().rect(0, 0, W, H).fill({ color: 0x12132a, alpha: 0.08 })
-    this.backdropHolder.addChild(sprite, shade)
+    // Keep Original Pokiwar bright, vibrant daylight/celestial battle backdrops without a gloomy dark veil.
+    this.backdropHolder.addChild(sprite)
   }
 
   private async loadSideRig(side: Side, spec: PetVisualSpec) {
@@ -474,14 +474,27 @@ export class Arena {
       const x = PET_X[side]
       const color = elementHue[specs[side].element]
       const y = PET_Y + 81
-      g.ellipse(x, y + 4, 111, 29).fill({ color, alpha: 0.14 })
-        .ellipse(x, y, 101, 18).stroke({ color, alpha: 0.56, width: 1 })
-        .ellipse(x, y, 73, 12).stroke({ color, alpha: 0.28, width: 1 })
+      // Authentic Original Pokiwar glowing perspective elemental magic circle directly under each Pet's feet
+      g.ellipse(x, y + 3, 126, 35).fill({ color, alpha: 0.22 })
+        .ellipse(x, y + 1, 114, 28).stroke({ color: 0xffffff, alpha: 0.78, width: 2.2 })
+        .ellipse(x, y + 1, 108, 25).stroke({ color, alpha: 0.92, width: 2 })
+        .ellipse(x, y + 1, 86, 19).stroke({ color: 0xfff3b8, alpha: 0.72, width: 1.4 })
+        .ellipse(x, y + 1, 58, 12).fill({ color, alpha: 0.26 }).stroke({ color: 0xffffff, alpha: 0.52, width: 1.1 })
 
-      for (let i = 0; i < 14; i++) {
-        const dx = ((i * 59) % 243) - 121
-        const dy = (i * 37) % 157
-        g.circle(x + dx, 48 + dy, i % 3 === 0 ? 1.8 : 0.85).fill({ color, alpha: 0.26 + (i % 3) * 0.16 })
+      // Inscribed 6-point perspective rune hexagram + outer cardinal glyphs
+      for (let tri = 0; tri < 2; tri++) {
+        const pts: number[] = []
+        for (let k = 0; k < 3; k++) {
+          const a = (tri * Math.PI) / 3 + (k * 2 * Math.PI) / 3
+          pts.push(x + Math.cos(a) * 84, y + 1 + Math.sin(a) * 18)
+        }
+        g.poly(pts).stroke({ color: 0xffffff, alpha: 0.45, width: 1.1 })
+      }
+      for (let k = 0; k < 12; k++) {
+        const a = (k * Math.PI) / 6
+        const rx = x + Math.cos(a) * 100
+        const ry = y + 1 + Math.sin(a) * 22
+        g.circle(rx, ry, k % 2 === 0 ? 2.4 : 1.4).fill({ color: 0xfff8d4, alpha: 0.82 })
       }
     }
     // Geometry depends only on the fixed board dimensions, never on the Pet.
@@ -494,24 +507,25 @@ export class Arena {
       return frame.poly([left+cut,top, right-cut,top, right,top+cut, right,bottom-cut,
         right-cut,bottom, left+cut,bottom, left,bottom-cut, left,top+cut])
     }
-    edge(13, 18).fill(0x081225).stroke({color:0x201424, width:2})
-    edge(11, 17).fill(0x263d61).stroke({color:0xc69c62, width:1.5})
-    edge(8, 15).fill(0x0c1c35).stroke({color:0x53769d, width:1})
-    edge(4, 11).fill(0x070f22).stroke({color:0x947049, width:1})
+    // Original Pokiwar bronze-gold + cyan-steel crisp beveled 8x8 frame
+    edge(12, 14).fill(0x0b3562).stroke({ color: 0x5ef0ff, width: 2 })
+    edge(9, 12).fill(0x6e4326).stroke({ color: 0xffdf7e, width: 1.8 })
+    edge(5, 9).fill(0x284e78).stroke({ color: 0x7ef2ff, width: 1.1 })
+    edge(3, 7).fill(0x0a2548).stroke({ color: 0xdba552, width: 1 })
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
       const x = BOARD_X + (sx > 0 ? d : 0), y = BOARD_Y + (sy > 0 ? d : 0)
-      frame.moveTo(x - sx*46, y + sy*10).lineTo(x - sx*6, y + sy*10)
-        .lineTo(x + sx*10, y - sy*6).lineTo(x + sx*10, y - sy*46)
-        .stroke({color:0xffdb8f, width:2})
+      frame.moveTo(x - sx*42, y + sy*9).lineTo(x - sx*5, y + sy*9)
+        .lineTo(x + sx*9, y - sy*5).lineTo(x + sx*9, y - sy*42)
+        .stroke({ color: 0xffe680, width: 2.2 })
       const cx = x + sx*3, cy = y + sy*3
-      frame.poly([cx-7,cy,cx,cy-7,cx+7,cy,cx,cy+7]).fill(0x153a59).stroke({color:0xffdf99,width:1.6})
-        .poly([cx-3.5,cy,cx,cy-4,cx+3.5,cy,cx,cy+4]).fill(0x84faff)
+      frame.poly([cx-6.5,cy,cx,cy-6.5,cx+6.5,cy,cx,cy+6.5]).fill(0x1668b2).stroke({ color: 0xffe88c, width: 1.6 })
+        .poly([cx-3.2,cy,cx,cy-3.6,cx+3.2,cy,cx,cy+3.6]).fill(0x96faff)
     }
     for (let i = 0; i < 64; i++) {
       const { x, y } = coords(i)
-      frame.roundRect(x - TILE / 2 + 2, y - TILE / 2 + 2, TILE - 4, TILE - 4, 8)
-        .fill((Math.floor(i / 8) + (i % 8)) % 2 ? 0x101f39 : 0x192944)
-        .stroke({ color: 0x48618a, width: 1, alpha: .18 })
+      frame.roundRect(x - TILE / 2 + 2, y - TILE / 2 + 2, TILE - 4, TILE - 4, 7)
+        .fill((Math.floor(i / 8) + (i % 8)) % 2 ? 0x153564 : 0x1f487f)
+        .stroke({ color: 0x6fdfff, width: 1, alpha: 0.24 })
     }
     this.boardFrameReady = true
   }

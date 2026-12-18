@@ -130,7 +130,7 @@ export class AuthScreen {
       wrap.style.backgroundImage = `url("${backdrop}")`
     }
 
-    // Winged Pokiwar Crest Logo Header
+    // Winged POKIWAR Crest Logo Header
     const header = document.createElement('header')
     header.className = 'pk-splash-header'
     const titleRow = document.createElement('div')
@@ -228,7 +228,7 @@ export class AuthScreen {
       <label>Tên Đấu Sĩ <input name="username" required minlength="3" maxlength="32" autocomplete="username" placeholder="vd: dev_trainer"></label>
       <label>Mật Khẩu <input name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••"></label>
       <div class="auth-actions">
-        <button type="submit" class="pk-btn-gold" style="flex:1;padding:10px 14px" data-auth-submit="login">Vào Thế Giới Pokiwar</button>
+        <button type="submit" class="pk-btn-gold" style="flex:1;padding:10px 14px" data-auth-submit="login">Vào Game Pokiwar</button>
         <button type="button" class="pk-btn-soft" data-fill-dev="true" title="Điền nhanh tài khoản dev_trainer / pokiwar123">Điền Nhanh</button>
       </div>
     `
@@ -253,7 +253,7 @@ export class AuthScreen {
     form.className = 'auth-form'
     form.innerHTML = `
       <label>Tên đăng nhập <input name="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="trainer_vn"></label>
-      <label>Tên hiển thị <input name="display_name" maxlength="32" placeholder="Đấu Sĩ Pokiwar"></label>
+      <label>Tên hiển thị <input name="display_name" maxlength="32" placeholder="Hiệp Sĩ Poki"></label>
       <label>Mật khẩu <input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự"></label>
     `
     form.append(this.buildStarterPicker(starters))

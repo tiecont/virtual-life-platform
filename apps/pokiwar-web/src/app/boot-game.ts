@@ -211,6 +211,9 @@ refs.pvpForfeitBtn.onclick = () => {
   pvpRef.current?.forfeitIfActive()
 }
 refs.openSandboxBtn.onclick = () => {
+  state.devToolsOpen = false
+  refs.devDrawer.hidden = true
+  refs.appShell.dataset.devOpen = 'false'
   void ensureBattleRuntime()
     .then((runtime) => runtime.startSandbox())
     .catch(showError)

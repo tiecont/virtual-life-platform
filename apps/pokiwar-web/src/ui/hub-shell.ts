@@ -53,45 +53,45 @@ const PRIMARY_DOCK: {
 }[] = [
   {
     id: 'campaign',
-    label: 'Phiêu Lưu',
+    label: 'Đảo Phụ Bản',
     matches: ['campaign', 'tower'],
     iconSvg:
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>',
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>',
   },
   {
     id: 'pets',
-    label: 'Linh Thú',
+    label: 'Bệ Linh Thú',
     matches: ['pets', 'cards'],
     iconSvg:
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg>',
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg>',
   },
   {
     id: 'orbs',
     label: 'Triệu Hồi',
     matches: ['orbs', 'banners', 'shop'],
     iconSvg:
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg>',
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg>',
   },
   {
     id: 'world_boss',
     label: 'Săn Boss',
     matches: ['world_boss', 'coop'],
     iconSvg:
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l3-10 5 4 5-4 3 10z"/><path d="M6 20h12"/></svg>',
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 17l3-10 5 4 5-4 3 10z"/><path d="M6 20h12"/></svg>',
   },
   {
     id: 'pvp',
-    label: 'Đấu Trường',
+    label: 'Lôi Đài',
     matches: ['pvp'],
     iconSvg:
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/></svg>',
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/></svg>',
   },
   {
     id: 'codex',
     label: 'Sổ Tay',
     matches: ['codex'],
     iconSvg:
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg>',
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg>',
   },
 ]
 
@@ -192,7 +192,7 @@ export class HubShell {
     const nameRow = document.createElement('div')
     nameRow.className = 'pk-trainer-name-row'
     const nameEl = document.createElement('strong')
-    nameEl.textContent = account?.display_name ?? 'Đấu Sĩ Pokiwar'
+    nameEl.textContent = account?.display_name ?? 'Hiệp Sĩ Poki'
     const badge = document.createElement('span')
     badge.className = 'backend-badge'
     badge.dataset.backendStatus = backendMode
@@ -246,8 +246,9 @@ export class HubShell {
     const resRow = document.createElement('div')
     resRow.className = 'pve-resources'
     const metrics: [string, string, string | null][] = [
-      ['Beri', profile.beri.toLocaleString('vi-VN'), 'beri'],
+      ['Vàng', profile.beri.toLocaleString('vi-VN'), 'beri'],
       ['Vé', String(profile.astral_tickets ?? 0), 'astral_tickets'],
+      ['Năng lượng', '80/80', null],
       [
         'Pet / Thẻ',
         `${Object.keys(profile.owned_pets).length}/${CATALOG_PETS.length} · ${Object.keys(profile.owned_cards ?? {}).length}/${CATALOG_CARDS.length}`,
@@ -551,7 +552,16 @@ export class HubShell {
 
     if (this.footerHost) {
       this.footerHost.innerHTML = ''
-      this.footerHost.append(nav)
+      const channels = document.createElement('div')
+      channels.className = 'pk-channel-strip'
+      channels.setAttribute('aria-label', 'Kênh Pokiwar')
+      for (const [idx, ch] of ['Thế giới', 'Server', 'Hiện tại', 'Hội quán'].entries()) {
+        const tag = document.createElement('span')
+        tag.className = `pk-channel-tab ${idx === 0 ? 'is-active' : ''}`
+        tag.textContent = ch
+        channels.append(tag)
+      }
+      this.footerHost.append(channels, nav)
     } else {
       wrap.append(nav)
     }

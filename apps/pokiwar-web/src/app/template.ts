@@ -124,16 +124,16 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
           <button type="button" data-back-hub="true">← Về Sảnh</button>
           <span class="pve-badge" data-battle-badge>PvE</span>
           <span class="matchup-pill" data-element-matchup hidden></span>
-        </div>
-        <div class="battle-topbar-right">
-          <button type="button" class="btn-ghost" data-battle-auto="true" aria-pressed="false">Tự Đánh: Tắt</button>
           <button type="button" class="btn-ghost" data-battle-formula-btn="true">18 Hệ Số</button>
           <button type="button" class="btn-ghost" data-battle-log-toggle="true">Nhật Ký</button>
-          <button type="button" class="btn-ghost battle-speed-pill" data-battle-speed-cycle="true">Tốc độ: 1.0x</button>
-          <button type="button" class="btn-ghost" data-open-settings="true" data-battle-settings="true">Cài Đặt</button>
+        </div>
+        <div class="battle-topbar-right">
           <span class="pvp-timer" data-pvp-timer hidden>30s</span>
           <button type="button" class="btn-primary" data-world-boss-cashout="true" data-testid="world-boss-cashout-btn" hidden>Chốt Sát Thương Raid</button>
           <button type="button" class="btn-danger" data-pvp-forfeit hidden>Đầu hàng</button>
+          <button type="button" class="btn-ghost" data-battle-auto="true" aria-pressed="false">Tự Đánh: Tắt</button>
+          <button type="button" class="btn-ghost battle-speed-pill" data-battle-speed-cycle="true">Tốc độ: 1.0x</button>
+          <button type="button" class="btn-ghost" data-open-settings="true" data-battle-settings="true">Cài Đặt</button>
         </div>
       </header>
       <p class="pve-notice" data-battle-banner hidden></p>
@@ -173,6 +173,9 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
           </aside>
           <div class="board-hit" role="group" aria-label="Bàn cờ 8 x 8"></div>
           <div class="cards" aria-label="Kỹ năng Nộ và Thẻ bài Ultimate"></div>
+          <div class="pk-battle-footplate is-player" data-footplate="player"></div>
+          <div class="pk-battle-footplate is-opponent" data-footplate="opponent"></div>
+          <div class="pk-qte-combo" data-qte-combo hidden></div>
           <div class="result" hidden>
             <strong></strong>
             <small></small>

@@ -1,4 +1,5 @@
-import type { ResolvedCardAssets } from '../assets/manifest-resolver'
+import type { ResolvedCardAssets, ResolvedPetAssets } from '../assets/manifest-resolver'
+import { shouldFlipPetArt } from '../combat/bespoke-registry'
 import {
   CATALOG_CARDS,
   CATALOG_PROGRESSION,
@@ -44,6 +45,7 @@ export interface CardsPanelHandlers {
   onUpgradeCard(cardId: string): void
   onCraftCard(cardId: string): void
   resolveCardAssets?(cardId: string, petId?: string): ResolvedCardAssets
+  resolvePetAssets?(petId: string): ResolvedPetAssets
 }
 
 const MAX_CARD_LEVEL = 5
@@ -75,27 +77,37 @@ export class CardsPanel {
 
     this.host.innerHTML = ''
     const wrap = document.createElement('div')
-    wrap.className = 'cards-panel-wrap'
+    wrap.className = 'pk-cards-stage pk-chamber-scroll'
 
-    const header = document.createElement('div')
-    header.className = 'section-head'
-    const titleBox = document.createElement('div')
-    const h3 = document.createElement('h3')
-    h3.textContent = 'Kho Thẻ Bài Ultimate'
-    const p = document.createElement('p')
-    p.textContent = `Lắp Thẻ Bài cho Pet xuất trận, nâng cấp tới Lv ${MAX_CARD_LEVEL} (+10% sức mạnh mỗi cấp) hoặc chế tạo thẻ mới.`
-    titleBox.append(h3, p)
+    // Top Element Filter + Active Pet Selector Bar
+    const topBar = document.createElement('div')
+    topBar.className = 'pk-spire-topbar'
 
-    const targetBox = document.createElement('label')
-    targetBox.className = 'inline-picker'
-    targetBox.textContent = 'Pet đang lắp thẻ: '
+    const filterRow = document.createElement('div')
+    filterRow.className = 'pk-seg-tabs'
+    for (const f of CARD_ELEMENT_FILTERS) {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = this.elementFilter === f.id ? 'is-active' : ''
+      btn.dataset.cardElement = f.id
+      btn.setAttribute('aria-pressed', String(this.elementFilter === f.id))
+      btn.textContent = f.label
+      btn.onclick = () => {
+        this.elementFilter = f.id
+        this.render(profile, busy)
+      }
+      filterRow.append(btn)
+    }
+
+    const targetBox = document.createElement('div')
+    targetBox.className = 'pk-spire-top-actions'
     const petSelect = document.createElement('select')
     petSelect.disabled = busy || ownedPets.length === 0
     for (const owned of ownedPets) {
       const pet = getPet(owned.pet_id)
       const opt = document.createElement('option')
       opt.value = pet.id
-      opt.textContent = `${pet.name} (${petLabel(pet)} · Lv ${owned.level}/${CATALOG_PROGRESSION.max_level})`
+      opt.textContent = `${pet.name} (${petLabel(pet)} · Lv.${owned.level}/${CATALOG_PROGRESSION.max_level})`
       if (pet.id === this.selectedPetId) opt.selected = true
       petSelect.append(opt)
     }
@@ -111,41 +123,27 @@ export class CardsPanel {
     if (currentPet?.equipped_card_id) {
       const unequipBtn = document.createElement('button')
       unequipBtn.type = 'button'
+      unequipBtn.className = 'pk-btn-soft'
       unequipBtn.disabled = busy
-      unequipBtn.textContent = 'Tháo thẻ đang lắp'
+      unequipBtn.textContent = 'Tháo thẻ'
       unequipBtn.onclick = () => this.handlers.onUnequipCard(currentPet.pet_id)
       targetBox.append(unequipBtn)
     }
-    header.append(titleBox, targetBox)
-    wrap.append(header)
+
+    topBar.append(filterRow, targetBox)
+    wrap.append(topBar)
 
     if (currentCatalogPet && !currentPetCanUseUlt) {
       const gateNotice = document.createElement('div')
-      gateNotice.className = 'ultimate-gate-notice'
+      gateNotice.className = 'pk-ult-gate-pill'
       gateNotice.dataset.ultimateGateLocked = 'true'
-      gateNotice.innerHTML = `<strong>🔒 ${currentCatalogPet.name} (${formatRankBadge(currentCatalogPet.rank)} · Dạng ${currentCatalogPet.form}): Mở khóa thẻ Ultimate từ Bậc S trở lên</strong>
-        <small>Các Linh Thú Bậc D / C / B / A chiến đấu bằng bộ kỹ năng Nội Tại + Đánh Thường + Ngũ Hành + Kỹ Năng Nộ thuần túy ở cả 3 dạng tiến hóa.</small>`
+      gateNotice.textContent = `🔒 ${currentCatalogPet.name} (${formatRankBadge(currentCatalogPet.rank)}) · Thẻ Ultimate mở khóa từ Hạng S+`
       wrap.append(gateNotice)
     }
 
-    const filterRow = document.createElement('div')
-    filterRow.className = 'pve-tabs'
-    for (const f of CARD_ELEMENT_FILTERS) {
-      const btn = document.createElement('button')
-      btn.type = 'button'
-      btn.dataset.cardElement = f.id
-      btn.setAttribute('aria-pressed', String(this.elementFilter === f.id))
-      btn.textContent = f.label
-      btn.onclick = () => {
-        this.elementFilter = f.id
-        this.render(profile, busy)
-      }
-      filterRow.append(btn)
-    }
-    wrap.append(filterRow)
-
+    // Authentic Vertical Pokiwar Trading Card Gallery
     const grid = document.createElement('div')
-    grid.className = 'pve-pet-grid'
+    grid.className = 'pk-tcg-gallery'
 
     const visibleCards = CATALOG_CARDS.filter(
       (c) => this.elementFilter === 'all' || (c.element ?? 'metal') === this.elementFilter,
@@ -155,46 +153,80 @@ export class CardsPanel {
       const owned = ownedCards[card.id]
       const element = card.element ?? 'metal'
       const cardEl = document.createElement('article')
-      cardEl.className = 'pve-pet-card armory-card rank-frame'
+      cardEl.className = 'pk-tcg-card rank-frame'
       cardEl.dataset.element = element
       cardEl.dataset.rank = card.pet_rank
       cardEl.dataset.form = String(card.pet_form)
+      cardEl.title = card.description
       const equippedHere = currentPet?.equipped_card_id === card.id
       if (equippedHere) cardEl.classList.add('is-active')
 
-      const head = document.createElement('div')
-      head.className = 'pve-card-head'
-      const titleRow = document.createElement('div')
-      titleRow.className = 'pve-card-title-row'
-      const resolved = this.handlers.resolveCardAssets?.(card.id, this.selectedPetId || card.owner_pet_id)
-      if (resolved?.iconUrl) {
-        const img = document.createElement('img')
-        img.className = 'pve-thumb'
-        img.src = resolved.iconUrl
-        img.alt = card.name
-        img.onerror = () => img.remove()
-        titleRow.append(img)
-      }
-      const title = document.createElement('strong')
-      title.textContent = owned ? `${card.name} (Lv ${owned.level}/${MAX_CARD_LEVEL})` : card.name
-      titleRow.append(title)
-      const badge = document.createElement('span')
-      badge.className = 'rank-badge'
-      badge.dataset.rank = card.pet_rank
-      badge.textContent = `${formatRankShort(card.pet_rank)} · Dạng ${card.pet_form} · ${ELEMENT_LABELS[element]}`
-      head.append(titleRow, badge)
+      // Corner Mana + CD Gem Badges
+      const gemBar = document.createElement('div')
+      gemBar.className = 'pk-tcg-top'
+      const rankPill = document.createElement('span')
+      rankPill.className = 'rank-badge'
+      rankPill.dataset.rank = card.pet_rank
+      rankPill.textContent = `${formatRankShort(card.pet_rank)} · D${card.pet_form}`
+      const manaPill = document.createElement('span')
+      manaPill.className = 'pk-tcg-mana'
+      manaPill.textContent = `💧 ${card.cost.mana} · ⏳ ${card.cooldown}`
+      gemBar.append(rankPill, manaPill)
 
-      const desc = document.createElement('small')
-      desc.textContent = card.description
+      // Art Portrait Window + Owner Pet Crest
+      const artStage = document.createElement('div')
+      artStage.className = 'pk-tcg-art'
+      const ownerId = card.owner_pet_id || this.selectedPetId
+      const resolved = this.handlers.resolveCardAssets?.(card.id, ownerId)
+      const ownerPetArt = ownerId ? this.handlers.resolvePetAssets?.(ownerId) : undefined
+      const artUrl = resolved?.iconUrl || ownerPetArt?.spriteUrl || ownerPetArt?.portraitUrl
+      if (artUrl) {
+        const img = document.createElement('img')
+        img.src = artUrl
+        img.alt = card.name
+        if (ownerId) {
+          const ownerSpec = getPet(ownerId)
+          if (shouldFlipPetArt(ownerId, 'right', ownerSpec.native_facing)) {
+            img.className = 'is-flipped'
+          }
+        }
+        img.onerror = () => img.remove()
+        artStage.append(img)
+      }
+      if (card.owner_pet_id) {
+        const ownerTag = document.createElement('span')
+        ownerTag.className = 'pk-tcg-owner'
+        ownerTag.textContent = getPet(card.owner_pet_id).name
+        artStage.append(ownerTag)
+      }
+      if (owned) {
+        const lvTag = document.createElement('span')
+        lvTag.className = 'pk-tcg-lv'
+        lvTag.textContent = `Lv.${owned.level}/${MAX_CARD_LEVEL}`
+        artStage.append(lvTag)
+      }
+
+      const title = document.createElement('strong')
+      title.className = 'pk-tcg-name'
+      title.textContent = card.name
+
       const patternPreview =
         card.board_impact || card.ultimate_rule ? buildMiniBoardGrid(card.board_impact, true, card) : null
-
-      const costLine = document.createElement('small')
-      const bonusPct = owned ? (owned.level - 1) * 10 : 0
-      costLine.textContent = `Chi phí: ${card.cost.mana} Mana${card.cost.elemental_charge ? ` + ${card.cost.elemental_charge} Hệ` : ''} · Hồi ${card.cooldown} lượt${bonusPct > 0 ? ` · Hiệu lực +${bonusPct}%` : ''}`
+      let summaryEl: HTMLElement | null = null
+      if (!patternPreview) {
+        summaryEl = document.createElement('div')
+        summaryEl.className = 'pk-tcg-effect-box'
+        const elemTag = document.createElement('span')
+        elemTag.className = 'pk-tcg-elem-tag'
+        elemTag.textContent = `✦ ${ELEMENT_LABELS[element]} · Tuyệt Kỹ Độc Quyền`
+        const brief = document.createElement('p')
+        brief.className = 'pk-tcg-brief'
+        brief.textContent = card.description
+        summaryEl.append(elemTag, brief)
+      }
 
       const actions = document.createElement('div')
-      actions.className = 'pve-pet-actions'
+      actions.className = 'pk-tcg-actions'
 
       if (owned) {
         const compatible =
@@ -205,15 +237,15 @@ export class CardsPanel {
           (!card.owner_pet_id || card.owner_pet_id === currentCatalogPet!.id)
         const equipBtn = document.createElement('button')
         equipBtn.type = 'button'
-        if (!equippedHere && compatible) equipBtn.className = 'btn-primary'
+        equipBtn.className = !equippedHere && compatible ? 'pk-btn-gold' : 'pk-btn-soft'
         equipBtn.disabled = busy || !currentPet || equippedHere || !compatible
         equipBtn.textContent = equippedHere
-          ? 'Đang lắp cho Pet này'
+          ? '✓ Đang lắp'
           : !currentPetCanUseUlt
-            ? 'Mở khóa từ Bậc S+'
+            ? 'Cần Hạng S+'
             : !compatible
-              ? `Dành riêng ${card.owner_pet_id}`
-              : 'Lắp cho Pet đã chọn'
+              ? 'Riêng Pet'
+              : 'Lắp thẻ'
         equipBtn.onclick = () => {
           if (currentPet && compatible) this.handlers.onEquipCard(currentPet.pet_id, card.id)
         }
@@ -231,13 +263,12 @@ export class CardsPanel {
 
         const upBtn = document.createElement('button')
         upBtn.type = 'button'
+        upBtn.className = canUpgrade ? 'pk-btn-cyan' : 'pk-btn-soft'
         upBtn.disabled = busy || !canUpgrade
         upBtn.title = isMax
-          ? 'Đã đạt cấp tối đa'
-          : `Cần ${upBeri} Beri, ${upStones} Đá ${ELEMENT_LABELS[element]}, ${upEssence} Linh Thể`
-        upBtn.textContent = isMax
-          ? 'Thẻ tối đa'
-          : `Nâng cấp Lv${owned.level + 1} (${upBeri} Beri)`
+          ? 'Tối đa'
+          : `${upBeri} Vàng · ${upStones} Đá ${ELEMENT_LABELS[element]} · ${upEssence} Linh Thể`
+        upBtn.textContent = isMax ? 'MAX' : `↑ Lv.${owned.level + 1}`
         upBtn.onclick = () => this.handlers.onUpgradeCard(card.id)
         actions.append(upBtn)
       } else {
@@ -250,15 +281,17 @@ export class CardsPanel {
 
         const craftBtn = document.createElement('button')
         craftBtn.type = 'button'
+        craftBtn.className = canCraft ? 'pk-btn-gold' : 'pk-btn-soft'
         craftBtn.disabled = busy || !canCraft
-        craftBtn.title = `Cần ${beriCost} Beri, ${stoneCost} Đá ${ELEMENT_LABELS[element]}, ${spiritCost} Linh Thể${soulCost ? `, ${soulCost} Hồn Hộ Vệ` : ''}`
-        craftBtn.textContent = `Chế tạo (${beriCost} Beri · ${stoneCost} Đá)`
+        craftBtn.title = `${beriCost} Vàng · ${stoneCost} Đá ${ELEMENT_LABELS[element]} · ${spiritCost} Linh Thể${soulCost ? ` · ${soulCost} Hồn` : ''}`
+        craftBtn.textContent = `Chế tạo (${beriCost})`
         craftBtn.onclick = () => this.handlers.onCraftCard(card.id)
         actions.append(craftBtn)
       }
 
-      if (patternPreview) cardEl.append(head, desc, patternPreview, costLine, actions)
-      else cardEl.append(head, desc, costLine, actions)
+      if (patternPreview) cardEl.append(gemBar, artStage, title, patternPreview, actions)
+      else if (summaryEl) cardEl.append(gemBar, artStage, title, summaryEl, actions)
+      else cardEl.append(gemBar, artStage, title, actions)
       grid.append(cardEl)
     }
 

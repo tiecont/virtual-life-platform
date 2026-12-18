@@ -4,6 +4,7 @@ import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { getBespokePetEntry, resolveCanonicalArtFacing } from '../combat/bespoke-registry'
 import { getPet, toPetVisualSpec } from '../combat/catalog'
 import { compileAnatomicalPerformance } from '../scene/anatomical-rig-compiler'
+import { detectSoftwareWebGL } from '../scene/arena'
 import { isCompiledPerformance } from '../scene/bespoke-pet-rig'
 import { BlenderRig } from '../scene/blender-rig'
 import { loadLayerRigTextures } from '../scene/layered-pet-art'
@@ -114,14 +115,15 @@ function getOrCreateSlot(slotId: LivePetStageSlot, size: number): PooledSlot {
     ready: Promise.resolve(),
   }
 
+  const isSoftware = detectSoftwareWebGL()
   pooled.ready = app
     .init({
       width: size,
       height: size,
       backgroundAlpha: 0,
-      antialias: true,
+      antialias: !isSoftware,
       autoDensity: true,
-      resolution: Math.min(2, window.devicePixelRatio || 1),
+      resolution: isSoftware ? 1 : Math.min(2, window.devicePixelRatio || 1),
     })
     .then(() => {
       app.stage.addChild(stageHolder)
@@ -129,8 +131,13 @@ function getOrCreateSlot(slotId: LivePetStageSlot, size: number): PooledSlot {
       app.canvas.style.width = '100%'
       app.canvas.style.height = '100%'
       app.canvas.style.display = 'block'
+      app.ticker.maxFPS = isSoftware ? 12 : 30
       app.ticker.add((ticker) => {
-        if (!pooled.rig || !app.canvas.isConnected) return
+        if (!app.canvas.isConnected) {
+          app.ticker.stop()
+          return
+        }
+        if (!pooled.rig) return
         const dt = Math.min(0.05, ticker.deltaMS / 1000)
         if (pooled.activePose) {
           pooled.activePose.elapsed += dt
@@ -157,8 +164,10 @@ function getOrCreateSlot(slotId: LivePetStageSlot, size: number): PooledSlot {
 
 function positionRigInStage(pooled: PooledSlot, nativeFacing: 'left' | 'right', desiredFacing: 'left' | 'right') {
   const flip = nativeFacing !== desiredFacing ? -1 : 1
-  const scale = (pooled.size / 512) * 0.92
-  pooled.stageHolder.position.set(pooled.size * 0.5, pooled.size * 0.84)
+  const scale = (pooled.size / 512) * 0.88
+  // BlenderRig centers its root around PET_ARENA_FRAME.artAnchorY (~0.58), so placing
+  // stageHolder at 0.54 keeps every Pet's feet squarely atop the glowing thruster/reactor disc.
+  pooled.stageHolder.position.set(pooled.size * 0.5, pooled.size * 0.54)
   pooled.stageHolder.scale.set(scale * flip, scale)
 }
 
@@ -239,6 +248,9 @@ export function mountLivePetStage(
     if (!canvas) return
     if (canvas.parentElement !== wrap) {
       wrap.append(canvas)
+    }
+    if (!pooled.app.ticker.started) {
+      pooled.app.ticker.start()
     }
     canvas.style.cursor = options.interactive === false ? 'default' : 'pointer'
     canvas.onclick =
@@ -330,6 +342,8 @@ export function mountLivePetStage(
     },
     destroy() {
       wrap.remove()
+      const p = slotPool.get(options.slot)
+      if (p && !p.app.canvas?.isConnected) p.app.ticker?.stop()
     },
   }
 }

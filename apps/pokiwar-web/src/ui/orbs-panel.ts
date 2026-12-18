@@ -18,41 +18,44 @@ interface SummonRevealItem {
 }
 
 const ORB_SVGS: Record<1 | 2 | 3, string> = {
-  1: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+  1: `<svg width="102" height="102" viewBox="0 0 96 96" fill="none" aria-hidden="true">
     <defs>
-      <radialGradient id="orb1" cx="38%" cy="32%" r="68%">
-        <stop offset="0%" stop-color="#c9ffea"/>
-        <stop offset="48%" stop-color="#35d49a"/>
-        <stop offset="100%" stop-color="#0b4f41"/>
+      <radialGradient id="orb1" cx="38%" cy="30%" r="68%">
+        <stop offset="0%" stop-color="#e3fff3"/>
+        <stop offset="45%" stop-color="#35e3a4"/>
+        <stop offset="100%" stop-color="#084c40"/>
       </radialGradient>
     </defs>
-    <circle cx="48" cy="48" r="38" fill="url(#orb1)" stroke="#9affd8" stroke-width="2.2"/>
-    <ellipse cx="36" cy="33" rx="11" ry="6" transform="rotate(-28 36 33)" fill="rgba(255,255,255,0.52)"/>
-    <circle cx="48" cy="48" r="24" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <circle cx="48" cy="48" r="44" stroke="rgba(102,248,200,0.36)" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <circle cx="48" cy="48" r="36" fill="url(#orb1)" stroke="#a8ffe0" stroke-width="2.4"/>
+    <ellipse cx="36" cy="32" rx="12" ry="6.5" transform="rotate(-28 36 32)" fill="rgba(255,255,255,0.62)"/>
+    <circle cx="48" cy="48" r="22" stroke="rgba(255,255,255,0.38)" stroke-width="1.4" stroke-dasharray="4 4"/>
   </svg>`,
-  2: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+  2: `<svg width="102" height="102" viewBox="0 0 96 96" fill="none" aria-hidden="true">
     <defs>
-      <radialGradient id="orb2" cx="38%" cy="30%" r="68%">
-        <stop offset="0%" stop-color="#d8f2ff"/>
-        <stop offset="46%" stop-color="#4ba6ff"/>
-        <stop offset="100%" stop-color="#172d78"/>
+      <radialGradient id="orb2" cx="38%" cy="28%" r="68%">
+        <stop offset="0%" stop-color="#e8f8ff"/>
+        <stop offset="44%" stop-color="#4cb6ff"/>
+        <stop offset="100%" stop-color="#142b7c"/>
       </radialGradient>
     </defs>
-    <circle cx="48" cy="48" r="38" fill="url(#orb2)" stroke="#9fd8ff" stroke-width="2.4"/>
-    <ellipse cx="36" cy="33" rx="12" ry="6.5" transform="rotate(-26 36 33)" fill="rgba(255,255,255,0.56)"/>
-    <path d="M48 22L54 42L74 48L54 54L48 74L42 54L22 48L42 42Z" fill="rgba(255,255,255,0.34)"/>
-  </svg>`,
-  3: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <defs>
-      <radialGradient id="orb3" cx="38%" cy="30%" r="70%">
-        <stop offset="0%" stop-color="#fff9db"/>
-        <stop offset="44%" stop-color="#f7b74a"/>
-        <stop offset="100%" stop-color="#7c3214"/>
-      </radialGradient>
-    </defs>
-    <circle cx="48" cy="48" r="39" fill="url(#orb3)" stroke="#ffe7a6" stroke-width="2.6"/>
+    <circle cx="48" cy="48" r="44" stroke="rgba(110,215,255,0.42)" stroke-width="1.6" stroke-dasharray="7 4"/>
+    <circle cx="48" cy="48" r="36" fill="url(#orb2)" stroke="#b3e4ff" stroke-width="2.4"/>
     <ellipse cx="36" cy="32" rx="12" ry="6.5" transform="rotate(-26 36 32)" fill="rgba(255,255,255,0.65)"/>
-    <path d="M48 18L55 41L78 48L55 55L48 78L41 55L18 48L41 41Z" fill="rgba(255,248,214,0.62)"/>
+    <path d="M48 20L55 41L76 48L55 55L48 76L41 55L20 48L41 41Z" fill="rgba(255,255,255,0.44)"/>
+  </svg>`,
+  3: `<svg width="102" height="102" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="orb3" cx="38%" cy="28%" r="70%">
+        <stop offset="0%" stop-color="#fffbe0"/>
+        <stop offset="42%" stop-color="#ffbe47"/>
+        <stop offset="100%" stop-color="#872e11"/>
+      </radialGradient>
+    </defs>
+    <circle cx="48" cy="48" r="45" stroke="rgba(255,222,120,0.52)" stroke-width="1.8" stroke-dasharray="8 4"/>
+    <circle cx="48" cy="48" r="37" fill="url(#orb3)" stroke="#ffefba" stroke-width="2.8"/>
+    <ellipse cx="36" cy="31" rx="12" ry="6.5" transform="rotate(-26 36 31)" fill="rgba(255,255,255,0.72)"/>
+    <path d="M48 16L56 40L80 48L56 56L48 80L40 56L16 48L40 40Z" fill="rgba(255,252,226,0.72)"/>
   </svg>`,
 }
 
@@ -86,8 +89,9 @@ export class OrbsPanel {
     const inner = document.createElement('div')
     inner.className = 'pk-chamber-inner'
 
+    // 3 Levitating Astral Orb Shrines over Glowing Magic Pedestals
     const grid = document.createElement('div')
-    grid.className = 'pk-orb-trio'
+    grid.className = 'pk-orb-trio pk-orb-shrines'
 
     for (const orb of CATALOG_PROGRESSION.capture_orbs) {
       const count =
@@ -98,56 +102,57 @@ export class OrbsPanel {
             : profile.capture_orbs.tier3
 
       const card = document.createElement('article')
-      card.className = `pk-glass pk-orb-card orb-tier-${orb.tier}`
+      card.className = `pk-room-window pk-orb-shrine orb-tier-${orb.tier}`
 
+      const countBadge = document.createElement('span')
+      countBadge.className = 'pk-orb-stock-pill'
+      countBadge.textContent = `×${count}`
+
+      const pedestal = document.createElement('div')
+      pedestal.className = 'pk-orb-pedestal'
       const orbArt = document.createElement('div')
+      orbArt.className = 'pk-orb-float'
       orbArt.innerHTML = ORB_SVGS[orb.tier]
+      const ring = document.createElement('div')
+      ring.className = 'pk-orb-halo-ring'
+      pedestal.append(orbArt, ring)
 
       const title = document.createElement('h3')
+      title.className = 'pk-orb-title'
       title.textContent = orb.name
 
-      const ownedPill = document.createElement('span')
-      ownedPill.className = 'pk-capture-pill'
-      ownedPill.textContent = `Đang có: ${count}`
-
       const rateChips = document.createElement('div')
-      rateChips.className = 'pk-cost-row'
-      rateChips.style.justifyContent = 'center'
-      for (const drop of orb.drop_table) {
+      rateChips.className = 'pk-loot-chips'
+      for (const drop of orb.drop_table.slice(0, 3)) {
         const chip = document.createElement('span')
-        chip.className = 'pk-cost-chip'
+        chip.className = 'pk-loot-chip'
         chip.textContent = `${drop.label} ${(drop.weight_pm / 10).toFixed(0)}%`
         rateChips.append(chip)
       }
 
       const actions = document.createElement('div')
-      actions.style.display = 'flex'
-      actions.style.gap = '8px'
-      actions.style.width = '100%'
+      actions.className = 'pk-orb-actions'
 
       const open1 = document.createElement('button')
       open1.type = 'button'
       open1.className = 'pk-btn-gold'
-      open1.style.flex = '1'
-      open1.style.padding = '9px 12px'
       open1.dataset.openOrb = String(orb.tier)
       open1.disabled = busy || count < 1 || profile.beri < orb.beri_open_cost
-      open1.textContent = `Mở ×1 (${orb.beri_open_cost} Beri)`
+      open1.textContent = `Mở ×1 (${orb.beri_open_cost})`
       open1.onclick = () => this.handlers.onOpenOrb(orb.tier, 1)
 
       const batchCount = Math.min(5, count)
       const open5 = document.createElement('button')
       open5.type = 'button'
-      open5.className = 'pk-btn-soft'
-      open5.style.padding = '9px 12px'
+      open5.className = 'pk-btn-cyan'
       open5.dataset.openOrbBatch = String(orb.tier)
       open5.disabled =
         busy || count < 2 || profile.beri < orb.beri_open_cost * Math.max(2, batchCount)
-      open5.textContent = count >= 2 ? `Mở ×${batchCount}` : 'Mở nhanh'
+      open5.textContent = count >= 2 ? `×${batchCount}` : '×5'
       open5.onclick = () => this.handlers.onOpenOrb(orb.tier, Math.max(2, batchCount))
 
       actions.append(open1, open5)
-      card.append(orbArt, title, ownedPill, rateChips, actions)
+      card.append(countBadge, pedestal, title, rateChips, actions)
       grid.append(card)
     }
 
@@ -155,24 +160,18 @@ export class OrbsPanel {
 
     if (this.latestPulls.length > 0) {
       const revealSection = document.createElement('section')
-      revealSection.className = 'pk-glass'
-      revealSection.style.padding = '16px 20px'
+      revealSection.className = 'pk-room-window pk-summon-reveal-box'
       revealSection.dataset.orbReveal = 'true'
       revealSection.dataset.summonReveal = 'true'
 
       const head = document.createElement('div')
-      head.style.display = 'flex'
-      head.style.justifyContent = 'space-between'
-      head.style.alignItems = 'center'
-      head.style.marginBottom = '10px'
+      head.className = 'pk-room-header'
       const hTitle = document.createElement('strong')
-      hTitle.style.color = '#ffd986'
-      hTitle.textContent = `Kết Quả Triệu Hồi (${this.latestPulls.length} Linh Thú)`
+      hTitle.className = 'pk-room-title'
+      hTitle.textContent = `✦ Kết Quả Triệu Hồi (${this.latestPulls.length})`
       const clearBtn = document.createElement('button')
       clearBtn.type = 'button'
       clearBtn.className = 'pk-btn-soft'
-      clearBtn.style.padding = '4px 10px'
-      clearBtn.style.fontSize = '11px'
       clearBtn.textContent = 'Đóng'
       clearBtn.onclick = () => {
         this.latestPulls = []
@@ -208,7 +207,7 @@ export class OrbsPanel {
           result.style.color = isNew ? '#62efb2' : '#ffd986'
           result.textContent =
             reward.grant.kind === 'unlocked_new'
-              ? 'Mở Khóa Mới'
+              ? '★ Mới'
               : `+${reward.grant.shards_awarded} Mảnh`
           tile.append(name, meta, result)
         } else {
@@ -227,7 +226,7 @@ export class OrbsPanel {
               tile.append(img)
             }
             name.textContent = `Mảnh ${art?.displayName ?? pet.name}`
-            meta.textContent = `+${reward.amount} Mảnh`
+            meta.textContent = `+${reward.amount}`
           } else if (reward.kind === 'element_stone') {
             name.textContent = `Đá ${ELEMENT_LABELS[reward.element]}`
             meta.textContent = `+${reward.amount}`
@@ -238,7 +237,7 @@ export class OrbsPanel {
             name.textContent = 'Hồn Hộ Vệ'
             meta.textContent = `+${reward.amount}`
           } else {
-            name.textContent = 'Beri'
+            name.textContent = 'Vàng'
             meta.textContent = `+${reward.amount.toLocaleString('vi-VN')}`
           }
           meta.style.color = '#ffd986'
@@ -253,21 +252,15 @@ export class OrbsPanel {
 
     if (this.history.length > 0) {
       const logBox = document.createElement('div')
-      logBox.className = 'pk-glass'
-      logBox.style.padding = '12px 18px'
-      const h = document.createElement('strong')
-      h.style.fontSize = '12px'
-      h.style.color = '#ffd986'
-      h.textContent = 'Nhật Ký Triệu Hồi Gần Nhất'
+      logBox.className = 'pk-orb-ticker'
       const list = document.createElement('ul')
       list.className = 'orb-log pve-orb-log'
-      list.style.margin = '6px 0 0'
-      for (const line of this.history.slice(0, 6)) {
+      for (const line of this.history.slice(0, 3)) {
         const li = document.createElement('li')
         li.textContent = line
         list.append(li)
       }
-      logBox.append(h, list)
+      logBox.append(list)
       inner.append(logBox)
     }
 

@@ -1210,15 +1210,51 @@ export class BattleRuntime {
     const inputAllowed = this.canAcceptInput()
     const playerPassive = resolution.passives?.[0] ?? null
 
+    const actorPetId =
+      state.battleKind === 'pvp' && state.activePvpMatch
+        ? state.activePvpMatch.localBattle.rosters[0][
+            state.activePvpMatch.localBattle.active_indices[0]
+          ]?.pet_id
+        : this.duel.view?.pets[0]?.stats.id
+    const actorPet = actorPetId ? CATALOG_PETS_BY_ID.get(actorPetId) : undefined
+    const actorArt = actorPetId ? assetResolver.resolvePet(actorPetId) : undefined
+
+    const makeTooltip = (title: string, costLine: string, desc: string): HTMLElement => {
+      const tip = document.createElement('div')
+      tip.className = 'pk-card-tooltip'
+      const b = document.createElement('b')
+      b.textContent = title
+      const em = document.createElement('em')
+      em.textContent = costLine
+      const sp = document.createElement('span')
+      sp.textContent = desc
+      tip.append(b, em, sp)
+      return tip
+    }
+
     if (playerPassive) {
       const chip = document.createElement('div')
       chip.className = 'card passive-crest-chip'
       chip.dataset.passiveCrest = playerPassive.id
       chip.title = `${playerPassive.name}: ${playerPassive.description}`
       chip.innerHTML =
-        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><span class="cost">Nội Tại · Luôn Kích Hoạt</span></span>'
-      chip.querySelector('.card-icon')!.innerHTML = icon('shield')
+        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><span class="cost">NỘI TẠI</span></span>'
+      const iconBox = chip.querySelector('.card-icon')!
+      const pImgUrl = actorArt?.portraitUrl ?? actorArt?.spriteUrl
+      if (pImgUrl) {
+        const img = document.createElement('img')
+        img.className = 'card-art'
+        img.src = pImgUrl
+        img.alt = ''
+        img.onerror = () => {
+          iconBox.innerHTML = icon('shield')
+        }
+        iconBox.append(img)
+      } else {
+        iconBox.innerHTML = icon('shield')
+      }
       chip.querySelector('strong')!.textContent = `Nội Tại · ${playerPassive.name}`
+      chip.append(makeTooltip(`Nội Tại · ${playerPassive.name}`, 'Luôn kích hoạt', playerPassive.description))
       nodes.push(chip)
     }
 
@@ -1245,21 +1281,33 @@ export class BattleRuntime {
       button.onmouseleave = () => this.clearBoardHighlights()
       button.innerHTML =
         '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
-      button.querySelector('.card-icon')!.innerHTML = icon('rage')
+      const iconBox = button.querySelector('.card-icon')!
+      const rImgUrl = actorArt?.skillArt ?? actorArt?.portraitUrl
+      if (rImgUrl) {
+        const img = document.createElement('img')
+        img.className = 'card-art'
+        img.src = rImgUrl
+        img.alt = ''
+        img.onerror = () => {
+          iconBox.innerHTML = icon('rage')
+        }
+        iconBox.append(img)
+      } else {
+        iconBox.innerHTML = icon('rage')
+      }
       button.querySelector('strong')!.textContent = `Đánh Nộ · ${rageSkill.name}`
       button.querySelector('small')!.textContent = rageSkill.description
-      button.querySelector('.cost')!.textContent = `${rageSkill.rage_cost} Nộ · Cường Hóa (0 Phá Cờ)`
+      button.querySelector('.cost')!.textContent = `${rageSkill.rage_cost} NỘ`
+      button.append(
+        makeTooltip(
+          `Đánh Nộ · ${rageSkill.name}`,
+          `Hao tổn: ${rageSkill.rage_cost} Nộ · Đòn Cường Hóa (0 Phá Cờ)`,
+          rageSkill.description,
+        ),
+      )
       this.rageButton = button
       nodes.push(button)
     }
-
-    const actorPetId =
-      state.battleKind === 'pvp' && state.activePvpMatch
-        ? state.activePvpMatch.localBattle.rosters[0][
-            state.activePvpMatch.localBattle.active_indices[0]
-          ]?.pet_id
-        : this.duel.view?.pets[0]?.stats.id
-    const actorPet = actorPetId ? CATALOG_PETS_BY_ID.get(actorPetId) : undefined
 
     if (current.length > 0) {
       current.forEach((card, index) => {
@@ -1318,15 +1366,21 @@ export class BattleRuntime {
         const cost = Object.entries(card.cost)
           .filter(([, amount]) => amount > 0)
           .map(([kind, amount]) => `${amount} ${resources[kind as keyof Card['cost']]}`)
-          .join(' - ')
+          .join(' · ')
+        const shortCost = card.cooldown_remaining
+          ? `Hồi ${card.cooldown_remaining}L`
+          : card.cost.mana > 0
+            ? `${card.cost.mana} MN`
+            : `${card.cost.rage || card.cost.elemental_charge || 0}`
         button.innerHTML =
           '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
         const iconBox = button.querySelector('.card-icon')!
         const cardAsset = assetResolver.resolveCard(card.id, actorPetId)
-        if (cardAsset.iconUrl) {
+        const artSrc = cardAsset.iconUrl || actorArt?.skillArt || actorArt?.portraitUrl
+        if (artSrc) {
           const img = document.createElement('img')
           img.className = 'card-art'
-          img.src = cardAsset.iconUrl
+          img.src = artSrc
           img.alt = ''
           img.onerror = () => {
             iconBox.innerHTML = icon(entry.icon)
@@ -1344,12 +1398,14 @@ export class BattleRuntime {
           strongEl.append(' ', pill)
         }
         button.querySelector('small')!.textContent = entry.summary
-        button.querySelector('.cost')!.textContent = [
-          cost,
-          card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : '',
-        ]
-          .filter(Boolean)
-          .join(' - ')
+        button.querySelector('.cost')!.textContent = shortCost
+        button.append(
+          makeTooltip(
+            `${baseName}${ruleMeta ? ` [${ruleMeta.badge}]` : ''}`,
+            `Hao tổn: ${cost || 'Miễn phí'}${card.cooldown_remaining ? ` · Hồi ${card.cooldown_remaining} lượt` : ''}`,
+            entry.summary,
+          ),
+        )
         if (this.pendingCardTarget?.slotIndex === index) {
           button.classList.add('is-targeting')
         }
@@ -1358,15 +1414,24 @@ export class BattleRuntime {
       })
     } else if (!actorPet || petHasUltimate(actorPet.rank)) {
       // SOP v3.4 Ultimate Unlock Gate: Sub-S (D..A) Pets hide the Ultimate card slot completely in Arena.
-      // Only S+ Pets without an equipped card show an unequipped Ultimate hint.
       const locked = document.createElement('div')
       locked.className = 'card ultimate-locked'
       locked.dataset.ultimateLocked = 'true'
       locked.setAttribute('aria-disabled', 'true')
       locked.innerHTML =
-        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong>Thẻ Bài Ultimate</strong><small>Lắp Thẻ Ultimate trong Kho Thẻ để kích hoạt</small><span class="cost">Chưa lắp thẻ</span></span>'
+        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong>Thẻ Bài Ultimate</strong><small>Lắp Thẻ Ultimate trong Kho Thẻ để kích hoạt</small><span class="cost">Chưa lắp</span></span>'
       locked.querySelector('.card-icon')!.innerHTML = icon('shield')
+      locked.append(makeTooltip('Thẻ Bài Ultimate', 'Chưa lắp thẻ', 'Lắp Thẻ Ultimate trong Kho Thẻ để kích hoạt.'))
       nodes.push(locked)
+    }
+
+    // Pad vertical trading-card tray to 6 Pokiwar deck slots (matching full_00_04_36.jpg & full_00_17_38.jpg)
+    while (nodes.length < 6) {
+      const filler = document.createElement('div')
+      filler.className = 'pk-deck-filler'
+      filler.setAttribute('aria-hidden', 'true')
+      filler.textContent = '✦'
+      nodes.push(filler)
     }
 
     refs.cards.replaceChildren(...nodes)

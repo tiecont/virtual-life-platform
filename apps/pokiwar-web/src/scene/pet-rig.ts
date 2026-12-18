@@ -1,6 +1,7 @@
 import { Container, Graphics, Sprite, type Texture } from 'pixi.js'
 import { PET_ARENA_TIER_SCALE as TIER_SCALE } from '@aetheria/pet-layer-rig'
 import { LayeredPetArt, type LoadedLayerRig } from './layered-pet-art'
+import { isCompiledPerformance } from './skinned-pet-mesh'
 import {studio} from '../studio-config'
 import type { Timing } from '../combat/timing'
 import { GemResponse } from './gem-response'
@@ -437,9 +438,15 @@ export class PetRig {
     const motion = this.resolveMotionRig()
 
     if (this.layered) {
-      this.pivot.scale.set(this.dir * baseScale, baseScale)
-      this.pivot.y = this.spec.rig_archetype === 'flyer' ? floatWave * idle.float_amplitude_px - 10 : -3 * breathWave
-      this.pivot.angle = this.dir * .95 * floatWave
+      this.pivot.scale.set(facing * baseScale, baseScale)
+      if (this.performance && isCompiledPerformance(this.performance.data) && this.spec.rig_archetype !== 'flyer') {
+        // Keep grounded compiled Pets firmly planted on their magic circle; internal selective idle animates chest/arms/tail/eyes.
+        this.pivot.y = 0
+        this.pivot.angle = 0
+      } else {
+        this.pivot.y = this.spec.rig_archetype === 'flyer' ? floatWave * idle.float_amplitude_px - 10 : -3 * breathWave
+        this.pivot.angle = this.dir * .95 * floatWave
+      }
       return
     }
 
@@ -514,16 +521,78 @@ export class PetRig {
     const motion = this.resolveMotionRig()
     const flyer = motion === 'floating_hover'
 
-    // The articulated layers already animate independently. Keep the body rigid
-    // and drive the weight transfer from its pivot, mirrored for the far side.
-    if (this.performance || (this.skeleton && state !== 'faint')) {
+    // Hand-authored multi-piece Blender rigs bake large body pitch inside Blender; keep their pivot rigid.
+    if ((this.performance && !isCompiledPerformance(this.performance.data)) || (!this.performance && this.skeleton && state !== 'faint')) {
       this.pivot.angle = this.pivot.y = 0
-      this.pivot.scale.set(this.dir * baseScale, baseScale)
+      this.pivot.scale.set(facing * baseScale, baseScale)
       return
+    }
+    // Compiled single-sprite anatomical performances combine fold-free internal limb articulation
+    // with crisp whole-body athletic crouch, lunge pitch, cast recoil, and hit-flinch squash/stretch on pivot.
+    if (this.performance && isCompiledPerformance(this.performance.data)) {
+      const clamp01 = (v: number) => Math.max(0, Math.min(1, v))
+      const smooth01 = (v: number) => {
+        const x = clamp01(v)
+        return x * x * (3 - 2 * x)
+      }
+      const cq = clamp01(q)
+      switch (state) {
+        case 'idle':
+          this.pivot.position.set(0, 0)
+          this.pivot.angle = 0
+          this.pivot.scale.set(facing * baseScale, baseScale)
+          return
+        case 'attack': {
+          const load = smooth01(cq / 0.28)
+          const swing = smooth01((cq - 0.28) / 0.52)
+          const settle = smooth01((cq - 0.82) / 0.18)
+          const leanDeg = (-8.5 * load * (1 - swing) + 15.5 * swing) * (1 - 0.55 * settle)
+          const crouchY = (flyer ? -6 : 7.5) * load * (1 - swing) - (flyer ? 10 : 5) * Math.sin(swing * Math.PI)
+          const stretchX = 1 - 0.045 * load * (1 - swing) + 0.075 * Math.sin(swing * Math.PI)
+          const stretchY = 1 + 0.04 * load * (1 - swing) - 0.055 * Math.sin(swing * Math.PI)
+          this.pivot.angle = this.dir * leanDeg
+          this.pivot.y = crouchY
+          this.pivot.scale.set(facing * baseScale * stretchX, baseScale * stretchY)
+          return
+        }
+        case 'cast': {
+          const charge = smooth01(cq / 0.38)
+          const fire = smooth01((cq - 0.38) / 0.34)
+          const relax = smooth01((cq - 0.74) / 0.26)
+          const leanDeg = (-7.5 * charge * (1 - fire) + 10.5 * fire - 3.5 * relax) * (1 - 0.4 * relax)
+          const liftY = flyer ? -14 * Math.sin(cq * Math.PI) : 3.5 * charge * (1 - fire)
+          const stretchX = 1 - 0.03 * charge * (1 - fire) + 0.05 * fire * (1 - relax)
+          const stretchY = 1 + 0.04 * charge * (1 - fire) - 0.03 * fire * (1 - relax)
+          this.pivot.angle = this.dir * leanDeg
+          this.pivot.y = liftY
+          this.pivot.scale.set(facing * baseScale * stretchX, baseScale * stretchY)
+          return
+        }
+        case 'hit': {
+          const jolt = Math.sin(Math.PI * Math.pow(cq, 0.62)) * (1 - cq * 0.55)
+          this.pivot.angle = -this.dir * 13.5 * jolt
+          this.pivot.y = flyer ? -9 * jolt : 3.5 * jolt
+          this.pivot.scale.set(facing * baseScale * (1 - 0.06 * jolt), baseScale * (1 + 0.05 * jolt))
+          return
+        }
+        case 'victory': {
+          const jump = Math.abs(Math.sin(cq * Math.PI * 2))
+          this.pivot.y = -(flyer ? 16 : 11) * jump
+          this.pivot.angle = this.dir * Math.sin(cq * Math.PI * 2) * 4.5
+          this.pivot.scale.set(facing * baseScale * (1 + 0.04 * jump), baseScale * (1 + 0.05 * jump))
+          return
+        }
+        case 'faint':
+          this.pivot.angle = -this.dir * 25 * cq
+          this.pivot.y = 22 * cq
+          this.pivot.scale.set(facing * baseScale, baseScale * (1 - 0.12 * cq))
+          this.root.alpha = 1 - 0.75 * cq
+          return
+      }
     }
     if (this.layered && state !== 'idle') {
       const arc = Math.sin(q * Math.PI)
-      this.pivot.scale.set(this.dir * baseScale, baseScale)
+      this.pivot.scale.set(facing * baseScale, baseScale)
       switch (state) {
         case 'attack':
         case 'cast': {

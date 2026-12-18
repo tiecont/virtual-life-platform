@@ -1,4 +1,4 @@
-import { attackCadence, glide } from './attack-cadence'
+import { attackCadence } from './attack-cadence'
 import { Container, Graphics } from 'pixi.js'
 import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import type { Playback } from '../combat/timing'
@@ -109,13 +109,24 @@ export async function playAttack(
   let castOrigin: Location | undefined
   const path = (q: number): Location => {
     if (dash) {
-      // Finish the slide before the arm crosses the target. The feet and
-      // torso supply the vertical motion while the root stays on the floor.
-      const approach = clip
-        ? glide(q, motion?.data.offhand ? .86 : .94)
-        : smooth(q / (articulated?.art.tip ? .76 : .93))
-      return { x: launch + (home + dir * travelDistance - launch) * approach,
-        y: launchY + (PET_Y-launchY)*approach }
+      // Original Pokiwar 2-phase anime flash-step:
+      // 0..0.48: explosive quartic burst covering 92% of distance with athletic predator leap arc;
+      // 0.48..1.0: planted deceleration into close-range stance while weapon/arm snaps through contact!
+      const sprintEnd = motion?.data.offhand ? 0.46 : 0.5
+      let approach: number
+      let leapArc = 0
+      if (q <= sprintEnd) {
+        const u = clamp(q / sprintEnd)
+        approach = (1 - Math.pow(1 - u, 3.6)) * 0.92
+        leapArc = Math.sin(u * Math.PI) * (motion?.data.wingL ? 26 : 18)
+      } else {
+        const u = clamp((q - sprintEnd) / Math.max(0.01, 1 - sprintEnd))
+        approach = 0.92 + 0.08 * smooth(u)
+      }
+      return {
+        x: launch + (home + dir * travelDistance - launch) * approach,
+        y: launchY + (PET_Y - launchY) * approach - leapArc,
+      }
     }
     if (castOrigin) {
       return {
@@ -480,7 +491,23 @@ export async function playAttack(
       if (onset && t >= (rhythm.soundAt??0)) {onset();onset=undefined}
       const wind = split ? smooth(t / split) : 1
       const q = split === 1 ? Number(t === 1) : clamp((t - split) / (1 - split))
-      if (dash) pet.position.copyFrom(path(q))
+      if (dash) {
+        if (q <= 0) {
+          // Beat 1: coiled anticipation pull-back on home magic circle before the flash-step burst
+          pet.position.set(launch - dir * 14 * wind, launchY)
+        } else {
+          pet.position.copyFrom(path(q))
+          // Spawn 2 crisp short-lived speed-afterimages during peak dash velocity (ends static PNG sliding!)
+          if (motion && arena.battleEffects && q > 0.08 && q < 0.42 && echoes.length < 2) {
+            if (echoes.length === 0 || q > 0.23) {
+              echoes.push({ image: motion.echo(back), birth: q })
+            }
+          }
+          for (const e of echoes) {
+            e.image.alpha = Math.max(0, 0.36 * (1 - smooth((q - e.birth) / 0.34)))
+          }
+        }
+      }
       // The wing stroke, forward surge and recoil are in the animated
       // spine. Keep its takeoff point stable during a linked ranged cast.
       else if (continuing) pet.position.set(launch, launchY)

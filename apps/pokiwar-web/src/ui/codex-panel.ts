@@ -43,6 +43,14 @@ const OWNERSHIP_FILTERS: { id: OwnershipFilter; label: string }[] = [
   { id: 'unowned', label: 'Chưa mở' },
 ]
 
+const ELEMENT_COUNTER: Record<Element, Element> = {
+  metal: 'wood',
+  wood: 'earth',
+  earth: 'water',
+  water: 'fire',
+  fire: 'metal',
+}
+
 export class CodexPanel {
   private filterElement: ElementFilter = 'all'
   private filterRank: RankFilter = 'all'
@@ -67,7 +75,7 @@ export class CodexPanel {
   private renderRankPyramidShowcase(): HTMLElement {
     const details = document.createElement('details')
     details.className = 'pk-glass'
-    details.style.padding = '10px 16px'
+    details.style.padding = '9px 14px'
     details.dataset.rankPyramidShowcase = 'true'
     details.open = this.pyramidOpen
     details.ontoggle = () => {
@@ -79,13 +87,13 @@ export class CodexPanel {
     summary.style.justifyContent = 'space-between'
     summary.style.alignItems = 'center'
     summary.style.cursor = 'pointer'
-    summary.style.fontSize = '12.5px'
-    summary.style.fontWeight = '750'
-    summary.style.color = '#ffd986'
+    summary.style.fontSize = '12px'
+    summary.style.fontWeight = '800'
+    summary.style.color = '#ffe676'
     const sumTitle = document.createElement('span')
     sumTitle.textContent = 'Hệ Thống 11 Phẩm Chất (Hạng D → Ancient)'
     const sumCount = document.createElement('small')
-    sumCount.style.color = '#a9c4e6'
+    sumCount.style.color = '#a8f2ff'
     sumCount.textContent = `${PET_RANKS.length} bậc`
     summary.append(sumTitle, sumCount)
     details.append(summary)
@@ -109,8 +117,7 @@ export class CodexPanel {
       badge.dataset.rank = rank
       badge.textContent = formatRankBadge(rank)
       const countEl = document.createElement('small')
-      countEl.textContent =
-        countInCatalog > 0 ? `${countInCatalog / 3} nhánh` : 'Sắp ra mắt'
+      countEl.textContent = countInCatalog > 0 ? `${countInCatalog / 3} nhánh` : 'Sắp ra mắt'
       head.append(badge, countEl)
 
       const note = document.createElement('small')
@@ -126,95 +133,170 @@ export class CodexPanel {
     return details
   }
 
-  private renderSelectedDetail(
+  /**
+   * Authentic Original Pokiwar Holographic Hex-Dome Pet & Card Profile (full_00_00_23.jpg)
+   * Pure createElement + textContent (strictly zero innerHTML for XSS & unit-test safety).
+   */
+  private renderHologramDomeShowcase(
     petId: string,
-    owned: boolean,
+    profile: PlayerProfile | null,
     busy: boolean,
-    onClose: () => void,
   ): HTMLElement {
     const pet = getPet(petId)
+    const ownedEntry = profile?.owned_pets[pet.id] ?? null
     const art = this.handlers.resolvePetAssets?.(pet.id)
     const passive = getPetPassive(pet.id)
     const rage = getPetRageSkill(pet.id)
     const ult = getPetUltimateCard(pet.id)
 
-    const card = document.createElement('section')
-    card.className = 'pk-glass'
-    card.style.padding = '16px 20px'
-    card.style.display = 'grid'
-    card.style.gridTemplateColumns = '96px minmax(0, 1fr) auto'
-    card.style.alignItems = 'center'
-    card.style.gap = '18px'
+    const dome = document.createElement('section')
+    dome.className = 'pk-codex-dome'
+    dome.dataset.rank = pet.rank
+    dome.dataset.element = pet.element
 
-    const imgWrap = document.createElement('div')
-    imgWrap.style.width = '92px'
-    imgWrap.style.height = '92px'
-    imgWrap.style.display = 'grid'
-    imgWrap.style.placeItems = 'center'
+    // LEFT FLOATING CHAMFERED STAT CARD
+    const leftCard = document.createElement('div')
+    leftCard.className = 'pk-dome-card'
+
+    const leftHead = document.createElement('div')
+    leftHead.style.display = 'flex'
+    leftHead.style.alignItems = 'center'
+    leftHead.style.justifyContent = 'space-between'
+    leftHead.style.gap = '6px'
+
+    const nameBlock = document.createElement('div')
+    const petName = document.createElement('strong')
+    petName.style.display = 'block'
+    petName.style.fontSize = '15px'
+    petName.style.color = '#ffffff'
+    petName.textContent = art?.displayName ?? pet.name
+    const lvText = document.createElement('small')
+    lvText.style.color = '#6ef2ff'
+    lvText.style.fontWeight = '900'
+    lvText.textContent = `LV.${ownedEntry?.level ?? 1} · ${petLabel(pet)}`
+    nameBlock.append(petName, lvText)
+
+    const elBadge = document.createElement('span')
+    elBadge.className = 'rank-badge'
+    elBadge.dataset.rank = pet.rank
+    elBadge.textContent = ELEMENT_LABELS[pet.element]
+    leftHead.append(nameBlock, elBadge)
+    leftCard.append(leftHead)
+
+    const statCols = document.createElement('div')
+    statCols.className = 'pk-dome-stat-cols'
+
+    const leftStats = document.createElement('div')
+    leftStats.style.display = 'grid'
+    leftStats.style.gap = '4px'
+    const statItems: [string, string, string][] = [
+      ['HP', String(pet.max_hp), '#ff7878'],
+      ['ATK', String(pet.atk), '#ffe066'],
+      ['SPD', String(pet.speed), '#66ecff'],
+      ['DEF', String(pet.def), '#76ffaa'],
+    ]
+    for (const [lbl, val, color] of statItems) {
+      const row = document.createElement('div')
+      row.style.color = color
+      row.textContent = `${lbl}: ${val}`
+      leftStats.append(row)
+    }
+
+    const rightAff = document.createElement('div')
+    rightAff.style.display = 'grid'
+    rightAff.style.gap = '3px'
+    rightAff.style.fontSize = '11px'
+    for (const el of ['metal', 'wood', 'water', 'fire', 'earth'] as const) {
+      const row = document.createElement('div')
+      const bonus = ELEMENT_COUNTER[pet.element] === el ? '+25%' : ELEMENT_COUNTER[el] === pet.element ? '-15%' : '+0%'
+      row.style.color = bonus === '+25%' ? '#76ffaa' : bonus === '-15%' ? '#ff9ca8' : '#b8ebff'
+      row.textContent = `${ELEMENT_LABELS[el]}: ${bonus}`
+      rightAff.append(row)
+    }
+
+    statCols.append(leftStats, rightAff)
+    leftCard.append(statCols)
+
+    const howBox = document.createElement('div')
+    howBox.className = 'pk-dome-howbox'
+    const howTitle = document.createElement('strong')
+    howTitle.style.color = '#ffe676'
+    howTitle.textContent = 'Cách sở hữu: '
+    const howBody = document.createElement('span')
+    howBody.textContent =
+      pet.form === 1
+        ? 'Thu phục tại Đảo Phụ Bản hoặc mở Tinh Cầu Triệu Hồi.'
+        : `Tiến hóa từ Dạng ${pet.form - 1} tại Bệ Linh Thú (Lv.${pet.form === 2 ? 10 : 20}).`
+    howBox.append(howTitle, howBody)
+    leftCard.append(howBox)
+
+    if (ownedEntry && this.handlers.onSelectOwnedPet) {
+      const pickBtn = document.createElement('button')
+      pickBtn.type = 'button'
+      pickBtn.className = 'pk-btn-gold'
+      pickBtn.style.padding = '6px 12px'
+      pickBtn.style.fontSize = '11.5px'
+      pickBtn.disabled = busy
+      pickBtn.textContent = 'Chọn Xuất Trận'
+      pickBtn.onclick = () => this.handlers.onSelectOwnedPet?.(pet.id)
+      leftCard.append(pickBtn)
+    }
+
+    // CENTER STAGE: PET STANDING ON GIANT CYAN HEXAGONAL ARENA FLOOR
+    const centerStage = document.createElement('div')
+    centerStage.className = 'pk-dome-pet-stage'
     const src = art?.spriteUrl ?? art?.portraitUrl
     if (src) {
       const img = document.createElement('img')
       img.src = src
       img.alt = pet.name
-      img.style.width = '88px'
-      img.style.height = '88px'
-      img.style.objectFit = 'contain'
       img.onerror = () => img.remove()
-      imgWrap.append(img)
+      centerStage.append(img)
     }
 
-    const body = document.createElement('div')
-    body.style.display = 'grid'
-    body.style.gap = '4px'
+    // RIGHT FLOATING CHAMFERED "CARD <PET>" SKILL & LORE PANEL
+    const rightCard = document.createElement('div')
+    rightCard.className = 'pk-dome-card'
 
-    const title = document.createElement('strong')
-    title.style.fontSize = '16px'
-    title.style.color = '#fff6e4'
-    title.textContent = `${art?.displayName ?? pet.name} · ${petLabel(pet)} · ${ELEMENT_LABELS[pet.element]}`
+    const cardTitle = document.createElement('strong')
+    cardTitle.style.fontSize = '14px'
+    cardTitle.style.color = '#ffe46e'
+    cardTitle.textContent = ult ? `Card ${pet.name} · ${ult.name}` : `Hồ Sơ Chiến Đấu · ${pet.name}`
 
-    const stats = document.createElement('small')
-    stats.style.color = '#ffd986'
-    stats.textContent = `Máu ${pet.max_hp} · Công ${pet.atk} · Thủ ${pet.def} · Tốc ${pet.speed}`
+    const costLine = document.createElement('small')
+    costLine.style.color = '#7cf2ff'
+    costLine.style.fontWeight = '800'
+    costLine.textContent = ult
+      ? `Hao tổn: ${ult.cost.mana} Mana · Nộ: ${rage.rage_cost} Nộ (0 phá cờ)`
+      : `Hao tổn: ${rage.rage_cost} Nộ (Đòn Cường Hóa, 0 phá cờ)`
 
-    const skills = document.createElement('small')
-    skills.style.color = '#c7daf4'
-    skills.textContent = [
-      `Nội tại: ${passive.name}`,
-      `Nộ: ${rage.name}`,
-      ult
-        ? `Tuyệt kỹ: ${ult.name}`
-        : !petHasUltimate(pet.rank)
-          ? 'Tuyệt kỹ mở từ Hạng S'
-          : 'Tuyệt kỹ sẵn sàng',
-    ].join(' · ')
+    const passiveLine = document.createElement('small')
+    passiveLine.style.color = '#e6f8ff'
+    passiveLine.style.lineHeight = '1.4'
+    passiveLine.textContent = `Nội tại (${passive.name}): ${passive.description}`
 
-    body.append(title, stats, skills)
+    const rageLine = document.createElement('small')
+    rageLine.style.color = '#ffd29e'
+    rageLine.style.lineHeight = '1.4'
+    rageLine.textContent = `Đánh Nộ (${rage.name}): ${rage.description}`
 
-    const actions = document.createElement('div')
-    actions.style.display = 'grid'
-    actions.style.gap = '6px'
-    if (owned && this.handlers.onSelectOwnedPet) {
-      const pickBtn = document.createElement('button')
-      pickBtn.type = 'button'
-      pickBtn.className = 'pk-btn-gold'
-      pickBtn.style.padding = '7px 14px'
-      pickBtn.style.fontSize = '12px'
-      pickBtn.disabled = busy
-      pickBtn.textContent = 'Xuất Trận'
-      pickBtn.onclick = () => this.handlers.onSelectOwnedPet?.(pet.id)
-      actions.append(pickBtn)
-    }
-    const closeBtn = document.createElement('button')
-    closeBtn.type = 'button'
-    closeBtn.className = 'pk-btn-soft'
-    closeBtn.style.padding = '5px 12px'
-    closeBtn.style.fontSize = '11px'
-    closeBtn.textContent = 'Đóng'
-    closeBtn.onclick = onClose
-    actions.append(closeBtn)
+    const ultLine = document.createElement('small')
+    ultLine.style.color = ult ? '#b8f6ff' : '#96cbe8'
+    ultLine.style.lineHeight = '1.4'
+    ultLine.textContent = ult
+      ? `Tuyệt kỹ Ultimate: ${ult.description}`
+      : !petHasUltimate(pet.rank)
+        ? 'Tuyệt kỹ Ultimate: Mở khóa cho Linh Thú từ Hạng S trở lên.'
+        : 'Tuyệt kỹ Ultimate sẵn sàng lắp trong Kho Thẻ.'
 
-    card.append(imgWrap, body, actions)
-    return card
+    const evoCond = document.createElement('small')
+    evoCond.style.color = '#ffe878'
+    evoCond.textContent = 'Tiến hóa 3 Dạng chung 1 Bậc & 1 Cấp: Dạng 1 → Lv.10 Dạng 2 → Lv.20 Dạng 3'
+
+    rightCard.append(cardTitle, costLine, passiveLine, rageLine, ultLine, evoCond)
+
+    dome.append(leftCard, centerStage, rightCard)
+    return dome
   }
 
   private renderPetTile(
@@ -269,12 +351,19 @@ export class CodexPanel {
     ).length
     const bondPct = Math.min(20, completedTrios * 2)
 
-    // Compact Header & Filter Glass Bar
+    // 1. Featured Pet Holographic Hex-Dome Stage (full_00_00_23.jpg)
+    const featuredPetId =
+      this.selectedPetId ?? profile?.active_pet_id ?? CATALOG_PETS[0]?.id ?? null
+    if (featuredPetId) {
+      inner.append(this.renderHologramDomeShowcase(featuredPetId, profile, busy))
+    }
+
+    // 2. Compact Cyan Filter & Search Bar
     const headerBar = document.createElement('div')
     headerBar.className = 'pk-glass'
-    headerBar.style.padding = '12px 16px'
+    headerBar.style.padding = '10px 14px'
     headerBar.style.display = 'grid'
-    headerBar.style.gap = '10px'
+    headerBar.style.gap = '8px'
 
     const topRow = document.createElement('div')
     topRow.style.display = 'flex'
@@ -285,13 +374,13 @@ export class CodexPanel {
 
     const heading = document.createElement('div')
     const title = document.createElement('strong')
-    title.style.fontSize = '15px'
-    title.style.color = '#fff6e4'
+    title.style.fontSize = '14.5px'
+    title.style.color = '#ffffff'
     title.textContent = `Sổ Tay Linh Thú · ${ownedCount}/${CATALOG_PETS.length}`
     const sub = document.createElement('small')
     sub.style.display = 'block'
-    sub.style.color = '#a9c4e6'
-    sub.textContent = `${trios.length} nhánh tiến hóa · Duyên Phận: +${bondPct}% HP & Công`
+    sub.style.color = '#a8f2ff'
+    sub.textContent = `${trios.length} nhánh tiến hóa · Duyên Phận: +${bondPct}% HP & Công · Chọn bất kỳ Pet để soi trên Vòm Lục Giác`
     heading.append(title, sub)
 
     const searchInput = document.createElement('input')
@@ -300,8 +389,8 @@ export class CodexPanel {
     searchInput.value = this.searchQuery
     searchInput.dataset.codexSearch = 'true'
     searchInput.style.minWidth = '210px'
-    searchInput.style.padding = '7px 12px'
-    searchInput.style.borderRadius = '999px'
+    searchInput.style.padding = '6px 12px'
+    searchInput.style.borderRadius = '5px'
     searchInput.oninput = () => {
       this.searchQuery = searchInput.value
       this.render(profile, busy)
@@ -381,24 +470,10 @@ export class CodexPanel {
     headerBar.append(topRow, controls)
     inner.append(headerBar)
 
-    if (this.selectedPetId) {
-      inner.append(
-        this.renderSelectedDetail(
-          this.selectedPetId,
-          Boolean(ownedMap[this.selectedPetId]),
-          busy,
-          () => {
-            this.selectedPetId = null
-            this.render(profile, busy)
-          },
-        ),
-      )
-    }
-
-    // Collapsible 11-Rank Showcase (keeps all 11 [data-pyramid-rank] nodes!)
+    // 3. Collapsible 11-Rank Pyramid Showcase (keeps all 11 [data-pyramid-rank] nodes)
     inner.append(this.renderRankPyramidShowcase())
 
-    // Filter 64 Evolution Families
+    // 4. Filter 64 Evolution Families (192 Pets)
     const query = this.searchQuery.trim().toLowerCase()
     const matchedTrios = trios.filter((trio) => {
       if (this.filterElement !== 'all' && trio.element !== this.filterElement) return false
@@ -427,7 +502,7 @@ export class CodexPanel {
     if (matchedTrios.length === 0) {
       const empty = document.createElement('p')
       empty.className = 'pk-glass'
-      empty.style.padding = '18px'
+      empty.style.padding = '16px'
       empty.style.textAlign = 'center'
       empty.style.margin = '0'
       empty.textContent = 'Không tìm thấy Linh Thú phù hợp bộ lọc hiện tại.'
